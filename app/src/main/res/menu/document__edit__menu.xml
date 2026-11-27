@@ -31,6 +31,12 @@
         app:showAsAction="always" />
 
     <item
+        android:id="@+id/action_zen_mode"
+        android:icon="@drawable/ic_fullscreen_black_24dp"
+        android:title="@string/zen_mode"
+        app:showAsAction="never" />
+
+    <item
         android:id="@+id/action_preview_edit_toggle"
         android:icon="@drawable/ic_visibility_black_24dp"
         android:title="@string/view"

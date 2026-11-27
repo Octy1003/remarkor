@@ -532,4 +532,9 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="hex_color_hint">Hex code, such as #474747. Leave empty for the default. Needs Android 11 or newer.</string>
     <string name="material_you">Material You colors</string>
     <string name="material_you_summary">Use the system colors instead of the hex codes</string>
+    <string name="zen_mode">Zen mode</string>
+    <string name="zen_mode_hint">Press back to show the header again</string>
+    <string name="file_widget_name">Single file</string>
+    <string name="file_widget_choose">Choose a file</string>
+    <string name="file_widget_unavailable">File not available. Tap to choose a file.</string>
 </resources>

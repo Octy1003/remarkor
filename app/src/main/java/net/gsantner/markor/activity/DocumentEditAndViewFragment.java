@@ -65,6 +65,7 @@ import net.gsantner.markor.model.Document;
 import net.gsantner.markor.util.MarkorContextUtils;
 import net.gsantner.markor.web.DraggableScrollbarWebView;
 import net.gsantner.markor.web.MarkorWebViewClient;
+import net.gsantner.markor.widget.FileWidgetProvider;
 import net.gsantner.markor.widget.TodoWidgetProvider;
 import net.gsantner.opoc.frontend.filebrowser.GsFileBrowserOptions;
 import net.gsantner.opoc.frontend.settings.GsFontPreferenceCompat;
@@ -334,6 +335,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         if (_document.path.equals(_appSettings.getTodoFile().getAbsolutePath())) {
             TodoWidgetProvider.updateTodoWidgets();
         }
+        FileWidgetProvider.updateFileWidgets();
         super.onPause();
     }
 
@@ -361,6 +363,9 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         _undoMenuItem = menu.findItem(R.id.action_undo).setVisible(isText && !_isPreviewVisible);
         _redoMenuItem = menu.findItem(R.id.action_redo).setVisible(isText && !_isPreviewVisible);
         _saveMenuItem = menu.findItem(R.id.action_save).setVisible(isText && !_isPreviewVisible);
+
+        // Zen mode only exists where the header belongs to the document
+        menu.findItem(R.id.action_zen_mode).setVisible(getActivity() instanceof DocumentActivity);
 
         // Edit / Preview switch
         menu.findItem(R.id.action_edit).setVisible(isText && _isPreviewVisible);
@@ -550,6 +555,12 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
             }
             case R.id.action_redo: {
                 redo();
+                return true;
+            }
+            case R.id.action_zen_mode: {
+                if (activity instanceof DocumentActivity) {
+                    ((DocumentActivity) activity).setZenMode(true);
+                }
                 return true;
             }
             case R.id.action_save: {

@@ -42,6 +42,7 @@ import net.gsantner.markor.frontend.NewFileDialog;
 import net.gsantner.markor.frontend.filebrowser.MarkorFileBrowserFactory;
 import net.gsantner.markor.model.Document;
 import net.gsantner.markor.util.MarkorContextUtils;
+import net.gsantner.markor.widget.FileWidgetProvider;
 import net.gsantner.markor.widget.TodoWidgetProvider;
 import net.gsantner.opoc.format.GsSimpleMarkdownParser;
 import net.gsantner.opoc.frontend.base.GsFragmentBase;
@@ -626,6 +627,7 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
         super.onPause();
         WrMarkorWidgetProvider.updateLauncherWidgets();
         TodoWidgetProvider.updateTodoWidgets();
+        FileWidgetProvider.updateFileWidgets();
 
         getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_UNCHANGED |
                 WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);

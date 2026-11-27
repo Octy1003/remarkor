@@ -19,6 +19,7 @@
     tools:context="net.gsantner.markor.activity.DocumentActivity">
 
     <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/document__appbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:theme="@style/AppTheme.Light.AppBarOverlay">

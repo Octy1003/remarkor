@@ -19,6 +19,8 @@ import android.text.Html;
 import android.util.Log;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
+import android.view.View;
+import android.widget.Toast;
 
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AlertDialog;
@@ -43,6 +45,9 @@ import other.so.AndroidBug5497Workaround;
 public class DocumentActivity extends MarkorBaseActivity {
     private Toolbar _toolbar;
     private FragmentManager _fragManager;
+
+    private static final String SAVESTATE_ZEN_MODE = "SAVESTATE_ZEN_MODE";
+    private boolean _isZenMode;
 
     public static void launch(final Activity activity, final Intent rawIntent) {
         if (activity == null || rawIntent == null) {
@@ -157,8 +162,27 @@ public class DocumentActivity extends MarkorBaseActivity {
 
         setSupportActionBar(findViewById(R.id.toolbar));
         _fragManager = getSupportFragmentManager();
+        _isZenMode = savedInstanceState != null && savedInstanceState.getBoolean(SAVESTATE_ZEN_MODE, false);
+        setZenMode(_isZenMode);
 
         handleLaunchingIntent(getIntent());
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        outState.putBoolean(SAVESTATE_ZEN_MODE, _isZenMode);
+        super.onSaveInstanceState(outState);
+    }
+
+    /**
+     * Zen mode hides the header. The back button brings it back.
+     */
+    public void setZenMode(final boolean enabled) {
+        if (enabled && !_isZenMode) {
+            Toast.makeText(this, R.string.zen_mode_hint, Toast.LENGTH_SHORT).show();
+        }
+        _isZenMode = enabled;
+        findViewById(R.id.document__appbar).setVisibility(enabled ? View.GONE : View.VISIBLE);
     }
 
     @Override
@@ -302,7 +326,8 @@ public class DocumentActivity extends MarkorBaseActivity {
                 Rect activityVisibleSize = new Rect();
                 getWindow().getDecorView().getWindowVisibleDisplayFrame(activityVisibleSize);
 
-                if (event.getAction() == MotionEvent.ACTION_DOWN && event.getY() > (_toolbar.getBottom() + _cu.convertDpToPx(this, 8)) & event.getY() < (activityVisibleSize.bottom - _cu.convertDpToPx(this, 52))) {
+                final int headerBottom = _isZenMode ? 0 : _toolbar.getBottom();
+                if (event.getAction() == MotionEvent.ACTION_DOWN && event.getY() > (headerBottom + _cu.convertDpToPx(this, 8)) & event.getY() < (activityVisibleSize.bottom - _cu.convertDpToPx(this, 52))) {
                     point.set(event.getX(), event.getY(), 0, 0);
                 } else if (event.getAction() == MotionEvent.ACTION_UP) {
                     point.set(point.left, point.top, event.getX(), event.getY());
@@ -356,6 +381,11 @@ public class DocumentActivity extends MarkorBaseActivity {
     @Override
     @SuppressWarnings("StatementWithEmptyBody")
     public void onBackPressed() {
+        if (_isZenMode) {
+            setZenMode(false);
+            return;
+        }
+
         final int entryCount = _fragManager.getBackStackEntryCount();
         final GsFragmentBase<?, ?> top = getCurrentVisibleFragment();
 
