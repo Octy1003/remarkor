@@ -5,10 +5,10 @@
 [![GitHub CI](https://github.com/gsantner/markor/workflows/CI/badge.svg)](https://github.com/gsantner/markor/actions)
 
 
-# Markor
+# ReMarkor
 <img src="/app/src/main/ic_launcher-web.png" align="left" width="128" hspace="10" vspace="10">
-<b>Text editor - Notes &amp; ToDo (for Android)</b>.
-<br/>Simple and lightweight, supporting Markdown, todo.txt, Zim & more!<br/><br/>
+<b>It's a personal project based on Markor.</b>
+<br/>It's ReMarkor as in reply and remark. Get it? (God I'm so funny :3)<br/><br/>
 
 **Download:**  [F-Droid](https://f-droid.org/repository/browse/?fdid=net.gsantner.markor), [GitHub](https://github.com/gsantner/markor/releases/latest)
 
