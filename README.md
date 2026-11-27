@@ -1,26 +1,23 @@
-[![GitHub releases](https://img.shields.io/github/tag/gsantner/markor.svg)](https://github.com/gsantner/markor/releases)
-[![GitHub downloads](https://img.shields.io/github/downloads/gsantner/markor/total.svg?logo=github&logoColor=lime)](https://github.com/gsantner/markor/releases)
-[![Translate on Crowdin](https://img.shields.io/badge/translate-crowdin-green.svg)](https://crowdin.com/project/markor)
-[![Community Discussion](https://img.shields.io/badge/chat-community-blue.svg)](https://github.com/gsantner/markor/discussions)
-[![GitHub CI](https://github.com/gsantner/markor/workflows/CI/badge.svg)](https://github.com/gsantner/markor/actions)
-
-
 # ReMarkor
 <img src="/app/src/main/ic_launcher-web.png" align="left" width="128" hspace="10" vspace="10">
-<b>It's a personal project based on Markor.</b>
+<b>A personal project based on <a href="https://github.com/gsantner/markor">Markor</a>, not affiliated with the original.</b>
 <br/>It's ReMarkor as in reply and remark. Get it? (God I'm so funny :3)<br/><br/>
+<br clear="left"/>
 
-**Download:**  [F-Droid](https://f-droid.org/repository/browse/?fdid=net.gsantner.markor), [GitHub](https://github.com/gsantner/markor/releases/latest)
+> [!CAUTION]
+> This fork is vibe-coded, so use it at your own risk and back up your notes. The changes are mostly cosmetic, plus a few quality-of-life features.
 
+**For the Markor developers:** I've been using Markor for more than a year and I absolutely love it!! I spend a lot of time in it and have features I've wanted for a long time. I didn't want to submit code I don't fully understand to the main project, but if you see something here you'd like to implement, I'd love that!
+
+## About the original
 Markor is a TextEditor for Android.
-This project aims to make an editor that is versatile, flexible, and lightweight.
+The Markor project aims to make an editor that is versatile, flexible, and lightweight.
 Markor utilizes simple markup formats like Markdown and todo.txt for note-taking and list management.
 It is versatile at working with text; it can also be used for keeping bookmarks, copying to clipboard, fast opening a link from text and lots more.
 Created files are interoperable with any other plaintext software on any platform.
 Markor is openly developed free software that accepts community contributions.
 
-![Screenshots](https://raw.githubusercontent.com/gsantner/markor/master/metadata/en-US/phoneScreenshots/99-123.jpg)  
-![Screenshots](https://raw.githubusercontent.com/gsantner/markor/master/metadata/en-US/phoneScreenshots/99-456.jpg)  
+The features, FAQ and other information below come from Markor's README.
 
 ## Features
 📝 Create notes and manage your to-do list using simple markup formats
@@ -44,39 +41,6 @@ Markor is openly developed free software that accepts community contributions.
 <br/>
 <br/>🔃 Markor is an offline app. It works with sync apps, but they have to do syncing respectively.
 <br/>🔒 Can encrypt your textfiles with AES256. You need to set a password at the settings and use Android device with version Marshmallow or newer. You can use [jpencconverter](https://gitlab.com/opensource21/jpencconverter) to encrypt/decrypt on desktop. Be aware that only the text is encrypted not pictures or attachments.
-
-## New features in the latest update - Markor v2026.10 - Deep links, keyboard shortcuts, ViewMode improvements
-
-### Deep links and keyboard shortcuts
-Markor now supports the `markor://` deep link scheme, allowing external apps and bookmarks to directly open files or perform actions in Markor. Additionally, a comprehensive keyboard shortcut system was added, with many essential shortcuts implemented and an improved shortcuts settings interface.
-
-### Markdown ToDo/CheckBox editing in ViewMode
-Markdown ToDo items and CheckBoxes can now be toggled directly in ViewMode - no longer requiring edit mode. This makes quick checklists much more convenient.
-
-### App appearance options
-New settings allow customizing the app's visual appearance, giving users more control over Markor's look and feel.
-
-### Mermaid update to 11.17.2
-The Mermaid diagram library was updated from 11.6.0 to 11.17.2, bringing improved rendering and new diagram types.
-
-### Editor: static cursor option
-A new settings option lets users disable the blinking cursor, showing a static (non-blinking) cursor instead - useful for users who find the blink distracting.
-
-### ViewMode improvements
-- Link addresses can now be viewed in ViewMode by long-pressing a link
-- Newline indentation before nested list items is now fixed
-- Webview jumping issues were resolved
-
-### Search & Replace enhancements
-The search and replace dialog received multiple improvements, including fixes for regex capture group replacement.
-
-### File manager improvements
-- Natural sort order is now the default for filenames
-- File browser auto-refreshes on filesystem changes
-- Favorites state sync was fixed
-
-### TV device support
-Markor can now be launched on Android TV devices.
 
 ### Navigation
 * [**README**](README.md)
@@ -119,16 +83,8 @@ Markor can now be launched on Android TV devices.
   * [Markor v0.3 - Faster loading, LinkBox added, Open link in browser TextAction](NEWS.md#markor-v03---faster-loading-linkbox-added-open-link-in-browser-textaction)
 
 
-
 ## Contribute
-* **Programming**  
-  The project is always open for contributions and welcomes merge requests. Take a look at our [issue tracker](https://github.com/gsantner/markor/issues) for open issues, especially "[good first issues](https://github.com/gsantner/markor/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)".
-* **Feature requests & discussions**  
-  Start a discussion [here](https://github.com/gsantner/markor/discussions).
-* **Bug reports**  
-  Report issues [here](https://github.com/gsantner/markor/issues). Please [search](https://github.com/gsantner/markor/issues?q=) for similar issues & [requests](https://github.com/gsantner/markor/discussions?discussions_q=) first. If it's not a bug, please head to discussions.
-* **Localization**  
-  Translate on [Crowdin](https://crowdin.com/project/markor) (free).
+To contribute to the original project, visit [Markor on GitHub](https://github.com/gsantner/markor). Please don't report ReMarkor problems to the Markor developers.
 
 ## Develop
 Clone the project using git. Then open the project in [Android Studio](https://developer.android.com/studio) (recommended), install required Android SDK dependencies where required.
@@ -154,8 +110,7 @@ The project code style is the [AOSP Java Code Style](https://source.android.com/
 * Build system: Gradle, Makefile
 
 ### Resources
-* Project repository: [Changelog](CHANGELOG.md) | [Issues](https://github.com/gsantner/markor/issues?q=is%3Aissue+is%3Aopen) | [Discussions](https://github.com/gsantner/markor/discussions) | [License](/LICENSE.txt) | [GitHub Releases](https://github.com/gsantner/markor/releases) | [Makefile](Makefile)
-* F-Droid: [Listing](https://f-droid.org/packages/net.gsantner.markor) | [Wiki](https://f-droid.org/wiki/page/net.gsantner.markor) | [Metadata](https://gitlab.com/fdroid/fdroiddata/blob/master/metadata/net.gsantner.markor.yml) | [Build log](https://f-droid.org/wiki/page/net.gsantner.markor/lastbuild)
+* [Changelog](CHANGELOG.md) | [Markor Issues](https://github.com/gsantner/markor/issues?q=is%3Aissue+is%3Aopen) | [Markor Discussions](https://github.com/gsantner/markor/discussions) | [License](/LICENSE.txt) | [Makefile](Makefile)
 
 
 ## Privacy<a name="privacy"></a>
@@ -176,16 +131,8 @@ Files are stored locally in a user selectable folder, defaulting to the internal
 ## License
 The code of the app is licensed Apache 2.0.  
 Localization & translation files (string\*.xml) as well samples are licensed CC0 1.0 (public domain).  
-Project is based on the unmaintained projects writeily and writeily-pro.
-
-
-
-
-
-
-
-
-
+Markor is based on the unmaintained projects writeily and writeily-pro.  
+ReMarkor is a modified version of [Markor](https://github.com/gsantner/markor).
 
 
 # FAQ
