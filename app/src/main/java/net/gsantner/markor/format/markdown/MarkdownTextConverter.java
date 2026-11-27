@@ -212,7 +212,7 @@ public class MarkdownTextConverter extends TextConverterBase {
         head += CSS_BODY;
         // Prepare head and JavaScript calls
         head += CSS_HEADER_UNDERLINE
-                + CSS_H1_H2_UNDERLINE
+                + (as.isMarkdownHeadingUnderlineEnabled() ? CSS_H1_H2_UNDERLINE : "") // ReMarkor
                 + CSS_BLOCKQUOTE_VERTICAL_LINE
                 + CSS_INLINE_CODE
                 + CSS_GITLAB_VIDEO_CAPTION

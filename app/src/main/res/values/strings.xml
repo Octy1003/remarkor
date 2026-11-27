@@ -522,4 +522,6 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="static_cursor">Static cursor</string>
     <string name="disable_cursor_blinking">Disable cursor blinking</string>
     <string name="folder_local">Folder local</string>
+    <!-- Added for ReMarkor -->
+    <string name="heading_underlines">Underline H1 and H2 headings</string>
 </resources>

@@ -219,6 +219,11 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
         return getBool(R.string.pref_key__is_render_rtl, false);
     }
 
+    // ReMarkor
+    public boolean isMarkdownHeadingUnderlineEnabled() {
+        return getBool(R.string.pref_key__markdown_heading_underline, true);
+    }
+
     public boolean isMarkdownMathEnabled() {
         return getBool(R.string.pref_key__markdown_render_math, false);
     }

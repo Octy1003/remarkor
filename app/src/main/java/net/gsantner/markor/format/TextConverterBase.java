@@ -143,6 +143,10 @@ public abstract class TextConverterBase {
         final String contentLower = content.toLowerCase();
         boolean darkTheme = GsContextUtils.instance.isDarkModeEnabled(context) && !isExportInLightMode;
         String html = HTML_DOCTYPE + HTML001_HEAD_WITH_BASESTYLE.replace(TOKEN_POST_LANG, Locale.getDefault().getLanguage()) + (darkTheme ? HTML002_HEAD_WITH_STYLE_DARK : HTML002_HEAD_WITH_STYLE_LIGHT);
+        // ReMarkor: pure black View mode background for the black theme
+        if (darkTheme && as.getAppThemeName().contains("black")) {
+            html += CSS_S + "html,body{background-color:#000000;}" + CSS_E;
+        }
         if (isExportInLightMode) {
             html = html.replace("html,body{color:#303030;}", "html,body{color: black !important; background-color: white !important;}");
         }
