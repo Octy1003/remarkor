@@ -10,6 +10,7 @@ import com.google.android.material.color.ReMarkorColorLoader;
 
 import net.gsantner.markor.R;
 import net.gsantner.markor.model.AppSettings;
+import net.gsantner.opoc.util.GsContextUtils;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -36,8 +37,14 @@ public final class ReMarkorColors {
             return;
         }
         try {
-            final int accent = parse(settings.getString(R.string.pref_key__accent_color, ""), 0xFF474747);
-            final int secondary = parse(settings.getString(R.string.pref_key__secondary_accent_color, ""), 0xFFE0E0E0);
+            int accent = parse(settings.getString(R.string.pref_key__accent_color, ""), 0xFF474747);
+            int secondary = parse(settings.getString(R.string.pref_key__secondary_accent_color, ""), 0xFFE0E0E0);
+            // Material You replaces both hex colors with the system palette
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && settings.getBool(R.string.pref_key__material_you, false)) {
+                final boolean dark = GsContextUtils.instance.isDarkModeEnabled(context);
+                accent = context.getColor(dark ? android.R.color.system_accent1_200 : android.R.color.system_accent1_600);
+                secondary = context.getColor(dark ? android.R.color.system_accent2_800 : android.R.color.system_accent2_100);
+            }
             final boolean backdrop = settings.getBool(R.string.pref_key__accent_backdrop, true);
             // Without a backdrop the add button is filled with the accent, so pick a readable icon
             final double luminance = 0.299 * Color.red(accent) + 0.587 * Color.green(accent) + 0.114 * Color.blue(accent);

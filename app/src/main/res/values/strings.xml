@@ -530,4 +530,6 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="additional_visibility">Additional visibility</string>
     <string name="additional_visibility_summary">Show the secondary color behind accented elements</string>
     <string name="hex_color_hint">Hex code, such as #474747. Leave empty for the default. Needs Android 11 or newer.</string>
+    <string name="material_you">Material You colors</string>
+    <string name="material_you_summary">Use the system colors instead of the hex codes</string>
 </resources>

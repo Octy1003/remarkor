@@ -195,6 +195,8 @@ public class SettingsActivity extends MarkorBaseActivity {
                 setPreferenceVisible(keyId, _appSettings.isExperimentalFeaturesEnabled());
             }
 
+            setPreferenceVisible(R.string.pref_key__material_you, Build.VERSION.SDK_INT >= Build.VERSION_CODES.S); // ReMarkor
+
             refreshEditorColorPreferences();
         }
 
@@ -217,6 +219,7 @@ public class SettingsActivity extends MarkorBaseActivity {
                     getActivity().recreate();
                 }
             } else if (eq(key, R.string.pref_key__amoled_dark) // ReMarkor
+                    || eq(key, R.string.pref_key__material_you)
                     || eq(key, R.string.pref_key__accent_color)
                     || eq(key, R.string.pref_key__secondary_accent_color)
                     || eq(key, R.string.pref_key__accent_backdrop)) {

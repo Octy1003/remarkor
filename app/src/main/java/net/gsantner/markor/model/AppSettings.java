@@ -221,11 +221,11 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
 
     // ReMarkor
     public boolean isMarkdownHeadingUnderlineEnabled() {
-        return getBool(R.string.pref_key__markdown_heading_underline, true);
+        return getBool(R.string.pref_key__markdown_heading_underline, false);
     }
 
     public boolean isMarkdownMathEnabled() {
-        return getBool(R.string.pref_key__markdown_render_math, false);
+        return getBool(R.string.pref_key__markdown_render_math, true);
     }
 
     public List<String> getMarkdownShownYamlFrontMatterKeys() {
@@ -341,7 +341,7 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
     }
 
     public boolean isHighlightingHexColorEnabled() {
-        return getBool(R.string.pref_key__is_highlighting_for_hexcolor_activated, false);
+        return getBool(R.string.pref_key__is_highlighting_for_hexcolor_activated, true);
     }
 
     public boolean isTodoAppendProConOnEndEnabled() {
@@ -377,7 +377,7 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
     }
 
     public int getEditorActionButtonItemPadding() {
-        return getInt(R.string.pref_key__editor_textaction_bar_item_padding, 6);
+        return getInt(R.string.pref_key__editor_textaction_bar_item_padding, 8);
     }
 
     public boolean isDisableSpellingRedUnderline() {
@@ -752,15 +752,15 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
     }
 
     public boolean isFlatTopBottomBarColorEnabled() {
-        return getBool(R.string.pref_key__ui_flat_top_bottom_bars, false);
+        return getBool(R.string.pref_key__ui_flat_top_bottom_bars, true);
     }
 
     public boolean isMainBottomBarTabTitlesShown() {
-        return getBool(R.string.pref_key__main_bottom_bar_show_tab_titles, true);
+        return getBool(R.string.pref_key__main_bottom_bar_show_tab_titles, false);
     }
 
     public boolean isFileBrowserDividerEnabled() {
-        return getBool(R.string.pref_key__file_browser_show_dividers, true);
+        return getBool(R.string.pref_key__file_browser_show_dividers, false);
     }
 
     public @ColorInt int getUiBackgroundColor() {
@@ -783,7 +783,7 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
 
     public boolean isMultiWindowEnabled() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            return getBool(R.string.pref_key__is_multi_window_enabled, false);
+            return getBool(R.string.pref_key__is_multi_window_enabled, true);
         } else {
             return false;
         }
@@ -971,7 +971,7 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
     }
 
     public boolean isIndentWithTabKey() {
-        return getBool(R.string.pref_key__editor_tab_to_indent, false);
+        return getBool(R.string.pref_key__editor_tab_to_indent, true);
     }
 
     public boolean isStaticCursorEnabled() {
@@ -983,7 +983,7 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
     }
 
     public boolean isHighlightBiggerHeadings() {
-        return getBool(R.string.pref_key__editor_markdown_bigger_headings_3, false);
+        return getBool(R.string.pref_key__editor_markdown_bigger_headings_3, true);
     }
 
     public String getViewModeLinkColor() {
