@@ -21,8 +21,12 @@
     <color name="colorAccent">@color/accent</color>
 
     <!-- Color values -->
-    <color name="primary">#1E2135</color>
-    <color name="accent">#F04B4B</color>
+    <color name="primary">#1A1A1A</color>
+    <color name="accent">#474747</color>
+    <!-- ReMarkor: these can be overridden while the app runs, see ReMarkorColors -->
+    <color name="accent_backdrop">#E0E0E0</color>
+    <color name="fab_background">#E0E0E0</color>
+    <color name="fab_icon">#474747</color>
     <color name="divider">#808080</color>
 
     <color name="accent_light">#FF9800</color>

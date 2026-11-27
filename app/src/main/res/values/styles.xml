@@ -86,5 +86,15 @@
         <item name="android:textColorPrimary">@color/primary_text</item>
         <item name="android:textColorSecondary">@color/secondary_text</item>
         <item name="colorAccent">@color/accent</item>
+        <!-- ReMarkor: backdrop behind dialog buttons -->
+        <item name="buttonBarPositiveButtonStyle">@style/ReMarkorDialogButton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/ReMarkorDialogButton</item>
+        <item name="buttonBarNeutralButtonStyle">@style/ReMarkorDialogButton</item>
+    </style>
+
+    <style name="ReMarkorDialogButton" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
+        <item name="android:background">@drawable/dialog_button_backdrop</item>
+        <item name="android:paddingLeft">12dp</item>
+        <item name="android:paddingRight">12dp</item>
     </style>
 </resources>

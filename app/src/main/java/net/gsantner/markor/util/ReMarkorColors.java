@@ -1,0 +1,55 @@
+// Added for ReMarkor
+package net.gsantner.markor.util;
+
+import android.content.Context;
+import android.graphics.Color;
+import android.os.Build;
+import android.util.Log;
+
+import com.google.android.material.color.ReMarkorColorLoader;
+
+import net.gsantner.markor.R;
+import net.gsantner.markor.model.AppSettings;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.regex.Pattern;
+
+/** Applies the user's accent colors. Custom colors need Android 11 or newer. */
+public final class ReMarkorColors {
+    private static final Pattern HEX = Pattern.compile("#?[0-9a-fA-F]{6}");
+
+    private ReMarkorColors() {
+    }
+
+    /** Parse RRGGBB, with or without #. Returns the fallback for anything else. */
+    static int parse(final String value, final int fallback) {
+        final String text = value == null ? "" : value.trim();
+        if (!HEX.matcher(text).matches()) {
+            return fallback;
+        }
+        return 0xFF000000 | Integer.parseInt(text.substring(text.length() - 6), 16);
+    }
+
+    public static void apply(final Context context, final AppSettings settings) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+            return;
+        }
+        try {
+            final int accent = parse(settings.getString(R.string.pref_key__accent_color, ""), 0xFF474747);
+            final int secondary = parse(settings.getString(R.string.pref_key__secondary_accent_color, ""), 0xFFE0E0E0);
+            final boolean backdrop = settings.getBool(R.string.pref_key__accent_backdrop, true);
+            // Without a backdrop the add button is filled with the accent, so pick a readable icon
+            final double luminance = 0.299 * Color.red(accent) + 0.587 * Color.green(accent) + 0.114 * Color.blue(accent);
+
+            final Map<Integer, Integer> colors = new HashMap<>();
+            colors.put(R.color.accent, accent);
+            colors.put(R.color.accent_backdrop, backdrop ? secondary : Color.TRANSPARENT);
+            colors.put(R.color.fab_background, backdrop ? secondary : accent);
+            colors.put(R.color.fab_icon, backdrop ? accent : (luminance > 150 ? Color.BLACK : Color.WHITE));
+            ReMarkorColorLoader.apply(context, colors);
+        } catch (Exception e) {
+            Log.w("ReMarkorColors", "Could not apply custom colors", e);
+        }
+    }
+}

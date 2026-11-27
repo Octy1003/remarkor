@@ -216,6 +216,14 @@ public class SettingsActivity extends MarkorBaseActivity {
                 if (getActivity() != null) {
                     getActivity().recreate();
                 }
+            } else if (eq(key, R.string.pref_key__amoled_dark) // ReMarkor
+                    || eq(key, R.string.pref_key__accent_color)
+                    || eq(key, R.string.pref_key__secondary_accent_color)
+                    || eq(key, R.string.pref_key__accent_backdrop)) {
+                _appSettings.setRecreateMainRequired(true);
+                if (getActivity() != null) {
+                    getActivity().recreate();
+                }
             } else if (eq(key, R.string.pref_key__theming_hide_system_statusbar)) {
                 activityRetVal = RESULT.RESTART_REQ;
                 _appSettings.setRecreateMainRequired(true);

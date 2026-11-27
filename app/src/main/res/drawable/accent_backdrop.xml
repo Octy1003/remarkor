@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/accent_backdrop" />
+    <corners android:radius="6dp" />
+    <padding android:left="8dp" android:top="2dp" android:right="8dp" android:bottom="2dp" />
+</shape>

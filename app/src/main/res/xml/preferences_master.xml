@@ -127,6 +127,36 @@
                 android:summary="%1$s"
                 android:title="@string/theme" />
 
+            <!-- Added for ReMarkor -->
+            <CheckBoxPreference
+                android:defaultValue="true"
+                android:icon="@drawable/ic_invert_colors_black_24dp"
+                android:key="@string/pref_key__amoled_dark"
+                android:title="@string/amoled_black" />
+
+            <androidx.preference.EditTextPreference
+                android:defaultValue="#474747"
+                android:dialogMessage="@string/hex_color_hint"
+                android:icon="@drawable/ic_palette_black_24dp"
+                android:key="@string/pref_key__accent_color"
+                android:title="@string/accent_color"
+                app:useSimpleSummaryProvider="true" />
+
+            <androidx.preference.EditTextPreference
+                android:defaultValue="#E0E0E0"
+                android:dialogMessage="@string/hex_color_hint"
+                android:icon="@drawable/ic_palette_black_24dp"
+                android:key="@string/pref_key__secondary_accent_color"
+                android:title="@string/secondary_accent_color"
+                app:useSimpleSummaryProvider="true" />
+
+            <CheckBoxPreference
+                android:defaultValue="true"
+                android:icon="@drawable/ic_palette_black_24dp"
+                android:key="@string/pref_key__accent_backdrop"
+                android:summary="@string/additional_visibility_summary"
+                android:title="@string/additional_visibility" />
+
             <CheckBoxPreference
                 android:defaultValue="false"
                 android:icon="@drawable/ic_border_outer_black_24dp"

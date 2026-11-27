@@ -524,4 +524,10 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="folder_local">Folder local</string>
     <!-- Added for ReMarkor -->
     <string name="heading_underlines">Underline H1 and H2 headings</string>
+    <string name="amoled_black">AMOLED black in dark mode</string>
+    <string name="accent_color">Accent color</string>
+    <string name="secondary_accent_color">Secondary accent color</string>
+    <string name="additional_visibility">Additional visibility</string>
+    <string name="additional_visibility_summary">Show the secondary color behind accented elements</string>
+    <string name="hex_color_hint">Hex code, such as #474747. Leave empty for the default. Needs Android 11 or newer.</string>
 </resources>

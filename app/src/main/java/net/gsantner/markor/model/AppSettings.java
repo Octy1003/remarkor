@@ -727,13 +727,23 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
     public @ColorInt int getEditorBackgroundColor() {
         final boolean night = GsContextUtils.instance.isDarkModeEnabled(_context);
         int c = getInt(night ? R.string.pref_key__basic_color_scheme__bg_dark : R.string.pref_key__basic_color_scheme__bg_light, rcolor(R.color.background));
-        if (getAppThemeName().contains("black")) {
+        if (isAmoledActive()) {
             c = Color.BLACK;
         }
         return c;
     }
 
+    // ReMarkor: AMOLED black is a switch that applies whenever the app is dark
+    public boolean isAmoledActive() {
+        return getBool(R.string.pref_key__amoled_dark, true) && GsContextUtils.instance.isDarkModeEnabled(_context);
+    }
+
     public void applyAppTheme() {
+        // ReMarkor: move the former "black" theme over to dark + AMOLED
+        if ("dark-black".equals(getAppThemeName())) {
+            setString(R.string.pref_key__app_theme, "dark");
+            setBool(R.string.pref_key__amoled_dark, true);
+        }
         GsContextUtils.instance.applyDayNightTheme(getString(R.string.pref_key__app_theme, getAppThemeName()));
     }
 
@@ -754,7 +764,7 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
     }
 
     public @ColorInt int getUiBackgroundColor() {
-        if (getAppThemeName().contains("black")) {
+        if (isAmoledActive()) {
             return Color.BLACK;
         }
         return rcolor(R.color.background);
