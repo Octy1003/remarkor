@@ -48,7 +48,22 @@ jobs:
           .gradle
         key: ${{ runner.os }}-build-${{ env.cache-name }}-${{ hashFiles('gradle/wrapper/gradle-wrapper.*') }}
 
+    # ReMarkor: restore the signing key from repository secrets
+    - name: "Setup: Signing key"
+      env:
+        KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      run: |
+        if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+          echo "::warning::Signing secrets missing, using a temporary key"
+          exit 0
+        fi
+        echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/remarkor.p12"
+        echo "REMARKOR_KEYSTORE_FILE=$RUNNER_TEMP/remarkor.p12" >> "$GITHUB_ENV"
+
     - name: "Build: Project with make"
+      env:
+        REMARKOR_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
       run: make clean all
 
     - name: "Build: List dist files"

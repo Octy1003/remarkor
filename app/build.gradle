@@ -62,6 +62,19 @@ android {
         main.assets.srcDirs += 'thirdparty/assets'
     }
 
+    // ReMarkor: sign test builds with a permanent key when it is provided
+    signingConfigs {
+        debug {
+            def keystorePath = System.getenv("REMARKOR_KEYSTORE_FILE")
+            if (keystorePath) {
+                storeFile file(keystorePath)
+                storePassword System.getenv("REMARKOR_KEYSTORE_PASSWORD")
+                keyAlias "remarkor"
+                keyPassword System.getenv("REMARKOR_KEYSTORE_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
             minifyEnabled true
