@@ -14,7 +14,7 @@
 ### New Features
 - **Color selector:** a soft green look by default, with hex fields for your own accent and secondary colors, or Material You. Syntax highlighting in Markdown and todo.txt follows them. Custom colors across the app need Android 11 or newer.
 - **Single file widget:** shows any text file you pick, and every widget remembers its own. The file name is optional, and to-do lists get separated rows.
-- **Zen mode:** hides the header in any editor, including QuickNote and To-Do. Press back to bring it back. The menu option can be turned off.
+- **Zen mode:** hides the header in any editor. Press back to bring it back. The menu option can be turned off.
 - **ReMarkor settings:** the colors, bottom bar animation, an "Add widget" button and the Zen mode switch have their own menu.
 - **Bottom bar animation:** the circle behind the selected icon can slide, fade in, open or just appear.
 - **Hungarian translation** of everything added here.

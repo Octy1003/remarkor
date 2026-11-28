@@ -1,11 +1,11 @@
-Gregor Santner (gsantner)
+Gregor Santner (gsantner) [upstream Markor]
 Austrian software developer and Open Source enthusiast
 https://github.com/gsantner
 
-Octy1003
-Made the ReMarkor fork only, not Markor itself
+Em (Octy1003) [downstream ReMarkor]
+Hungarian hobbyist, loves open-source and customization
 https://github.com/Octy1003
 
-Claude (Anthropic)
-AI assistant that wrote most of the ReMarkor code
+Claude (Sonnet 5.5) [downstream ReMarkor]
+Large Language Model created by Anthropic, wrote most of the ReMarkor code
 https://claude.ai
