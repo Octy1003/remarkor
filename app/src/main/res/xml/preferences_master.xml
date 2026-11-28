@@ -96,7 +96,7 @@
         </PreferenceCategory>
 
         <PreferenceCategory android:title="@string/features">
-            <Preference
+            <net.gsantner.markor.util.ReMarkorUnlockPreference
                 android:icon="@drawable/ic_star_black_24dp"
                 android:key="@string/pref_key__app_icon"
                 android:title="@string/app_icon" />

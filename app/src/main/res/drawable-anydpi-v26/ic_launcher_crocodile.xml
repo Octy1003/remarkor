@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modified for ReMarkor -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/ic_remarkor_bg_crocodile"/>
+    <foreground android:drawable="@drawable/ic_remarkor_foreground_crocodile"/>
+    <monochrome android:drawable="@drawable/ic_remarkor_monochrome"/>
+</adaptive-icon>

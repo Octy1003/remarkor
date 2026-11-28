@@ -10,6 +10,7 @@ import androidx.core.graphics.ColorUtils;
 
 import com.google.android.material.color.ReMarkorColorLoader;
 
+import net.gsantner.markor.BuildConfig;
 import net.gsantner.markor.R;
 import net.gsantner.markor.model.AppSettings;
 import net.gsantner.opoc.util.GsContextUtils;
@@ -20,8 +21,13 @@ import java.util.regex.Pattern;
 
 /** Applies the user's accent colors. Custom colors need Android 11 or newer. */
 public final class ReMarkorColors {
-    public static final int DEFAULT_ACCENT = 0xFFC1F7C1;
-    public static final int DEFAULT_SECONDARY = 0xFF263126;
+    // The color sets. Dev builds default to Blueprint, see also flavorAtest/res/values/colors.xml
+    public static final int GREEN_ACCENT = 0xFFC1F7C1;
+    public static final int GREEN_SECONDARY = 0xFF263126;
+    public static final int BLUEPRINT_ACCENT = 0xFFBDE6FA;
+    public static final int BLUEPRINT_SECONDARY = 0xFF0A3A55;
+    public static final int DEFAULT_ACCENT = BuildConfig.IS_TEST_BUILD ? BLUEPRINT_ACCENT : GREEN_ACCENT;
+    public static final int DEFAULT_SECONDARY = BuildConfig.IS_TEST_BUILD ? BLUEPRINT_SECONDARY : GREEN_SECONDARY;
     public static final int DEFAULT_SYNTAX = 0xFFEF6D01;
 
     private static final Pattern HEX = Pattern.compile("#?[0-9a-fA-F]{6}");

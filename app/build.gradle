@@ -40,7 +40,7 @@ android {
     flavorDimensions = ["default"]
     productFlavors {
         flavorAtest {
-            applicationId "io.github.octy1003.remarkor_test"
+            applicationId "io.github.octy1003.remarkor_dev"
             versionCode = Integer.parseInt(new Date().format('yyMMdd'))
             versionName = defaultConfig.versionName + "-" + new Date().format('HHmm')
             buildConfigField "boolean", "IS_TEST_BUILD", "true"

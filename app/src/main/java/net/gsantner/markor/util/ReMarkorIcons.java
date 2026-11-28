@@ -9,12 +9,17 @@ import android.util.Log;
 import androidx.annotation.DrawableRes;
 import androidx.annotation.StringRes;
 
+import net.gsantner.markor.BuildConfig;
 import net.gsantner.markor.R;
 import net.gsantner.markor.model.AppSettings;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * The launcher icons to choose from. To add one: add its images, an activity-alias
- * in AndroidManifest.xml and a line in ALL.
+ * in AndroidManifest.xml and a line in ALL. Hidden ones appear after a long press on
+ * the App icon setting.
  */
 public final class ReMarkorIcons {
     public static final class Icon {
@@ -23,31 +28,70 @@ public final class ReMarkorIcons {
         public final @DrawableRes int drawable;
         public final @StringRes int name;
 
-        private Icon(final String key, final String alias, final int drawable, final int name) {
+        private final boolean hidden;
+
+        private Icon(final String key, final String alias, final int drawable, final int name, final boolean hidden) {
             this.key = key;
-            this.alias = alias;
+            this.alias = "net.gsantner.markor.Launcher" + alias;
             this.drawable = drawable;
             this.name = name;
+            this.hidden = hidden;
         }
     }
 
-    /** The first one is the default, the only alias that is enabled in the manifest. */
-    public static final Icon[] ALL = {
-            new Icon("dark", "net.gsantner.markor.LauncherDark", R.drawable.ic_launcher, R.string.app_icon_dark_paper),
-            new Icon("light", "net.gsantner.markor.LauncherLight", R.drawable.ic_launcher_light, R.string.app_icon_light_paper),
+    private static final Icon DARK = new Icon("dark", "Dark", R.drawable.ic_launcher, R.string.app_icon_dark_paper, false);
+    private static final Icon WHITE = new Icon("light", "Light", R.drawable.ic_launcher_light, R.string.app_icon_light_paper, false);
+    // Dev builds show Blueprint right away
+    private static final Icon BLUEPRINT = new Icon("blueprint", "Blueprint", R.drawable.ic_launcher_blueprint, R.string.app_icon_blueprint, !BuildConfig.IS_TEST_BUILD);
+
+    /** The default. Its alias is the only one enabled in the manifest, see remarkor-flavor.xml */
+    private static final Icon DEFAULT = BuildConfig.IS_TEST_BUILD ? BLUEPRINT : DARK;
+
+    /** In the order they are listed: the default first, then White. */
+    private static final Icon[] ALL = {
+            DEFAULT,
+            WHITE,
+            BuildConfig.IS_TEST_BUILD ? DARK : BLUEPRINT,
+            new Icon("chipmunk", "Chipmunk", R.drawable.ic_launcher_chipmunk, R.string.app_icon_chipmunk, true),
+            new Icon("octopus", "Octopus", R.drawable.ic_launcher_octopus, R.string.app_icon_octopus, true),
+            new Icon("crocodile", "Crocodile", R.drawable.ic_launcher_crocodile, R.string.app_icon_crocodile, true),
+            new Icon("ribbon", "Ribbon", R.drawable.ic_launcher_ribbon, R.string.app_icon_ribbon, true),
+            new Icon("parrot", "Parrot", R.drawable.ic_launcher_parrot, R.string.app_icon_parrot, true),
     };
 
     private ReMarkorIcons() {
     }
 
     public static Icon selected(final AppSettings settings) {
-        final String key = settings.getString(R.string.pref_key__app_icon, ALL[0].key);
+        final String key = settings.getString(R.string.pref_key__app_icon, DEFAULT.key);
         for (final Icon icon : ALL) {
             if (icon.key.equals(key)) {
                 return icon;
             }
         }
-        return ALL[0];
+        return DEFAULT;
+    }
+
+    /** Whether the hidden icons and color set have been found. */
+    public static boolean isUnlocked(final AppSettings settings) {
+        return settings.getBool(R.string.pref_key__icons_unlocked, false);
+    }
+
+    public static void unlock(final AppSettings settings) {
+        settings.setBool(R.string.pref_key__icons_unlocked, true);
+    }
+
+    /** The icons to offer. The one in use is always listed. */
+    public static List<Icon> available(final AppSettings settings) {
+        final Icon selected = selected(settings);
+        final boolean unlocked = isUnlocked(settings);
+        final List<Icon> icons = new ArrayList<>();
+        for (final Icon icon : ALL) {
+            if (unlocked || !icon.hidden || icon == selected) {
+                icons.add(icon);
+            }
+        }
+        return icons;
     }
 
     /** Show the launcher entry of the given icon and hide the others. */
@@ -67,7 +111,7 @@ public final class ReMarkorIcons {
             final ComponentName component = new ComponentName(context.getPackageName(), icon.alias);
             final int state = manager.getComponentEnabledSetting(component);
             final boolean enabled = state == PackageManager.COMPONENT_ENABLED_STATE_DEFAULT
-                    ? icon == ALL[0]
+                    ? icon == DEFAULT
                     : state == PackageManager.COMPONENT_ENABLED_STATE_ENABLED;
             if (enabled != enable) {
                 manager.setComponentEnabledSetting(component, enable

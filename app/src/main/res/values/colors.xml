@@ -34,6 +34,14 @@
     <color name="remarkor_default_secondary">#263126</color>
     <color name="remarkor_default_syntax">#EF6D01</color>
 
+    <!-- ReMarkor: app icon backgrounds -->
+    <color name="ic_remarkor_bg_blueprint">#0083BC</color>
+    <color name="ic_remarkor_bg_chipmunk">#18120A</color>
+    <color name="ic_remarkor_bg_octopus">#001825</color>
+    <color name="ic_remarkor_bg_crocodile">#0A0F0A</color>
+    <color name="ic_remarkor_bg_ribbon">#1F0C0E</color>
+    <color name="ic_remarkor_bg_parrot">#171B10</color>
+
     <color name="accent_light">#FF9800</color>
     <color name="default_link_color">#388E3C</color>
 

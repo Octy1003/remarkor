@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ReMarkor: what differs between releases and Dev builds. Overridden in flavorAtest -->
+<resources>
+    <drawable name="remarkor_app_icon">@drawable/ic_launcher</drawable>
+    <bool name="remarkor_launcher_dark_enabled">true</bool>
+    <bool name="remarkor_launcher_blueprint_enabled">false</bool>
+</resources>

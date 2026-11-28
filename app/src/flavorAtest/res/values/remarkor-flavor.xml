@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ReMarkor: Dev builds use the Blueprint look by default. See also ReMarkorIcons and ReMarkorColors -->
+<resources>
+    <drawable name="remarkor_app_icon">@drawable/ic_launcher_blueprint</drawable>
+    <bool name="remarkor_launcher_dark_enabled">false</bool>
+    <bool name="remarkor_launcher_blueprint_enabled">true</bool>
+</resources>

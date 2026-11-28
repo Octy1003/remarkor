@@ -583,7 +583,14 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="header_shadow_off">Turn off bar shadows</string>
     <string name="header_shadow_off_summary">Removes the shadows of the top and bottom bars</string>
     <string name="app_icon">App icon</string>
-    <string name="app_icon_dark_paper">Dark paper</string>
-    <string name="app_icon_light_paper">Light paper</string>
+    <string name="app_icon_dark_paper">Dark</string>
+    <string name="app_icon_light_paper">White</string>
+    <string name="app_icon_blueprint">Blueprint</string>
+    <string name="app_icon_chipmunk">Chipmunk</string>
+    <string name="app_icon_octopus">Octopus</string>
+    <string name="app_icon_crocodile">Crocodile</string>
+    <string name="app_icon_ribbon">Ribbon</string>
+    <string name="app_icon_parrot">Parrot</string>
+    <string name="hidden_icons_unlocked">Hidden icons unlocked ✨</string>
     <string name="onboarding_vibe_notice">This fork is vibe-coded with the help of AI. Expect rough edges, and keep backups of your notes.</string>
 </resources>

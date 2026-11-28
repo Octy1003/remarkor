@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ReMarkor: Blueprint colors for Dev builds -->
+<resources>
+    <color name="accent">#0A3A55</color>
+    <color name="accent_backdrop">#BDE6FA</color>
+    <color name="fab_background">#BDE6FA</color>
+    <color name="fab_icon">#0A3A55</color>
+    <color name="remarkor_default_accent">#BDE6FA</color>
+    <color name="remarkor_default_secondary">#0A3A55</color>
+</resources>

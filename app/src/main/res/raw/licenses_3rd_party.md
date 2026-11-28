@@ -64,6 +64,11 @@ Version 2.0, January 2004
 * gene-rate
 ~° Copyright 2017 Pixplicity
 
+* Noto Emoji
+~° Copyright Google
+~° Animal, ribbon and pencil artwork in the
+~° ReMarkor app icons. The pencil is modified.
+
 `---------------`  
 <small>Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
