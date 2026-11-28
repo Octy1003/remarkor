@@ -236,7 +236,7 @@ public class SettingsActivity extends MarkorBaseActivity {
                 if (activity instanceof MarkorBaseActivity) {
                     ((MarkorBaseActivity) activity).applyActivityBarBackgroundColors();
                 }
-            } else if (eq(key, R.string.pref_key__file_browser_show_dividers)) {
+            } else if (eq(key, R.string.pref_key__file_browser_show_dividers, R.string.pref_key__show_zen_mode)) {
                 _appSettings.setRecreateMainRequired(true);
             } else if (eq(key, R.string.pref_key__is_launcher_for_special_files_enabled)) {
                 boolean extraLaunchersEnabled = prefs.getBoolean(key, false);

@@ -14,7 +14,11 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
+import android.os.Bundle;
+import android.view.View;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceGroup;
 
@@ -46,6 +50,21 @@ public class MoreInfoFragment extends GsPreferenceFragmentBase<AppSettings> {
     @Override
     protected AppSettings getAppSettings(Context context) {
         return AppSettings.get(context);
+    }
+
+    // ReMarkor: fill in all entries and apply dividers before the first frame, so nothing pops in.
+    // The tab is only resumed once it has slid into view.
+    @Override
+    protected void afterOnCreate(Bundle savedInstances, Context context) {
+        doUpdatePreferences();
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        if (!isDividerVisible()) {
+            setDividerVisibility(false);
+        }
     }
 
     @Override

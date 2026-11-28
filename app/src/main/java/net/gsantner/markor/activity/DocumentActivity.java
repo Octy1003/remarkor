@@ -42,7 +42,7 @@ import java.io.File;
 
 import other.so.AndroidBug5497Workaround;
 
-public class DocumentActivity extends MarkorBaseActivity {
+public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost {
     private Toolbar _toolbar;
     private FragmentManager _fragManager;
 
@@ -174,9 +174,7 @@ public class DocumentActivity extends MarkorBaseActivity {
         super.onSaveInstanceState(outState);
     }
 
-    /**
-     * Zen mode hides the header. The back button brings it back.
-     */
+    @Override
     public void setZenMode(final boolean enabled) {
         if (enabled && !_isZenMode) {
             Toast.makeText(this, R.string.zen_mode_hint, Toast.LENGTH_SHORT).show();

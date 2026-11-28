@@ -1,7 +1,12 @@
 package net.gsantner.markor.activity;
 
 import android.content.Intent;
+import android.graphics.Typeface;
 import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.StyleSpan;
+import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
@@ -111,16 +116,35 @@ public class OnboardingActivity extends MarkorBaseActivity {
                 break;
             }
             default: {
-                show(R.string.app_name, getString(R.string.onboarding_features),
-                        null, 0, R.string.onboarding_next);
+                show(R.string.app_name, getFeatureText(), null, 0, R.string.onboarding_next);
                 break;
             }
         }
     }
 
-    private void show(final @StringRes int title, final String text, final String detail,
+    private CharSequence getFeatureText() {
+        final SpannableStringBuilder text = new SpannableStringBuilder(getString(R.string.onboarding_intro));
+        appendSection(text, R.string.onboarding_new_title, R.string.onboarding_new);
+        appendSection(text, R.string.onboarding_qol_title, R.string.onboarding_qol);
+        return text;
+    }
+
+    private void appendSection(final SpannableStringBuilder text, final @StringRes int title, final @StringRes int list) {
+        text.append("\n\n");
+        final int start = text.length();
+        text.append(getString(title));
+        text.setSpan(new StyleSpan(Typeface.BOLD), start, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        text.append("\n").append(getString(list));
+    }
+
+    private void show(final @StringRes int title, final CharSequence text, final String detail,
                       final int action, final @StringRes int next) {
-        ((TextView) findViewById(R.id.onboarding__title)).setText(title);
+        // The logo and a centered title greet on the first page
+        final boolean isFirst = _step == STEP_FEATURES;
+        findViewById(R.id.onboarding__logo).setVisibility(isFirst ? View.VISIBLE : View.GONE);
+        final TextView titleView = findViewById(R.id.onboarding__title);
+        titleView.setGravity(isFirst ? Gravity.CENTER_HORIZONTAL : Gravity.START);
+        titleView.setText(title);
         ((TextView) findViewById(R.id.onboarding__text)).setText(text);
 
         final TextView detailView = findViewById(R.id.onboarding__detail);

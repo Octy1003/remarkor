@@ -759,6 +759,10 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
         return getBool(R.string.pref_key__main_bottom_bar_show_tab_titles, false);
     }
 
+    public boolean isZenModeOptionShown() {
+        return getBool(R.string.pref_key__show_zen_mode, true);
+    }
+
     public boolean isFileBrowserDividerEnabled() {
         return getBool(R.string.pref_key__file_browser_show_dividers, false);
     }

@@ -364,8 +364,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         _redoMenuItem = menu.findItem(R.id.action_redo).setVisible(isText && !_isPreviewVisible);
         _saveMenuItem = menu.findItem(R.id.action_save).setVisible(isText && !_isPreviewVisible);
 
-        // Zen mode only exists where the header belongs to the document
-        menu.findItem(R.id.action_zen_mode).setVisible(getActivity() instanceof DocumentActivity);
+        menu.findItem(R.id.action_zen_mode).setVisible(getActivity() instanceof ZenModeHost && _appSettings.isZenModeOptionShown());
 
         // Edit / Preview switch
         menu.findItem(R.id.action_edit).setVisible(isText && _isPreviewVisible);
@@ -558,8 +557,8 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
                 return true;
             }
             case R.id.action_zen_mode: {
-                if (activity instanceof DocumentActivity) {
-                    ((DocumentActivity) activity).setZenMode(true);
+                if (activity instanceof ZenModeHost) {
+                    ((ZenModeHost) activity).setZenMode(true);
                 }
                 return true;
             }

@@ -59,7 +59,7 @@ import java.util.concurrent.TimeUnit;
 
 import other.writeily.widget.WrMarkorWidgetProvider;
 
-public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFragment.FilesystemFragmentOptionsListener {
+public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFragment.FilesystemFragmentOptionsListener, ZenModeHost {
 
     public static boolean IS_DEBUG_ENABLED = false;
 
@@ -74,6 +74,9 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
     private MarkorContextUtils _cu;
     private File _quickSwitchPrevFolder = null;
     private File _startFolder = null, _showFile = null;
+
+    private static final String SAVESTATE_ZEN_TAB = "SAVESTATE_ZEN_TAB";
+    private int _zenTab = -1; // The tab in zen mode, or -1
 
     @SuppressLint("SdCardPath")
     @Override
@@ -172,6 +175,7 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
     @Override
     public void onSaveInstanceState(@NonNull final Bundle outState) {
         super.onSaveInstanceState(outState);
+        outState.putInt(SAVESTATE_ZEN_TAB, _zenTab);
 
         // Save references to fragments
         try {
@@ -193,6 +197,9 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
         if (savedInstanceState == null) {
             return;
         }
+
+        _zenTab = savedInstanceState.getInt(SAVESTATE_ZEN_TAB, -1);
+        findViewById(R.id.appbar).setVisibility(_zenTab >= 0 ? View.GONE : View.VISIBLE);
 
         // Get back references to fragments
         try {
@@ -430,6 +437,11 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
 
     @Override
     public void onBackPressed() {
+        if (_zenTab >= 0) {
+            setZenMode(false);
+            return;
+        }
+
         // Check if fragment handled back press
         final GsFragmentBase<?, ?> frag = getPosFragment(getCurrentPos());
         if (frag == null || !frag.onBackPressed()) {
@@ -498,7 +510,20 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
         }
     }
 
+    @Override
+    public void setZenMode(final boolean enabled) {
+        if (enabled) {
+            Toast.makeText(this, R.string.zen_mode_hint, Toast.LENGTH_SHORT).show();
+        }
+        _zenTab = enabled ? getCurrentPos() : -1;
+        findViewById(R.id.appbar).setVisibility(enabled ? View.GONE : View.VISIBLE);
+    }
+
     public void onViewPagerPageSelected(final int pos) {
+        // Leaving the tab ends zen mode
+        if (_zenTab >= 0 && _zenTab != pos) {
+            setZenMode(false);
+        }
         _bottomNav.getMenu().getItem(pos).setChecked(true);
         if (_sectionsAdapter != null) {
             _sectionsAdapter.ensureRealized(pos);

@@ -14,13 +14,13 @@
 ### New Features
 - **Color selector:** a soft gray monochrome look by default, with hex fields for your own accent and secondary colors, or Material You. Syntax highlighting in Markdown and todo.txt follows them. Custom colors across the app need Android 11 or newer.
 - **Single file widget:** shows any text file you pick, and every widget remembers its own. The file name is optional, and to-do lists get separated rows.
-- **Zen mode:** hides the editor header. Press back to bring it back.
+- **Zen mode:** hides the header in any editor, including QuickNote and To-Do. Press back to bring it back. The menu option can be turned off.
 - **Setup screens:** import your settings and choose your notes folder before any files are created.
 
 ### QoL Changes
 - **AMOLED black** is its own switch that applies whenever dark mode is active, in View mode too.
 - **H1 and H2 underlines** in View mode can be switched on or off (off by default).
-- **Calmer settings:** screens no longer animate into place, and the More tab follows the divider setting.
+- **Calmer More tab:** entries no longer pop in, and it follows the divider setting.
 
 ## About the original
 Markor is a TextEditor for Android.
