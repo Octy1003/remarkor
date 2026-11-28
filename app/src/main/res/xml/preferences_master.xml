@@ -13,6 +13,58 @@
     android:layout_height="match_parent"
     android:title="@string/settings">
 
+    <!-- ReMarkor screen -->
+    <PreferenceScreen
+        android:icon="@drawable/ic_star_black_24dp"
+        android:summary="@string/remarkor_settings_summary"
+        android:title="@string/app_name">
+
+        <PreferenceCategory android:title="@string/color">
+            <CheckBoxPreference
+                android:defaultValue="false"
+                android:disableDependentsState="true"
+                android:icon="@drawable/ic_palette_black_24dp"
+                android:key="@string/pref_key__material_you"
+                android:summary="@string/material_you_summary"
+                android:title="@string/material_you" />
+
+            <androidx.preference.EditTextPreference
+                android:defaultValue="#C1F7C1"
+                android:dialogMessage="@string/hex_color_hint"
+                android:icon="@drawable/ic_palette_black_24dp"
+                android:key="@string/pref_key__accent_color"
+                android:dependency="@string/pref_key__material_you"
+                android:title="@string/accent_color"
+                app:useSimpleSummaryProvider="true" />
+
+            <androidx.preference.EditTextPreference
+                android:defaultValue="#263126"
+                android:dialogMessage="@string/hex_color_hint"
+                android:icon="@drawable/ic_palette_black_24dp"
+                android:key="@string/pref_key__secondary_accent_color"
+                android:dependency="@string/pref_key__material_you"
+                android:title="@string/secondary_accent_color"
+                app:useSimpleSummaryProvider="true" />
+
+            <CheckBoxPreference
+                android:defaultValue="true"
+                android:icon="@drawable/ic_palette_black_24dp"
+                android:key="@string/pref_key__accent_backdrop"
+                android:summary="@string/additional_visibility_summary"
+                android:title="@string/additional_visibility" />
+        </PreferenceCategory>
+
+        <PreferenceCategory android:title="@string/features">
+            <CheckBoxPreference
+                android:defaultValue="true"
+                android:icon="@drawable/ic_fullscreen_black_24dp"
+                android:key="@string/pref_key__show_zen_mode"
+                android:summary="@string/show_zen_mode_summary"
+                android:title="@string/zen_mode" />
+        </PreferenceCategory>
+
+    </PreferenceScreen>
+
     <!-- General screen -->
     <PreferenceScreen
         android:icon="@drawable/ic_file_white_24dp"
@@ -91,12 +143,6 @@
 
         <PreferenceCategory android:title="@string/features">
             <CheckBoxPreference
-                android:defaultValue="true"
-                android:icon="@drawable/ic_fullscreen_black_24dp"
-                android:key="@string/pref_key__show_zen_mode"
-                android:summary="@string/show_zen_mode_summary"
-                android:title="@string/zen_mode" />
-            <CheckBoxPreference
                 android:defaultValue="false"
                 android:icon="@drawable/ic_widgets_black_24dp"
                 android:key="@string/pref_key__is_launcher_for_special_files_enabled"
@@ -139,39 +185,6 @@
                 android:icon="@drawable/ic_invert_colors_black_24dp"
                 android:key="@string/pref_key__amoled_dark"
                 android:title="@string/amoled_black" />
-
-            <CheckBoxPreference
-                android:defaultValue="false"
-                android:disableDependentsState="true"
-                android:icon="@drawable/ic_palette_black_24dp"
-                android:key="@string/pref_key__material_you"
-                android:summary="@string/material_you_summary"
-                android:title="@string/material_you" />
-
-            <androidx.preference.EditTextPreference
-                android:defaultValue="#474747"
-                android:dialogMessage="@string/hex_color_hint"
-                android:icon="@drawable/ic_palette_black_24dp"
-                android:key="@string/pref_key__accent_color"
-                android:dependency="@string/pref_key__material_you"
-                android:title="@string/accent_color"
-                app:useSimpleSummaryProvider="true" />
-
-            <androidx.preference.EditTextPreference
-                android:defaultValue="#E0E0E0"
-                android:dialogMessage="@string/hex_color_hint"
-                android:icon="@drawable/ic_palette_black_24dp"
-                android:key="@string/pref_key__secondary_accent_color"
-                android:dependency="@string/pref_key__material_you"
-                android:title="@string/secondary_accent_color"
-                app:useSimpleSummaryProvider="true" />
-
-            <CheckBoxPreference
-                android:defaultValue="true"
-                android:icon="@drawable/ic_palette_black_24dp"
-                android:key="@string/pref_key__accent_backdrop"
-                android:summary="@string/additional_visibility_summary"
-                android:title="@string/additional_visibility" />
 
             <CheckBoxPreference
                 android:defaultValue="true"

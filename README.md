@@ -12,9 +12,11 @@
 ## ReMarkor Features
 
 ### New Features
-- **Color selector:** a soft gray monochrome look by default, with hex fields for your own accent and secondary colors, or Material You. Syntax highlighting in Markdown and todo.txt follows them. Custom colors across the app need Android 11 or newer.
+- **Color selector:** a soft green look by default, with hex fields for your own accent and secondary colors, or Material You. Syntax highlighting in Markdown and todo.txt follows them. Custom colors across the app need Android 11 or newer.
 - **Single file widget:** shows any text file you pick, and every widget remembers its own. The file name is optional, and to-do lists get separated rows.
 - **Zen mode:** hides the header in any editor, including QuickNote and To-Do. Press back to bring it back. The menu option can be turned off.
+- **ReMarkor settings:** the colors and the Zen mode switch have their own menu.
+- **Hungarian translation** of everything added here.
 - **Setup screens:** import your settings and choose your notes folder before any files are created.
 
 ### QoL Changes

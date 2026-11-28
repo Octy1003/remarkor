@@ -36,13 +36,19 @@ public final class ReMarkorColors {
 
     /** The accent and secondary color currently in use. */
     private static int[] resolve(final Context context, final AppSettings settings) {
-        int accent = parse(settings.getString(R.string.pref_key__accent_color, ""), 0xFF474747);
-        int secondary = parse(settings.getString(R.string.pref_key__secondary_accent_color, ""), 0xFFE0E0E0);
+        int accent = parse(settings.getString(R.string.pref_key__accent_color, ""), 0xFFC1F7C1);
+        int secondary = parse(settings.getString(R.string.pref_key__secondary_accent_color, ""), 0xFF263126);
         // Material You replaces both hex colors with the system palette
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && settings.getBool(R.string.pref_key__material_you, false)) {
             final boolean dark = GsContextUtils.instance.isDarkModeEnabled(context);
             accent = context.getColor(dark ? android.R.color.system_accent1_200 : android.R.color.system_accent1_600);
             secondary = context.getColor(dark ? android.R.color.system_accent2_800 : android.R.color.system_accent2_100);
+        } else if (!GsContextUtils.instance.isDarkModeEnabled(context)) {
+            // A pale accent cannot be read on a light background, so the two colors trade places
+            final double accentContrast = ColorUtils.calculateContrast(accent, Color.WHITE);
+            if (accentContrast < 2.5 && ColorUtils.calculateContrast(secondary, Color.WHITE) > accentContrast) {
+                return new int[]{secondary, accent};
+            }
         }
         return new int[]{accent, secondary};
     }

@@ -529,7 +529,7 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="secondary_accent_color">Secondary accent color</string>
     <string name="additional_visibility">Additional visibility</string>
     <string name="additional_visibility_summary">Show the secondary color behind accented elements</string>
-    <string name="hex_color_hint">Hex code, such as #474747. Leave empty for the default. Needs Android 11 or newer.</string>
+    <string name="hex_color_hint">Hex code, such as #C1F7C1. Leave empty for the default. Needs Android 11 or newer.</string>
     <string name="material_you">Material You colors</string>
     <string name="material_you_summary">Use the system colors instead of the hex codes</string>
     <string name="zen_mode">Zen mode</string>
@@ -557,4 +557,5 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="onboarding_start">Get started</string>
     <string name="onboarding_next">Next</string>
     <string name="onboarding_skip">Skip</string>
+    <string name="remarkor_settings_summary">Colors and Zen mode</string>
 </resources>
