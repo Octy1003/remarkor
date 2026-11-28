@@ -11,11 +11,11 @@
     <color name="attachment_dialog_action_button_background">#424242</color>
     <color name="light_border">@color/grey</color>
 
-    <!-- ReMarkor: the accent colors trade places in dark mode -->
-    <color name="accent">#C1F7C1</color>
-    <color name="accent_backdrop">#263126</color>
-    <color name="fab_background">#263126</color>
-    <color name="fab_icon">#C1F7C1</color>
+    <!--
+        ReMarkor: accent, accent_backdrop, fab_background and fab_icon must NOT be defined here.
+        They are replaced at runtime by ReMarkorColors (which also handles dark mode), and a
+        night-qualified value would take precedence over that replacement.
+    -->
 
     <!-- All other values specified only in base colors.xml  -->
 

@@ -92,6 +92,19 @@
         <item name="buttonBarNeutralButtonStyle">@style/ReMarkorDialogButton</item>
     </style>
 
+    <!-- ReMarkor: circle behind the selected bottom bar icon (the "additional visibility" color) -->
+    <style name="ReMarkorNavIndicator" parent="">
+        <item name="android:color">@color/accent_backdrop</item>
+        <item name="android:width">@dimen/main_bottom_bar_indicator_size</item>
+        <item name="android:height">@dimen/main_bottom_bar_indicator_size</item>
+        <item name="shapeAppearance">@style/ReMarkorCircleShape</item>
+    </style>
+
+    <style name="ReMarkorCircleShape" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
     <style name="ReMarkorDialogButton" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
         <item name="android:background">@drawable/dialog_button_backdrop</item>
         <item name="android:paddingLeft">12dp</item>
