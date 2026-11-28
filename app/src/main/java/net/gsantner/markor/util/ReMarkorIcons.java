@@ -18,8 +18,8 @@ import java.util.List;
 
 /**
  * The launcher icons to choose from. To add one: add its images, an activity-alias
- * in AndroidManifest.xml and a line in ALL. Hidden ones appear after a long press on
- * the App icon setting.
+ * in AndroidManifest.xml and a line in ALL. Hidden ones appear after holding the
+ * App icon setting.
  */
 public final class ReMarkorIcons {
     public static final class Icon {

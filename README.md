@@ -16,7 +16,7 @@
 - **App icon selector:** Dark (default) or White, in the ReMarkor menu.
 - **Single file widget:** shows any text file you pick, and every widget remembers its own. The file name is optional, and to-do lists get separated rows.
 - **Zen mode:** hides the header in any editor. Press back to bring it back. The menu option can be turned off.
-- **ReMarkor settings:** everything added here lives in its own menu (colors, AMOLED switch, bottom bar animation, bar shadows, heading underlines, to-do date, the widget button, app icon and Zen mode). The original Markor settings are left as they were.
+- **ReMarkor settings:** everything added here lives in its own menu. The original Markor settings are left as they were.
 - **Bottom bar animation:** the circle behind the selected icon can slide, fade in, open or just appear.
 - **Hungarian translation** of everything added here.
 - **Setup screens:** import your settings and choose your notes folder before any files are created.

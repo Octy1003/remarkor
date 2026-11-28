@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ReMarkor -->
+<resources>
+    <style name="ReMarkorPopupBase" parent="ThemeOverlay.AppCompat.Dark" />
+</resources>

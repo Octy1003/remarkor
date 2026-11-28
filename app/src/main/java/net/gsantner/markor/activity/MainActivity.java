@@ -38,6 +38,7 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.navigation.NavigationBarView;
 
+import net.gsantner.markor.util.ReMarkorMenus;
 import net.gsantner.markor.BuildConfig;
 import net.gsantner.markor.R;
 import net.gsantner.markor.format.FormatRegistry;
@@ -310,6 +311,7 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
         menu.findItem(R.id.action_settings).setVisible(_appSettings.isShowSettingsOptionInMainToolbar());
 
         _cu.tintMenuItems(menu, true, _appSettings.getBarForegroundColor());
+        ReMarkorMenus.tintPopupIcons(this, menu); // ReMarkor
         _cu.setSubMenuIconsVisibility(menu, true);
         return true;
     }

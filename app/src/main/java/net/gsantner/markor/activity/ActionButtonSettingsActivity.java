@@ -26,6 +26,7 @@ import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import net.gsantner.markor.util.ReMarkorMenus;
 import net.gsantner.markor.R;
 import net.gsantner.markor.format.ActionButtonBase;
 import net.gsantner.markor.format.ActionButtonBase.ActionItem.DisplayMode;
@@ -85,6 +86,7 @@ public class ActionButtonSettingsActivity extends MarkorBaseActivity {
         inflater.inflate(R.menu.action_order__menu, menu);
 
         _cu.tintMenuItems(menu, true, _appSettings.getBarForegroundColor());
+        ReMarkorMenus.tintPopupIcons(this, menu); // ReMarkor
         return true;
     }
 

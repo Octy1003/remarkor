@@ -22,6 +22,11 @@
         <item name="windowActionBar">false</item>
         <item name="android:actionButtonStyle">@style/LessSpaceActionButtonStyle</item>
         <item name="preferenceTheme">@style/AppTheme.PreferenceTheme</item>
+        <!-- ReMarkor: small menus -->
+        <item name="popupMenuStyle">@style/ReMarkorPopupMenu</item>
+        <item name="actionOverflowMenuStyle">@style/ReMarkorOverflowMenu</item>
+        <item name="listPopupWindowStyle">@style/ReMarkorListPopup</item>
+        <item name="android:listPopupWindowStyle">@style/ReMarkorPlatformListPopup</item>
         <item name="dialogTheme">@style/Theme.AppCompat.DayNight.Dialog.Rounded</item>
         <item name="alertDialogTheme">@style/Theme.AppCompat.DayNight.Dialog.Rounded</item>
         <item name="colorPrimaryDark">@color/dark__background</item>
@@ -86,10 +91,39 @@
         <item name="android:textColorPrimary">@color/primary_text</item>
         <item name="android:textColorSecondary">@color/secondary_text</item>
         <item name="colorAccent">@color/accent</item>
+        <!-- ReMarkor: small menus opened from dialogs -->
+        <item name="listPopupWindowStyle">@style/ReMarkorListPopup</item>
+        <item name="android:listPopupWindowStyle">@style/ReMarkorPlatformListPopup</item>
         <!-- ReMarkor: backdrop behind dialog buttons -->
         <item name="buttonBarPositiveButtonStyle">@style/ReMarkorDialogButton</item>
         <item name="buttonBarNegativeButtonStyle">@style/ReMarkorDialogButton</item>
         <item name="buttonBarNeutralButtonStyle">@style/ReMarkorDialogButton</item>
+    </style>
+
+    <!-- ReMarkor: toolbar menus follow the app theme instead of the dark toolbar. See also values-night -->
+    <style name="ReMarkorPopupOverlay" parent="ReMarkorPopupBase">
+        <item name="android:colorBackground">@color/background</item>
+        <item name="colorBackgroundFloating">@color/background</item>
+        <item name="popupMenuStyle">@style/ReMarkorPopupMenu</item>
+        <item name="actionOverflowMenuStyle">@style/ReMarkorOverflowMenu</item>
+    </style>
+
+    <style name="ReMarkorPopupBase" parent="ThemeOverlay.AppCompat.Light" />
+
+    <style name="ReMarkorPopupMenu" parent="Widget.AppCompat.PopupMenu">
+        <item name="android:popupBackground">@drawable/popup_menu_background</item>
+    </style>
+
+    <style name="ReMarkorOverflowMenu" parent="Widget.AppCompat.PopupMenu.Overflow">
+        <item name="android:popupBackground">@drawable/popup_menu_background</item>
+    </style>
+
+    <style name="ReMarkorListPopup" parent="Widget.AppCompat.ListPopupWindow">
+        <item name="android:popupBackground">@drawable/popup_menu_background</item>
+    </style>
+
+    <style name="ReMarkorPlatformListPopup" parent="android:Widget.Material.ListPopupWindow">
+        <item name="android:popupBackground">@drawable/popup_menu_background</item>
     </style>
 
     <!-- ReMarkor: circle behind the selected bottom bar icon (the "additional visibility" color) -->

@@ -34,6 +34,7 @@
             android:layout_height="?attr/actionBarSize"
             android:background="?attr/colorPrimary"
             android:theme="@style/LightTextToolbarOverlay"
+            app:popupTheme="@style/ReMarkorPopupOverlay"
             app:subtitleTextColor="@color/dark__secondary_text"
             app:title="@string/app_name">
 

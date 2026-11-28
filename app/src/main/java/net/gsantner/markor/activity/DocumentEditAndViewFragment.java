@@ -47,6 +47,7 @@ import androidx.fragment.app.FragmentActivity;
 
 import com.google.android.material.snackbar.Snackbar;
 
+import net.gsantner.markor.util.ReMarkorMenus;
 import net.gsantner.markor.ApplicationObject;
 import net.gsantner.markor.BuildConfig;
 import net.gsantner.markor.R;
@@ -355,6 +356,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         super.onCreateOptionsMenu(menu, inflater);
         inflater.inflate(R.menu.document__edit__menu, menu);
         _cu.tintMenuItems(menu, true, _appSettings.getBarForegroundColor());
+        ReMarkorMenus.tintPopupIcons(getContext(), menu); // ReMarkor
         _cu.setSubMenuIconsVisibility(menu, true);
 
         final boolean isExperimentalFeaturesEnabled = _appSettings.isExperimentalFeaturesEnabled();

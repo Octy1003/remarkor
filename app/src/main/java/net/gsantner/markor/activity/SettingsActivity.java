@@ -214,7 +214,7 @@ public class SettingsActivity extends MarkorBaseActivity {
             updateSummary(R.string.pref_key__app_icon, getString(ReMarkorIcons.selected(_appSettings).name)); // ReMarkor
             final Preference appIcon = findPreference(R.string.pref_key__app_icon); // ReMarkor
             if (appIcon instanceof ReMarkorUnlockPreference) {
-                ((ReMarkorUnlockPreference) appIcon).setOnLongClick(this::unlockHiddenLooks);
+                ((ReMarkorUnlockPreference) appIcon).setOnHold(this::unlockHiddenLooks);
             }
             refreshReMarkorColorPreferences();
 
@@ -494,7 +494,7 @@ public class SettingsActivity extends MarkorBaseActivity {
             }
         }
 
-        // ReMarkor: the long press on App icon
+        // ReMarkor: holding App icon
         private void unlockHiddenLooks() {
             ReMarkorIcons.unlock(_appSettings);
             Toast.makeText(getActivity(), R.string.hidden_icons_unlocked, Toast.LENGTH_SHORT).show();
