@@ -6,6 +6,8 @@ import android.graphics.Color;
 import android.os.Build;
 import android.util.Log;
 
+import androidx.core.graphics.ColorUtils;
+
 import com.google.android.material.color.ReMarkorColorLoader;
 
 import net.gsantner.markor.R;
@@ -32,19 +34,44 @@ public final class ReMarkorColors {
         return 0xFF000000 | Integer.parseInt(text.substring(text.length() - 6), 16);
     }
 
+    /** The accent and secondary color currently in use. */
+    private static int[] resolve(final Context context, final AppSettings settings) {
+        int accent = parse(settings.getString(R.string.pref_key__accent_color, ""), 0xFF474747);
+        int secondary = parse(settings.getString(R.string.pref_key__secondary_accent_color, ""), 0xFFE0E0E0);
+        // Material You replaces both hex colors with the system palette
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && settings.getBool(R.string.pref_key__material_you, false)) {
+            final boolean dark = GsContextUtils.instance.isDarkModeEnabled(context);
+            accent = context.getColor(dark ? android.R.color.system_accent1_200 : android.R.color.system_accent1_600);
+            secondary = context.getColor(dark ? android.R.color.system_accent2_800 : android.R.color.system_accent2_100);
+        }
+        return new int[]{accent, secondary};
+    }
+
+    /**
+     * Color for syntax highlighting: the accent if it is readable on the editor background,
+     * otherwise whichever of the two colors stands out more (such as white-gray on black).
+     */
+    public static int highlightColor(final AppSettings settings) {
+        final int[] colors = resolve(settings.getContext(), settings);
+        final int background = 0xFF000000 | settings.getEditorBackgroundColor();
+        final double accent = ColorUtils.calculateContrast(colors[0], background);
+        final double secondary = ColorUtils.calculateContrast(colors[1], background);
+        return accent >= 2.5 || accent >= secondary ? colors[0] : colors[1];
+    }
+
+    /** A quieter version of the highlight color, for list markers and quotes. */
+    public static int mutedHighlightColor(final AppSettings settings) {
+        return ColorUtils.blendARGB(0xFF000000 | settings.getEditorBackgroundColor(), highlightColor(settings), 0.65f);
+    }
+
     public static void apply(final Context context, final AppSettings settings) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
             return;
         }
         try {
-            int accent = parse(settings.getString(R.string.pref_key__accent_color, ""), 0xFF474747);
-            int secondary = parse(settings.getString(R.string.pref_key__secondary_accent_color, ""), 0xFFE0E0E0);
-            // Material You replaces both hex colors with the system palette
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && settings.getBool(R.string.pref_key__material_you, false)) {
-                final boolean dark = GsContextUtils.instance.isDarkModeEnabled(context);
-                accent = context.getColor(dark ? android.R.color.system_accent1_200 : android.R.color.system_accent1_600);
-                secondary = context.getColor(dark ? android.R.color.system_accent2_800 : android.R.color.system_accent2_100);
-            }
+            final int[] resolved = resolve(context, settings);
+            final int accent = resolved[0];
+            final int secondary = resolved[1];
             final boolean backdrop = settings.getBool(R.string.pref_key__accent_backdrop, true);
             // Without a backdrop the add button is filled with the accent, so pick a readable icon
             final double luminance = 0.299 * Color.red(accent) + 0.587 * Color.green(accent) + 0.114 * Color.blue(accent);

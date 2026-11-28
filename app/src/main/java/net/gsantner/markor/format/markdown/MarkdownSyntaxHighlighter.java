@@ -32,10 +32,6 @@ public class MarkdownSyntaxHighlighter extends SyntaxHighlighterBase {
     public final static Pattern CODE = Pattern.compile("(?m)(`(?!`)(.*?)`)|(^[^\\S\\n]{4}(?![0-9\\-*+]).*$)");
     public final static Pattern DOUBLESPACE_LINE_ENDING = Pattern.compile("(?m)(?<=\\S)([^\\S\\n]{2,})\\n");
 
-    private static final int MD_COLOR_HEADING = 0xffef6D00;
-    private static final int MD_COLOR_LINK = 0xff1ea3fe;
-    private static final int MD_COLOR_LIST = 0xffdaa521;
-    private static final int MD_COLOR_QUOTE = 0xff88b04c;
     private static final int MD_COLOR_CODEBLOCK = 0x60afafaf;
 
     public MarkdownSyntaxHighlighter(AppSettings as) {
@@ -65,14 +61,14 @@ public class MarkdownSyntaxHighlighter extends SyntaxHighlighterBase {
         createSmallBlueLinkSpans();
 
         if (_highlightBiggerHeadings) {
-            createSpanForMatches(HEADING, new WrMarkdownHeaderSpanCreator(_spannable, MD_COLOR_HEADING));
+            createSpanForMatches(HEADING, new WrMarkdownHeaderSpanCreator(_spannable, _highlightColor));
         } else {
-            createColorSpanForMatches(HEADING, MD_COLOR_HEADING);
+            createColorSpanForMatches(HEADING, _highlightColor);
         }
 
-        createColorSpanForMatches(LINK, MD_COLOR_LINK);
-        createColorSpanForMatches(LIST_UNORDERED, MD_COLOR_LIST);
-        createColorSpanForMatches(LIST_ORDERED, MD_COLOR_LIST);
+        createColorSpanForMatches(LINK, _highlightColor);
+        createColorSpanForMatches(LIST_UNORDERED, _mutedHighlightColor);
+        createColorSpanForMatches(LIST_ORDERED, _mutedHighlightColor);
 
         if (_highlightLineEnding) {
             createColorBackgroundSpan(DOUBLESPACE_LINE_ENDING, MD_COLOR_CODEBLOCK);
@@ -80,7 +76,7 @@ public class MarkdownSyntaxHighlighter extends SyntaxHighlighterBase {
 
         createStyleSpanForMatches(BOLD, Typeface.BOLD);
         createStyleSpanForMatches(ITALICS, Typeface.ITALIC);
-        createColorSpanForMatches(QUOTATION, MD_COLOR_QUOTE);
+        createColorSpanForMatches(QUOTATION, _mutedHighlightColor);
         createStrikeThroughSpanForMatches(STRIKETHROUGH);
 
         if (_highlightCodeChangeFont) {

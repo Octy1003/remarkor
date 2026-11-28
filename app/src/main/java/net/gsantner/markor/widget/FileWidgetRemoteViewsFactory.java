@@ -3,11 +3,13 @@ package net.gsantner.markor.widget;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Typeface;
-import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.style.RelativeSizeSpan;
 import android.text.style.StrikethroughSpan;
 import android.text.style.StyleSpan;
+import android.text.style.TypefaceSpan;
+import android.text.style.UnderlineSpan;
 import android.widget.RemoteViews;
 import android.widget.RemoteViewsService;
 
@@ -31,10 +33,21 @@ public class FileWidgetRemoteViewsFactory implements RemoteViewsService.RemoteVi
 
     private static final Pattern TODO_DATES = Pattern.compile("^((?:x )?(?:\\([A-Z]\\) )?)(?:\\d{4}-\\d{2}-\\d{2}(?:\\s+|$)){1,2}");
     private static final float[] HEADING_SIZES = {1.6f, 1.4f, 1.2f};
+    private static final Pattern MD_RULE = Pattern.compile("^\\s{0,3}([-*_])(\\s*\\1){2,}\\s*$");
+    private static final Pattern MD_SETEXT = Pattern.compile("^(-{2,}|={2,})\\s*$");
+    private static final Pattern MD_FENCE = Pattern.compile("^\\s{0,3}(```|~~~).*$");
+    // Groups: 1 code, 2 link text, 3 bold italic, 4 bold marker, 5 bold, 6 strike, 7 italic *, 8 italic _
+    private static final Pattern MD_INLINE = Pattern.compile("`([^`]+)`"
+            + "|!?\\[([^\\]]*)\\]\\([^)]*\\)"
+            + "|\\*\\*\\*(?=\\S)(.+?)(?<=\\S)\\*\\*\\*"
+            + "|(\\*\\*|__)(?=\\S)(.+?)(?<=\\S)\\4"
+            + "|~~(?=\\S)(.+?)(?<=\\S)~~"
+            + "|(?<![\\w*])\\*(?=[^\\s*])(.+?)(?<=[^\\s*])\\*(?![\\w*])"
+            + "|(?<!\\w)_(?=[^\\s_])(.+?)(?<=[^\\s_])_(?!\\w)");
 
     private static class Line {
         final int number;
-        final CharSequence text;
+        final CharSequence text; // null for a horizontal rule
 
         Line(final int number, final CharSequence text) {
             this.number = number;
@@ -78,6 +91,8 @@ public class FileWidgetRemoteViewsFactory implements RemoteViewsService.RemoteVi
 
         final boolean isMarkdown = FormatRegistry.CONVERTER_MARKDOWN.isFileOutOfThisFormat(file);
         final String[] split = content.split("\n");
+        boolean inCodeBlock = false;
+        boolean afterText = false; // Whether a following --- or === makes the previous line a heading
         for (int i = 0; i < split.length && _lines.size() < MAX_LINES; i++) {
             String line = split[i].replace("\r", "");
             final boolean isEmpty = line.trim().isEmpty();
@@ -94,35 +109,91 @@ public class FileWidgetRemoteViewsFactory implements RemoteViewsService.RemoteVi
                 }
             }
 
-            final CharSequence text = isMarkdown ? formatMarkdown(line) : line;
+            CharSequence text = line;
+            if (isMarkdown) {
+                if (MD_FENCE.matcher(line).matches()) {
+                    inCodeBlock = !inCodeBlock;
+                    afterText = false;
+                    continue;
+                }
+                if (inCodeBlock) {
+                    text = span(line, new TypefaceSpan("monospace"));
+                } else if (afterText && MD_SETEXT.matcher(line).matches()) {
+                    final Line previous = _lines.remove(_lines.size() - 1);
+                    _lines.add(new Line(previous.number, heading(previous.text, line.startsWith("=") ? 1 : 2)));
+                    afterText = false;
+                    continue;
+                } else if (MD_RULE.matcher(line).matches()) {
+                    _lines.add(new Line(i, null));
+                    afterText = false;
+                    continue;
+                } else {
+                    text = formatMarkdown(line);
+                }
+                afterText = !inCodeBlock && !isEmpty
+                        && !MD_HEADING.matcher(line).matches() && !MD_LIST_ITEM.matcher(line).matches();
+            }
             _lines.add(new Line(i, isDone ? span(text, new StrikethroughSpan()) : text));
         }
 
         // Empty lines at the end add nothing
-        while (!_lines.isEmpty() && _lines.get(_lines.size() - 1).text.toString().trim().isEmpty()) {
+        while (!_lines.isEmpty() && isBlank(_lines.get(_lines.size() - 1))) {
             _lines.remove(_lines.size() - 1);
         }
     }
 
-    // Only light formatting: headings, bullets and checkboxes
+    private static boolean isBlank(final Line line) {
+        return line.text != null && line.text.toString().trim().isEmpty();
+    }
+
+    // Only light formatting, line by line
     private static CharSequence formatMarkdown(final String line) {
         final Matcher heading = MD_HEADING.matcher(line);
         if (heading.matches()) {
-            final CharSequence bold = span(heading.group(2), new StyleSpan(Typeface.BOLD));
-            final int level = heading.group(1).length();
-            return level <= HEADING_SIZES.length ? span(bold, new RelativeSizeSpan(HEADING_SIZES[level - 1])) : bold;
+            return heading(formatInline(heading.group(2)), heading.group(1).length());
         }
         final Matcher item = MD_LIST_ITEM.matcher(line);
         if (item.matches()) {
             final String box = item.group(2);
             final String mark = box == null ? "\u2022 " : (box.charAt(1) == ' ' ? "\u2610 " : "\u2611 ");
-            return item.group(1) + mark + item.group(3);
+            return new SpannableStringBuilder(item.group(1)).append(mark).append(formatInline(item.group(3)));
         }
-        return line;
+        return formatInline(line);
+    }
+
+    // Hide the markdown symbols and style the text between them. Calls itself for nested styles.
+    private static CharSequence formatInline(final String text) {
+        final SpannableStringBuilder result = new SpannableStringBuilder();
+        final Matcher m = MD_INLINE.matcher(text);
+        int end = 0;
+        while (m.find()) {
+            result.append(text.substring(end, m.start()));
+            if (m.group(1) != null) {
+                result.append(span(m.group(1), new TypefaceSpan("monospace")));
+            } else if (m.group(2) != null) {
+                result.append(span(formatInline(m.group(2)), new UnderlineSpan()));
+            } else if (m.group(3) != null) {
+                result.append(span(formatInline(m.group(3)), new StyleSpan(Typeface.BOLD_ITALIC)));
+            } else if (m.group(5) != null) {
+                result.append(span(formatInline(m.group(5)), new StyleSpan(Typeface.BOLD)));
+            } else if (m.group(6) != null) {
+                result.append(span(formatInline(m.group(6)), new StrikethroughSpan()));
+            } else {
+                final String italic = m.group(7) != null ? m.group(7) : m.group(8);
+                result.append(span(formatInline(italic), new StyleSpan(Typeface.ITALIC)));
+            }
+            end = m.end();
+        }
+        return result.append(text.substring(end));
+    }
+
+    private static CharSequence heading(final CharSequence text, final int level) {
+        final CharSequence bold = span(text, new StyleSpan(Typeface.BOLD));
+        return level <= HEADING_SIZES.length ? span(bold, new RelativeSizeSpan(HEADING_SIZES[level - 1])) : bold;
     }
 
     private static CharSequence span(final CharSequence text, final Object what) {
-        final SpannableString spannable = new SpannableString(text);
+        final SpannableStringBuilder spannable = new SpannableStringBuilder(text);
         spannable.setSpan(what, 0, spannable.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         return spannable;
     }
@@ -139,14 +210,21 @@ public class FileWidgetRemoteViewsFactory implements RemoteViewsService.RemoteVi
 
     @Override
     public RemoteViews getViewAt(final int position) {
-        final int layout = _isTodoList ? R.layout.file_widget_todo_item : R.layout.file_widget_list_item;
+        final Line line = position >= 0 && position < _lines.size() ? _lines.get(position) : null;
+        final boolean isRule = line != null && line.text == null;
+        final int layout = isRule ? R.layout.file_widget_rule_item
+                : (_isTodoList ? R.layout.file_widget_todo_item : R.layout.file_widget_list_item);
         final RemoteViews views = new RemoteViews(_context.getPackageName(), layout);
-        if (position >= 0 && position < _lines.size()) {
-            final Line line = _lines.get(position);
-            views.setTextViewText(R.id.file_widget_item_text, line.text);
-            views.setTextColor(R.id.file_widget_item_text, AppSettings.get(_context).getEditorForegroundColor());
-            views.setOnClickFillInIntent(_isTodoList ? R.id.file_widget_todo_item : R.id.file_widget_item_text,
-                    new Intent().putExtra(Document.EXTRA_FILE_LINE_NUMBER, line.number));
+        if (line != null) {
+            final int clickTarget;
+            if (isRule) {
+                clickTarget = R.id.file_widget_rule_item;
+            } else {
+                views.setTextViewText(R.id.file_widget_item_text, line.text);
+                views.setTextColor(R.id.file_widget_item_text, AppSettings.get(_context).getEditorForegroundColor());
+                clickTarget = _isTodoList ? R.id.file_widget_todo_item : R.id.file_widget_item_text;
+            }
+            views.setOnClickFillInIntent(clickTarget, new Intent().putExtra(Document.EXTRA_FILE_LINE_NUMBER, line.number));
         }
         return views;
     }
@@ -158,7 +236,7 @@ public class FileWidgetRemoteViewsFactory implements RemoteViewsService.RemoteVi
 
     @Override
     public int getViewTypeCount() {
-        return 2;
+        return 3;
     }
 
     @Override

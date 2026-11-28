@@ -50,7 +50,9 @@ public class MoreInfoFragment extends GsPreferenceFragmentBase<AppSettings> {
 
     @Override
     public boolean isDividerVisible() {
-        return true;
+        // ReMarkor: follow the "show dividers" setting
+        final Context context = getContext();
+        return context != null && AppSettings.get(context).isFileBrowserDividerEnabled();
     }
 
     @Override

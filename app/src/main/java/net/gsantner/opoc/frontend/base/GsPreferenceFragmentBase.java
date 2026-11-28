@@ -235,6 +235,9 @@ public abstract class GsPreferenceFragmentBase<AS extends GsSharedPreferencesPro
     public void onViewCreated(@NonNull final View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
+        // ReMarkor: no item animations, so rows do not slide into place when a screen loads
+        getListView().setItemAnimator(null);
+
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.LOLLIPOP) {
             view.postDelayed(() -> {
                 ViewGroup.LayoutParams lpg = view.getLayoutParams();

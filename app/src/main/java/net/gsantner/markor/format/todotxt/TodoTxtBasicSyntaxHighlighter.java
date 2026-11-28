@@ -7,9 +7,6 @@ import net.gsantner.markor.model.AppSettings;
 
 public class TodoTxtBasicSyntaxHighlighter extends SyntaxHighlighterBase {
 
-    private final static int COLOR_CATEGORY = 0xffef6C00;
-    private final static int COLOR_CONTEXT = 0xff88b04b;
-
     private final static int COLOR_PRIORITY_A = 0xffEF2929;
     private final static int COLOR_PRIORITY_B = 0xffd16900;
     private final static int COLOR_PRIORITY_C = 0xff59a112;
@@ -29,8 +26,8 @@ public class TodoTxtBasicSyntaxHighlighter extends SyntaxHighlighterBase {
     @Override
     public void generateSpans() {
         createSmallBlueLinkSpans();
-        createColorSpanForMatches(TodoTxtTask.PATTERN_CONTEXTS, COLOR_CONTEXT);
-        createColorSpanForMatches(TodoTxtTask.PATTERN_PROJECTS, COLOR_CATEGORY);
+        createColorSpanForMatches(TodoTxtTask.PATTERN_CONTEXTS, _mutedHighlightColor);
+        createColorSpanForMatches(TodoTxtTask.PATTERN_PROJECTS, _highlightColor);
         createStyleSpanForMatches(TodoTxtTask.PATTERN_KEY_VALUE_PAIRS, Typeface.ITALIC);
 
         // Priorities

@@ -33,6 +33,7 @@ import androidx.annotation.Nullable;
 import net.gsantner.markor.format.general.ColorUnderlineSpan;
 import net.gsantner.markor.format.plaintext.PlaintextSyntaxHighlighter;
 import net.gsantner.markor.model.AppSettings;
+import net.gsantner.markor.util.ReMarkorColors;
 import net.gsantner.opoc.format.GsTextUtils;
 import net.gsantner.opoc.util.GsContextUtils;
 import net.gsantner.opoc.wrapper.GsCallback;
@@ -121,6 +122,8 @@ public abstract class SyntaxHighlighterBase {
     protected int _tabSize = 1;
     protected boolean _isDarkMode = false;
     protected int _textColor = Color.BLACK;
+    protected int _highlightColor = Color.GRAY;
+    protected int _mutedHighlightColor = Color.GRAY;
     protected String _fontFamily = "";
 
     public SyntaxHighlighterBase configure() {
@@ -138,6 +141,8 @@ public abstract class SyntaxHighlighterBase {
         _isDarkMode = GsContextUtils.instance.isDarkModeEnabled(_appSettings.getContext());
         _fontFamily = _appSettings.getFontFamily();
         _textColor = _appSettings.getEditorForegroundColor();
+        _highlightColor = ReMarkorColors.highlightColor(_appSettings);
+        _mutedHighlightColor = ReMarkorColors.mutedHighlightColor(_appSettings);
         if (paint != null) {
             _tabSize = (int) (_appSettings.getTabWidth() * paint.measureText(" "));
         }
@@ -551,7 +556,7 @@ public abstract class SyntaxHighlighterBase {
     }
 
     protected final void createSmallBlueLinkSpans() {
-        createSpanForMatches(URL, new HighlightSpan().setForeColor(0xff1ea3fd).setItalic(true).setTextScale(0.85f));
+        createSpanForMatches(URL, new HighlightSpan().setForeColor(_highlightColor).setItalic(true).setTextScale(0.85f));
     }
 
     protected final void createUnderlineHexColorsSpans() {
