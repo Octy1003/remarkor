@@ -81,6 +81,13 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
         super.onCreate(savedInstanceState);
         IS_DEBUG_ENABLED |= BuildConfig.IS_TEST_BUILD;
 
+        // ReMarkor: the setup runs before any folder or file is created
+        if (IntroActivity.isFirstStart(this)) {
+            startActivity(new Intent(this, OnboardingActivity.class));
+            finish();
+            return;
+        }
+
         try {
             //noinspection ResultOfMethodCallIgnored
             _appSettings.getNotebookDirectory().mkdirs();
@@ -290,9 +297,7 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
     @Override
     protected void onResume() {
         super.onResume();
-        if (!IntroActivity.isFirstStart(this)) {
-            StoragePermissionActivity.requestPermissions(this);
-        }
+        StoragePermissionActivity.requestPermissions(this);
 
         if (_appSettings.isRecreateMainRequired()) {
             // recreate(); // does not remake fragments
@@ -310,10 +315,9 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
             setTaskDescription(new ActivityManager.TaskDescription(getString(R.string.app_name)));
         }
 
-        // Introduction dialog and show changelog etc.
-        final boolean firstStart = IntroActivity.optStart(this);
+        // Show changelog etc.
         try {
-            if (!firstStart && _appSettings.isAppCurrentVersionFirstStart(true)) {
+            if (_appSettings.isAppCurrentVersionFirstStart(true)) {
                 GsSimpleMarkdownParser smp = GsSimpleMarkdownParser.get().setDefaultSmpFilter(GsSimpleMarkdownParser.FILTER_ANDROID_TEXTVIEW);
                 String html = "";
                 html += smp.parse(getString(R.string.copyright_license_text_official).replace("\n", "  \n"), "").getHtml();

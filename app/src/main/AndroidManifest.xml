@@ -190,6 +190,10 @@
         </activity>
 
         <activity
+            android:name=".activity.OnboardingActivity"
+            android:theme="@style/AppTheme.Unified" />
+
+        <activity
             android:name=".activity.IntroActivity"
             android:label="@string/about" />
 

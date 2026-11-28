@@ -172,6 +172,13 @@ public class GsBackupUtils {
      */
     @SuppressLint("ApplySharedPref")
     public static void loadBackup(final Context context, final File backupFileContainingJson) {
+        if (applyBackup(context, backupFileContainingJson)) {
+            System.exit(0);
+        }
+    }
+
+    // ReMarkor: apply a backup without closing the app
+    public static boolean applyBackup(final Context context, final File backupFileContainingJson) {
         try {
             final JSONObject json = new JSONObject(GsFileUtils.readTextFileFast(backupFileContainingJson).first);
             final List<SharedPreferences.Editor> editors = new ArrayList<>();
@@ -213,9 +220,10 @@ public class GsBackupUtils {
             for (final SharedPreferences.Editor edit : editors) {
                 edit.commit();
             }
-            System.exit(0);
+            return true;
         } catch (Exception e) {
             Toast.makeText(context, GsContextUtils.instance.rstr(context, "failed_to_restore_settings_from_backup", true), Toast.LENGTH_SHORT).show();
         }
+        return false;
     }
 }

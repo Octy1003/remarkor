@@ -1,8 +1,6 @@
 package net.gsantner.markor.activity;
 
-import android.app.Activity;
 import android.content.Context;
-import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.os.Bundle;
@@ -20,19 +18,14 @@ import net.gsantner.opoc.util.GsContextUtils;
 
 public class IntroActivity extends AppIntro {
     private static final String PREF_KEY_WAS_SHOWN = IntroActivity.class.getCanonicalName() + "was_shown";
-    public static final int REQ_CODE_APPINTRO = 61234;
-
-    public static boolean optStart(final Activity activeActivity) {
-        final boolean firstStart = isFirstStart(activeActivity);
-        if (firstStart) {
-            activeActivity.startActivityForResult(new Intent(activeActivity, IntroActivity.class), REQ_CODE_APPINTRO);
-        }
-        return firstStart;
-    }
 
     public static boolean isFirstStart(final Context context) {
         final SharedPreferences getPrefs = PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext());
         return !getPrefs.getBoolean(PREF_KEY_WAS_SHOWN, false);
+    }
+
+    public static void markShown(final Context context) {
+        PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext()).edit().putBoolean(PREF_KEY_WAS_SHOWN, true).apply();
     }
 
     @Override
@@ -69,7 +62,6 @@ public class IntroActivity extends AppIntro {
     @Override
     protected void onDonePressed(@Nullable Fragment currentFragment) {
         super.onDonePressed(currentFragment);
-        PreferenceManager.getDefaultSharedPreferences(getBaseContext()).edit().putBoolean(PREF_KEY_WAS_SHOWN, true).apply();
         finish();
     }
 
