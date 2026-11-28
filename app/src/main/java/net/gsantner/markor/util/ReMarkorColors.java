@@ -20,6 +20,10 @@ import java.util.regex.Pattern;
 
 /** Applies the user's accent colors. Custom colors need Android 11 or newer. */
 public final class ReMarkorColors {
+    public static final int DEFAULT_ACCENT = 0xFFC1F7C1;
+    public static final int DEFAULT_SECONDARY = 0xFF263126;
+    public static final int DEFAULT_SYNTAX = 0xFFEF6D01;
+
     private static final Pattern HEX = Pattern.compile("#?[0-9a-fA-F]{6}");
 
     private ReMarkorColors() {
@@ -34,12 +38,47 @@ public final class ReMarkorColors {
         return 0xFF000000 | Integer.parseInt(text.substring(text.length() - 6), 16);
     }
 
+    /**
+     * The color chosen with a picker. Older versions stored hex text under another key,
+     * which is still read until a color is picked.
+     */
+    private static int chosen(final AppSettings settings, final int key, final int oldKey, final int fallback) {
+        final int stored = settings.getInt(key, 0);
+        if (stored != 0) {
+            return 0xFF000000 | stored;
+        }
+        return oldKey == 0 ? fallback : parse(settings.getString(oldKey, ""), fallback);
+    }
+
+    public static int chosenAccent(final AppSettings settings) {
+        return chosen(settings, R.string.pref_key__accent_color_v2, R.string.pref_key__accent_color, DEFAULT_ACCENT);
+    }
+
+    public static int chosenSecondary(final AppSettings settings) {
+        return chosen(settings, R.string.pref_key__secondary_accent_color_v2, R.string.pref_key__secondary_accent_color, DEFAULT_SECONDARY);
+    }
+
+    public static int chosenSyntax(final AppSettings settings) {
+        return chosen(settings, R.string.pref_key__syntax_color, 0, DEFAULT_SYNTAX);
+    }
+
+    /** Whether the old hex text is still in use, so the pickers can be brought up to date. */
+    public static boolean hasLegacyColors(final AppSettings settings) {
+        return settings.getInt(R.string.pref_key__accent_color_v2, 0) == 0
+                && (!settings.getString(R.string.pref_key__accent_color, "").isEmpty()
+                || !settings.getString(R.string.pref_key__secondary_accent_color, "").isEmpty());
+    }
+
+    private static boolean isMaterialYou(final AppSettings settings) {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && settings.getBool(R.string.pref_key__material_you, false);
+    }
+
     /** The accent and secondary color currently in use. */
     private static int[] resolve(final Context context, final AppSettings settings) {
-        int accent = parse(settings.getString(R.string.pref_key__accent_color, ""), 0xFFC1F7C1);
-        int secondary = parse(settings.getString(R.string.pref_key__secondary_accent_color, ""), 0xFF263126);
-        // Material You replaces both hex colors with the system palette
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && settings.getBool(R.string.pref_key__material_you, false)) {
+        int accent = chosenAccent(settings);
+        int secondary = chosenSecondary(settings);
+        // Material You replaces both colors with the system palette
+        if (isMaterialYou(settings)) {
             final boolean dark = GsContextUtils.instance.isDarkModeEnabled(context);
             accent = context.getColor(dark ? android.R.color.system_accent1_200 : android.R.color.system_accent1_600);
             secondary = context.getColor(dark ? android.R.color.system_accent2_800 : android.R.color.system_accent2_100);
@@ -54,10 +93,13 @@ public final class ReMarkorColors {
     }
 
     /**
-     * Color for syntax highlighting: the accent if it is readable on the editor background,
-     * otherwise whichever of the two colors stands out more (such as white-gray on black).
+     * Color for syntax highlighting. The separate syntax color if one is chosen. Otherwise the accent
+     * if it is readable on the editor background, or whichever of the two colors stands out more.
      */
     public static int highlightColor(final AppSettings settings) {
+        if (!isMaterialYou(settings) && settings.getBool(R.string.pref_key__syntax_color_custom, false)) {
+            return chosenSyntax(settings);
+        }
         final int[] colors = resolve(settings.getContext(), settings);
         final int background = 0xFF000000 | settings.getEditorBackgroundColor();
         final double accent = ColorUtils.calculateContrast(colors[0], background);

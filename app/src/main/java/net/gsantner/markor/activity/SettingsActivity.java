@@ -18,6 +18,7 @@ import android.text.TextUtils;
 import android.widget.Toast;
 
 import androidx.annotation.StringRes;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.Toolbar;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
@@ -33,6 +34,7 @@ import net.gsantner.markor.frontend.filebrowser.MarkorFileBrowserFactory;
 import net.gsantner.markor.model.AppSettings;
 import net.gsantner.markor.util.BackupUtils;
 import net.gsantner.markor.util.MarkorContextUtils;
+import net.gsantner.markor.util.ReMarkorColors;
 import net.gsantner.markor.widget.FileWidgetProvider;
 import net.gsantner.markor.widget.TodoWidgetProvider;
 import net.gsantner.opoc.frontend.base.GsActivityBase;
@@ -197,6 +199,7 @@ public class SettingsActivity extends MarkorBaseActivity {
             }
 
             setPreferenceVisible(R.string.pref_key__material_you, Build.VERSION.SDK_INT >= Build.VERSION_CODES.S); // ReMarkor
+            refreshReMarkorColorPreferences();
 
             refreshEditorColorPreferences();
         }
@@ -221,10 +224,14 @@ public class SettingsActivity extends MarkorBaseActivity {
                 }
             } else if (eq(key, R.string.pref_key__amoled_dark) // ReMarkor
                     || eq(key, R.string.pref_key__material_you)
-                    || eq(key, R.string.pref_key__accent_color)
-                    || eq(key, R.string.pref_key__secondary_accent_color)
+                    || eq(key, R.string.pref_key__accent_color_v2)
+                    || eq(key, R.string.pref_key__secondary_accent_color_v2)
+                    || eq(key, R.string.pref_key__syntax_color_custom)
+                    || eq(key, R.string.pref_key__syntax_color)
+                    || eq(key, R.string.pref_key__syntax_in_view)
                     || eq(key, R.string.pref_key__accent_backdrop)
                     || eq(key, R.string.pref_key__bottom_bar_animation)) {
+                FileWidgetProvider.updateFileWidgets();
                 _appSettings.setRecreateMainRequired(true);
                 if (getActivity() != null) {
                     getActivity().recreate();
@@ -269,6 +276,10 @@ public class SettingsActivity extends MarkorBaseActivity {
             switch (keyResId) {
                 case R.string.pref_key__request_external_storage: {
                     GsContextUtils.instance.requestExternalStoragePermission(getActivity());
+                    return true;
+                }
+                case R.string.pref_key__color_preset: { // ReMarkor
+                    showColorPresets();
                     return true;
                 }
                 case R.string.pref_key__add_widget: { // ReMarkor
@@ -422,6 +433,55 @@ public class SettingsActivity extends MarkorBaseActivity {
         @Override
         public boolean isDividerVisible() {
             return false;
+        }
+
+        // ReMarkor: colors picked in older versions were stored as hex text. Show them in the pickers.
+        private void refreshReMarkorColorPreferences() {
+            if (ReMarkorColors.hasLegacyColors(_appSettings)) {
+                updateColorPreference(R.string.pref_key__accent_color_v2, ReMarkorColors.chosenAccent(_appSettings));
+                updateColorPreference(R.string.pref_key__secondary_accent_color_v2, ReMarkorColors.chosenSecondary(_appSettings));
+            }
+            // The separate syntax color only matters when it is switched on and Material You is not used
+            final boolean materialYou = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+                    && _appSettings.getBool(R.string.pref_key__material_you, false);
+            final Preference syntaxToggle = findPreference(R.string.pref_key__syntax_color_custom);
+            if (syntaxToggle != null) {
+                syntaxToggle.setEnabled(!materialYou);
+            }
+            final Preference syntax = findPreference(R.string.pref_key__syntax_color);
+            if (syntax != null) {
+                syntax.setEnabled(!materialYou && _appSettings.getBool(R.string.pref_key__syntax_color_custom, false));
+            }
+        }
+
+        // ReMarkor: sets accent, secondary and syntax color in one go
+        private void showColorPresets() {
+            final int[][] presets = {
+                    {ReMarkorColors.DEFAULT_ACCENT, ReMarkorColors.DEFAULT_SECONDARY, 0},
+                    {0xFFE0E0E0, 0xFF474747, 0},
+                    {0xFFF04B4B, 0xFF1F1F36, ReMarkorColors.DEFAULT_SYNTAX},
+            };
+            final String[] names = {
+                    getString(R.string.color_preset_pastel_green),
+                    getString(R.string.color_preset_grayscale),
+                    getString(R.string.color_preset_markor),
+            };
+            new AlertDialog.Builder(getActivity())
+                    .setTitle(R.string.color_preset)
+                    .setItems(names, (dialog, which) -> {
+                        final int[] preset = presets[which];
+                        _appSettings.setInt(R.string.pref_key__accent_color_v2, preset[0]);
+                        _appSettings.setInt(R.string.pref_key__secondary_accent_color_v2, preset[1]);
+                        _appSettings.setBool(R.string.pref_key__syntax_color_custom, preset[2] != 0);
+                        if (preset[2] != 0) {
+                            _appSettings.setInt(R.string.pref_key__syntax_color, preset[2]);
+                        }
+                        _appSettings.setRecreateMainRequired(true);
+                        if (getActivity() != null) {
+                            getActivity().recreate();
+                        }
+                    })
+                    .show();
         }
 
         private void refreshEditorColorPreferences() {

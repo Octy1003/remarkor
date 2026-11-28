@@ -48,6 +48,7 @@ import com.vladsch.flexmark.util.misc.Extension;
 import net.gsantner.markor.R;
 import net.gsantner.markor.format.TextConverterBase;
 import net.gsantner.markor.model.AppSettings;
+import net.gsantner.markor.util.ReMarkorColors;
 import net.gsantner.opoc.util.GsContextUtils;
 
 import org.jetbrains.annotations.NotNull;
@@ -161,6 +162,16 @@ public class MarkdownTextConverter extends TextConverterBase {
     //########################
     //## Methods
     //########################
+
+    // ReMarkor: the colors of the editor's syntax highlighting, for the rendered page
+    private static String cssSyntaxColors(final AppSettings as) {
+        final String highlight = String.format("#%06X", ReMarkorColors.highlightColor(as) & 0xFFFFFF);
+        final String muted = String.format("#%06X", ReMarkorColors.mutedHighlightColor(as) & 0xFFFFFF);
+        return CSS_S + "h1, h2, h3, h4, h5, h6, h1 > a.header_no_underline, h2 > a.header_no_underline, h3 > a.header_no_underline,"
+                + " h4 > a.header_no_underline, h5 > a.header_no_underline, h6 > a.header_no_underline { color: " + highlight + "; }"
+                + " li::marker { color: " + muted + "; } blockquote { border-color: " + muted + "; }" + CSS_E;
+    }
+
     @Override
     public String convertMarkup(String markup, Context context, boolean lightMode, boolean enableLineNumbers, File file) {
         final AppSettings as = AppSettings.get(context);
@@ -218,7 +229,8 @@ public class MarkdownTextConverter extends TextConverterBase {
                 + CSS_GITLAB_VIDEO_CAPTION
                 + CSS_LIST_TASK_NO_BULLET
                 + CSS_LINK_SOFT_WRAP
-                + CSS_PARAGRAPH_SOFT_WRAP;
+                + CSS_PARAGRAPH_SOFT_WRAP
+                + (!lightMode && as.isSyntaxInViewEnabled() ? cssSyntaxColors(as) : ""); // ReMarkor
 
         // Presentations
         final boolean enablePresentationBeamer = markup.contains("\nclass:beamer") || markup.contains("\nclass: beamer");

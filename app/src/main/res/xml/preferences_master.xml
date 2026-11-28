@@ -28,23 +28,39 @@
                 android:summary="@string/material_you_summary"
                 android:title="@string/material_you" />
 
-            <androidx.preference.EditTextPreference
-                android:defaultValue="#C1F7C1"
-                android:dialogMessage="@string/hex_color_hint"
+            <Preference
                 android:icon="@drawable/ic_palette_black_24dp"
-                android:key="@string/pref_key__accent_color"
+                android:key="@string/pref_key__color_preset"
                 android:dependency="@string/pref_key__material_you"
-                android:title="@string/accent_color"
-                app:useSimpleSummaryProvider="true" />
+                android:summary="@string/color_preset_summary"
+                android:title="@string/color_preset" />
 
-            <androidx.preference.EditTextPreference
-                android:defaultValue="#263126"
-                android:dialogMessage="@string/hex_color_hint"
+            <com.rarepebble.colorpicker.ColorPreference
+                android:defaultValue="@color/remarkor_default_accent"
                 android:icon="@drawable/ic_palette_black_24dp"
-                android:key="@string/pref_key__secondary_accent_color"
+                android:key="@string/pref_key__accent_color_v2"
                 android:dependency="@string/pref_key__material_you"
-                android:title="@string/secondary_accent_color"
-                app:useSimpleSummaryProvider="true" />
+                android:title="@string/accent_color" />
+
+            <com.rarepebble.colorpicker.ColorPreference
+                android:defaultValue="@color/remarkor_default_secondary"
+                android:icon="@drawable/ic_palette_black_24dp"
+                android:key="@string/pref_key__secondary_accent_color_v2"
+                android:dependency="@string/pref_key__material_you"
+                android:title="@string/secondary_accent_color" />
+
+            <CheckBoxPreference
+                android:defaultValue="false"
+                android:icon="@drawable/ic_palette_black_24dp"
+                android:key="@string/pref_key__syntax_color_custom"
+                android:summary="@string/separate_syntax_color_summary"
+                android:title="@string/separate_syntax_color" />
+
+            <com.rarepebble.colorpicker.ColorPreference
+                android:defaultValue="@color/remarkor_default_syntax"
+                android:icon="@drawable/ic_palette_black_24dp"
+                android:key="@string/pref_key__syntax_color"
+                android:title="@string/syntax_color" />
 
             <CheckBoxPreference
                 android:defaultValue="true"
@@ -63,6 +79,13 @@
                 android:key="@string/pref_key__bottom_bar_animation"
                 android:summary="%1$s"
                 android:title="@string/bottom_bar_animation" />
+
+            <CheckBoxPreference
+                android:defaultValue="true"
+                android:icon="@drawable/ic_palette_black_24dp"
+                android:key="@string/pref_key__syntax_in_view"
+                android:summary="@string/syntax_in_view_summary"
+                android:title="@string/syntax_in_view" />
         </PreferenceCategory>
 
         <PreferenceCategory android:title="@string/features">

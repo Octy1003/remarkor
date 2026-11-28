@@ -529,7 +529,6 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="secondary_accent_color">Secondary accent color</string>
     <string name="additional_visibility">Additional visibility</string>
     <string name="additional_visibility_summary">Show the secondary color behind accented elements</string>
-    <string name="hex_color_hint">Hex code, such as #C1F7C1. Leave empty for the default. Needs Android 11 or newer.</string>
     <string name="material_you">Material You colors</string>
     <string name="material_you_summary">Use the system colors instead of the hex codes</string>
     <string name="zen_mode">Zen mode</string>
@@ -558,6 +557,16 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="onboarding_next">Next</string>
     <string name="onboarding_skip">Skip</string>
     <string name="remarkor_settings_summary">Colors, animations, widget and Zen mode</string>
+    <string name="color_preset">Color preset</string>
+    <string name="color_preset_summary">Sets the colors below at once. Custom colors need Android 11 or newer.</string>
+    <string name="color_preset_pastel_green">Pastel green</string>
+    <string name="color_preset_grayscale">Grayscale</string>
+    <string name="color_preset_markor">Markor</string>
+    <string name="separate_syntax_color">Separate syntax color</string>
+    <string name="separate_syntax_color_summary">Use another color for syntax highlighting instead of the accent color</string>
+    <string name="syntax_color">Syntax color</string>
+    <string name="syntax_in_view">Syntax highlighting in View mode and widgets</string>
+    <string name="syntax_in_view_summary">Color headings, list markers and quotes like the editor does</string>
     <string name="add_widget">Add widget</string>
     <string name="add_widget_summary">Place a file widget on your home screen</string>
     <string name="add_widget_unsupported">Your launcher cannot add widgets from here. Long-press the home screen instead.</string>

@@ -220,6 +220,11 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
     }
 
     // ReMarkor
+    public boolean isSyntaxInViewEnabled() {
+        return getBool(R.string.pref_key__syntax_in_view, true);
+    }
+
+    // ReMarkor
     public boolean isMarkdownHeadingUnderlineEnabled() {
         return getBool(R.string.pref_key__markdown_heading_underline, false);
     }

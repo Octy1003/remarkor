@@ -510,7 +510,6 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="secondary_accent_color">Másodlagos kiemelőszín</string>
     <string name="additional_visibility">Jobb láthatóság</string>
     <string name="additional_visibility_summary">A másodlagos szín megjelenítése a kiemelt elemek mögött</string>
-    <string name="hex_color_hint">Hexakód, például #C1F7C1. Hagyd üresen az alapértelmezett színhez. Android 11 vagy újabb szükséges.</string>
     <string name="material_you">Material You színek</string>
     <string name="material_you_summary">A rendszerszínek használata a hexakódok helyett</string>
     <string name="zen_mode">Zen mód</string>
@@ -539,6 +538,16 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="onboarding_next">Tovább</string>
     <string name="onboarding_skip">Kihagyás</string>
     <string name="remarkor_settings_summary">Színek, animációk, widget és Zen mód</string>
+    <string name="color_preset">Színséma</string>
+    <string name="color_preset_summary">Egyszerre beállítja az alábbi színeket. Egyéni színekhez Android 11 vagy újabb szükséges.</string>
+    <string name="color_preset_pastel_green">Pasztellzöld</string>
+    <string name="color_preset_grayscale">Szürkeárnyalatos</string>
+    <string name="color_preset_markor">Markor</string>
+    <string name="separate_syntax_color">Külön szintaxisszín</string>
+    <string name="separate_syntax_color_summary">A szintaxiskiemeléshez a kiemelőszín helyett másik színt használ</string>
+    <string name="syntax_color">Szintaxisszín</string>
+    <string name="syntax_in_view">Szintaxiskiemelés Olvasó nézetben és widgetekben</string>
+    <string name="syntax_in_view_summary">A címeket, listajeleket és idézeteket a szerkesztőhöz hasonlóan színezi</string>
     <string name="add_widget">Widget hozzáadása</string>
     <string name="add_widget_summary">Fájl widget elhelyezése a kezdőképernyőn</string>
     <string name="add_widget_unsupported">Az indítód nem tud innen widgetet hozzáadni. Tartsd nyomva inkább a kezdőképernyőt.</string>
