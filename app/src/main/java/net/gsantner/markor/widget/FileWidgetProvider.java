@@ -50,6 +50,16 @@ public class FileWidgetProvider extends AppWidgetProvider {
                 .apply();
     }
 
+    /** Asks the launcher to place a new file widget. Returns false if that is not possible. */
+    public static boolean requestPin(final Context context) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            return false;
+        }
+        final AppWidgetManager manager = context.getSystemService(AppWidgetManager.class);
+        return manager != null && manager.isRequestPinAppWidgetSupported()
+                && manager.requestPinAppWidget(new ComponentName(context, FileWidgetProvider.class), null, null);
+    }
+
     public static boolean isReadable(final File file) {
         return file != null && file.isFile() && file.canRead();
     }

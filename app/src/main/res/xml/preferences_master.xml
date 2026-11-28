@@ -52,6 +52,17 @@
                 android:key="@string/pref_key__accent_backdrop"
                 android:summary="@string/additional_visibility_summary"
                 android:title="@string/additional_visibility" />
+
+            <ListPreference
+                android:defaultValue="slide"
+                android:dependency="@string/pref_key__accent_backdrop"
+                android:dialogTitle="@string/bottom_bar_animation"
+                android:entries="@array/pref_arrdisp__bottom_bar_animation"
+                android:entryValues="@array/pref_arrkeys__bottom_bar_animation"
+                android:icon="@drawable/ic_palette_black_24dp"
+                android:key="@string/pref_key__bottom_bar_animation"
+                android:summary="%1$s"
+                android:title="@string/bottom_bar_animation" />
         </PreferenceCategory>
 
         <PreferenceCategory android:title="@string/features">
@@ -61,6 +72,12 @@
                 android:key="@string/pref_key__show_zen_mode"
                 android:summary="@string/show_zen_mode_summary"
                 android:title="@string/zen_mode" />
+
+            <Preference
+                android:icon="@drawable/ic_widgets_black_24dp"
+                android:key="@string/pref_key__add_widget"
+                android:summary="@string/add_widget_summary"
+                android:title="@string/add_widget" />
         </PreferenceCategory>
 
     </PreferenceScreen>

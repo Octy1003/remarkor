@@ -12,6 +12,7 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.ActivityManager;
 import android.content.Intent;
+import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
 import android.os.Bundle;
@@ -25,6 +26,7 @@ import android.view.WindowManager;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -38,6 +40,7 @@ import com.google.android.material.navigation.NavigationBarView;
 import net.gsantner.markor.BuildConfig;
 import net.gsantner.markor.R;
 import net.gsantner.markor.format.FormatRegistry;
+import net.gsantner.markor.frontend.BottomBarIndicator;
 import net.gsantner.markor.frontend.NewFileDialog;
 import net.gsantner.markor.frontend.filebrowser.MarkorFileBrowserFactory;
 import net.gsantner.markor.model.Document;
@@ -64,6 +67,7 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
     public static boolean IS_DEBUG_ENABLED = false;
 
     private BottomNavigationView _bottomNav;
+    private BottomBarIndicator _bottomIndicator; // ReMarkor
     private ViewPager2 _viewPager;
     private SectionsPagerAdapter _sectionsAdapter;
     private GsFileBrowserFragment _notebook;
@@ -100,6 +104,10 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
         _cu = new MarkorContextUtils(this);
         setContentView(R.layout.main__activity);
         _bottomNav = findViewById(R.id.bottom_navigation_bar);
+        _bottomIndicator = new BottomBarIndicator(_bottomNav, _appSettings.getConfiguredBarBackgroundColor(),
+                ContextCompat.getColor(this, R.color.accent_backdrop),
+                getResources().getDimension(R.dimen.main_bottom_bar_indicator_size) / 2f,
+                _appSettings.getString(R.string.pref_key__bottom_bar_animation, BottomBarIndicator.SLIDE));
         _viewPager = findViewById(R.id.main__view_pager_container);
         _fab = findViewById(R.id.fab_add_new_item);
         _fab.setOnClickListener(this::onClickFab);
@@ -353,8 +361,9 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
         final boolean showTabTitles = _appSettings.isMainBottomBarTabTitlesShown();
         final int barColor = _appSettings.getConfiguredBarBackgroundColor();
 
-        _bottomNav.setBackgroundColor(barColor);
-        _bottomNav.setItemBackground(new ColorDrawable(barColor));
+        _bottomIndicator.setBarColor(barColor);
+        // Items stay see-through, so the circle in the bar background shows
+        _bottomNav.setItemBackground(new ColorDrawable(Color.TRANSPARENT));
         _bottomNav.setLabelVisibilityMode(showTabTitles
                 ? NavigationBarView.LABEL_VISIBILITY_LABELED
                 : NavigationBarView.LABEL_VISIBILITY_UNLABELED);
@@ -525,6 +534,7 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
             setZenMode(false);
         }
         _bottomNav.getMenu().getItem(pos).setChecked(true);
+        _bottomIndicator.select(_bottomNav.getMenu().getItem(pos).getItemId());
         if (_sectionsAdapter != null) {
             _sectionsAdapter.ensureRealized(pos);
         }

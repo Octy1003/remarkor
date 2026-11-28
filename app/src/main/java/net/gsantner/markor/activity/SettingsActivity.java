@@ -223,7 +223,8 @@ public class SettingsActivity extends MarkorBaseActivity {
                     || eq(key, R.string.pref_key__material_you)
                     || eq(key, R.string.pref_key__accent_color)
                     || eq(key, R.string.pref_key__secondary_accent_color)
-                    || eq(key, R.string.pref_key__accent_backdrop)) {
+                    || eq(key, R.string.pref_key__accent_backdrop)
+                    || eq(key, R.string.pref_key__bottom_bar_animation)) {
                 _appSettings.setRecreateMainRequired(true);
                 if (getActivity() != null) {
                     getActivity().recreate();
@@ -268,6 +269,12 @@ public class SettingsActivity extends MarkorBaseActivity {
             switch (keyResId) {
                 case R.string.pref_key__request_external_storage: {
                     GsContextUtils.instance.requestExternalStoragePermission(getActivity());
+                    return true;
+                }
+                case R.string.pref_key__add_widget: { // ReMarkor
+                    if (!FileWidgetProvider.requestPin(getActivity())) {
+                        Toast.makeText(getActivity(), R.string.add_widget_unsupported, Toast.LENGTH_LONG).show();
+                    }
                     return true;
                 }
                 case R.string.pref_key__snippet_directory_path: {

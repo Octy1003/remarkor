@@ -142,6 +142,7 @@ public class OnboardingActivity extends MarkorBaseActivity {
         // The logo and a centered title greet on the first page
         final boolean isFirst = _step == STEP_FEATURES;
         findViewById(R.id.onboarding__logo).setVisibility(isFirst ? View.VISIBLE : View.GONE);
+        findViewById(R.id.onboarding__notice).setVisibility(isFirst ? View.VISIBLE : View.GONE);
         final TextView titleView = findViewById(R.id.onboarding__title);
         titleView.setGravity(isFirst ? Gravity.CENTER_HORIZONTAL : Gravity.START);
         titleView.setText(title);

@@ -557,5 +557,14 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="onboarding_start">Get started</string>
     <string name="onboarding_next">Next</string>
     <string name="onboarding_skip">Skip</string>
-    <string name="remarkor_settings_summary">Colors and Zen mode</string>
+    <string name="remarkor_settings_summary">Colors, animations, widget and Zen mode</string>
+    <string name="add_widget">Add widget</string>
+    <string name="add_widget_summary">Place a file widget on your home screen</string>
+    <string name="add_widget_unsupported">Your launcher cannot add widgets from here. Long-press the home screen instead.</string>
+    <string name="bottom_bar_animation">Bottom bar icon background</string>
+    <string name="bottom_bar_animation_off">Off</string>
+    <string name="bottom_bar_animation_fade">Fade in</string>
+    <string name="bottom_bar_animation_open">Open</string>
+    <string name="bottom_bar_animation_slide">Slide</string>
+    <string name="onboarding_vibe_notice">This fork is vibe-coded with the help of AI. Expect rough edges, and keep backups of your notes.</string>
 </resources>

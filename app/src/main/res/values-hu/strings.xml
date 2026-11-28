@@ -538,5 +538,14 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="onboarding_start">Kezdjük</string>
     <string name="onboarding_next">Tovább</string>
     <string name="onboarding_skip">Kihagyás</string>
-    <string name="remarkor_settings_summary">Színek és Zen mód</string>
+    <string name="remarkor_settings_summary">Színek, animációk, widget és Zen mód</string>
+    <string name="add_widget">Widget hozzáadása</string>
+    <string name="add_widget_summary">Fájl widget elhelyezése a kezdőképernyőn</string>
+    <string name="add_widget_unsupported">Az indítód nem tud innen widgetet hozzáadni. Tartsd nyomva inkább a kezdőképernyőt.</string>
+    <string name="bottom_bar_animation">Alsó sáv ikonjának háttere</string>
+    <string name="bottom_bar_animation_off">Ki</string>
+    <string name="bottom_bar_animation_fade">Elhalványulás</string>
+    <string name="bottom_bar_animation_open">Kinyílás</string>
+    <string name="bottom_bar_animation_slide">Csúszás</string>
+    <string name="onboarding_vibe_notice">Ez a fork MI segítségével, „vibe coding” módszerrel készült. Számíts apróbb hibákra, és készíts biztonsági mentést a jegyzeteidről.</string>
 </resources>
