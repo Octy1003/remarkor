@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 
@@ -23,6 +24,7 @@ import java.io.File;
  */
 public class FileWidgetConfigure extends MarkorBaseActivity {
     private int _appWidgetId = AppWidgetManager.INVALID_APPWIDGET_ID;
+    private boolean _isFileChosen;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,10 +50,8 @@ public class FileWidgetConfigure extends MarkorBaseActivity {
         final Fragment dialog = MarkorFileBrowserFactory.showFileDialog(new GsFileBrowserOptions.SelectionListenerAdapter() {
             @Override
             public void onFsViewerSelected(String request, File file, final Integer lineNumber) {
-                FileWidgetProvider.setFile(FileWidgetConfigure.this, _appWidgetId, file);
-                FileWidgetProvider.updateFileWidgets();
-                setResult(RESULT_OK, new Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, _appWidgetId));
-                finish();
+                _isFileChosen = true;
+                showOptionsDialog(file);
             }
 
             @Override
@@ -71,11 +71,27 @@ public class FileWidgetConfigure extends MarkorBaseActivity {
         getSupportFragmentManager().registerFragmentLifecycleCallbacks(new FragmentManager.FragmentLifecycleCallbacks() {
             @Override
             public void onFragmentDetached(@NonNull FragmentManager fm, @NonNull Fragment fragment) {
-                if (fragment == dialog && !isChangingConfigurations()) {
+                if (fragment == dialog && !_isFileChosen && !isChangingConfigurations()) {
                     finish();
                 }
             }
         }, false);
+    }
+
+    private void showOptionsDialog(final File file) {
+        final boolean[] showName = {FileWidgetProvider.isNameShown(this, _appWidgetId)};
+        new AlertDialog.Builder(this, R.style.Theme_AppCompat_DayNight_Dialog_Rounded)
+                .setTitle(file.getName())
+                .setMultiChoiceItems(new String[]{getString(R.string.file_widget_show_name)}, showName,
+                        (d, which, isChecked) -> showName[0] = isChecked)
+                .setPositiveButton(android.R.string.ok, (d, which) -> {
+                    FileWidgetProvider.configure(this, _appWidgetId, file, showName[0]);
+                    FileWidgetProvider.updateFileWidgets();
+                    setResult(RESULT_OK, new Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, _appWidgetId));
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .setOnDismissListener(d -> finish())
+                .show();
     }
 
     @Override

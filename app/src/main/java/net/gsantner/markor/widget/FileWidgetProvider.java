@@ -9,6 +9,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Build;
+import android.view.View;
 import android.widget.RemoteViews;
 
 import net.gsantner.markor.ApplicationObject;
@@ -27,6 +28,8 @@ public class FileWidgetProvider extends AppWidgetProvider {
     private static final String PREF_NAME = "REMARKOR_FILE_WIDGET";
     private static final String PREF_PREFIX = "file_";
 
+    private static final String PREF_HIDE_NAME_PREFIX = "hide_name_";
+
     private static SharedPreferences prefs(final Context context) {
         return context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
     }
@@ -36,8 +39,15 @@ public class FileWidgetProvider extends AppWidgetProvider {
         return path != null ? new File(path) : null;
     }
 
-    public static void setFile(final Context context, final int appWidgetId, final File file) {
-        prefs(context).edit().putString(PREF_PREFIX + appWidgetId, file.getAbsolutePath()).apply();
+    public static boolean isNameShown(final Context context, final int appWidgetId) {
+        return !prefs(context).getBoolean(PREF_HIDE_NAME_PREFIX + appWidgetId, false);
+    }
+
+    public static void configure(final Context context, final int appWidgetId, final File file, final boolean showName) {
+        prefs(context).edit()
+                .putString(PREF_PREFIX + appWidgetId, file.getAbsolutePath())
+                .putBoolean(PREF_HIDE_NAME_PREFIX + appWidgetId, !showName)
+                .apply();
     }
 
     public static boolean isReadable(final File file) {
@@ -59,6 +69,7 @@ public class FileWidgetProvider extends AppWidgetProvider {
             views.setInt(R.id.file_widget_container, "setBackgroundColor", appSettings.getEditorBackgroundColor());
             views.setTextColor(R.id.file_widget_title, foreground);
             views.setTextColor(R.id.file_widget_empty_view, foreground);
+            views.setViewVisibility(R.id.file_widget_title, isNameShown(context, appWidgetId) ? View.VISIBLE : View.GONE);
             views.setTextViewText(R.id.file_widget_title, file != null ? file.getName() : context.getString(R.string.file_widget_choose));
             views.setTextViewText(R.id.file_widget_empty_view, context.getString(readable ? R.string.empty_file : R.string.file_widget_unavailable));
 
@@ -104,6 +115,7 @@ public class FileWidgetProvider extends AppWidgetProvider {
         final SharedPreferences.Editor editor = prefs(context).edit();
         for (final int appWidgetId : appWidgetIds) {
             editor.remove(PREF_PREFIX + appWidgetId);
+            editor.remove(PREF_HIDE_NAME_PREFIX + appWidgetId);
         }
         editor.apply();
         super.onDeleted(context, appWidgetIds);

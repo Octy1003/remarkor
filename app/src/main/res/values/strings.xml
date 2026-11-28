@@ -537,4 +537,5 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="file_widget_name">Single file</string>
     <string name="file_widget_choose">Choose a file</string>
     <string name="file_widget_unavailable">File not available. Tap to choose a file.</string>
+    <string name="file_widget_show_name">Show file name</string>
 </resources>
