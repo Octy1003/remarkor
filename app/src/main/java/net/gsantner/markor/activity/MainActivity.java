@@ -46,6 +46,7 @@ import net.gsantner.markor.frontend.NewFileDialog;
 import net.gsantner.markor.frontend.filebrowser.MarkorFileBrowserFactory;
 import net.gsantner.markor.model.Document;
 import net.gsantner.markor.util.MarkorContextUtils;
+import net.gsantner.markor.util.ReMarkorIcons;
 import net.gsantner.markor.widget.FileWidgetProvider;
 import net.gsantner.markor.widget.TodoWidgetProvider;
 import net.gsantner.opoc.format.GsSimpleMarkdownParser;
@@ -154,6 +155,7 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
         }
 
         _cu.applySpecialLaunchersVisibility(this, _appSettings.isSpecialFileLaunchersEnabled());
+        ReMarkorIcons.apply(this, ReMarkorIcons.selected(_appSettings)); // ReMarkor: also after a settings import
 
         // Determine start folder
         final File fallback = _appSettings.getFolderToLoadByMenuId(_appSettings.getAppStartupFolderMenuId());
@@ -365,6 +367,9 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
         final int barColor = _appSettings.getConfiguredBarBackgroundColor();
 
         _bottomIndicator.setBarColor(barColor);
+        if (_appSettings.isHeaderShadowOff()) { // ReMarkor: no shadow above the bottom bar either
+            _bottomNav.setElevation(0f);
+        }
         // ReMarkor: the selected icon takes the accent, the others are readable on the bar color
         final int[][] states = {{android.R.attr.state_checked}, {}};
         final ColorStateList iconColors = new ColorStateList(states, new int[]{

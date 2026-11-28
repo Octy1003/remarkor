@@ -152,6 +152,11 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         _verticalScrollView = view.findViewById(R.id.document__fragment__edit__content_editor__scrolling_parent);
         _lineNumbersView = view.findViewById(R.id.document__fragment__edit__line_numbers_view);
         _cu = new MarkorContextUtils(activity);
+        if (_appSettings.isHeaderShadowOff()) { // ReMarkor: no shadow above the action bar either
+            final View actionsBar = view.findViewById(R.id.document__fragment__edit__text_actions_bar__scrolling_parent);
+            actionsBar.setElevation(0f);
+            actionsBar.setTranslationZ(0f);
+        }
         _editTextUndoRedoHelper = new TextViewUndoRedo();
         _editorHolder.setOnClickListener(v -> {
             _hlEditor.requestFocus();

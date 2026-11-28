@@ -555,8 +555,11 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="add_widget_summary">Fájl widget elhelyezése a kezdőképernyőn</string>
     <string name="auto_date_new_tasks">Dátum az új feladatokhoz</string>
     <string name="auto_date_new_tasks_summary">Az Enter megnyomásakor az új teendősor a mai dátummal kezdődik</string>
-    <string name="header_shadow_off">Fejléc árnyékának kikapcsolása</string>
-    <string name="header_shadow_off_summary">Eltávolítja a felső sáv alatti árnyékot</string>
+    <string name="header_shadow_off">Sávok árnyékának kikapcsolása</string>
+    <string name="header_shadow_off_summary">Eltávolítja a felső és alsó sávok árnyékát</string>
+    <string name="app_icon">Alkalmazásikon</string>
+    <string name="app_icon_dark_paper">Sötét papír</string>
+    <string name="app_icon_light_paper">Világos papír</string>
     <string name="add_widget_unsupported">Az indítód nem tud innen widgetet hozzáadni. Tartsd nyomva inkább a kezdőképernyőt.</string>
     <string name="bottom_bar_animation">Alsó sáv ikonjának háttere</string>
     <string name="bottom_bar_animation_off">Ki</string>

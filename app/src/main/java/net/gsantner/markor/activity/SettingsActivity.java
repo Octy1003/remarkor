@@ -12,14 +12,21 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
+import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.Toolbar;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.preference.Preference;
@@ -35,6 +42,7 @@ import net.gsantner.markor.model.AppSettings;
 import net.gsantner.markor.util.BackupUtils;
 import net.gsantner.markor.util.MarkorContextUtils;
 import net.gsantner.markor.util.ReMarkorColors;
+import net.gsantner.markor.util.ReMarkorIcons;
 import net.gsantner.markor.widget.FileWidgetProvider;
 import net.gsantner.markor.widget.TodoWidgetProvider;
 import net.gsantner.opoc.frontend.base.GsActivityBase;
@@ -199,6 +207,7 @@ public class SettingsActivity extends MarkorBaseActivity {
             }
 
             setPreferenceVisible(R.string.pref_key__material_you, Build.VERSION.SDK_INT >= Build.VERSION_CODES.S); // ReMarkor
+            updateSummary(R.string.pref_key__app_icon, getString(ReMarkorIcons.selected(_appSettings).name)); // ReMarkor
             refreshReMarkorColorPreferences();
 
             refreshEditorColorPreferences();
@@ -278,6 +287,10 @@ public class SettingsActivity extends MarkorBaseActivity {
                 }
                 case R.string.pref_key__color_preset: { // ReMarkor
                     showColorPresets();
+                    return true;
+                }
+                case R.string.pref_key__app_icon: { // ReMarkor
+                    showAppIcons();
                     return true;
                 }
                 case R.string.pref_key__add_widget: { // ReMarkor
@@ -471,6 +484,37 @@ public class SettingsActivity extends MarkorBaseActivity {
             if (syntax != null) {
                 syntax.setEnabled(!materialYou && _appSettings.getBool(R.string.pref_key__syntax_color_custom, false));
             }
+        }
+
+        // ReMarkor: pick the launcher icon, with a preview of each one
+        private void showAppIcons() {
+            final ReMarkorIcons.Icon selected = ReMarkorIcons.selected(_appSettings);
+            final AlertDialog.Builder builder = new AlertDialog.Builder(getActivity()).setTitle(R.string.app_icon);
+            final ArrayAdapter<ReMarkorIcons.Icon> adapter = new ArrayAdapter<ReMarkorIcons.Icon>(
+                    builder.getContext(), android.R.layout.simple_list_item_1, ReMarkorIcons.ALL) {
+                @NonNull
+                @Override
+                public View getView(final int position, final View convertView, @NonNull final ViewGroup parent) {
+                    final TextView view = (TextView) super.getView(position, convertView, parent);
+                    final ReMarkorIcons.Icon icon = ReMarkorIcons.ALL[position];
+                    final float density = getResources().getDisplayMetrics().density;
+                    final Drawable preview = ContextCompat.getDrawable(getContext(), icon.drawable);
+                    if (preview != null) {
+                        preview.setBounds(0, 0, (int) (48 * density), (int) (48 * density));
+                    }
+                    view.setCompoundDrawablesRelative(preview, null, null, null);
+                    view.setCompoundDrawablePadding((int) (16 * density));
+                    view.setPadding((int) (24 * density), (int) (8 * density), (int) (24 * density), (int) (8 * density));
+                    view.setText((icon == selected ? "\u2713 " : "") + getString(icon.name));
+                    return view;
+                }
+            };
+            builder.setAdapter(adapter, (dialog, which) -> {
+                final ReMarkorIcons.Icon icon = ReMarkorIcons.ALL[which];
+                _appSettings.setString(R.string.pref_key__app_icon, icon.key);
+                ReMarkorIcons.apply(getActivity(), icon);
+                doUpdatePreferences();
+            }).show();
         }
 
         // ReMarkor: sets accent, secondary and syntax color in one go

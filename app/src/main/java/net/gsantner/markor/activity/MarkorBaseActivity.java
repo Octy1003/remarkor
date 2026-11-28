@@ -66,7 +66,7 @@ public abstract class MarkorBaseActivity extends GsActivityBase<AppSettings, Mar
             applyToolbarForeground(toolbar);
         }
 
-        // ReMarkor: the shadow under the header can be turned off
+        // ReMarkor: the shadows of the bars can be turned off
         final View appBar = findViewById(R.id.appbar) != null ? findViewById(R.id.appbar) : findViewById(R.id.document__appbar);
         if (appBar != null && _appSettings.isHeaderShadowOff()) {
             appBar.setStateListAnimator(null);

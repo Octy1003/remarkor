@@ -3,11 +3,13 @@ package net.gsantner.markor.frontend.textsearch;
 import android.text.Editable;
 import android.widget.EditText;
 
-import androidx.appcompat.app.AppCompatDelegate;
+import androidx.core.graphics.ColorUtils;
 
 import net.gsantner.markor.frontend.textview.HighlightingEditor;
 import net.gsantner.markor.frontend.textview.SyntaxHighlighterBase;
 import net.gsantner.markor.frontend.textview.TextViewUtils;
+import net.gsantner.markor.model.AppSettings;
+import net.gsantner.markor.util.ReMarkorColors;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -39,6 +41,7 @@ public class TextSearchHandler {
     public static final int RESULT_BAD_REPLACEMENT = -2;
 
     private Matcher matcher;
+    private int[] matchColors; // ReMarkor: follow the theme colors
 
     public interface SearchResultChangedListener {
         default void onResultChanged(int active, int count) {
@@ -67,6 +70,8 @@ public class TextSearchHandler {
             resultChangedListener.onResultChanged(0, 0);
             return;
         }
+
+        matchColors = ReMarkorColors.searchColors(AppSettings.get(editText.getContext()));
 
         // Start searching
         Pattern pattern;
@@ -117,7 +122,7 @@ public class TextSearchHandler {
 
     private void loadMatches(Matcher matcher, int selectionStart) {
         while (matcher.find()) {
-            Match match = new Match();
+            Match match = new Match(matchColors[0], matchColors[1]);
             match.setStart(matcher.start() + selectionStart);
             match.setEnd(matcher.end() + selectionStart);
             match.useMatchColor();
@@ -496,7 +501,7 @@ public class TextSearchHandler {
 
         if (isSearchSelectionActive() && editable != null) {
             if (isFindInSelection()) {
-                editText.addSearchSelection(selectionStart, selectionEnd, getSearchSelectionColor());
+                editText.addSearchSelection(selectionStart, selectionEnd, getSearchSelectionColor(editText));
             } else if (searchEditText != null) {
                 String target = editable.subSequence(selectionStart, selectionEnd).toString();
                 if (!target.isEmpty()) {
@@ -556,7 +561,8 @@ public class TextSearchHandler {
         return selectionStart != selectionEnd;
     }
 
-    private int getSearchSelectionColor() {
-        return AppCompatDelegate.getDefaultNightMode() == AppCompatDelegate.MODE_NIGHT_YES ? 0x609090FF : 0x605050FF;
+    private int getSearchSelectionColor(HighlightingEditor editText) { // ReMarkor: theme colors
+        final int highlight = ReMarkorColors.highlightColor(AppSettings.get(editText.getContext()));
+        return ColorUtils.setAlphaComponent(highlight, 0x40);
     }
 }

@@ -96,6 +96,11 @@
         </PreferenceCategory>
 
         <PreferenceCategory android:title="@string/features">
+            <Preference
+                android:icon="@drawable/ic_star_black_24dp"
+                android:key="@string/pref_key__app_icon"
+                android:title="@string/app_icon" />
+
             <CheckBoxPreference
                 android:defaultValue="true"
                 android:icon="@drawable/ic_fullscreen_black_24dp"

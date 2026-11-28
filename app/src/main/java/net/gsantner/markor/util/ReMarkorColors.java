@@ -119,6 +119,17 @@ public final class ReMarkorColors {
         return accent >= 2.5 || accent >= secondary ? colors[0] : colors[1];
     }
 
+    /** Background colors of search results: {the other matches, the active match}. */
+    public static int[] searchColors(final AppSettings settings) {
+        final boolean dark = GsContextUtils.instance.isDarkModeEnabled(settings.getContext());
+        // The accent in dark mode, and the color that trades places with it in light mode
+        final int color = resolve(settings.getContext(), settings)[dark ? 0 : 1];
+        if (dark) {
+            return new int[]{ColorUtils.setAlphaComponent(color, 0x40), ColorUtils.setAlphaComponent(color, 0x80)};
+        }
+        return new int[]{color, ColorUtils.blendARGB(color, Color.BLACK, 0.2f)};
+    }
+
     /** A quieter version of the highlight color, for list markers and quotes. */
     public static int mutedHighlightColor(final AppSettings settings) {
         return ColorUtils.blendARGB(0xFF000000 | settings.getEditorBackgroundColor(), highlightColor(settings), 0.65f);

@@ -163,6 +163,7 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="pref_key__main_bottom_bar_show_tab_titles" translatable="false">pref_key__main_bottom_bar_show_tab_titles</string>
     <string name="pref_key__show_zen_mode" translatable="false">pref_key__show_zen_mode</string>
     <string name="pref_key__todotxt__auto_date_new_tasks" translatable="false">pref_key__todotxt__auto_date_new_tasks</string>
+    <string name="pref_key__app_icon" translatable="false">pref_key__app_icon</string>
     <string name="pref_key__header_shadow_off" translatable="false">pref_key__header_shadow_off</string>
     <string name="pref_key__file_browser_show_dividers" translatable="false">pref_key__file_browser_show_dividers</string>
     <string name="pref_key__theming_hide_system_statusbar" translatable="false">pref_key__theming_hide_system_statusbar</string>

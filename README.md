@@ -13,9 +13,10 @@
 
 ### New Features
 - **Color selector:** a soft green look by default, with color pickers for your own accent and secondary colors, presets (pastel green, grayscale, Markor), or Material You. An optional separate syntax color is available too. Syntax highlighting follows them in the editor, in View mode and in the file widget (it can be turned off for the last two). Custom colors across the app need Android 11 or newer.
+- **App icon selector:** dark paper (default) or light paper, in the ReMarkor menu.
 - **Single file widget:** shows any text file you pick, and every widget remembers its own. The file name is optional, and to-do lists get separated rows.
 - **Zen mode:** hides the header in any editor. Press back to bring it back. The menu option can be turned off.
-- **ReMarkor settings:** everything added here lives in its own menu (colors, AMOLED switch, bottom bar animation, header shadow, heading underlines, to-do date, the widget button and Zen mode). The original Markor settings are left as they were.
+- **ReMarkor settings:** everything added here lives in its own menu (colors, AMOLED switch, bottom bar animation, bar shadows, heading underlines, to-do date, the widget button, app icon and Zen mode). The original Markor settings are left as they were.
 - **Bottom bar animation:** the circle behind the selected icon can slide, fade in, open or just appear.
 - **Hungarian translation** of everything added here.
 - **Setup screens:** import your settings and choose your notes folder before any files are created.
@@ -23,8 +24,9 @@
 ### QoL Changes
 - **AMOLED black** is a switch in the ReMarkor menu that applies whenever dark mode is active, in View mode too. The Black theme still works and always does the same.
 - **Readable bars in light mode:** the text and icons in the top and bottom bars follow the bar color, and light mode swaps the highlight and additional visibility colors.
-- **No header shadow** by default (it can be turned back on).
-- **To-Do:** the action bar is hidden by default, and the date added to new lines can be turned off.
+- **Default config:** The project aims to give Markor a modern look and additional useful features. This is complemented by a default config of the original Markor settings.
+- **No bar shadows** by default (they can be turned back on).
+- **To-Do:** the date added to new lines can be turned off.
 - **H1 and H2 underlines** in View mode can be switched on or off (off by default), in the ReMarkor menu.
 - **Calmer More tab:** entries no longer pop in, and it follows the divider setting.
 

@@ -1,47 +1,28 @@
 package net.gsantner.markor.frontend.textsearch;
 
 import androidx.annotation.ColorInt;
-import androidx.appcompat.app.AppCompatDelegate;
 
 import net.gsantner.markor.frontend.textview.SyntaxHighlighterBase;
 
 public class Match {
-    public static final @ColorInt int MATCH_COLOR = 0x80FFCC00;
-    public static final @ColorInt int ACTIVE_MATCH_COLOR = 0x80FF0000;
-
-    public static final @ColorInt int MATCH_COLOR_DARK = 0x80FFD700;
-    public static final @ColorInt int ACTIVE_MATCH_COLOR_DARK = 0x80FF4500;
-
     public SyntaxHighlighterBase.SpanGroup spanGroup;
     private final SyntaxHighlighterBase.HighlightSpan span;
+    private final @ColorInt int matchColor;
+    private final @ColorInt int activeMatchColor;
 
-    public Match() {
+    public Match(final @ColorInt int matchColor, final @ColorInt int activeMatchColor) {
+        this.matchColor = matchColor;
+        this.activeMatchColor = activeMatchColor;
         spanGroup = SyntaxHighlighterBase.createBackgroundHighlight(0, 0, 0);
         span = (SyntaxHighlighterBase.HighlightSpan) spanGroup.span;
     }
 
-    public static int getMatchColor() {
-        if (AppCompatDelegate.getDefaultNightMode() == AppCompatDelegate.MODE_NIGHT_YES) {
-            return MATCH_COLOR_DARK;
-        } else {
-            return MATCH_COLOR;
-        }
-    }
-
     public void useMatchColor() {
-        if (AppCompatDelegate.getDefaultNightMode() == AppCompatDelegate.MODE_NIGHT_YES) {
-            span.setBackColor(MATCH_COLOR_DARK);
-        } else {
-            span.setBackColor(MATCH_COLOR);
-        }
+        span.setBackColor(matchColor);
     }
 
     public void useActiveMatchColor() {
-        if (AppCompatDelegate.getDefaultNightMode() == AppCompatDelegate.MODE_NIGHT_YES) {
-            span.setBackColor(ACTIVE_MATCH_COLOR_DARK);
-        } else {
-            span.setBackColor(ACTIVE_MATCH_COLOR);
-        }
+        span.setBackColor(activeMatchColor);
     }
 
     public int getStart() {
