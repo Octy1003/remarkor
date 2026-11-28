@@ -83,13 +83,25 @@ public final class ReMarkorColors {
             accent = context.getColor(dark ? android.R.color.system_accent1_200 : android.R.color.system_accent1_600);
             secondary = context.getColor(dark ? android.R.color.system_accent2_800 : android.R.color.system_accent2_100);
         } else if (!GsContextUtils.instance.isDarkModeEnabled(context)) {
-            // A pale accent cannot be read on a light background, so the two colors trade places
-            final double accentContrast = ColorUtils.calculateContrast(accent, Color.WHITE);
-            if (accentContrast < 2.5 && ColorUtils.calculateContrast(secondary, Color.WHITE) > accentContrast) {
-                return new int[]{secondary, accent};
-            }
+            // Light mode: the colors trade places. The chosen secondary color highlights text and icons,
+            // and the chosen accent color becomes the one behind them (the additional visibility color).
+            return new int[]{secondary, accent};
         }
         return new int[]{accent, secondary};
+    }
+
+    /** The color of the top and bottom bars when they are not flat: the "additional visibility" color. */
+    public static int barColor(final Context context, final AppSettings settings, final int fallback) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+            return fallback;
+        }
+        return resolve(context, settings)[1];
+    }
+
+    /** Text and icon color that can be read on the given bar color. */
+    public static int readableOn(final int background, final int light, final int dark) {
+        return ColorUtils.calculateContrast(Color.WHITE, background) >= ColorUtils.calculateContrast(Color.BLACK, background)
+                ? light : dark;
     }
 
     /**

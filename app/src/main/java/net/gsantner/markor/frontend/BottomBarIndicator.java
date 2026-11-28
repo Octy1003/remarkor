@@ -1,16 +1,14 @@
 // Added for ReMarkor
 package net.gsantner.markor.frontend;
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PixelFormat;
-import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.os.SystemClock;
+import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
-import android.view.animation.DecelerateInterpolator;
+import android.view.animation.PathInterpolator;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
@@ -21,8 +19,10 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 /**
  * Circle behind the selected bottom bar icon.
  * <p>
- * "open" uses the Material active indicator. The other modes draw the circle into the bar's
- * background, which lets it stay put (off), fade between icons (fade) or glide along (slide).
+ * "open" uses the Material active indicator. The other modes use real circle views placed under the
+ * icons, which lets the circle stay put (off), fade between icons (fade) or glide along (slide).
+ * The circles are moved with view property animations. Those run on the render thread, so they stay
+ * smooth even while the main thread is busy opening the page that was just selected.
  */
 public final class BottomBarIndicator {
     public static final String OFF = "off";
@@ -30,30 +30,59 @@ public final class BottomBarIndicator {
     public static final String OPEN = "open";
     public static final String SLIDE = "slide";
 
-    private static final long DURATION_MS = 280;
+    private static final long DURATION_MS = 260;
 
     private final BottomNavigationView _bar;
     private final String _mode;
     private final boolean _custom;
-    private final CircleBackground _background;
+    private final float _radius;
+    private final View _circle;
+    private final View _ghost; // The circle that fades out in "fade" mode
     private int _selectedId = View.NO_ID;
-    private ValueAnimator _animator;
+    private boolean _placed;
+    private long _animatingUntil;
 
+    /**
+     * @param showCircle false while the bars are colored themselves, then no circle is shown at all
+     */
     public BottomBarIndicator(final BottomNavigationView bar, final int barColor, final int circleColor,
-                              final float radiusPx, @Nullable final String mode) {
+                              final float radiusPx, @Nullable final String mode, final boolean showCircle) {
         _bar = bar;
         _mode = mode == null ? SLIDE : mode;
-        _custom = !OPEN.equals(_mode);
-        _background = new CircleBackground(barColor, circleColor, radiusPx);
-        _bar.setBackground(_background);
-        _bar.setItemActiveIndicatorEnabled(!_custom);
-        // The circle must stay visible, so items may not paint over the bar background
-        _bar.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> snap());
+        _radius = radiusPx;
+        _custom = showCircle && !OPEN.equals(_mode);
+        _bar.setBackgroundColor(barColor);
+        _bar.setItemActiveIndicatorEnabled(showCircle && !_custom);
+        if (_custom) {
+            _circle = createCircle(circleColor);
+            _ghost = createCircle(circleColor);
+            // Index 0 puts them under the items, which are see-through
+            _bar.addView(_ghost, 0);
+            _bar.addView(_circle, 0);
+            _bar.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> snap());
+        } else {
+            _circle = null;
+            _ghost = null;
+        }
+    }
+
+    private View createCircle(final int color) {
+        final View view = new View(_bar.getContext());
+        final int size = Math.round(_radius * 2);
+        final FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(size, size, Gravity.TOP | Gravity.LEFT);
+        view.setLayoutParams(params);
+        final GradientDrawable shape = new GradientDrawable();
+        shape.setShape(GradientDrawable.OVAL);
+        shape.setColor(color);
+        view.setBackground(shape);
+        view.setVisibility(View.INVISIBLE); // Nothing is shown until the first layout
+        view.setClickable(false);
+        view.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        return view;
     }
 
     public void setBarColor(final int color) {
-        _background.barColor = color;
-        _background.invalidateSelf();
+        _bar.setBackgroundColor(color);
     }
 
     /** Moves the circle to the given item, animated according to the mode. */
@@ -67,30 +96,35 @@ public final class BottomBarIndicator {
             return;
         }
         final float[] target = locate(itemId);
-        final float[] origin = previousId == View.NO_ID ? null : locate(previousId);
-        if (target == null || origin == null || OFF.equals(_mode)) {
+        if (target == null || previousId == View.NO_ID || !_placed || OFF.equals(_mode)) {
             snap();
             return;
         }
-        cancelAnimation();
-        _background.fromX = origin[0];
-        _background.fromY = origin[1];
-        _background.toX = target[0];
-        _background.toY = target[1];
-        _background.fade = FADE.equals(_mode);
-        _animator = ValueAnimator.ofFloat(0f, 1f);
-        _animator.setDuration(DURATION_MS);
-        _animator.setInterpolator(new DecelerateInterpolator());
-        _animator.addUpdateListener(a -> {
-            _background.progress = (float) a.getAnimatedValue();
-            _background.invalidateSelf();
-        });
-        _animator.start();
+        cancelAnimations();
+        final float x = target[0] - _radius - _circle.getLeft();
+        final float y = target[1] - _radius - _circle.getTop();
+        final PathInterpolator interpolator = new PathInterpolator(0.2f, 0f, 0f, 1f);
+        _animatingUntil = SystemClock.uptimeMillis() + DURATION_MS;
+        if (FADE.equals(_mode)) {
+            // The old circle stays where it is and fades out, the new one fades in at its place
+            _ghost.setTranslationX(_circle.getTranslationX());
+            _ghost.setTranslationY(_circle.getTranslationY());
+            _ghost.setAlpha(1f);
+            _ghost.setVisibility(View.VISIBLE);
+            _circle.setTranslationX(x);
+            _circle.setTranslationY(y);
+            _circle.setAlpha(0f);
+            _ghost.animate().alpha(0f).setDuration(DURATION_MS).setInterpolator(interpolator).start();
+            _circle.animate().alpha(1f).setDuration(DURATION_MS).setInterpolator(interpolator).start();
+        } else {
+            _circle.animate().translationX(x).translationY(y)
+                    .setDuration(DURATION_MS).setInterpolator(interpolator).start();
+        }
     }
 
-    // Puts the circle on the selected item without animation. Keeps a running animation's goal in sync.
+    // Puts the circle on the selected item without animation
     private void snap() {
-        if (!_custom) {
+        if (!_custom || SystemClock.uptimeMillis() < _animatingUntil) {
             return;
         }
         if (_selectedId == View.NO_ID) {
@@ -100,22 +134,19 @@ public final class BottomBarIndicator {
         if (target == null) {
             return;
         }
-        _background.toX = target[0];
-        _background.toY = target[1];
-        if (_animator == null || !_animator.isRunning()) {
-            _background.fromX = target[0];
-            _background.fromY = target[1];
-            _background.progress = 1f;
-            _background.visible = true;
-        }
-        _background.invalidateSelf();
+        cancelAnimations();
+        _circle.setTranslationX(target[0] - _radius - _circle.getLeft());
+        _circle.setTranslationY(target[1] - _radius - _circle.getTop());
+        _circle.setAlpha(1f);
+        _circle.setVisibility(View.VISIBLE);
+        _ghost.setVisibility(View.INVISIBLE);
+        _placed = true;
     }
 
-    private void cancelAnimation() {
-        if (_animator != null) {
-            _animator.cancel();
-            _animator = null;
-        }
+    private void cancelAnimations() {
+        _circle.animate().cancel();
+        _ghost.animate().cancel();
+        _animatingUntil = 0;
     }
 
     /** Center of the item's icon in the bar's coordinates, or null while not laid out. */
@@ -142,7 +173,7 @@ public final class BottomBarIndicator {
     }
 
     @Nullable
-    private static ImageView findIcon(final View view) {
+    private static ImageView findIcon(@NonNull final View view) {
         if (view instanceof ImageView) {
             return (ImageView) view;
         }
@@ -156,58 +187,5 @@ public final class BottomBarIndicator {
             }
         }
         return null;
-    }
-
-    private static final class CircleBackground extends Drawable {
-        private final Paint _paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final int _circleColor;
-        private final float _radius;
-        int barColor;
-        float fromX, fromY, toX, toY;
-        float progress = 1f;
-        boolean fade;
-        boolean visible; // Nothing is drawn until the first layout
-
-        CircleBackground(final int barColor, final int circleColor, final float radius) {
-            this.barColor = barColor;
-            _circleColor = circleColor;
-            _radius = radius;
-        }
-
-        @Override
-        public void draw(@NonNull final Canvas canvas) {
-            _paint.setColor(barColor);
-            canvas.drawRect(getBounds(), _paint);
-            if (!visible) {
-                return;
-            }
-            if (fade && progress < 1f) {
-                drawCircle(canvas, fromX, fromY, 1f - progress);
-                drawCircle(canvas, toX, toY, progress);
-            } else {
-                final float x = fromX + (toX - fromX) * progress;
-                final float y = fromY + (toY - fromY) * progress;
-                drawCircle(canvas, x, y, 1f);
-            }
-        }
-
-        private void drawCircle(final Canvas canvas, final float x, final float y, final float alpha) {
-            _paint.setColor(_circleColor);
-            _paint.setAlpha(Math.round(((_circleColor >>> 24) & 0xFF) * alpha));
-            canvas.drawCircle(x, y, _radius, _paint);
-        }
-
-        @Override
-        public void setAlpha(final int alpha) {
-        }
-
-        @Override
-        public void setColorFilter(@Nullable final ColorFilter colorFilter) {
-        }
-
-        @Override
-        public int getOpacity() {
-            return PixelFormat.OPAQUE;
-        }
     }
 }

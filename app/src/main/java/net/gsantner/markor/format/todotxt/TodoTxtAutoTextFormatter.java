@@ -12,14 +12,23 @@ import android.text.Spanned;
 
 import net.gsantner.opoc.format.GsTextUtils;
 
+import net.gsantner.markor.model.AppSettings;
+
 import java.util.Date;
 
 public class TodoTxtAutoTextFormatter implements InputFilter {
 
+    private final AppSettings _appSettings; // ReMarkor
+
+    public TodoTxtAutoTextFormatter(final AppSettings appSettings) {
+        _appSettings = appSettings;
+    }
+
     @Override
     public CharSequence filter(CharSequence source, int start, int end, Spanned dest, int dstart, int dend) {
         try {
-            if (start < source.length() && dstart <= dest.length() && GsTextUtils.isNewLine(source, start, end)) {
+            // ReMarkor: the date on new lines can be turned off
+            if (_appSettings.isTodoAutoDateNewTasks() && start < source.length() && dstart <= dest.length() && GsTextUtils.isNewLine(source, start, end)) {
                 return autoIndent(source);
             }
         } catch (IndexOutOfBoundsException | NullPointerException e) {

@@ -219,9 +219,7 @@ public class SettingsActivity extends MarkorBaseActivity {
             } else if (eq(key, R.string.pref_key__app_theme)) {
                 _appSettings.applyAppTheme();
                 _appSettings.setRecreateMainRequired(true);
-                if (getActivity() != null) {
-                    getActivity().recreate();
-                }
+                recreateKeepingScreen();
             } else if (eq(key, R.string.pref_key__amoled_dark) // ReMarkor
                     || eq(key, R.string.pref_key__material_you)
                     || eq(key, R.string.pref_key__accent_color_v2)
@@ -230,12 +228,11 @@ public class SettingsActivity extends MarkorBaseActivity {
                     || eq(key, R.string.pref_key__syntax_color)
                     || eq(key, R.string.pref_key__syntax_in_view)
                     || eq(key, R.string.pref_key__accent_backdrop)
-                    || eq(key, R.string.pref_key__bottom_bar_animation)) {
+                    || eq(key, R.string.pref_key__bottom_bar_animation)
+                    || eq(key, R.string.pref_key__header_shadow_off)) {
                 FileWidgetProvider.updateFileWidgets();
                 _appSettings.setRecreateMainRequired(true);
-                if (getActivity() != null) {
-                    getActivity().recreate();
-                }
+                recreateKeepingScreen();
             } else if (eq(key, R.string.pref_key__theming_hide_system_statusbar)) {
                 activityRetVal = RESULT.RESTART_REQ;
                 _appSettings.setRecreateMainRequired(true);
@@ -244,6 +241,7 @@ public class SettingsActivity extends MarkorBaseActivity {
                 if (activity instanceof MarkorBaseActivity) {
                     ((MarkorBaseActivity) activity).applyActivityBarBackgroundColors();
                 }
+                _appSettings.setRecreateMainRequired(true); // ReMarkor: the bottom bar circle depends on it
             } else if (eq(key, R.string.pref_key__file_browser_show_dividers, R.string.pref_key__show_zen_mode)) {
                 _appSettings.setRecreateMainRequired(true);
             } else if (eq(key, R.string.pref_key__is_launcher_for_special_files_enabled)) {
@@ -435,6 +433,27 @@ public class SettingsActivity extends MarkorBaseActivity {
             return false;
         }
 
+        // ReMarkor: the settings screen that is open when the activity is recreated, or -1
+        private static int _screenToRestore = -1;
+
+        // ReMarkor: restart to apply a color or theme, and come back to the same screen
+        private void recreateKeepingScreen() {
+            if (getActivity() != null) {
+                _screenToRestore = getOpenScreenIndex();
+                getActivity().recreate();
+            }
+        }
+
+        @Override
+        public void onResume() {
+            super.onResume();
+            if (_screenToRestore > 0) {
+                final int index = _screenToRestore;
+                _screenToRestore = -1;
+                openScreenIndex(index);
+            }
+        }
+
         // ReMarkor: colors picked in older versions were stored as hex text. Show them in the pickers.
         private void refreshReMarkorColorPreferences() {
             if (ReMarkorColors.hasLegacyColors(_appSettings)) {
@@ -477,9 +496,7 @@ public class SettingsActivity extends MarkorBaseActivity {
                             _appSettings.setInt(R.string.pref_key__syntax_color, preset[2]);
                         }
                         _appSettings.setRecreateMainRequired(true);
-                        if (getActivity() != null) {
-                            getActivity().recreate();
-                        }
+                        recreateKeepingScreen();
                     })
                     .show();
         }

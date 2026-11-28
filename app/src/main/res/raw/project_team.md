@@ -3,7 +3,7 @@ Austrian software developer and Open Source enthusiast
 https://github.com/gsantner
 
 Em (Octy1003) [downstream ReMarkor]
-Hungarian hobbyist, loves open-source and customization
+Hungarian hobbyist, loves Open Source and customization
 https://github.com/Octy1003
 
 Claude (Sonnet 5.5) [downstream ReMarkor]

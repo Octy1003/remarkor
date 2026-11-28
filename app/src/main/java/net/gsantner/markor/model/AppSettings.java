@@ -29,6 +29,7 @@ import net.gsantner.markor.R;
 import net.gsantner.markor.activity.MarkorBaseActivity;
 import net.gsantner.markor.format.FormatRegistry;
 import net.gsantner.markor.util.MarkorContextUtils;
+import net.gsantner.markor.util.ReMarkorColors;
 import net.gsantner.markor.util.ShortcutUtils;
 import net.gsantner.opoc.format.GsTextUtils;
 import net.gsantner.opoc.frontend.filebrowser.GsFileBrowserListAdapter;
@@ -738,17 +739,23 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
         return c;
     }
 
-    // ReMarkor: AMOLED black is a switch that applies whenever the app is dark
+    // ReMarkor: pure black applies whenever the app is dark and either the AMOLED switch is on or the Black theme is chosen
     public boolean isAmoledActive() {
-        return getBool(R.string.pref_key__amoled_dark, true) && GsContextUtils.instance.isDarkModeEnabled(_context);
+        return GsContextUtils.instance.isDarkModeEnabled(_context)
+                && (getBool(R.string.pref_key__amoled_dark, true) || getAppThemeName().contains("black"));
+    }
+
+    // ReMarkor
+    public boolean isHeaderShadowOff() {
+        return getBool(R.string.pref_key__header_shadow_off, true);
+    }
+
+    // ReMarkor
+    public boolean isTodoAutoDateNewTasks() {
+        return getBool(R.string.pref_key__todotxt__auto_date_new_tasks, true);
     }
 
     public void applyAppTheme() {
-        // ReMarkor: move the former "black" theme over to dark + AMOLED
-        if ("dark-black".equals(getAppThemeName())) {
-            setString(R.string.pref_key__app_theme, "dark");
-            setBool(R.string.pref_key__amoled_dark, true);
-        }
         GsContextUtils.instance.applyDayNightTheme(getString(R.string.pref_key__app_theme, getAppThemeName()));
     }
 
@@ -780,7 +787,18 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
     }
 
     public @ColorInt int getConfiguredBarBackgroundColor() {
-        return isFlatTopBottomBarColorEnabled() ? getUiBackgroundColor() : rcolor(R.color.primary);
+        // ReMarkor: colored bars use the secondary color (the additional visibility color)
+        return isFlatTopBottomBarColorEnabled() ? getUiBackgroundColor()
+                : ReMarkorColors.barColor(_context, this, rcolor(R.color.primary));
+    }
+
+    // ReMarkor: text and icons on the top and bottom bars, readable on whatever color the bars have
+    public @ColorInt int getBarForegroundColor() {
+        return ReMarkorColors.readableOn(getConfiguredBarBackgroundColor(), rcolor(R.color.dark__primary_text), rcolor(R.color.light__primary_text));
+    }
+
+    public @ColorInt int getBarSecondaryForegroundColor() {
+        return ReMarkorColors.readableOn(getConfiguredBarBackgroundColor(), rcolor(R.color.dark__secondary_text), 0x99000000);
     }
 
     public void setEditorBasicColor(boolean forDarkMode, @ColorRes int fgColor, @ColorRes int bgColor) {

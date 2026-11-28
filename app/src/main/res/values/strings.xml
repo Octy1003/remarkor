@@ -524,7 +524,9 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="folder_local">Folder local</string>
     <!-- Added for ReMarkor -->
     <string name="heading_underlines">Underline H1 and H2 headings</string>
+    <string name="heading_underlines_summary">Underline H1 and H2 headings in View mode</string>
     <string name="amoled_black">AMOLED black in dark mode</string>
+    <string name="amoled_black_summary">Pure black backgrounds whenever the app is dark. The Black theme always does this.</string>
     <string name="accent_color">Accent color</string>
     <string name="secondary_accent_color">Secondary accent color</string>
     <string name="additional_visibility">Additional visibility</string>
@@ -556,7 +558,7 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="onboarding_start">Get started</string>
     <string name="onboarding_next">Next</string>
     <string name="onboarding_skip">Skip</string>
-    <string name="remarkor_settings_summary">Colors, animations, widget and Zen mode</string>
+    <string name="remarkor_settings_summary">Colors, animations, widget, Zen mode and more</string>
     <string name="color_preset">Color preset</string>
     <string name="color_preset_summary">Sets the colors below at once. Custom colors need Android 11 or newer.</string>
     <string name="color_preset_pastel_green">Pastel green</string>
@@ -567,7 +569,8 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="syntax_color">Syntax color</string>
     <string name="syntax_in_view">Syntax highlighting in View mode and widgets</string>
     <string name="syntax_in_view_summary">Color headings, list markers and quotes like the editor does</string>
-    <string name="add_widget">Add widget</string>
+    <string name="features">Features</string>
+    <string name="add_widget">Add custom file widget</string>
     <string name="add_widget_summary">Place a file widget on your home screen</string>
     <string name="add_widget_unsupported">Your launcher cannot add widgets from here. Long-press the home screen instead.</string>
     <string name="bottom_bar_animation">Bottom bar icon background</string>
@@ -575,5 +578,9 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="bottom_bar_animation_fade">Fade in</string>
     <string name="bottom_bar_animation_open">Open</string>
     <string name="bottom_bar_animation_slide">Slide</string>
+    <string name="auto_date_new_tasks">Add date to new tasks</string>
+    <string name="auto_date_new_tasks_summary">Start a new to-do line with today\'s date when you press Enter</string>
+    <string name="header_shadow_off">Turn off header shadow</string>
+    <string name="header_shadow_off_summary">Removes the shadow under the top bar</string>
     <string name="onboarding_vibe_notice">This fork is vibe-coded with the help of AI. Expect rough edges, and keep backups of your notes.</string>
 </resources>

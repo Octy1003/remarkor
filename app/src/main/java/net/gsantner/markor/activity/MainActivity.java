@@ -12,6 +12,7 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.ActivityManager;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
@@ -107,7 +108,9 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
         _bottomIndicator = new BottomBarIndicator(_bottomNav, _appSettings.getConfiguredBarBackgroundColor(),
                 ContextCompat.getColor(this, R.color.accent_backdrop),
                 getResources().getDimension(R.dimen.main_bottom_bar_indicator_size) / 2f,
-                _appSettings.getString(R.string.pref_key__bottom_bar_animation, BottomBarIndicator.SLIDE));
+                _appSettings.getString(R.string.pref_key__bottom_bar_animation, BottomBarIndicator.SLIDE),
+                // The circle is only for flat bars. Colored bars already have the secondary color.
+                _appSettings.isFlatTopBottomBarColorEnabled() && _appSettings.getBool(R.string.pref_key__accent_backdrop, true));
         _viewPager = findViewById(R.id.main__view_pager_container);
         _fab = findViewById(R.id.fab_add_new_item);
         _fab.setOnClickListener(this::onClickFab);
@@ -304,7 +307,7 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
         getMenuInflater().inflate(R.menu.main__menu, menu);
         menu.findItem(R.id.action_settings).setVisible(_appSettings.isShowSettingsOptionInMainToolbar());
 
-        _cu.tintMenuItems(menu, true, _cu.rcolor(this, R.color.dark__primary_text));
+        _cu.tintMenuItems(menu, true, _appSettings.getBarForegroundColor());
         _cu.setSubMenuIconsVisibility(menu, true);
         return true;
     }
@@ -362,6 +365,12 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
         final int barColor = _appSettings.getConfiguredBarBackgroundColor();
 
         _bottomIndicator.setBarColor(barColor);
+        // ReMarkor: the selected icon takes the accent, the others are readable on the bar color
+        final int[][] states = {{android.R.attr.state_checked}, {}};
+        final ColorStateList iconColors = new ColorStateList(states, new int[]{
+                ContextCompat.getColor(this, R.color.accent), _appSettings.getBarForegroundColor()});
+        _bottomNav.setItemIconTintList(iconColors);
+        _bottomNav.setItemTextColor(iconColors);
         // Items stay see-through, so the circle in the bar background shows
         _bottomNav.setItemBackground(new ColorDrawable(Color.TRANSPARENT));
         _bottomNav.setLabelVisibilityMode(showTabTitles

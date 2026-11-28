@@ -505,7 +505,9 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="file_browser_divider_lines">Elválasztó vonalak a fájlböngészőben</string>
     <string name="file_browser_divider_lines_description">Elválasztó vonalak megjelenítése a fájlböngésző elemei között</string>
     <string name="heading_underlines">H1 és H2 címsorok aláhúzása</string>
+    <string name="heading_underlines_summary">H1 és H2 címsorok aláhúzása Nézet módban</string>
     <string name="amoled_black">AMOLED fekete sötét módban</string>
+    <string name="amoled_black_summary">Tiszta fekete háttér, amikor az alkalmazás sötét. A Fekete téma mindig ezt használja.</string>
     <string name="accent_color">Kiemelőszín</string>
     <string name="secondary_accent_color">Másodlagos kiemelőszín</string>
     <string name="additional_visibility">Jobb láthatóság</string>
@@ -537,7 +539,7 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="onboarding_start">Kezdjük</string>
     <string name="onboarding_next">Tovább</string>
     <string name="onboarding_skip">Kihagyás</string>
-    <string name="remarkor_settings_summary">Színek, animációk, widget és Zen mód</string>
+    <string name="remarkor_settings_summary">Színek, animációk, widget, Zen mód és más</string>
     <string name="color_preset">Színséma</string>
     <string name="color_preset_summary">Egyszerre beállítja az alábbi színeket. Egyéni színekhez Android 11 vagy újabb szükséges.</string>
     <string name="color_preset_pastel_green">Pasztellzöld</string>
@@ -548,8 +550,13 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="syntax_color">Szintaxisszín</string>
     <string name="syntax_in_view">Szintaxiskiemelés Olvasó nézetben és widgetekben</string>
     <string name="syntax_in_view_summary">A címeket, listajeleket és idézeteket a szerkesztőhöz hasonlóan színezi</string>
-    <string name="add_widget">Widget hozzáadása</string>
+    <string name="features">Funkciók</string>
+    <string name="add_widget">Egyéni fájl widget hozzáadása</string>
     <string name="add_widget_summary">Fájl widget elhelyezése a kezdőképernyőn</string>
+    <string name="auto_date_new_tasks">Dátum az új feladatokhoz</string>
+    <string name="auto_date_new_tasks_summary">Az Enter megnyomásakor az új teendősor a mai dátummal kezdődik</string>
+    <string name="header_shadow_off">Fejléc árnyékának kikapcsolása</string>
+    <string name="header_shadow_off_summary">Eltávolítja a felső sáv alatti árnyékot</string>
     <string name="add_widget_unsupported">Az indítód nem tud innen widgetet hozzáadni. Tartsd nyomva inkább a kezdőképernyőt.</string>
     <string name="bottom_bar_animation">Alsó sáv ikonjának háttere</string>
     <string name="bottom_bar_animation_off">Ki</string>

@@ -162,6 +162,8 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="pref_key__ui_flat_top_bottom_bars" translatable="false">pref_key__ui_flat_top_bottom_bars</string>
     <string name="pref_key__main_bottom_bar_show_tab_titles" translatable="false">pref_key__main_bottom_bar_show_tab_titles</string>
     <string name="pref_key__show_zen_mode" translatable="false">pref_key__show_zen_mode</string>
+    <string name="pref_key__todotxt__auto_date_new_tasks" translatable="false">pref_key__todotxt__auto_date_new_tasks</string>
+    <string name="pref_key__header_shadow_off" translatable="false">pref_key__header_shadow_off</string>
     <string name="pref_key__file_browser_show_dividers" translatable="false">pref_key__file_browser_show_dividers</string>
     <string name="pref_key__theming_hide_system_statusbar" translatable="false">pref_key__theming_hide_system_statusbar</string>
     <string name="pref_key__language" translatable="false">pref_key__language</string>
@@ -398,7 +400,6 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="pref_key__view_mode_link_color" translatable="false">pref_key__view_mode_link_color</string>
     <string name="pref_key__open_links_with_chrome_custom_tabs" translatable="false">pref_key__open_links_with_chrome_custom_tabs</string>
     <string name="pref_key__request_external_storage" translatable="false">pref_key__request_external_storage</string>
-    <string name="features" translatable="false">Features</string>
     <string name="chrome_custom_tabs" translatable="false">Chrome Custom Tabs</string>
     <string name="asciidoc" translatable="false">AsciiDoc</string>
     <string name="key_value" translatable="false">Key - Value</string>

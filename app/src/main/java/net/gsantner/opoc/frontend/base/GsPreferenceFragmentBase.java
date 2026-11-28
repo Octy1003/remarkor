@@ -432,6 +432,72 @@ public abstract class GsPreferenceFragmentBase<AS extends GsSharedPreferencesPro
         parent.removePreference(preference);
     }
 
+    // ReMarkor: the open (nested) screen is remembered across recreate(), so changing a color does not leave the screen
+    public int getOpenScreenIndex() {
+        final List<PreferenceScreen> screens = new ArrayList<>();
+        collectScreens(getRootScreen(), screens);
+        return screens.indexOf(getPreferenceScreen());
+    }
+
+    public void openScreenIndex(final int index) {
+        final PreferenceScreen root = getRootScreen();
+        final List<PreferenceScreen> screens = new ArrayList<>();
+        collectScreens(root, screens);
+        if (index <= 0 || index >= screens.size()) {
+            return;
+        }
+        final PreferenceScreen target = screens.get(index);
+        final List<PreferenceScreen> parents = new ArrayList<>();
+        if (!findScreenParents(root, target, parents)) {
+            return;
+        }
+        _prefScreenBackstack.clear();
+        _prefScreenBackstack.addAll(parents);
+        setPreferenceScreen(target);
+        tintPreferenceIcons();
+        onPreferenceScreenChangedPriv(this, target);
+    }
+
+    private PreferenceScreen getRootScreen() {
+        return _prefScreenBackstack.isEmpty() ? getPreferenceScreen() : _prefScreenBackstack.get(0);
+    }
+
+    private static void collectScreens(final PreferenceGroup group, final List<PreferenceScreen> out) {
+        if (group == null) {
+            return;
+        }
+        if (group instanceof PreferenceScreen) {
+            out.add((PreferenceScreen) group);
+        }
+        for (int i = 0; i < group.getPreferenceCount(); i++) {
+            final Preference child = group.getPreference(i);
+            if (child instanceof PreferenceGroup) {
+                collectScreens((PreferenceGroup) child, out);
+            }
+        }
+    }
+
+    // Collects the screens from the root down to the one that contains the target
+    private static boolean findScreenParents(final PreferenceGroup group, final PreferenceScreen target, final List<PreferenceScreen> parents) {
+        final boolean isScreen = group instanceof PreferenceScreen;
+        if (isScreen) {
+            parents.add((PreferenceScreen) group);
+        }
+        for (int i = 0; i < group.getPreferenceCount(); i++) {
+            final Preference child = group.getPreference(i);
+            if (child == target) {
+                return true;
+            }
+            if (child instanceof PreferenceGroup && findScreenParents((PreferenceGroup) child, target, parents)) {
+                return true;
+            }
+        }
+        if (isScreen) {
+            parents.remove(parents.size() - 1);
+        }
+        return false;
+    }
+
     public boolean canGoBack() {
         return !_prefScreenBackstack.isEmpty();
     }

@@ -161,7 +161,7 @@ public class FormatRegistry {
                 format._converter = CONVERTER_TODOTXT;
                 format._highlighter = new TodoTxtSyntaxHighlighter(appSettings);
                 format._textActions = new TodoTxtActionButtons(context, document);
-                format._autoFormatInputFilter = new TodoTxtAutoTextFormatter();
+                format._autoFormatInputFilter = new TodoTxtAutoTextFormatter(appSettings);
                 break;
             }
             case FORMAT_KEYVALUE: {

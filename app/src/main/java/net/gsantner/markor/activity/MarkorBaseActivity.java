@@ -1,6 +1,8 @@
 package net.gsantner.markor.activity;
 
 import android.graphics.Color;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.KeyEvent;
@@ -8,6 +10,7 @@ import android.view.WindowManager;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
+import androidx.core.graphics.drawable.DrawableCompat;
 
 import net.gsantner.markor.R;
 import net.gsantner.markor.model.AppSettings;
@@ -60,9 +63,36 @@ public abstract class MarkorBaseActivity extends GsActivityBase<AppSettings, Mar
         final Toolbar toolbar = findViewById(R.id.toolbar);
         if (toolbar != null) {
             toolbar.setBackgroundColor(backgroundColor);
+            applyToolbarForeground(toolbar);
+        }
+
+        // ReMarkor: the shadow under the header can be turned off
+        final View appBar = findViewById(R.id.appbar) != null ? findViewById(R.id.appbar) : findViewById(R.id.document__appbar);
+        if (appBar != null && _appSettings.isHeaderShadowOff()) {
+            appBar.setStateListAnimator(null);
+            appBar.setElevation(0f);
         }
 
         _cu.setStatusbarColor(this, backgroundColor);
+    }
+
+    // ReMarkor: text and icons follow the bar color, so they can be read in light mode too
+    private void applyToolbarForeground(final Toolbar toolbar) {
+        final int foreground = _appSettings.getBarForegroundColor();
+        toolbar.setTitleTextColor(foreground);
+        toolbar.setSubtitleTextColor(_appSettings.getBarSecondaryForegroundColor());
+        final Drawable navigation = toolbar.getNavigationIcon();
+        if (navigation != null) {
+            final Drawable tinted = DrawableCompat.wrap(navigation.mutate());
+            DrawableCompat.setTint(tinted, foreground);
+            toolbar.setNavigationIcon(tinted);
+        }
+        final Drawable overflow = toolbar.getOverflowIcon();
+        if (overflow != null) {
+            final Drawable tinted = DrawableCompat.wrap(overflow.mutate());
+            DrawableCompat.setTint(tinted, foreground);
+            toolbar.setOverflowIcon(tinted);
+        }
     }
 
     @Override
