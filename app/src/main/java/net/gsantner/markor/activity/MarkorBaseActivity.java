@@ -71,7 +71,10 @@ public abstract class MarkorBaseActivity extends GsActivityBase<AppSettings, Mar
         }
 
         // ReMarkor: the shadows of the bars can be turned off
-        final View appBar = findViewById(R.id.appbar) != null ? findViewById(R.id.appbar) : findViewById(R.id.document__appbar);
+        View appBar = findViewById(R.id.appbar);
+        if (appBar == null) {
+            appBar = findViewById(R.id.document__appbar);
+        }
         if (appBar != null && _appSettings.isHeaderShadowOff()) {
             appBar.setStateListAnimator(null);
             appBar.setElevation(0f);
@@ -87,16 +90,18 @@ public abstract class MarkorBaseActivity extends GsActivityBase<AppSettings, Mar
         toolbar.setSubtitleTextColor(_appSettings.getBarSecondaryForegroundColor());
         final Drawable navigation = toolbar.getNavigationIcon();
         if (navigation != null) {
-            final Drawable tinted = DrawableCompat.wrap(navigation.mutate());
-            DrawableCompat.setTint(tinted, foreground);
-            toolbar.setNavigationIcon(tinted);
+            toolbar.setNavigationIcon(tint(navigation, foreground));
         }
         final Drawable overflow = toolbar.getOverflowIcon();
         if (overflow != null) {
-            final Drawable tinted = DrawableCompat.wrap(overflow.mutate());
-            DrawableCompat.setTint(tinted, foreground);
-            toolbar.setOverflowIcon(tinted);
+            toolbar.setOverflowIcon(tint(overflow, foreground));
         }
+    }
+
+    private static Drawable tint(final Drawable icon, final int color) {
+        final Drawable tinted = DrawableCompat.wrap(icon.mutate());
+        DrawableCompat.setTint(tinted, color);
+        return tinted;
     }
 
     @Override

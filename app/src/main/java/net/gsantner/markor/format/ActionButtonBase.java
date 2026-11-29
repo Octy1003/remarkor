@@ -283,13 +283,74 @@ public abstract class ActionButtonBase {
         return combinedKeys != null ? Arrays.asList(combinedKeys.split(",")) : Collections.emptyList();
     }
 
-    // ReMarkor: default toolbar order
+    // ReMarkor: default toolbar order, one action per line
+    private static final String[] REMARKOR_MARKDOWN_ORDER = {
+            "abid_common_rotate_screen",
+            "abid_common_ordered_list_number",
+            "abid_common_unordered_list_char",
+            "abid_common_view_file_in_other_app",
+            "abid_common_special_key",
+            "abid_common_time",
+            "abid_markdown_bold",
+            "abid_markdown_code_inline",
+            "abid_common_web_jump_to_very_top_or_bottom",
+            "abid_markdown_h3",
+            "abid_markdown_horizontal_line",
+            "abid_markdown_h1",
+            "abid_markdown_h2",
+            "abid_common_checkbox_list",
+            "abid_common_accordion",
+            "abid_common_change_case",
+            "abid_common_duplicate_lines",
+            "abid_common_indent",
+            "abid_common_deindent",
+            "abid_common_delete_lines",
+            "abid_common_insert_link",
+            "abid_common_insert_snippet",
+            "abid_common_insert_audio",
+            "abid_common_insert_image",
+            "abid_common_new_line_below",
+            "abid_common_open_link_browser",
+            "abid_common_move_text_one_line_down",
+            "abid_common_move_text_one_line_up",
+            "abid_markdown_strikeout",
+            "abid_markdown_table_insert_columns",
+            "abid_markdown_italic",
+            "abid_markdown_quote",
+    };
+
+    private static final String[] REMARKOR_TODOTXT_ORDER = {
+            "abid_common_rotate_screen",
+            "abid_todotxt_toggle_done",
+            "abid_todotxt_priority",
+            "abid_todotxt_sort_todo",
+            "abid_common_view_file_in_other_app",
+            "abid_common_special_key",
+            "abid_common_time",
+            "abid_common_web_jump_to_very_top_or_bottom",
+            "abid_common_change_case",
+            "abid_common_duplicate_lines",
+            "abid_common_delete_lines",
+            "abid_common_insert_link",
+            "abid_common_insert_snippet",
+            "abid_common_insert_audio",
+            "abid_common_insert_image",
+            "abid_common_new_line_below",
+            "abid_todotxt_archive_done_tasks",
+            "abid_common_open_link_browser",
+            "abid_todotxt_due_date",
+            "abid_common_move_text_one_line_down",
+            "abid_todotxt_add_context",
+            "abid_common_move_text_one_line_up",
+            "abid_todotxt_add_project",
+    };
+
     private String getReMarkorDefaultOrder() {
         final int key = getFormatActionsKey();
         if (key == R.string.pref_key__markdown__action_keys) {
-            return "abid_common_rotate_screen,abid_common_ordered_list_number,abid_common_unordered_list_char,abid_common_view_file_in_other_app,abid_common_special_key,abid_common_time,abid_markdown_bold,abid_markdown_code_inline,abid_common_web_jump_to_very_top_or_bottom,abid_markdown_h3,abid_markdown_horizontal_line,abid_markdown_h1,abid_markdown_h2,abid_common_checkbox_list,abid_common_accordion,abid_common_change_case,abid_common_duplicate_lines,abid_common_indent,abid_common_deindent,abid_common_delete_lines,abid_common_insert_link,abid_common_insert_snippet,abid_common_insert_audio,abid_common_insert_image,abid_common_new_line_below,abid_common_open_link_browser,abid_common_move_text_one_line_down,abid_common_move_text_one_line_up,abid_markdown_strikeout,abid_markdown_table_insert_columns,abid_markdown_italic,abid_markdown_quote";
+            return TextUtils.join(",", REMARKOR_MARKDOWN_ORDER);
         } else if (key == R.string.pref_key__todotxt__action_keys) {
-            return "abid_common_rotate_screen,abid_todotxt_toggle_done,abid_todotxt_priority,abid_todotxt_sort_todo,abid_common_view_file_in_other_app,abid_common_special_key,abid_common_time,abid_common_web_jump_to_very_top_or_bottom,abid_common_change_case,abid_common_duplicate_lines,abid_common_delete_lines,abid_common_insert_link,abid_common_insert_snippet,abid_common_insert_audio,abid_common_insert_image,abid_common_new_line_below,abid_todotxt_archive_done_tasks,abid_common_open_link_browser,abid_todotxt_due_date,abid_common_move_text_one_line_down,abid_todotxt_add_context,abid_common_move_text_one_line_up,abid_todotxt_add_project";
+            return TextUtils.join(",", REMARKOR_TODOTXT_ORDER);
         }
         return null;
     }

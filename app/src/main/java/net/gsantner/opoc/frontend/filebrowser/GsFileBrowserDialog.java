@@ -154,7 +154,7 @@ public class GsFileBrowserDialog extends DialogFragment implements GsFileBrowser
         setSubtitleApprearance(_toolBar);
         _toolBar.setBackgroundColor(rcolor(_dopt.primaryColor != 0 ? _dopt.primaryColor : R.color.primary));
         // ReMarkor: a colored header matches the app's bars, with text that can be read on it
-        final AppSettings appSettings = new AppSettings(activity);
+        final AppSettings appSettings = AppSettings.get(activity);
         if (!appSettings.isFlatTopBottomBarColorEnabled()) {
             _toolBar.setBackgroundColor(appSettings.getConfiguredBarBackgroundColor());
             _toolBar.setTitleTextColor(appSettings.getBarForegroundColor());
