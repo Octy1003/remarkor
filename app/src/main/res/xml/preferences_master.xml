@@ -120,6 +120,13 @@
 
             <CheckBoxPreference
                 android:defaultValue="true"
+                android:icon="@drawable/ic_fullscreen_black_24dp"
+                android:key="@string/pref_key__show_toolbar_toggle"
+                android:summary="@string/show_toolbar_toggle_summary"
+                android:title="@string/show_toolbar_toggle" />
+
+            <CheckBoxPreference
+                android:defaultValue="true"
                 android:icon="@drawable/baseline_create_new_folder_24"
                 android:key="@string/pref_key__intuitive_new_file_buttons"
                 android:summary="@string/intuitive_new_file_buttons_summary"

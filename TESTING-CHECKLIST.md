@@ -48,6 +48,9 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Zen mode in the main screen, then switch tab: it ends
 - [ ] To-do.txt: a new line has no date by default, and gets today's date when the setting is on
 - [ ] Editor toolbar: Markdown and To-do toolbars start hidden, and the order is as expected when turned on
+- [ ] Editor toolbar color matches the top and bottom bars (flat and colored bars, light and dark), and the icons can be read
+- [ ] Editor menu: "Hide toolbar" hides it in every file type and the entry becomes "Show toolbar". The choice is kept after reopening a file
+- [ ] Settings: switching off "Toolbar toggle" removes that entry from the editor menu
 
 ## File browser
 

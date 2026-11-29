@@ -755,6 +755,19 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
         return getBool(R.string.pref_key__todotxt__auto_date_new_tasks, false); // ReMarkor: off by default
     }
 
+    // ReMarkor: the editor toolbar can be hidden from the editor menu
+    public boolean isToolbarHidden() {
+        return getBool(R.string.pref_key__toolbar_hidden, false);
+    }
+
+    public void setToolbarHidden(final boolean hidden) {
+        setBool(R.string.pref_key__toolbar_hidden, hidden);
+    }
+
+    public boolean isToolbarToggleOptionShown() {
+        return getBool(R.string.pref_key__show_toolbar_toggle, true);
+    }
+
     // ReMarkor: pill instead of circle behind the selected bottom bar icon
     public boolean isBottomBarPill() {
         return getBool(R.string.pref_key__bottom_bar_pill, false);

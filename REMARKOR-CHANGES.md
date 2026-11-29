@@ -51,7 +51,7 @@ These are changed most heavily, or hold build settings. Look at them first after
 | **Settings screens** (presets, app icon, remember the open screen) | `SettingsActivity`, `GsPreferenceFragmentBase`, `MoreInfoFragment` |
 | **First start** (onboarding replaces the intro) | `MainActivity`, `IntroActivity`, `GsBackupUtils` (a settings import that does not close the app) |
 | **Zen mode** (hide the header while writing) | `MainActivity`, `DocumentActivity`, `DocumentEditAndViewFragment` |
-| **Editor toolbar defaults** (order, hidden unless turned on) | `ActionButtonBase` |
+| **Editor toolbar** (default order, hidden unless turned on, bar colors, hide/show from the editor menu) | `ActionButtonBase`, `DocumentEditAndViewFragment`, `AppSettings`, `document__edit__menu.xml`, `document__fragment__edit.xml` |
 | **To-do.txt** (auto date can be turned off, and is off by default) | `TodoTxtAutoTextFormatter`, `FormatRegistry`, `AppSettings` |
 | **New file dialog** (own dialog style, FILE button, Cancel/Folder/File together on the right, can be switched back) | `NewFileDialog` |
 

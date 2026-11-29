@@ -153,6 +153,10 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         _verticalScrollView = view.findViewById(R.id.document__fragment__edit__content_editor__scrolling_parent);
         _lineNumbersView = view.findViewById(R.id.document__fragment__edit__line_numbers_view);
         _cu = new MarkorContextUtils(activity);
+        // ReMarkor: the editor toolbar has the color of the top and bottom bars
+        final int toolbarColor = _appSettings.getConfiguredBarBackgroundColor();
+        view.findViewById(R.id.document__fragment__edit__text_actions_bar__scrolling_parent).setBackgroundColor(toolbarColor);
+        _textActionsBar.setBackgroundColor(toolbarColor);
         if (_appSettings.isHeaderShadowOff()) { // ReMarkor: no shadow above the action bar either
             final View actionsBar = view.findViewById(R.id.document__fragment__edit__text_actions_bar__scrolling_parent);
             actionsBar.setElevation(0f);
@@ -372,6 +376,10 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         _saveMenuItem = menu.findItem(R.id.action_save).setVisible(isText && !_isPreviewVisible);
 
         menu.findItem(R.id.action_zen_mode).setVisible(getActivity() instanceof ZenModeHost && _appSettings.isZenModeOptionShown());
+        // ReMarkor: hide or show the editor toolbar
+        menu.findItem(R.id.action_toggle_toolbar)
+                .setVisible(isText && _appSettings.isToolbarToggleOptionShown())
+                .setTitle(_appSettings.isToolbarHidden() ? R.string.show_toolbar : R.string.hide_toolbar);
 
         // Edit / Preview switch
         menu.findItem(R.id.action_edit).setVisible(isText && _isPreviewVisible);
@@ -567,6 +575,12 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
                 if (activity instanceof ZenModeHost) {
                     ((ZenModeHost) activity).setZenMode(true);
                 }
+                return true;
+            }
+            case R.id.action_toggle_toolbar: { // ReMarkor
+                _appSettings.setToolbarHidden(!_appSettings.isToolbarHidden());
+                setActionBarVisibility();
+                activity.invalidateOptionsMenu();
                 return true;
             }
             case R.id.action_save: {
@@ -815,7 +829,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
 
         final View bar = view.findViewById(R.id.document__fragment__edit__text_actions_bar);
         if (bar != null && _verticalScrollView != null) {
-            final boolean visible = _format.getActions().loadActionBarVisible() && _textActionsBar.getChildCount() > 0;
+            final boolean visible = !_appSettings.isToolbarHidden() && _format.getActions().loadActionBarVisible() && _textActionsBar.getChildCount() > 0;
             parent.setVisibility(visible ? View.VISIBLE : View.GONE);
         }
     }

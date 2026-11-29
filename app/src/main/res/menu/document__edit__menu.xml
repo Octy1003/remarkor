@@ -37,6 +37,12 @@
         app:showAsAction="never" />
 
     <item
+        android:id="@+id/action_toggle_toolbar"
+        android:icon="@drawable/ic_fullscreen_black_24dp"
+        android:title="@string/hide_toolbar"
+        app:showAsAction="never" />
+
+    <item
         android:id="@+id/action_preview_edit_toggle"
         android:icon="@drawable/ic_visibility_black_24dp"
         android:title="@string/view"

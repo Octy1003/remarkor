@@ -470,6 +470,7 @@ public abstract class ActionButtonBase {
     protected void appendActionButtonToBar(final ViewGroup barLayout, final @NonNull ActionItem action) {
         final ImageView btn = (ImageView) _activity.getLayoutInflater().inflate(R.layout.quick_keyboard_button, null);
         btn.setImageResource(action.iconId);
+        btn.setImageTintList(android.content.res.ColorStateList.valueOf(_appSettings.getBarForegroundColor())); // ReMarkor: readable on the bar color
         final String desc = getResString(action.stringId);
         btn.setContentDescription(desc);
         TooltipCompat.setTooltipText(btn, desc);
