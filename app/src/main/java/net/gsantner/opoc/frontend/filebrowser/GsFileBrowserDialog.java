@@ -145,7 +145,7 @@ public class GsFileBrowserDialog extends DialogFragment implements GsFileBrowser
         _buttonCancel.setText(_dopt.cancelButtonText);
 
         _buttonOk.setVisibility(_dopt.okButtonEnable ? View.VISIBLE : View.GONE);
-        _buttonOk.setTextColor(rcolor(_dopt.accentColor));
+        _buttonOk.setTextColor(rcolor(R.color.button_primary_text)); // ReMarkor
         _buttonOk.setText(_dopt.okButtonText);
 
         _toolBar.setTitleTextColor(rcolor(_dopt.titleTextColor));

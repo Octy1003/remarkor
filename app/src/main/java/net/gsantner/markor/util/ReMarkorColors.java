@@ -158,6 +158,9 @@ public final class ReMarkorColors {
             colors.put(R.color.accent_backdrop, backdrop ? secondary : Color.TRANSPARENT);
             colors.put(R.color.fab_background, backdrop ? secondary : accent);
             colors.put(R.color.fab_icon, backdrop ? accent : (luminance > 150 ? Color.BLACK : Color.WHITE));
+            // The main button of a dialog swaps the two colors
+            colors.put(R.color.button_primary_background, backdrop ? accent : Color.TRANSPARENT);
+            colors.put(R.color.button_primary_text, backdrop ? secondary : accent);
             ReMarkorColorLoader.apply(context, colors);
         } catch (Exception e) {
             Log.w("ReMarkorColors", "Could not apply custom colors", e);

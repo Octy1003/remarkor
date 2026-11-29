@@ -107,13 +107,14 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
         _cu = new MarkorContextUtils(this);
         setContentView(R.layout.main__activity);
         _bottomNav = findViewById(R.id.bottom_navigation_bar);
+        // ReMarkor: flat bars get the backdrop color. On colored bars the circle takes the other color,
+        // which needs Android 11. Older versions have fixed colors, where the backdrop color stands out.
+        final boolean otherColor = !_appSettings.isFlatTopBottomBarColorEnabled() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R;
         _bottomIndicator = new BottomBarIndicator(_bottomNav, _appSettings.getConfiguredBarBackgroundColor(),
-                ContextCompat.getColor(this, R.color.accent_backdrop),
+                ContextCompat.getColor(this, otherColor ? R.color.accent : R.color.accent_backdrop),
                 getResources().getDimension(R.dimen.main_bottom_bar_indicator_size) / 2f,
                 _appSettings.getString(R.string.pref_key__bottom_bar_animation, BottomBarIndicator.SLIDE),
-                // The circle is only for flat bars without tab titles. Colored bars already have the secondary color.
-                _appSettings.isFlatTopBottomBarColorEnabled() && !_appSettings.isMainBottomBarTabTitlesShown()
-                        && _appSettings.getBool(R.string.pref_key__accent_backdrop, true));
+                isBottomBarCircleShown());
         _viewPager = findViewById(R.id.main__view_pager_container);
         _fab = findViewById(R.id.fab_add_new_item);
         _fab.setOnClickListener(this::onClickFab);
@@ -361,6 +362,12 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
         super.onPostResume();
     }
 
+    // ReMarkor: there is no circle behind the selected icon while the tab titles are shown
+    private boolean isBottomBarCircleShown() {
+        return !_appSettings.isMainBottomBarTabTitlesShown()
+                && _appSettings.getBool(R.string.pref_key__accent_backdrop, true);
+    }
+
     private void applyMainBottomTabBarAppearance() {
         if (_bottomNav == null) {
             return;
@@ -373,10 +380,12 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
         if (_appSettings.isHeaderShadowOff()) { // ReMarkor: no shadow above the bottom bar either
             _bottomNav.setElevation(0f);
         }
-        // ReMarkor: the selected icon takes the accent, the others are readable on the bar color
+        // ReMarkor: the selected icon takes the accent, the others are readable on the bar color.
+        // On the circle of a colored bar, the selected icon takes the bar color instead.
+        final boolean onColoredCircle = !_appSettings.isFlatTopBottomBarColorEnabled() && isBottomBarCircleShown();
         final int[][] states = {{android.R.attr.state_checked}, {}};
         final ColorStateList iconColors = new ColorStateList(states, new int[]{
-                ContextCompat.getColor(this, R.color.accent), _appSettings.getBarForegroundColor()});
+                onColoredCircle ? barColor : ContextCompat.getColor(this, R.color.accent), _appSettings.getBarForegroundColor()});
         _bottomNav.setItemIconTintList(iconColors);
         _bottomNav.setItemTextColor(iconColors);
         // Items stay see-through, so the circle in the bar background shows

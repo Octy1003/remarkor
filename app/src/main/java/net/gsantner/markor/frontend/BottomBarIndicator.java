@@ -1,6 +1,7 @@
 // Added for ReMarkor
 package net.gsantner.markor.frontend;
 
+import android.content.res.ColorStateList;
 import android.graphics.drawable.GradientDrawable;
 import android.os.SystemClock;
 import android.view.Gravity;
@@ -43,7 +44,7 @@ public final class BottomBarIndicator {
     private long _animatingUntil;
 
     /**
-     * @param showCircle false while the bars are colored themselves, then no circle is shown at all
+     * @param showCircle whether there is a circle at all
      */
     public BottomBarIndicator(final BottomNavigationView bar, final int barColor, final int circleColor,
                               final float radiusPx, @Nullable final String mode, final boolean showCircle) {
@@ -53,6 +54,9 @@ public final class BottomBarIndicator {
         _custom = showCircle && !OPEN.equals(_mode);
         _bar.setBackgroundColor(barColor);
         _bar.setItemActiveIndicatorEnabled(showCircle && !_custom);
+        if (showCircle && !_custom) {
+            _bar.setItemActiveIndicatorColor(ColorStateList.valueOf(circleColor));
+        }
         if (_custom) {
             _circle = createCircle(circleColor);
             _ghost = createCircle(circleColor);

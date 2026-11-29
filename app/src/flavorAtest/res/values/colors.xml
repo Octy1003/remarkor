@@ -5,6 +5,8 @@
     <color name="accent_backdrop">#BDE6FA</color>
     <color name="fab_background">#BDE6FA</color>
     <color name="fab_icon">#0A3A55</color>
+    <color name="button_primary_background">#0A3A55</color>
+    <color name="button_primary_text">#BDE6FA</color>
     <color name="remarkor_default_accent">#BDE6FA</color>
     <color name="remarkor_default_secondary">#0A3A55</color>
 </resources>

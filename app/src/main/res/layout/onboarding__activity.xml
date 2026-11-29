@@ -94,7 +94,7 @@
 
         <Button
             android:id="@+id/onboarding__next"
-            style="@style/ReMarkorDialogButton"
+            style="@style/ReMarkorDialogButton.Primary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content" />
     </LinearLayout>

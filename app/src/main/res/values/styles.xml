@@ -96,7 +96,7 @@
         <item name="listPopupWindowStyle">@style/ReMarkorListPopup</item>
         <item name="android:listPopupWindowStyle">@style/ReMarkorPlatformListPopup</item>
         <!-- ReMarkor: backdrop behind dialog buttons -->
-        <item name="buttonBarPositiveButtonStyle">@style/ReMarkorDialogButton</item>
+        <item name="buttonBarPositiveButtonStyle">@style/ReMarkorDialogButton.Primary</item>
         <item name="buttonBarNegativeButtonStyle">@style/ReMarkorDialogButton</item>
         <item name="buttonBarNeutralButtonStyle">@style/ReMarkorDialogButton</item>
     </style>
@@ -149,5 +149,15 @@
         <item name="android:background">@drawable/dialog_button_backdrop</item>
         <item name="android:paddingLeft">12dp</item>
         <item name="android:paddingRight">12dp</item>
+    </style>
+
+    <style name="ReMarkorDialogButton.Primary">
+        <item name="android:background">@drawable/dialog_button_backdrop_primary</item>
+        <item name="android:textColor">@color/button_primary_text</item>
+    </style>
+
+    <!-- For dialogs where the neutral button is a main action too, like "Folder" next to "OK" -->
+    <style name="Theme.AppCompat.DayNight.Dialog.Rounded.NewFile">
+        <item name="buttonBarNeutralButtonStyle">@style/ReMarkorDialogButton.Primary</item>
     </style>
 </resources>

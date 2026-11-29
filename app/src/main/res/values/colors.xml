@@ -27,6 +27,8 @@
     <color name="accent_backdrop">#C1F7C1</color>
     <color name="fab_background">#C1F7C1</color>
     <color name="fab_icon">#263126</color>
+    <color name="button_primary_background">#263126</color>
+    <color name="button_primary_text">#C1F7C1</color>
     <color name="divider">#808080</color>
 
     <!-- ReMarkor: defaults shown by the color pickers, see ReMarkorColors -->
