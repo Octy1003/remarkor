@@ -20,9 +20,11 @@ import android.util.AttributeSet;
 import android.util.Pair;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.ArrayAdapter;
+import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ListPopupWindow;
@@ -277,7 +279,8 @@ public class NewFileDialog extends DialogFragment {
 
         final MarkorContextUtils cu = new MarkorContextUtils(getContext());
         dialogBuilder.setNegativeButton(R.string.cancel, (dialogInterface, i) -> dialogInterface.dismiss());
-        dialogBuilder.setPositiveButton(getString(android.R.string.ok), (dialogInterface, i) -> {
+        final boolean intuitiveButtons = appSettings.isIntuitiveNewFileButtons(); // ReMarkor
+        dialogBuilder.setPositiveButton(getString(intuitiveButtons ? R.string.file : android.R.string.ok), (dialogInterface, i) -> {
             final FormatRegistry.Format fmt = formats.get(typeSpinner.getSelectedItemPosition());
 
             final String title = getTitle.callback();
@@ -370,6 +373,18 @@ public class NewFileDialog extends DialogFragment {
         typeSpinner.setSelection(indices.isEmpty() ? 0 : indices.get(0));
 
         final AlertDialog dialog = dialogBuilder.show();
+
+        // ReMarkor: the dialog puts the neutral button on the far left. Move it between Cancel and File.
+        if (intuitiveButtons) {
+            final Button neutral = dialog.getButton(AlertDialog.BUTTON_NEUTRAL);
+            final Button positive = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
+            if (neutral != null && positive != null && neutral.getParent() == positive.getParent()
+                    && neutral.getParent() instanceof ViewGroup) {
+                final ViewGroup buttonBar = (ViewGroup) neutral.getParent();
+                buttonBar.removeView(neutral);
+                buttonBar.addView(neutral, buttonBar.indexOfChild(positive));
+            }
+        }
         final Window win = dialog.getWindow();
         if (win != null) {
             win.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);

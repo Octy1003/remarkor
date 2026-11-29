@@ -20,6 +20,9 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 
 - [ ] Bottom bar: the selected tab has a circle, switching tabs slides or fades it as set in settings
 - [ ] With tab titles on there is no circle
+- [ ] "Pill instead of circle" on: the indicator is a wide pill, in all four animation modes (off, fade, open, slide)
+- [ ] "+" button: dialog shows Cancel, Folder, File together on the right. Switch off "Intuitive file/folder creation buttons": Folder is on the left and File says OK again
+- [ ] Share something into ReMarkor, create a new file: there is no Folder button
 - [ ] Flat bars on/off: both look right and the text and icons can be read
 - [ ] Header shadow off: no shadow under the top bar, the bottom bar and the editor toolbar
 - [ ] Popup menus (three dots) have visible icons
@@ -43,7 +46,7 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Zen mode: the header hides, a hint shows, back shows the header again
 - [ ] Zen mode, then rotate the phone: it stays on
 - [ ] Zen mode in the main screen, then switch tab: it ends
-- [ ] To-do.txt: a new line gets today's date, and not when the setting is off
+- [ ] To-do.txt: a new line has no date by default, and gets today's date when the setting is on
 - [ ] Editor toolbar: Markdown and To-do toolbars start hidden, and the order is as expected when turned on
 
 ## File browser
@@ -54,6 +57,7 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 ## Widget
 
 - [ ] Adding it asks for a file, and the file name can be shown or hidden
+- [ ] Adding it and pressing Cancel (in the picker, with Back, or in the options dialog) leaves a widget saying to choose a file. Tapping it opens the picker again
 - [ ] Markdown: headings, bold, italic, links, lists with checkboxes, code blocks and rules look right
 - [ ] To-do.txt: dates are hidden, done tasks are struck through, projects and contexts are colored
 - [ ] A long file only shows the first part and the widget stays smooth

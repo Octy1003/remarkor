@@ -150,6 +150,8 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="pref_key__material_you" translatable="false">pref_key__material_you</string>
     <string name="pref_key__accent_backdrop" translatable="false">pref_key__accent_backdrop</string>
     <string name="pref_key__bottom_bar_animation" translatable="false">pref_key__bottom_bar_animation</string>
+    <string name="pref_key__bottom_bar_pill" translatable="false">pref_key__bottom_bar_pill</string>
+    <string name="pref_key__intuitive_new_file_buttons" translatable="false">pref_key__intuitive_new_file_buttons</string>
     <string name="pref_key__add_widget" translatable="false">pref_key__add_widget</string>
     <string name="pref_key__accent_color_v2" translatable="false">pref_key__accent_color_v2</string>
     <string name="pref_key__secondary_accent_color_v2" translatable="false">pref_key__secondary_accent_color_v2</string>

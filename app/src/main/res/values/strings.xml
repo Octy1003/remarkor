@@ -574,6 +574,10 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="add_widget_summary">Place a file widget on your home screen</string>
     <string name="add_widget_unsupported">Your launcher cannot add widgets from here. Long-press the home screen instead.</string>
     <string name="bottom_bar_animation">Bottom bar icon background</string>
+    <string name="bottom_bar_pill">Pill instead of circle</string>
+    <string name="bottom_bar_pill_summary">The selected bottom bar icon gets a wide, rounded background</string>
+    <string name="intuitive_new_file_buttons">Intuitive file/folder creation buttons</string>
+    <string name="intuitive_new_file_buttons_summary">Show Cancel, Folder and File together on the right in the new file dialog</string>
     <string name="bottom_bar_animation_off">Off</string>
     <string name="bottom_bar_animation_fade">Fade in</string>
     <string name="bottom_bar_animation_open">Open</string>

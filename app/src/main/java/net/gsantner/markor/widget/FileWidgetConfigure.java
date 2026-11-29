@@ -35,13 +35,17 @@ public class FileWidgetConfigure extends MarkorBaseActivity {
             _appWidgetId = extras.getInt(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID);
         }
 
-        // Leaving without choosing a file cancels adding the widget
-        setResult(RESULT_CANCELED, new Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, _appWidgetId));
-
         if (_appWidgetId == AppWidgetManager.INVALID_APPWIDGET_ID) {
+            setResult(RESULT_CANCELED);
             finish();
             return;
         }
+
+        // Leaving without choosing a file keeps the widget, as if its file was gone: it shows
+        // "choose a file" and tapping it opens this screen again. Reporting a cancel instead
+        // would leave some launchers with a widget that never gets drawn and cannot be tapped.
+        setResult(RESULT_OK, new Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, _appWidgetId));
+        FileWidgetProvider.render(this, _appWidgetId);
 
         showSelectFileDialog();
     }
@@ -86,8 +90,8 @@ public class FileWidgetConfigure extends MarkorBaseActivity {
                         (d, which, isChecked) -> showName[0] = isChecked)
                 .setPositiveButton(android.R.string.ok, (d, which) -> {
                     FileWidgetProvider.configure(this, _appWidgetId, file, showName[0]);
+                    FileWidgetProvider.render(this, _appWidgetId);
                     FileWidgetProvider.updateFileWidgets();
-                    setResult(RESULT_OK, new Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, _appWidgetId));
                 })
                 .setNegativeButton(android.R.string.cancel, null)
                 .setOnDismissListener(d -> finish())

@@ -752,7 +752,17 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
 
     // ReMarkor
     public boolean isTodoAutoDateNewTasks() {
-        return getBool(R.string.pref_key__todotxt__auto_date_new_tasks, true);
+        return getBool(R.string.pref_key__todotxt__auto_date_new_tasks, false); // ReMarkor: off by default
+    }
+
+    // ReMarkor: pill instead of circle behind the selected bottom bar icon
+    public boolean isBottomBarPill() {
+        return getBool(R.string.pref_key__bottom_bar_pill, false);
+    }
+
+    // ReMarkor: new file dialog shows CANCEL, FOLDER, FILE together on the right
+    public boolean isIntuitiveNewFileButtons() {
+        return getBool(R.string.pref_key__intuitive_new_file_buttons, true);
     }
 
     public void applyAppTheme() {

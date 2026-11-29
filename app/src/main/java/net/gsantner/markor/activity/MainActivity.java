@@ -114,7 +114,7 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
                 ContextCompat.getColor(this, otherColor ? R.color.accent : R.color.accent_backdrop),
                 getResources().getDimension(R.dimen.main_bottom_bar_indicator_size) / 2f,
                 _appSettings.getString(R.string.pref_key__bottom_bar_animation, BottomBarIndicator.SLIDE),
-                isBottomBarCircleShown());
+                isBottomBarCircleShown(), _appSettings.isBottomBarPill());
         _viewPager = findViewById(R.id.main__view_pager_container);
         _fab = findViewById(R.id.fab_add_new_item);
         _fab.setOnClickListener(this::onClickFab);

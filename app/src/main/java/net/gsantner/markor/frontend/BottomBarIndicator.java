@@ -37,6 +37,8 @@ public final class BottomBarIndicator {
     private final String _mode;
     private final boolean _custom;
     private final float _radius;
+    private final float _halfWidth; // Same as the radius for a circle, twice as much for a pill
+    private final boolean _pill;
     private final View _circle;
     private final View _ghost; // The circle that fades out in "fade" mode
     private int _selectedId = View.NO_ID;
@@ -45,17 +47,24 @@ public final class BottomBarIndicator {
 
     /**
      * @param showCircle whether there is a circle at all
+     * @param pill       a pill (twice as wide as high) instead of a circle
      */
     public BottomBarIndicator(final BottomNavigationView bar, final int barColor, final int circleColor,
-                              final float radiusPx, @Nullable final String mode, final boolean showCircle) {
+                              final float radiusPx, @Nullable final String mode, final boolean showCircle,
+                              final boolean pill) {
         _bar = bar;
         _mode = mode == null ? SLIDE : mode;
         _radius = radiusPx;
+        _pill = pill;
+        _halfWidth = pill ? radiusPx * 2 : radiusPx;
         _custom = showCircle && !OPEN.equals(_mode);
         _bar.setBackgroundColor(barColor);
         _bar.setItemActiveIndicatorEnabled(showCircle && !_custom);
         if (showCircle && !_custom) {
             _bar.setItemActiveIndicatorColor(ColorStateList.valueOf(circleColor));
+            if (_pill) {
+                _bar.setItemActiveIndicatorWidth(Math.round(_halfWidth * 2)); // The style rounds the corners fully
+            }
         }
         if (_custom) {
             _circle = createCircle(circleColor);
@@ -72,11 +81,17 @@ public final class BottomBarIndicator {
 
     private View createCircle(final int color) {
         final View view = new View(_bar.getContext());
-        final int size = Math.round(_radius * 2);
-        final FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(size, size, Gravity.TOP | Gravity.START);
+        final int height = Math.round(_radius * 2);
+        final int width = Math.round(_halfWidth * 2);
+        final FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(width, height, Gravity.TOP | Gravity.START);
         view.setLayoutParams(params);
         final GradientDrawable shape = new GradientDrawable();
-        shape.setShape(GradientDrawable.OVAL);
+        if (_pill) {
+            shape.setShape(GradientDrawable.RECTANGLE);
+            shape.setCornerRadius(_radius);
+        } else {
+            shape.setShape(GradientDrawable.OVAL);
+        }
         shape.setColor(color);
         view.setBackground(shape);
         view.setVisibility(View.INVISIBLE); // Nothing is shown until the first layout
@@ -105,7 +120,7 @@ public final class BottomBarIndicator {
             return;
         }
         cancelAnimations();
-        final float x = target[0] - _radius - _circle.getLeft();
+        final float x = target[0] - _halfWidth - _circle.getLeft();
         final float y = target[1] - _radius - _circle.getTop();
         final PathInterpolator interpolator = new PathInterpolator(0.2f, 0f, 0f, 1f);
         _animatingUntil = SystemClock.uptimeMillis() + DURATION_MS;
@@ -139,7 +154,7 @@ public final class BottomBarIndicator {
             return;
         }
         cancelAnimations();
-        _circle.setTranslationX(target[0] - _radius - _circle.getLeft());
+        _circle.setTranslationX(target[0] - _halfWidth - _circle.getLeft());
         _circle.setTranslationY(target[1] - _radius - _circle.getTop());
         _circle.setAlpha(1f);
         _circle.setVisibility(View.VISIBLE);

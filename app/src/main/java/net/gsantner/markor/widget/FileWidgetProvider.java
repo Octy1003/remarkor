@@ -64,6 +64,14 @@ public class FileWidgetProvider extends AppWidgetProvider {
         return file != null && file.isFile() && file.canRead();
     }
 
+    /** Draws one widget right away, without waiting for the launcher's update broadcast. */
+    public static void render(final Context context, final int appWidgetId) {
+        final AppWidgetManager manager = AppWidgetManager.getInstance(context);
+        if (manager != null) {
+            new FileWidgetProvider().onUpdate(context, manager, new int[]{appWidgetId});
+        }
+    }
+
     @Override
     public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
         final AppSettings appSettings = AppSettings.get(context);

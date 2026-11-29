@@ -238,7 +238,8 @@ public class SettingsActivity extends MarkorBaseActivity {
                     R.string.pref_key__accent_color_v2, R.string.pref_key__secondary_accent_color_v2,
                     R.string.pref_key__syntax_color_custom, R.string.pref_key__syntax_color,
                     R.string.pref_key__syntax_in_view, R.string.pref_key__accent_backdrop,
-                    R.string.pref_key__bottom_bar_animation, R.string.pref_key__header_shadow_off)) {
+                    R.string.pref_key__bottom_bar_animation, R.string.pref_key__bottom_bar_pill,
+                    R.string.pref_key__header_shadow_off)) {
                 FileWidgetProvider.updateFileWidgets();
                 _appSettings.setRecreateMainRequired(true);
                 recreateKeepingScreen();

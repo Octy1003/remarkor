@@ -90,6 +90,14 @@
                 android:title="@string/bottom_bar_animation" />
 
             <CheckBoxPreference
+                android:defaultValue="false"
+                android:dependency="@string/pref_key__accent_backdrop"
+                android:icon="@drawable/ic_palette_black_24dp"
+                android:key="@string/pref_key__bottom_bar_pill"
+                android:summary="@string/bottom_bar_pill_summary"
+                android:title="@string/bottom_bar_pill" />
+
+            <CheckBoxPreference
                 android:defaultValue="true"
                 android:icon="@drawable/ic_palette_black_24dp"
                 android:key="@string/pref_key__syntax_in_view"
@@ -112,6 +120,13 @@
 
             <CheckBoxPreference
                 android:defaultValue="true"
+                android:icon="@drawable/baseline_create_new_folder_24"
+                android:key="@string/pref_key__intuitive_new_file_buttons"
+                android:summary="@string/intuitive_new_file_buttons_summary"
+                android:title="@string/intuitive_new_file_buttons" />
+
+            <CheckBoxPreference
+                android:defaultValue="true"
                 android:icon="@drawable/ic_border_outer_black_24dp"
                 android:key="@string/pref_key__header_shadow_off"
                 android:summary="@string/header_shadow_off_summary"
@@ -125,7 +140,7 @@
                 android:title="@string/heading_underlines" />
 
             <CheckBoxPreference
-                android:defaultValue="true"
+                android:defaultValue="false"
                 android:icon="@drawable/ic_date_range_black_24dp"
                 android:key="@string/pref_key__todotxt__auto_date_new_tasks"
                 android:summary="@string/auto_date_new_tasks_summary"

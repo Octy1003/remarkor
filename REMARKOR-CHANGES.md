@@ -46,14 +46,14 @@ These are changed most heavily, or hold build settings. Look at them first after
 | Feature | Files |
 | --- | --- |
 | **Colors and themes** (accent colors, AMOLED black, Material You, readable bar text) | `AppSettings`, `MarkorBaseActivity`, `TextConverterBase`, `MarkdownTextConverter`, `MarkdownSyntaxHighlighter`, `SyntaxHighlighterBase`, `TodoTxtBasicSyntaxHighlighter`, `Match`, `TextSearchHandler`, `TextSearchViewHolder` |
-| **Top and bottom bars** (flat bars, shadow off, tinted icons, circle behind the selected tab) | `MainActivity`, `MarkorBaseActivity`, `ActionButtonSettingsActivity`, `DocumentEditAndViewFragment`, `GsFileBrowserFragment`, `GsFileBrowserDialog` |
+| **Top and bottom bars** (flat bars, shadow off, tinted icons, circle or pill behind the selected tab) | `MainActivity`, `MarkorBaseActivity`, `ActionButtonSettingsActivity`, `DocumentEditAndViewFragment`, `GsFileBrowserFragment`, `GsFileBrowserDialog` |
 | **File browser** (favourites with a circle, header colors) | `GsFileBrowserListAdapter`, `GsFileBrowserFragment`, `GsFileBrowserDialog`, `MoreInfoFragment` |
 | **Settings screens** (presets, app icon, remember the open screen) | `SettingsActivity`, `GsPreferenceFragmentBase`, `MoreInfoFragment` |
 | **First start** (onboarding replaces the intro) | `MainActivity`, `IntroActivity`, `GsBackupUtils` (a settings import that does not close the app) |
 | **Zen mode** (hide the header while writing) | `MainActivity`, `DocumentActivity`, `DocumentEditAndViewFragment` |
 | **Editor toolbar defaults** (order, hidden unless turned on) | `ActionButtonBase` |
-| **To-do.txt** (auto date can be turned off) | `TodoTxtAutoTextFormatter`, `FormatRegistry` |
-| **Small** | `NewFileDialog` (own dialog style) |
+| **To-do.txt** (auto date can be turned off, and is off by default) | `TodoTxtAutoTextFormatter`, `FormatRegistry`, `AppSettings` |
+| **New file dialog** (own dialog style, FILE button, Cancel/Folder/File together on the right, can be switched back) | `NewFileDialog` |
 
 Most changes are marked with a `// ReMarkor` comment.
 
