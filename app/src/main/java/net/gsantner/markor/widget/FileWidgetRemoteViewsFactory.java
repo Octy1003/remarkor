@@ -66,6 +66,7 @@ public class FileWidgetRemoteViewsFactory implements RemoteViewsService.RemoteVi
     private boolean _colored; // Syntax colors, like in the editor
     private int _highlight;
     private int _muted;
+    private int _textColor;
 
     public FileWidgetRemoteViewsFactory(final Context context, final int appWidgetId) {
         _context = context;
@@ -92,6 +93,7 @@ public class FileWidgetRemoteViewsFactory implements RemoteViewsService.RemoteVi
 
         // To-do lists get separated rows. Everything else keeps its empty lines, like the editor.
         final AppSettings appSettings = AppSettings.get(_context);
+        _textColor = appSettings.getEditorForegroundColor();
         _colored = appSettings.isSyntaxInViewEnabled();
         if (_colored) {
             _highlight = ReMarkorColors.highlightColor(appSettings);
@@ -255,7 +257,7 @@ public class FileWidgetRemoteViewsFactory implements RemoteViewsService.RemoteVi
                 clickTarget = R.id.file_widget_rule_item;
             } else {
                 views.setTextViewText(R.id.file_widget_item_text, line.text);
-                views.setTextColor(R.id.file_widget_item_text, AppSettings.get(_context).getEditorForegroundColor());
+                views.setTextColor(R.id.file_widget_item_text, _textColor);
                 clickTarget = _isTodoList ? R.id.file_widget_todo_item : R.id.file_widget_item_text;
             }
             views.setOnClickFillInIntent(clickTarget, new Intent().putExtra(Document.EXTRA_FILE_LINE_NUMBER, line.number));

@@ -150,14 +150,13 @@ public final class ReMarkorColors {
             final int accent = resolved[0];
             final int secondary = resolved[1];
             final boolean backdrop = settings.getBool(R.string.pref_key__accent_backdrop, true);
-            // Without a backdrop the add button is filled with the accent, so pick a readable icon
-            final double luminance = 0.299 * Color.red(accent) + 0.587 * Color.green(accent) + 0.114 * Color.blue(accent);
 
             final Map<Integer, Integer> colors = new HashMap<>();
             colors.put(R.color.accent, accent);
             colors.put(R.color.accent_backdrop, backdrop ? secondary : Color.TRANSPARENT);
             colors.put(R.color.fab_background, backdrop ? secondary : accent);
-            colors.put(R.color.fab_icon, backdrop ? accent : (luminance > 150 ? Color.BLACK : Color.WHITE));
+            // Without a backdrop the add button is filled with the accent, so pick a readable icon
+            colors.put(R.color.fab_icon, backdrop ? accent : readableOn(accent, Color.WHITE, Color.BLACK));
             // The main button of a dialog swaps the two colors
             colors.put(R.color.button_primary_background, backdrop ? accent : Color.TRANSPARENT);
             colors.put(R.color.button_primary_text, backdrop ? secondary : accent);

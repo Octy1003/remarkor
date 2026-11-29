@@ -559,7 +559,7 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="header_shadow_off_summary">Eltávolítja a felső és alsó sávok árnyékát</string>
     <string name="app_icon">Alkalmazásikon</string>
     <string name="app_icon_dark_paper">Sötét</string>
-    <string name="app_icon_light_paper">Fehér</string>
+    <string name="app_icon_light_paper">Világos</string>
     <string name="app_icon_blueprint">Tervrajz</string>
     <string name="app_icon_chipmunk">Mókus</string>
     <string name="app_icon_octopus">Polip</string>

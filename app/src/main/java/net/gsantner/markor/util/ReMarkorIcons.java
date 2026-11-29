@@ -40,24 +40,37 @@ public final class ReMarkorIcons {
     }
 
     private static final Icon DARK = new Icon("dark", "Dark", R.drawable.ic_launcher, R.string.app_icon_dark_paper, false);
-    private static final Icon WHITE = new Icon("light", "Light", R.drawable.ic_launcher_light, R.string.app_icon_light_paper, false);
+    private static final Icon LIGHT = new Icon("light", "Light", R.drawable.ic_launcher_light, R.string.app_icon_light_paper, false);
     // Dev builds show Blueprint right away
     private static final Icon BLUEPRINT = new Icon("blueprint", "Blueprint", R.drawable.ic_launcher_blueprint, R.string.app_icon_blueprint, !BuildConfig.IS_TEST_BUILD);
 
     /** The default. Its alias is the only one enabled in the manifest, see remarkor-flavor.xml */
     private static final Icon DEFAULT = BuildConfig.IS_TEST_BUILD ? BLUEPRINT : DARK;
 
-    /** In the order they are listed: the default first, then White. */
-    private static final Icon[] ALL = {
-            DEFAULT,
-            WHITE,
-            BuildConfig.IS_TEST_BUILD ? DARK : BLUEPRINT,
-            new Icon("chipmunk", "Chipmunk", R.drawable.ic_launcher_chipmunk, R.string.app_icon_chipmunk, true),
-            new Icon("octopus", "Octopus", R.drawable.ic_launcher_octopus, R.string.app_icon_octopus, true),
-            new Icon("crocodile", "Crocodile", R.drawable.ic_launcher_crocodile, R.string.app_icon_crocodile, true),
-            new Icon("ribbon", "Ribbon", R.drawable.ic_launcher_ribbon, R.string.app_icon_ribbon, true),
-            new Icon("parrot", "Parrot", R.drawable.ic_launcher_parrot, R.string.app_icon_parrot, true),
-    };
+    /** Every icon, in the order they are listed. The default is always first. */
+    private static final Icon[] ALL = createAll();
+
+    private static Icon[] createAll() {
+        final List<Icon> icons = new ArrayList<>();
+        if (BuildConfig.IS_TEST_BUILD) {
+            // Dev builds: Blueprint, Light, Dark
+            icons.add(BLUEPRINT);
+            icons.add(LIGHT);
+            icons.add(DARK);
+        } else {
+            // Normal builds: Dark, Light, and Blueprint once it is unlocked
+            icons.add(DARK);
+            icons.add(LIGHT);
+            icons.add(BLUEPRINT);
+        }
+        // The animals are always hidden until unlocked
+        icons.add(new Icon("chipmunk", "Chipmunk", R.drawable.ic_launcher_chipmunk, R.string.app_icon_chipmunk, true));
+        icons.add(new Icon("octopus", "Octopus", R.drawable.ic_launcher_octopus, R.string.app_icon_octopus, true));
+        icons.add(new Icon("crocodile", "Crocodile", R.drawable.ic_launcher_crocodile, R.string.app_icon_crocodile, true));
+        icons.add(new Icon("ribbon", "Ribbon", R.drawable.ic_launcher_ribbon, R.string.app_icon_ribbon, true));
+        icons.add(new Icon("parrot", "Parrot", R.drawable.ic_launcher_parrot, R.string.app_icon_parrot, true));
+        return icons.toArray(new Icon[0]);
+    }
 
     private ReMarkorIcons() {
     }

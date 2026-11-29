@@ -73,7 +73,7 @@ public final class BottomBarIndicator {
     private View createCircle(final int color) {
         final View view = new View(_bar.getContext());
         final int size = Math.round(_radius * 2);
-        final FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(size, size, Gravity.TOP | Gravity.LEFT);
+        final FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(size, size, Gravity.TOP | Gravity.START);
         view.setLayoutParams(params);
         final GradientDrawable shape = new GradientDrawable();
         shape.setShape(GradientDrawable.OVAL);

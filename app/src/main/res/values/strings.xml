@@ -584,7 +584,7 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="header_shadow_off_summary">Removes the shadows of the top and bottom bars</string>
     <string name="app_icon">App icon</string>
     <string name="app_icon_dark_paper">Dark</string>
-    <string name="app_icon_light_paper">White</string>
+    <string name="app_icon_light_paper">Light</string>
     <string name="app_icon_blueprint">Blueprint</string>
     <string name="app_icon_chipmunk">Chipmunk</string>
     <string name="app_icon_octopus">Octopus</string>
