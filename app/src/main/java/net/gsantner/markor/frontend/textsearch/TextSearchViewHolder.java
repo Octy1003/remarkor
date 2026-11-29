@@ -29,6 +29,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 
+import net.gsantner.markor.model.AppSettings;
 import net.gsantner.markor.R;
 import net.gsantner.markor.activity.DocumentEditAndViewFragment;
 import net.gsantner.markor.frontend.MarkorDialogFactory;
@@ -96,6 +97,8 @@ public class TextSearchViewHolder {
         if (textSearchView == null) {
             textSearchView = parentFragment.getLayoutInflater().inflate(R.layout.text_search_layout, null);
             textSearchView.setId(textSearchViewId);
+            // ReMarkor: same background as the editor
+            textSearchView.setBackgroundColor(AppSettings.get(parentFragment.requireContext()).getEditorBackgroundColor());
             textSearchView.setVisibility(View.GONE);
             ViewGroup container = parent.findViewById(containerViewId);
             container.addView(textSearchView);

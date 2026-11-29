@@ -23,6 +23,7 @@
         <item name="android:actionButtonStyle">@style/LessSpaceActionButtonStyle</item>
         <item name="preferenceTheme">@style/AppTheme.PreferenceTheme</item>
         <!-- ReMarkor: small menus -->
+        <item name="remarkorMenuColor">@color/background</item>
         <item name="popupMenuStyle">@style/ReMarkorPopupMenu</item>
         <item name="actionOverflowMenuStyle">@style/ReMarkorOverflowMenu</item>
         <item name="listPopupWindowStyle">@style/ReMarkorListPopup</item>
@@ -106,6 +107,11 @@
         <item name="colorBackgroundFloating">@color/background</item>
         <item name="popupMenuStyle">@style/ReMarkorPopupMenu</item>
         <item name="actionOverflowMenuStyle">@style/ReMarkorOverflowMenu</item>
+    </style>
+
+    <!-- ReMarkor: dark mode without AMOLED black. Matches the screen behind an open dialog -->
+    <style name="ReMarkorDimmedMenus" parent="">
+        <item name="remarkorMenuColor">#090909</item>
     </style>
 
     <style name="ReMarkorPopupBase" parent="ThemeOverlay.AppCompat.Light" />

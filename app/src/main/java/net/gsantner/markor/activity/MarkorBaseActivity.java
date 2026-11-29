@@ -16,6 +16,7 @@ import net.gsantner.markor.R;
 import net.gsantner.markor.model.AppSettings;
 import net.gsantner.markor.util.MarkorContextUtils;
 import net.gsantner.markor.util.ReMarkorColors;
+import net.gsantner.opoc.util.GsContextUtils;
 import net.gsantner.opoc.frontend.base.GsActivityBase;
 import net.gsantner.opoc.frontend.base.GsFragmentBase;
 
@@ -35,6 +36,9 @@ public abstract class MarkorBaseActivity extends GsActivityBase<AppSettings, Mar
             getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
         }
         ReMarkorColors.apply(this, _appSettings); // ReMarkor: before layouts are inflated
+        if (GsContextUtils.instance.isDarkModeEnabled(this) && !_appSettings.isAmoledActive()) {
+            getTheme().applyStyle(R.style.ReMarkorDimmedMenus, true); // ReMarkor: darker small menus
+        }
     }
 
     @Override

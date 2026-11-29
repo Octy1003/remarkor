@@ -516,7 +516,7 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="material_you_summary">A rendszerszínek használata a hexakódok helyett</string>
     <string name="zen_mode">Zen mód</string>
     <string name="zen_mode_hint">A fejléc megjelenítéséhez nyomd meg a Vissza gombot</string>
-    <string name="file_widget_name">Egy fájl</string>
+    <string name="file_widget_name">Egyéni fájl</string>
     <string name="file_widget_choose">Válassz fájlt</string>
     <string name="file_widget_unavailable">A fájl nem érhető el. Koppints egy fájl kiválasztásához.</string>
     <string name="file_widget_show_name">Fájlnév megjelenítése</string>

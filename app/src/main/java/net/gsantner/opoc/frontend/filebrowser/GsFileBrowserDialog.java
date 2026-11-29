@@ -155,15 +155,15 @@ public class GsFileBrowserDialog extends DialogFragment implements GsFileBrowser
 
         _homeButton.setImageResource(_dopt.homeButtonImage);
         _homeButton.setVisibility(_dopt.homeButtonEnable ? View.VISIBLE : View.GONE);
-        _homeButton.setColorFilter(rcolor(_dopt.primaryTextColor), android.graphics.PorterDuff.Mode.SRC_ATOP);
+        _homeButton.setColorFilter(rcolor(R.color.fab_icon), android.graphics.PorterDuff.Mode.SRC_ATOP); // ReMarkor
 
         _buttonSearch.setImageResource(_dopt.searchButtonImage);
         _buttonSearch.setVisibility(_dopt.searchEnable ? View.VISIBLE : View.GONE);
-        _buttonSearch.setColorFilter(rcolor(_dopt.primaryTextColor), android.graphics.PorterDuff.Mode.SRC_ATOP);
+        _buttonSearch.setColorFilter(rcolor(R.color.fab_icon), android.graphics.PorterDuff.Mode.SRC_ATOP); // ReMarkor
 
         _buttonNewDir.setImageResource(_dopt.newDirButtonImage);
         _buttonNewDir.setVisibility(_dopt.newDirButtonEnable ? View.VISIBLE : View.GONE);
-        _buttonNewDir.setColorFilter(rcolor(_dopt.primaryTextColor), android.graphics.PorterDuff.Mode.SRC_ATOP);
+        _buttonNewDir.setColorFilter(rcolor(R.color.fab_icon), android.graphics.PorterDuff.Mode.SRC_ATOP); // ReMarkor
 
         _searchEdit.setHint(_dopt.searchHint);
         _searchEdit.setTextColor(rcolor(_dopt.primaryTextColor));

@@ -61,7 +61,8 @@
         app:layout_constraintBottom_toTopOf="@id/ui__filesystem_dialog__new_dir"
         android:layout_marginEnd="10dp"
         android:layout_marginBottom="15dp"
-        android:alpha="0.75"
+        app:backgroundTint="@color/fab_background"
+        app:tint="@color/fab_icon"
         tools:ignore="ContentDescription"
         app:shapeAppearance="@style/ShapeAppearanceOverlay.Material3.FloatingActionButton"/>
 
@@ -75,7 +76,8 @@
         app:layout_constraintBottom_toTopOf="@id/ui__filesystem_dialog__home"
         android:layout_marginEnd="10dp"
         android:layout_marginBottom="15dp"
-        android:alpha="0.75"
+        app:backgroundTint="@color/fab_background"
+        app:tint="@color/fab_icon"
         tools:ignore="ContentDescription"
         app:shapeAppearance="@style/ShapeAppearanceOverlay.Material3.FloatingActionButton"/>
 
@@ -89,7 +91,8 @@
         app:layout_constraintBottom_toTopOf="@id/ui__filesystem_dialog__buttons"
         android:layout_marginEnd="10dp"
         android:layout_marginBottom="15dp"
-        android:alpha="0.75"
+        app:backgroundTint="@color/fab_background"
+        app:tint="@color/fab_icon"
         tools:ignore="ContentDescription"
         app:shapeAppearance="@style/ShapeAppearanceOverlay.Material3.FloatingActionButton"/>
 

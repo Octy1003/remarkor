@@ -285,7 +285,7 @@ public class GsFileBrowserFragment extends GsFragmentBase<GsSharedPreferencesPro
             final MenuItem sortItem = _fragmentMenu.findItem(R.id.action_sort);
             if (sortItem != null) {
                 final @ColorInt int barForeground = _appSettings.getBarForegroundColor(); // ReMarkor
-                _cu.tintDrawable(sortItem.getIcon(), _dopt.sortOrder.isFolderLocal ? GsFileBrowserListAdapter.FAVOURITE_COLOR : barForeground);
+                _cu.tintDrawable(sortItem.getIcon(), _dopt.sortOrder.isFolderLocal ? ContextCompat.getColor(requireContext(), R.color.accent) : barForeground);
             }
         }
 

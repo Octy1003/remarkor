@@ -3,8 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background"
-    android:orientation="vertical"
-    android:theme="@style/AppTheme.Unified">
+    android:orientation="vertical">
 
     <ScrollView
         android:layout_width="match_parent"

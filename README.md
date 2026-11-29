@@ -14,7 +14,7 @@
 ### New Features
 - **Color selector:** a soft green look by default, with color pickers for your own accent and secondary colors, presets (pastel green, grayscale, Markor), or Material You. An optional separate syntax color is available too. Syntax highlighting follows them in the editor, in View mode and in the file widget (it can be turned off for the last two). Custom colors across the app need Android 11 or newer.
 - **App icon selector:** Dark (default) or White, in the ReMarkor menu.
-- **Single file widget:** shows any text file you pick, and every widget remembers its own. The file name is optional, and to-do lists get separated rows.
+- **Custom file widget:** shows any text file you pick, and every widget remembers its own. The file name is optional, and to-do lists get separated rows.
 - **Zen mode:** hides the header in any editor. Press back to bring it back. The menu option can be turned off.
 - **ReMarkor settings:** everything added here lives in its own menu. The original Markor settings are left as they were.
 - **Bottom bar animation:** the circle behind the selected icon can slide, fade in, open or just appear.
