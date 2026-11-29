@@ -1,0 +1,91 @@
+# What ReMarkor changes compared to Markor
+
+ReMarkor is a fork of [Markor](https://github.com/gsantner/markor). This file lists every place where the
+code differs from upstream, so that updates from Markor can be merged without surprises.
+
+**Based on upstream commit `8bb06aa` (2026-11-18).** Keep this line up to date after every sync.
+
+## Syncing with upstream Markor
+
+Run in Termux. The first line is only needed once.
+
+```
+cd ~/remarkor
+git remote add upstream https://github.com/gsantner/markor
+git fetch upstream
+git log --oneline HEAD..upstream/master      # what is new. Nothing listed = up to date
+git merge upstream/master
+```
+
+If git reports conflicts:
+
+1. `git status` lists the files with `both modified`.
+2. Open each one and search for `<<<<<<<`. Above `=======` is ReMarkor, below is upstream.
+   Usually both parts are wanted. Lines marked `// ReMarkor` are ours and must stay.
+3. When all are resolved: `git add -A && git commit` and `git push`.
+4. Update the commit hash at the top of this file, then go through `TESTING-CHECKLIST.md`.
+
+Small, frequent syncs are much easier than one big one.
+
+### Files that will conflict first
+
+These are changed most heavily, or hold build settings. Look at them first after a merge.
+
+| File | Why |
+| --- | --- |
+| `app/build.gradle` | App ID `io.github.octy1003.remarkor`, signing for test builds |
+| `app/src/main/AndroidManifest.xml` | One launcher entry per app icon, new activities and widget |
+| `activity/SettingsActivity.java` | Color presets, app icon dialog, widget button, screen restore |
+| `activity/MainActivity.java` | Onboarding start, bottom bar circle, Zen mode |
+| `model/AppSettings.java` | New defaults and new settings |
+| `opoc/frontend/base/GsPreferenceFragmentBase.java` | Remembering the open settings screen |
+| `res/xml/preferences_master.xml` | New settings entries |
+
+## Changed upstream files
+
+| Feature | Files |
+| --- | --- |
+| **Colors and themes** (accent colors, AMOLED black, Material You, readable bar text) | `AppSettings`, `MarkorBaseActivity`, `TextConverterBase`, `MarkdownTextConverter`, `MarkdownSyntaxHighlighter`, `SyntaxHighlighterBase`, `TodoTxtBasicSyntaxHighlighter`, `Match`, `TextSearchHandler`, `TextSearchViewHolder` |
+| **Top and bottom bars** (flat bars, shadow off, tinted icons, circle behind the selected tab) | `MainActivity`, `MarkorBaseActivity`, `ActionButtonSettingsActivity`, `DocumentEditAndViewFragment`, `GsFileBrowserFragment`, `GsFileBrowserDialog` |
+| **File browser** (favourites with a circle, header colors) | `GsFileBrowserListAdapter`, `GsFileBrowserFragment`, `GsFileBrowserDialog`, `MoreInfoFragment` |
+| **Settings screens** (presets, app icon, remember the open screen) | `SettingsActivity`, `GsPreferenceFragmentBase`, `MoreInfoFragment` |
+| **First start** (onboarding replaces the intro) | `MainActivity`, `IntroActivity`, `GsBackupUtils` (a settings import that does not close the app) |
+| **Zen mode** (hide the header while writing) | `MainActivity`, `DocumentActivity`, `DocumentEditAndViewFragment` |
+| **Editor toolbar defaults** (order, hidden unless turned on) | `ActionButtonBase` |
+| **To-do.txt** (auto date can be turned off) | `TodoTxtAutoTextFormatter`, `FormatRegistry` |
+| **Small** | `NewFileDialog` (own dialog style) |
+
+Most changes are marked with a `// ReMarkor` comment.
+
+## New files
+
+| Files | Purpose |
+| --- | --- |
+| `util/ReMarkorColors` | All color rules: accent colors, presets, readable text on a color |
+| `util/ReMarkorIcons` | The app icons and switching between them |
+| `util/ReMarkorMenus` | Tints the icons in popup menus |
+| `util/ReMarkorUnlockPreference` | Hold the App icon entry for 3 seconds to unlock hidden icons and looks |
+| `com/google/android/material/color/ReMarkorColorLoader` | Replaces color resources while the app runs, which is how the chosen colors reach the whole app. Lives in a Google package on purpose, to use a package-private part of the Material library |
+| `frontend/BottomBarIndicator` | The circle behind the selected bottom bar tab |
+| `activity/OnboardingActivity` | First start: features, settings import, notes folder |
+| `activity/ZenModeHost` | Small interface shared by the two screens that support Zen mode |
+| `widget/FileWidget*` | The custom file widget. `FileWidgetRules` holds the parsing rules and has unit tests |
+| `res/...` | Launcher icons, backdrops, widget and onboarding layouts. Values are in `remarkor-flavor.xml` and `attrs-remarkor.xml` |
+
+## Other changes
+
+- `app/build.gradle`: new application IDs (`io.github.octy1003.remarkor` and `..._dev`), and test builds can be
+  signed with a permanent key through the `REMARKOR_KEYSTORE_*` environment variables.
+- `app/proguard-rules.pro`: keeps `ReMarkorUnlockPreference`, which is created by name from the settings XML.
+- `.github/workflows/build-android-project.yml`: build and cache setup.
+- `README.md`, `res/raw/project_team.md`, `res/raw/licenses_3rd_party.md`: ReMarkor texts.
+- Changed resources: `preferences_master.xml`, `strings.xml` (+ Hungarian), `styles.xml`, `colors.xml`, `arrays.xml`,
+  `dimens.xml`, a few layouts, and the main launcher icon.
+
+## When changing things later
+
+- Prefer a new file over editing an upstream one. A new file never conflicts.
+- When an upstream file has to change, keep the change small and mark it `// ReMarkor`.
+- Do not reformat or reorder imports in upstream files, it only creates conflicts.
+- Defaults live in two places: the getter in `AppSettings` and `android:defaultValue` in the settings XML.
+  Change both together.
