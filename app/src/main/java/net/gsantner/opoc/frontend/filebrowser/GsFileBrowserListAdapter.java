@@ -253,8 +253,11 @@ public class GsFileBrowserListAdapter extends RecyclerView.Adapter<GsFileBrowser
                 android.graphics.PorterDuff.Mode.SRC_ATOP
         );
 
-        if (!isSelected && !isGoUp && isFavourite) {
-            holder.image.setColorFilter(ContextCompat.getColor(_context, R.color.accent)); // ReMarkor
+        // ReMarkor: favourites get the accent color and a circle behind the icon
+        final boolean markFavourite = !isSelected && !isGoUp && isFavourite;
+        holder.image.setBackgroundResource(markFavourite ? R.drawable.favourite_backdrop : 0);
+        if (markFavourite) {
+            holder.image.setColorFilter(ContextCompat.getColor(_context, R.color.accent));
         }
 
         // Some extras

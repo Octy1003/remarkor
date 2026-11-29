@@ -40,6 +40,7 @@ import androidx.fragment.app.DialogFragment;
 import androidx.recyclerview.widget.RecyclerView;
 
 import net.gsantner.markor.R;
+import net.gsantner.markor.model.AppSettings;
 import net.gsantner.opoc.frontend.GsSearchOrCustomTextDialog;
 import net.gsantner.opoc.util.GsContextUtils;
 import net.gsantner.opoc.wrapper.GsTextWatcherAdapter;
@@ -152,6 +153,13 @@ public class GsFileBrowserDialog extends DialogFragment implements GsFileBrowser
         _toolBar.setSubtitleTextColor(rcolor(_dopt.secondaryTextColor));
         setSubtitleApprearance(_toolBar);
         _toolBar.setBackgroundColor(rcolor(_dopt.primaryColor != 0 ? _dopt.primaryColor : R.color.primary));
+        // ReMarkor: a colored header matches the app's bars, with text that can be read on it
+        final AppSettings appSettings = new AppSettings(activity);
+        if (!appSettings.isFlatTopBottomBarColorEnabled()) {
+            _toolBar.setBackgroundColor(appSettings.getConfiguredBarBackgroundColor());
+            _toolBar.setTitleTextColor(appSettings.getBarForegroundColor());
+            _toolBar.setSubtitleTextColor(appSettings.getBarSecondaryForegroundColor());
+        }
 
         _homeButton.setImageResource(_dopt.homeButtonImage);
         _homeButton.setVisibility(_dopt.homeButtonEnable ? View.VISIBLE : View.GONE);

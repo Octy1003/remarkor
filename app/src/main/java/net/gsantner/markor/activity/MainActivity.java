@@ -111,8 +111,9 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
                 ContextCompat.getColor(this, R.color.accent_backdrop),
                 getResources().getDimension(R.dimen.main_bottom_bar_indicator_size) / 2f,
                 _appSettings.getString(R.string.pref_key__bottom_bar_animation, BottomBarIndicator.SLIDE),
-                // The circle is only for flat bars. Colored bars already have the secondary color.
-                _appSettings.isFlatTopBottomBarColorEnabled() && _appSettings.getBool(R.string.pref_key__accent_backdrop, true));
+                // The circle is only for flat bars without tab titles. Colored bars already have the secondary color.
+                _appSettings.isFlatTopBottomBarColorEnabled() && !_appSettings.isMainBottomBarTabTitlesShown()
+                        && _appSettings.getBool(R.string.pref_key__accent_backdrop, true));
         _viewPager = findViewById(R.id.main__view_pager_container);
         _fab = findViewById(R.id.fab_add_new_item);
         _fab.setOnClickListener(this::onClickFab);

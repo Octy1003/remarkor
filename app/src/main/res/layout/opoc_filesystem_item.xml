@@ -15,16 +15,19 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:clickable="true"
+    android:clipToPadding="false"
     android:focusable="true"
     android:orientation="horizontal"
     android:paddingBottom="8dp">
 
     <ImageView
         android:id="@+id/opoc_filesystem_item__image"
-        android:layout_width="28dp"
-        android:layout_height="28dp"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
         android:layout_gravity="center_vertical|start"
-        android:layout_marginRight="16dp"
+        android:layout_marginLeft="-6dp"
+        android:layout_marginRight="10dp"
+        android:padding="6dp"
         android:importantForAccessibility="no"
         tools:ignore="ContentDescription,RtlHardcoded"
         tools:src="@android:drawable/btn_radio" />
