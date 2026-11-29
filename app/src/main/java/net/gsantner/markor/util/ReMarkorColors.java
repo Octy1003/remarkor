@@ -6,6 +6,7 @@ import android.graphics.Color;
 import android.os.Build;
 import android.util.Log;
 
+import androidx.annotation.StringRes;
 import androidx.core.graphics.ColorUtils;
 
 import com.google.android.material.color.ReMarkorColorLoader;
@@ -15,9 +16,10 @@ import net.gsantner.markor.R;
 import net.gsantner.markor.model.AppSettings;
 import net.gsantner.opoc.util.GsContextUtils;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
-import java.util.regex.Pattern;
 
 /** Applies the user's accent colors. Custom colors need Android 11 or newer. */
 public final class ReMarkorColors {
@@ -30,49 +32,77 @@ public final class ReMarkorColors {
     public static final int DEFAULT_SECONDARY = BuildConfig.IS_TEST_BUILD ? BLUEPRINT_SECONDARY : GREEN_SECONDARY;
     public static final int DEFAULT_SYNTAX = 0xFFEF6D01;
 
-    private static final Pattern HEX = Pattern.compile("#?[0-9a-fA-F]{6}");
+    /**
+     * A set of colors that can be picked in one go. A syntax color of 0 means the separate
+     * syntax color is switched off.
+     */
+    public static final class Preset {
+        public final @StringRes int name;
+        private final int accent;
+        private final int secondary;
+        private final int syntax;
+
+        private Preset(final @StringRes int name, final int accent, final int secondary, final int syntax) {
+            this.name = name;
+            this.accent = accent;
+            this.secondary = secondary;
+            this.syntax = syntax;
+        }
+
+        /** Saves the colors of this preset as the colors in use. */
+        public void applyTo(final AppSettings settings) {
+            settings.setInt(R.string.pref_key__accent_color_v2, accent);
+            settings.setInt(R.string.pref_key__secondary_accent_color_v2, secondary);
+            settings.setBool(R.string.pref_key__syntax_color_custom, syntax != 0);
+            if (syntax != 0) {
+                settings.setInt(R.string.pref_key__syntax_color, syntax);
+            }
+        }
+    }
+
+    private static final Preset GREEN = new Preset(R.string.color_preset_pastel_green, GREEN_ACCENT, GREEN_SECONDARY, 0);
+    private static final Preset BLUEPRINT = new Preset(R.string.app_icon_blueprint, BLUEPRINT_ACCENT, BLUEPRINT_SECONDARY, 0);
+    private static final Preset GRAYSCALE = new Preset(R.string.color_preset_grayscale, 0xFFE0E0E0, 0xFF474747, 0);
+    private static final Preset MARKOR = new Preset(R.string.color_preset_markor, 0xFFF04B4B, 0xFF1F1F36, DEFAULT_SYNTAX);
+
+    /** The presets to offer. The default of this build comes first. */
+    public static List<Preset> presets(final AppSettings settings) {
+        final List<Preset> presets = new ArrayList<>();
+        if (BuildConfig.IS_TEST_BUILD) {
+            // Dev builds: Blueprint, Pastel green
+            presets.add(BLUEPRINT);
+            presets.add(GREEN);
+        } else {
+            presets.add(GREEN);
+        }
+        presets.add(GRAYSCALE);
+        presets.add(MARKOR);
+        // Normal builds get Blueprint once hidden looks are unlocked
+        if (!BuildConfig.IS_TEST_BUILD && ReMarkorIcons.isUnlocked(settings)) {
+            presets.add(BLUEPRINT);
+        }
+        return presets;
+    }
 
     private ReMarkorColors() {
     }
 
-    /** Parse RRGGBB, with or without #. Returns the fallback for anything else. */
-    static int parse(final String value, final int fallback) {
-        final String text = value == null ? "" : value.trim();
-        if (!HEX.matcher(text).matches()) {
-            return fallback;
-        }
-        return 0xFF000000 | Integer.parseInt(text.substring(text.length() - 6), 16);
-    }
-
-    /**
-     * The color chosen with a picker. Older versions stored hex text under another key,
-     * which is still read until a color is picked.
-     */
-    private static int chosen(final AppSettings settings, final int key, final int oldKey, final int fallback) {
+    /** The color chosen with a picker, or the fallback if none has been chosen yet. */
+    private static int chosen(final AppSettings settings, final int key, final int fallback) {
         final int stored = settings.getInt(key, 0);
-        if (stored != 0) {
-            return 0xFF000000 | stored;
-        }
-        return oldKey == 0 ? fallback : parse(settings.getString(oldKey, ""), fallback);
+        return stored != 0 ? 0xFF000000 | stored : fallback;
     }
 
     public static int chosenAccent(final AppSettings settings) {
-        return chosen(settings, R.string.pref_key__accent_color_v2, R.string.pref_key__accent_color, DEFAULT_ACCENT);
+        return chosen(settings, R.string.pref_key__accent_color_v2, DEFAULT_ACCENT);
     }
 
     public static int chosenSecondary(final AppSettings settings) {
-        return chosen(settings, R.string.pref_key__secondary_accent_color_v2, R.string.pref_key__secondary_accent_color, DEFAULT_SECONDARY);
+        return chosen(settings, R.string.pref_key__secondary_accent_color_v2, DEFAULT_SECONDARY);
     }
 
     public static int chosenSyntax(final AppSettings settings) {
-        return chosen(settings, R.string.pref_key__syntax_color, 0, DEFAULT_SYNTAX);
-    }
-
-    /** Whether the old hex text is still in use, so the pickers can be brought up to date. */
-    public static boolean hasLegacyColors(final AppSettings settings) {
-        return settings.getInt(R.string.pref_key__accent_color_v2, 0) == 0
-                && (!settings.getString(R.string.pref_key__accent_color, "").isEmpty()
-                || !settings.getString(R.string.pref_key__secondary_accent_color, "").isEmpty());
+        return chosen(settings, R.string.pref_key__syntax_color, DEFAULT_SYNTAX);
     }
 
     private static boolean isMaterialYou(final AppSettings settings) {

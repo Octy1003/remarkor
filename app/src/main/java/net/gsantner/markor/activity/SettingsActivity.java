@@ -35,7 +35,6 @@ import androidx.preference.PreferenceScreen;
 
 import com.rarepebble.colorpicker.ColorPreference;
 
-import net.gsantner.markor.BuildConfig;
 import net.gsantner.markor.R;
 import net.gsantner.markor.frontend.MarkorDialogFactory;
 import net.gsantner.markor.frontend.filebrowser.MarkorFileBrowserFactory;
@@ -56,7 +55,6 @@ import net.gsantner.opoc.util.GsContextUtils;
 import java.io.File;
 import java.text.SimpleDateFormat;
 import java.util.List;
-import java.util.ArrayList;
 import java.util.Locale;
 
 import other.writeily.widget.WrMarkorWidgetProvider;
@@ -216,7 +214,6 @@ public class SettingsActivity extends MarkorBaseActivity {
             if (appIcon instanceof ReMarkorUnlockPreference) {
                 ((ReMarkorUnlockPreference) appIcon).setOnHold(this::unlockHiddenLooks);
             }
-            refreshReMarkorColorPreferences();
 
             refreshEditorColorPreferences();
         }
@@ -237,16 +234,11 @@ public class SettingsActivity extends MarkorBaseActivity {
                 _appSettings.applyAppTheme();
                 _appSettings.setRecreateMainRequired(true);
                 recreateKeepingScreen();
-            } else if (eq(key, R.string.pref_key__amoled_dark) // ReMarkor
-                    || eq(key, R.string.pref_key__material_you)
-                    || eq(key, R.string.pref_key__accent_color_v2)
-                    || eq(key, R.string.pref_key__secondary_accent_color_v2)
-                    || eq(key, R.string.pref_key__syntax_color_custom)
-                    || eq(key, R.string.pref_key__syntax_color)
-                    || eq(key, R.string.pref_key__syntax_in_view)
-                    || eq(key, R.string.pref_key__accent_backdrop)
-                    || eq(key, R.string.pref_key__bottom_bar_animation)
-                    || eq(key, R.string.pref_key__header_shadow_off)) {
+            } else if (eq(key, R.string.pref_key__amoled_dark, R.string.pref_key__material_you, // ReMarkor
+                    R.string.pref_key__accent_color_v2, R.string.pref_key__secondary_accent_color_v2,
+                    R.string.pref_key__syntax_color_custom, R.string.pref_key__syntax_color,
+                    R.string.pref_key__syntax_in_view, R.string.pref_key__accent_backdrop,
+                    R.string.pref_key__bottom_bar_animation, R.string.pref_key__header_shadow_off)) {
                 FileWidgetProvider.updateFileWidgets();
                 _appSettings.setRecreateMainRequired(true);
                 recreateKeepingScreen();
@@ -476,25 +468,6 @@ public class SettingsActivity extends MarkorBaseActivity {
             }
         }
 
-        // ReMarkor: colors picked in older versions were stored as hex text. Show them in the pickers.
-        private void refreshReMarkorColorPreferences() {
-            if (ReMarkorColors.hasLegacyColors(_appSettings)) {
-                updateColorPreference(R.string.pref_key__accent_color_v2, ReMarkorColors.chosenAccent(_appSettings));
-                updateColorPreference(R.string.pref_key__secondary_accent_color_v2, ReMarkorColors.chosenSecondary(_appSettings));
-            }
-            // The separate syntax color only matters when it is switched on and Material You is not used
-            final boolean materialYou = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-                    && _appSettings.getBool(R.string.pref_key__material_you, false);
-            final Preference syntaxToggle = findPreference(R.string.pref_key__syntax_color_custom);
-            if (syntaxToggle != null) {
-                syntaxToggle.setEnabled(!materialYou);
-            }
-            final Preference syntax = findPreference(R.string.pref_key__syntax_color);
-            if (syntax != null) {
-                syntax.setEnabled(!materialYou && _appSettings.getBool(R.string.pref_key__syntax_color_custom, false));
-            }
-        }
-
         // ReMarkor: holding App icon
         private void unlockHiddenLooks() {
             ReMarkorIcons.unlock(_appSettings);
@@ -535,33 +508,15 @@ public class SettingsActivity extends MarkorBaseActivity {
 
         // ReMarkor: sets accent, secondary and syntax color in one go
         private void showColorPresets() {
-            // {name, accent, secondary, syntax color or 0}. The default of this build comes first
-            final int[] green = {R.string.color_preset_pastel_green, ReMarkorColors.GREEN_ACCENT, ReMarkorColors.GREEN_SECONDARY, 0};
-            final int[] blueprint = {R.string.app_icon_blueprint, ReMarkorColors.BLUEPRINT_ACCENT, ReMarkorColors.BLUEPRINT_SECONDARY, 0};
-            final List<int[]> presets = new ArrayList<>();
-            presets.add(BuildConfig.IS_TEST_BUILD ? blueprint : green);
-            if (BuildConfig.IS_TEST_BUILD) {
-                presets.add(green);
-            }
-            presets.add(new int[]{R.string.color_preset_grayscale, 0xFFE0E0E0, 0xFF474747, 0});
-            presets.add(new int[]{R.string.color_preset_markor, 0xFFF04B4B, 0xFF1F1F36, ReMarkorColors.DEFAULT_SYNTAX});
-            if (!BuildConfig.IS_TEST_BUILD && ReMarkorIcons.isUnlocked(_appSettings)) {
-                presets.add(blueprint);
-            }
+            final List<ReMarkorColors.Preset> presets = ReMarkorColors.presets(_appSettings);
             final String[] names = new String[presets.size()];
             for (int i = 0; i < names.length; i++) {
-                names[i] = getString(presets.get(i)[0]);
+                names[i] = getString(presets.get(i).name);
             }
             new AlertDialog.Builder(getActivity())
                     .setTitle(R.string.color_preset)
                     .setItems(names, (dialog, which) -> {
-                        final int[] preset = presets.get(which);
-                        _appSettings.setInt(R.string.pref_key__accent_color_v2, preset[1]);
-                        _appSettings.setInt(R.string.pref_key__secondary_accent_color_v2, preset[2]);
-                        _appSettings.setBool(R.string.pref_key__syntax_color_custom, preset[3] != 0);
-                        if (preset[3] != 0) {
-                            _appSettings.setInt(R.string.pref_key__syntax_color, preset[3]);
-                        }
+                        presets.get(which).applyTo(_appSettings);
                         _appSettings.setRecreateMainRequired(true);
                         recreateKeepingScreen();
                     })

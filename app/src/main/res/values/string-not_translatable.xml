@@ -148,8 +148,6 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="pref_key__app_theme" translatable="false">pref_key__app_theme</string>
     <string name="pref_key__amoled_dark" translatable="false">pref_key__amoled_dark</string>
     <string name="pref_key__material_you" translatable="false">pref_key__material_you</string>
-    <string name="pref_key__accent_color" translatable="false">pref_key__accent_color</string>
-    <string name="pref_key__secondary_accent_color" translatable="false">pref_key__secondary_accent_color</string>
     <string name="pref_key__accent_backdrop" translatable="false">pref_key__accent_backdrop</string>
     <string name="pref_key__bottom_bar_animation" translatable="false">pref_key__bottom_bar_animation</string>
     <string name="pref_key__add_widget" translatable="false">pref_key__add_widget</string>

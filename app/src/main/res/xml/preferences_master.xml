@@ -60,6 +60,7 @@
                 android:defaultValue="false"
                 android:icon="@drawable/ic_palette_black_24dp"
                 android:key="@string/pref_key__syntax_color_custom"
+                android:dependency="@string/pref_key__material_you"
                 android:summary="@string/separate_syntax_color_summary"
                 android:title="@string/separate_syntax_color" />
 
@@ -67,6 +68,7 @@
                 android:defaultValue="@color/remarkor_default_syntax"
                 android:icon="@drawable/ic_palette_black_24dp"
                 android:key="@string/pref_key__syntax_color"
+                android:dependency="@string/pref_key__syntax_color_custom"
                 android:title="@string/syntax_color" />
 
             <CheckBoxPreference
