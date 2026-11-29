@@ -31,23 +31,7 @@ import java.util.regex.Pattern;
 public class FileWidgetRemoteViewsFactory implements RemoteViewsService.RemoteViewsFactory {
 
     private static final int MAX_LINES = 500;
-    private static final Pattern MD_HEADING = Pattern.compile("^(#{1,6})\\s+(.*)$");
-    private static final Pattern MD_QUOTE = Pattern.compile("^(\\s{0,3}(?:>\\s?)+)(.*)$");
-    private static final Pattern MD_LIST_ITEM = Pattern.compile("^(\\s*)[-*+]\\s+(\\[[ xX]\\]\\s+)?(.*)$");
-
-    private static final Pattern TODO_DATES = Pattern.compile("^((?:x )?(?:\\([A-Z]\\) )?)(?:\\d{4}-\\d{2}-\\d{2}(?:\\s+|$)){1,2}");
     private static final float[] HEADING_SIZES = {1.6f, 1.4f, 1.2f};
-    private static final Pattern MD_RULE = Pattern.compile("^\\s{0,3}([-*_])(\\s*\\1){2,}\\s*$");
-    private static final Pattern MD_SETEXT = Pattern.compile("^(-{2,}|={2,})\\s*$");
-    private static final Pattern MD_FENCE = Pattern.compile("^\\s{0,3}(```|~~~).*$");
-    // Groups: 1 code, 2 link text, 3 bold italic, 4 bold marker, 5 bold, 6 strike, 7 italic *, 8 italic _
-    private static final Pattern MD_INLINE = Pattern.compile("`([^`]+)`"
-            + "|!?\\[([^\\]]*)\\]\\([^)]*\\)"
-            + "|\\*\\*\\*(?=\\S)(.+?)(?<=\\S)\\*\\*\\*"
-            + "|(\\*\\*|__)(?=\\S)(.+?)(?<=\\S)\\4"
-            + "|~~(?=\\S)(.+?)(?<=\\S)~~"
-            + "|(?<![\\w*])\\*(?=[^\\s*])(.+?)(?<=[^\\s*])\\*(?![\\w*])"
-            + "|(?<!\\w)_(?=[^\\s_])(.+?)(?<=[^\\s_])_(?!\\w)");
 
     private static class Line {
         final int number;
@@ -105,8 +89,7 @@ public class FileWidgetRemoteViewsFactory implements RemoteViewsService.RemoteVi
 
         final boolean isMarkdown = FormatRegistry.CONVERTER_MARKDOWN.isFileOutOfThisFormat(file);
         final String[] split = content.split("\n");
-        boolean inCodeBlock = false;
-        boolean afterText = false; // Whether a following --- or === makes the previous line a heading
+        final FileWidgetRules.MarkdownScanner scanner = new FileWidgetRules.MarkdownScanner();
         for (int i = 0; i < split.length && _lines.size() < MAX_LINES; i++) {
             String line = split[i].replace("\r", "");
             final boolean isEmpty = line.trim().isEmpty();
@@ -116,8 +99,8 @@ public class FileWidgetRemoteViewsFactory implements RemoteViewsService.RemoteVi
 
             boolean isDone = false;
             if (_isTodoList) {
-                line = TODO_DATES.matcher(line).replaceFirst("$1");
-                if (line.startsWith("x ")) {
+                line = FileWidgetRules.stripTodoDates(line);
+                if (FileWidgetRules.isTodoDone(line)) {
                     isDone = true;
                     line = line.substring(2);
                 }
@@ -125,27 +108,21 @@ public class FileWidgetRemoteViewsFactory implements RemoteViewsService.RemoteVi
 
             CharSequence text = _isTodoList && _colored ? colorTodo(line) : line;
             if (isMarkdown) {
-                if (MD_FENCE.matcher(line).matches()) {
-                    inCodeBlock = !inCodeBlock;
-                    afterText = false;
+                final FileWidgetRules.Kind kind = scanner.next(line, isEmpty);
+                if (kind == FileWidgetRules.Kind.FENCE) {
                     continue;
-                }
-                if (inCodeBlock) {
+                } else if (kind == FileWidgetRules.Kind.CODE) {
                     text = span(line, new TypefaceSpan("monospace"));
-                } else if (afterText && MD_SETEXT.matcher(line).matches()) {
+                } else if (kind == FileWidgetRules.Kind.SETEXT_H1 || kind == FileWidgetRules.Kind.SETEXT_H2) {
                     final Line previous = _lines.remove(_lines.size() - 1);
-                    _lines.add(new Line(previous.number, heading(previous.text, line.startsWith("=") ? 1 : 2)));
-                    afterText = false;
+                    _lines.add(new Line(previous.number, heading(previous.text, kind == FileWidgetRules.Kind.SETEXT_H1 ? 1 : 2)));
                     continue;
-                } else if (MD_RULE.matcher(line).matches()) {
+                } else if (kind == FileWidgetRules.Kind.RULE) {
                     _lines.add(new Line(i, null));
-                    afterText = false;
                     continue;
                 } else {
                     text = formatMarkdown(line);
                 }
-                afterText = !inCodeBlock && !isEmpty
-                        && !MD_HEADING.matcher(line).matches() && !MD_LIST_ITEM.matcher(line).matches();
             }
             _lines.add(new Line(i, isDone ? span(text, new StrikethroughSpan()) : text));
         }
@@ -177,15 +154,15 @@ public class FileWidgetRemoteViewsFactory implements RemoteViewsService.RemoteVi
 
     // Only light formatting, line by line
     private CharSequence formatMarkdown(final String line) {
-        final Matcher heading = MD_HEADING.matcher(line);
+        final Matcher heading = FileWidgetRules.HEADING.matcher(line);
         if (heading.matches()) {
             return heading(formatInline(heading.group(2)), heading.group(1).length());
         }
-        final Matcher quote = MD_QUOTE.matcher(line);
+        final Matcher quote = FileWidgetRules.QUOTE.matcher(line);
         if (_colored && quote.matches()) {
             return new SpannableStringBuilder(span(quote.group(1), new ForegroundColorSpan(_muted))).append(formatInline(quote.group(2)));
         }
-        final Matcher item = MD_LIST_ITEM.matcher(line);
+        final Matcher item = FileWidgetRules.LIST_ITEM.matcher(line);
         if (item.matches()) {
             final String box = item.group(2);
             final String mark = box == null ? "\u2022 " : (box.charAt(1) == ' ' ? "\u2610 " : "\u2611 ");
@@ -198,7 +175,7 @@ public class FileWidgetRemoteViewsFactory implements RemoteViewsService.RemoteVi
     // Hide the markdown symbols and style the text between them. Calls itself for nested styles.
     private CharSequence formatInline(final String text) {
         final SpannableStringBuilder result = new SpannableStringBuilder();
-        final Matcher m = MD_INLINE.matcher(text);
+        final Matcher m = FileWidgetRules.INLINE.matcher(text);
         int end = 0;
         while (m.find()) {
             result.append(text.substring(end, m.start()));
