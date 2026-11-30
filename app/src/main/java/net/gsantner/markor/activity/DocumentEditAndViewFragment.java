@@ -377,11 +377,12 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
 
         menu.findItem(R.id.action_zen_mode).setVisible(getActivity() instanceof ZenModeHost && _appSettings.isZenModeOptionShown());
         // ReMarkor: hide or show the editor toolbar
+        // One entry: with presets it opens the preset list (which includes "off"), without it just hides or shows the toolbar
+        final boolean hasPresets = isText && _format != null
+                && net.gsantner.markor.util.ReMarkorToolbarPresets.get(getContext()).isAvailableFor(_format.getActions().getReMarkorFormatKey());
         menu.findItem(R.id.action_toggle_toolbar)
                 .setVisible(isText && _appSettings.isToolbarToggleOptionShown())
-                .setTitle(_appSettings.isToolbarHidden() ? R.string.show_toolbar : R.string.hide_toolbar);
-        menu.findItem(R.id.action_toolbar_preset).setVisible(isText && _format != null
-                && net.gsantner.markor.util.ReMarkorToolbarPresets.get(getContext()).isAvailableFor(_format.getActions().getReMarkorFormatKey()));
+                .setTitle(hasPresets ? R.string.toolbar : (_appSettings.isToolbarHidden() ? R.string.show_toolbar : R.string.hide_toolbar));
 
         // Edit / Preview switch
         menu.findItem(R.id.action_edit).setVisible(isText && _isPreviewVisible);
@@ -579,17 +580,18 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
                 }
                 return true;
             }
-            case R.id.action_toolbar_preset: { // ReMarkor
-                net.gsantner.markor.util.ReMarkorToolbarPresets.showPicker(activity, _format.getActions().getReMarkorFormatKey(), () -> {
-                    _format.getActions().recreateActionButtons(_textActionsBar, _isPreviewVisible ? ActionButtonBase.ActionItem.DisplayMode.VIEW : ActionButtonBase.ActionItem.DisplayMode.EDIT);
-                    setActionBarVisibility();
-                });
-                return true;
-            }
             case R.id.action_toggle_toolbar: { // ReMarkor
-                _appSettings.setToolbarHidden(!_appSettings.isToolbarHidden());
-                setActionBarVisibility();
-                activity.invalidateOptionsMenu();
+                final String formatKey = _format.getActions().getReMarkorFormatKey();
+                if (net.gsantner.markor.util.ReMarkorToolbarPresets.get(activity).isAvailableFor(formatKey)) {
+                    net.gsantner.markor.util.ReMarkorToolbarPresets.showPicker(activity, formatKey, () -> {
+                        _format.getActions().recreateActionButtons(_textActionsBar, _isPreviewVisible ? ActionButtonBase.ActionItem.DisplayMode.VIEW : ActionButtonBase.ActionItem.DisplayMode.EDIT);
+                        setActionBarVisibility();
+                    });
+                } else {
+                    _appSettings.setToolbarHidden(!_appSettings.isToolbarHidden());
+                    setActionBarVisibility();
+                    activity.invalidateOptionsMenu();
+                }
                 return true;
             }
             case R.id.action_save: {

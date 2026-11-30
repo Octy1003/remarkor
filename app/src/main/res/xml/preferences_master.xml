@@ -120,7 +120,7 @@
 
             <CheckBoxPreference
                 android:defaultValue="true"
-                android:icon="@drawable/ic_fullscreen_black_24dp"
+                android:icon="@drawable/ic_build_black_24dp"
                 android:key="@string/pref_key__show_toolbar_toggle"
                 android:summary="@string/show_toolbar_toggle_summary"
                 android:title="@string/show_toolbar_toggle" />
@@ -161,20 +161,20 @@
         </PreferenceCategory>
 
         <PreferenceScreen
-            android:icon="@drawable/ic_reorder_black_24dp"
+            android:icon="@drawable/ic_build_black_24dp"
             android:summary="@string/toolbar_presets_summary"
             android:title="@string/toolbar_presets">
 
             <CheckBoxPreference
                 android:defaultValue="true"
-                android:icon="@drawable/ic_reorder_black_24dp"
+                android:icon="@drawable/ic_build_black_24dp"
                 android:key="@string/pref_key__toolbar_presets_enabled"
                 android:summary="@string/toolbar_presets_enabled_summary"
                 android:title="@string/toolbar_presets" />
 
             <Preference
                 android:dependency="@string/pref_key__toolbar_presets_enabled"
-                android:icon="@drawable/ic_edit_black_24dp"
+                android:icon="@drawable/ic_build_black_24dp"
                 android:key="@string/pref_key__toolbar_presets_edit"
                 android:title="@string/toolbar_presets_edit" />
 

@@ -8,8 +8,10 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -161,11 +163,7 @@ public class ToolbarPresetsActivity extends MarkorBaseActivity {
             chooseDialog();
             return true;
         } else if (id == R.id.action_preset_new) {
-            askName(R.string.toolbar_preset_new, "", name -> {
-                saveCurrent();
-                // Starts as a copy of the preset that is open
-                loadPreset(_presets.create(name, _preset.order, _preset.disabled));
-            });
+            askNewPreset();
             return true;
         } else if (id == R.id.action_preset_rename) {
             askName(R.string.toolbar_preset_rename, _preset.name, name -> {
@@ -214,6 +212,38 @@ public class ToolbarPresetsActivity extends MarkorBaseActivity {
                 .setPositiveButton(R.string.delete, (dialog, which) -> {
                     _presets.delete(_preset.id);
                     loadPreset(_presets.all().get(0));
+                })
+                .setNegativeButton(R.string.cancel, null)
+                .show();
+    }
+
+    /** Asks for a name, and whether the new preset starts as a copy of the open one or with every tool on. */
+    private void askNewPreset() {
+        final EditText input = new EditText(this);
+        input.setHint(R.string.toolbar_preset_name);
+        input.setSingleLine(true);
+        final CheckBox copy = new CheckBox(this);
+        copy.setText(R.string.toolbar_preset_copy_open);
+        final LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        final int pad = Math.round(getResources().getDisplayMetrics().density * 20);
+        box.setPadding(pad, pad / 2, pad, 0);
+        box.addView(input);
+        box.addView(copy);
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.toolbar_preset_new)
+                .setView(box)
+                .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                    final String name = input.getText().toString().trim();
+                    if (name.isEmpty()) {
+                        return;
+                    }
+                    saveCurrent();
+                    if (copy.isChecked()) {
+                        loadPreset(_presets.create(name, _preset.order, _preset.disabled));
+                    } else {
+                        loadPreset(_presets.create(name, _tools.keySet(), new HashSet<String>()));
+                    }
                 })
                 .setNegativeButton(R.string.cancel, null)
                 .show();

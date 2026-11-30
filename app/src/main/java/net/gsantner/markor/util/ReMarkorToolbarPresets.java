@@ -4,7 +4,6 @@ package net.gsantner.markor.util;
 import android.app.Activity;
 import android.content.Context;
 import android.text.TextUtils;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 
@@ -145,32 +144,35 @@ public final class ReMarkorToolbarPresets {
     }
 
     /**
-     * Asks which preset to use for a file type: Off, or one of the presets.
+     * Asks what the toolbar of a file type should be: off, the own toolbar of the file type,
+     * or one of the presets.
      *
      * @param onChanged called after a choice was made
      */
     public static void showPicker(final Activity activity, final String formatKey, final Runnable onChanged) {
+        final AppSettings settings = AppSettings.get(activity);
         final ReMarkorToolbarPresets presets = get(activity);
         final List<ToolbarPreset> all = presets.all();
-        if (all.isEmpty()) {
-            Toast.makeText(activity, R.string.toolbar_presets_none_yet, Toast.LENGTH_LONG).show();
-            return;
-        }
         final String selected = presets.selectedId(formatKey);
-        final String[] names = new String[all.size() + 1];
-        names[0] = activity.getString(R.string.toolbar_preset_off);
-        int checked = 0;
+        final String[] names = new String[all.size() + 2];
+        names[0] = activity.getString(R.string.toolbar_off);
+        names[1] = activity.getString(R.string.toolbar_preset_off);
+        int checked = settings.isToolbarHidden() ? 0 : 1;
         for (int i = 0; i < all.size(); i++) {
-            names[i + 1] = all.get(i).name;
-            if (all.get(i).id.equals(selected)) {
-                checked = i + 1;
+            names[i + 2] = all.get(i).name;
+            if (!settings.isToolbarHidden() && all.get(i).id.equals(selected)) {
+                checked = i + 2;
             }
         }
         new AlertDialog.Builder(activity)
-                .setTitle(R.string.toolbar_preset)
+                .setTitle(R.string.toolbar)
                 .setSingleChoiceItems(names, checked, (dialog, which) -> {
-                    presets.select(formatKey, which == 0 ? "" : all.get(which - 1).id);
+                    settings.setToolbarHidden(which == 0);
+                    if (which > 0) {
+                        presets.select(formatKey, which == 1 ? "" : all.get(which - 2).id);
+                    }
                     dialog.dismiss();
+                    activity.invalidateOptionsMenu();
                     onChanged.run();
                 })
                 .setNegativeButton(R.string.cancel, null)
