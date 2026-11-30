@@ -164,6 +164,15 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="pref_key__show_zen_mode" translatable="false">pref_key__show_zen_mode</string>
     <string name="pref_key__show_toolbar_toggle" translatable="false">pref_key__show_toolbar_toggle</string>
     <string name="pref_key__toolbar_hidden" translatable="false">pref_key__toolbar_hidden</string>
+    <string name="pref_key__toolbar_presets_enabled" translatable="false">pref_key__toolbar_presets_enabled</string>
+    <string name="pref_key__toolbar_presets_remember" translatable="false">pref_key__toolbar_presets_remember</string>
+    <string name="pref_key__toolbar_presets_edit" translatable="false">pref_key__toolbar_presets_edit</string>
+    <string name="pref_key__toolbar_presets_use_markdown" translatable="false">toolbar_presets_use_pref_key__markdown__action_keys</string>
+    <string name="pref_key__toolbar_presets_use_todotxt" translatable="false">toolbar_presets_use_pref_key__todotxt__action_keys</string>
+    <string name="pref_key__toolbar_presets_use_orgmode" translatable="false">toolbar_presets_use_pref_key__orgmode__action_keys</string>
+    <string name="pref_key__toolbar_presets_use_plaintext" translatable="false">toolbar_presets_use_pref_key__plaintext__action_keys</string>
+    <string name="pref_key__toolbar_presets_use_asciidoc" translatable="false">toolbar_presets_use_pref_key__asciidoc__action_keys</string>
+    <string name="pref_key__toolbar_presets_use_wikitext" translatable="false">toolbar_presets_use_pref_key__wikitext_action_keys</string>
     <string name="pref_key__todotxt__auto_date_new_tasks" translatable="false">pref_key__todotxt__auto_date_new_tasks</string>
     <string name="pref_key__app_icon" translatable="false">pref_key__app_icon</string>
     <string name="pref_key__icons_unlocked" translatable="false">pref_key__icons_unlocked</string>

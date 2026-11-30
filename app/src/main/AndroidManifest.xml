@@ -217,6 +217,14 @@
             android:parentActivityName=".activity.MainActivity" />
 
         <activity
+            android:name=".activity.ToolbarPresetsActivity"
+            android:parentActivityName=".activity.SettingsActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".activity.SettingsActivity" />
+        </activity>
+
+        <activity
             android:name=".activity.ActionButtonSettingsActivity"
             android:parentActivityName=".activity.SettingsActivity">
             <meta-data

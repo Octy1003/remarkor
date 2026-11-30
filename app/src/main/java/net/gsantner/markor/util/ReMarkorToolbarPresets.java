@@ -1,0 +1,198 @@
+// Added for ReMarkor
+package net.gsantner.markor.util;
+
+import android.app.Activity;
+import android.content.Context;
+import android.text.TextUtils;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AlertDialog;
+
+import net.gsantner.markor.R;
+import net.gsantner.markor.model.AppSettings;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+
+/**
+ * Saved editor toolbar presets, and which one a file type uses.
+ * <p>
+ * Everything is kept in the normal app settings (so it is part of a settings backup).
+ * The toolbar settings of each file type are never touched: with the presets switched off
+ * for a file type, or the preset "Off" chosen, a file type uses its own settings as before.
+ */
+public final class ReMarkorToolbarPresets {
+    private static final String IDS = "toolbar_presets_ids";
+    private static final String NAME = "toolbar_preset_name_";
+    private static final String ORDER = "toolbar_preset_order_";
+    private static final String DISABLED = "toolbar_preset_disabled_";
+    private static final String SELECTED = "toolbar_preset_selected";
+    private static final String USE = "toolbar_presets_use_"; // + format key, also used in the settings XML
+
+    private final AppSettings _settings;
+
+    private ReMarkorToolbarPresets(final AppSettings settings) {
+        _settings = settings;
+    }
+
+    public static ReMarkorToolbarPresets get(final Context context) {
+        return new ReMarkorToolbarPresets(AppSettings.get(context));
+    }
+
+    /** The main switch. Off means the original toolbar behavior, with no presets anywhere. */
+    public boolean isEnabled() {
+        return _settings.getBool(R.string.pref_key__toolbar_presets_enabled, true);
+    }
+
+    private boolean isRemembered() {
+        return _settings.getBool(R.string.pref_key__toolbar_presets_remember, false);
+    }
+
+    /** Whether the preset choice of this file type matters at all. */
+    public boolean isAvailableFor(final String formatKey) {
+        return isEnabled() && _settings.getBool(USE + formatKey, true);
+    }
+
+    public List<ToolbarPreset> all() {
+        final List<ToolbarPreset> presets = new ArrayList<>();
+        for (final String id : split(_settings.getString(IDS, ""))) {
+            final ToolbarPreset preset = byId(id);
+            if (preset != null) {
+                presets.add(preset);
+            }
+        }
+        return presets;
+    }
+
+    public ToolbarPreset byId(final String id) {
+        if (TextUtils.isEmpty(id)) {
+            return null;
+        }
+        final String name = _settings.getString(NAME + id, null);
+        if (name == null) {
+            return null;
+        }
+        final ToolbarPreset preset = new ToolbarPreset(id, name);
+        preset.order.addAll(split(_settings.getString(ORDER + id, "")));
+        preset.disabled.addAll(split(_settings.getString(DISABLED + id, "")));
+        return preset;
+    }
+
+    public ToolbarPreset create(final String name, final Collection<String> order, final Collection<String> disabled) {
+        final List<String> ids = split(_settings.getString(IDS, ""));
+        String id;
+        long n = System.currentTimeMillis();
+        do {
+            id = "p" + Long.toString(n++, 36);
+        } while (ids.contains(id));
+        ids.add(id);
+        _settings.setString(IDS, TextUtils.join(",", ids));
+
+        final ToolbarPreset preset = new ToolbarPreset(id, name);
+        preset.order.addAll(order);
+        preset.disabled.addAll(disabled);
+        save(preset);
+        return preset;
+    }
+
+    public void save(final ToolbarPreset preset) {
+        _settings.setString(NAME + preset.id, preset.name);
+        _settings.setString(ORDER + preset.id, TextUtils.join(",", preset.order));
+        _settings.setString(DISABLED + preset.id, TextUtils.join(",", preset.disabled));
+    }
+
+    public void delete(final String id) {
+        final List<String> ids = split(_settings.getString(IDS, ""));
+        ids.remove(id);
+        _settings.setString(IDS, TextUtils.join(",", ids));
+        _settings.setString(NAME + id, null);
+        _settings.setString(ORDER + id, null);
+        _settings.setString(DISABLED + id, null);
+        // Whoever used it is back on "Off"
+        if (id.equals(_settings.getString(SELECTED, ""))) {
+            _settings.setString(SELECTED, "");
+        }
+        for (final String key : formatKeys()) {
+            if (id.equals(_settings.getString(SELECTED + "_" + key, null))) {
+                _settings.setString(SELECTED + "_" + key, "");
+            }
+        }
+    }
+
+    /** Id of the preset a file type uses, empty for Off. */
+    public String selectedId(final String formatKey) {
+        if (isRemembered()) {
+            final String own = _settings.getString(SELECTED + "_" + formatKey, null);
+            if (own != null) {
+                return own;
+            }
+        }
+        return _settings.getString(SELECTED, "");
+    }
+
+    public void select(final String formatKey, final String idOrEmpty) {
+        if (isRemembered()) {
+            _settings.setString(SELECTED + "_" + formatKey, idOrEmpty);
+        } else {
+            _settings.setString(SELECTED, idOrEmpty);
+        }
+    }
+
+    /** The preset to use for a file type, or null to use the settings of that file type. */
+    public ToolbarPreset active(final String formatKey) {
+        return isAvailableFor(formatKey) ? byId(selectedId(formatKey)) : null;
+    }
+
+    /**
+     * Asks which preset to use for a file type: Off, or one of the presets.
+     *
+     * @param onChanged called after a choice was made
+     */
+    public static void showPicker(final Activity activity, final String formatKey, final Runnable onChanged) {
+        final ReMarkorToolbarPresets presets = get(activity);
+        final List<ToolbarPreset> all = presets.all();
+        if (all.isEmpty()) {
+            Toast.makeText(activity, R.string.toolbar_presets_none_yet, Toast.LENGTH_LONG).show();
+            return;
+        }
+        final String selected = presets.selectedId(formatKey);
+        final String[] names = new String[all.size() + 1];
+        names[0] = activity.getString(R.string.toolbar_preset_off);
+        int checked = 0;
+        for (int i = 0; i < all.size(); i++) {
+            names[i + 1] = all.get(i).name;
+            if (all.get(i).id.equals(selected)) {
+                checked = i + 1;
+            }
+        }
+        new AlertDialog.Builder(activity)
+                .setTitle(R.string.toolbar_preset)
+                .setSingleChoiceItems(names, checked, (dialog, which) -> {
+                    presets.select(formatKey, which == 0 ? "" : all.get(which - 1).id);
+                    dialog.dismiss();
+                    onChanged.run();
+                })
+                .setNegativeButton(R.string.cancel, null)
+                .show();
+    }
+
+    private static List<String> formatKeys() {
+        return java.util.Arrays.asList(
+                "pref_key__markdown__action_keys", "pref_key__todotxt__action_keys",
+                "pref_key__orgmode__action_keys", "pref_key__plaintext__action_keys",
+                "pref_key__asciidoc__action_keys", "pref_key__wikitext_action_keys");
+    }
+
+    private static List<String> split(final String joined) {
+        final List<String> parts = new ArrayList<>();
+        if (joined != null) {
+            for (final String part : joined.split(",")) {
+                if (!part.isEmpty()) {
+                    parts.add(part);
+                }
+            }
+        }
+        return parts;
+    }
+}

@@ -50,6 +50,13 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Editor toolbar: Markdown and To-do toolbars start hidden, and the order is as expected when turned on
 - [ ] Editor toolbar color matches the top and bottom bars (flat and colored bars, light and dark), and the icons can be read
 - [ ] Editor menu: "Hide toolbar" hides it in every file type and the entry becomes "Show toolbar". The choice is kept after reopening a file
+- [ ] Settings > ReMarkor > Toolbar presets: "Edit presets" opens with one preset ("My toolbar"). Toggle and drag tools, go back, reopen: it is kept
+- [ ] Presets: new (copy of the open one), rename, delete (the last one cannot be deleted), choose
+- [ ] Editor menu "Toolbar preset": Off shows the file type's own toolbar, a preset shows the preset. The toolbar appears even for Markdown and To-do.txt, which hide theirs by default
+- [ ] A preset only shows the tools the file type has (Markdown tools do not show in plain text)
+- [ ] "Remember preset for each file type" off: the choice applies to all file types. On: each file type keeps its own
+- [ ] "Use presets for" off for a file type: it uses its own toolbar and the editor menu has no preset entry
+- [ ] Main switch off: no preset entry in the editor menu, every file type has exactly its old toolbar. Per-file-type settings are unchanged after using presets
 - [ ] Settings: switching off "Toolbar toggle" removes that entry from the editor menu
 
 ## File browser

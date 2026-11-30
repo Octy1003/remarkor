@@ -160,6 +160,71 @@
                 android:title="@string/add_widget" />
         </PreferenceCategory>
 
+        <PreferenceScreen
+            android:icon="@drawable/ic_reorder_black_24dp"
+            android:summary="@string/toolbar_presets_summary"
+            android:title="@string/toolbar_presets">
+
+            <CheckBoxPreference
+                android:defaultValue="true"
+                android:icon="@drawable/ic_reorder_black_24dp"
+                android:key="@string/pref_key__toolbar_presets_enabled"
+                android:summary="@string/toolbar_presets_enabled_summary"
+                android:title="@string/toolbar_presets" />
+
+            <Preference
+                android:dependency="@string/pref_key__toolbar_presets_enabled"
+                android:icon="@drawable/ic_edit_black_24dp"
+                android:key="@string/pref_key__toolbar_presets_edit"
+                android:title="@string/toolbar_presets_edit" />
+
+            <CheckBoxPreference
+                android:defaultValue="false"
+                android:dependency="@string/pref_key__toolbar_presets_enabled"
+                android:icon="@drawable/ic_list_black_24dp"
+                android:key="@string/pref_key__toolbar_presets_remember"
+                android:summary="@string/toolbar_presets_remember_summary"
+                android:title="@string/toolbar_presets_remember" />
+
+            <PreferenceCategory android:title="@string/toolbar_presets_use_for">
+                <CheckBoxPreference
+                    android:defaultValue="true"
+                    android:dependency="@string/pref_key__toolbar_presets_enabled"
+                    android:key="@string/pref_key__toolbar_presets_use_markdown"
+                    android:title="@string/markdown" />
+
+                <CheckBoxPreference
+                    android:defaultValue="true"
+                    android:dependency="@string/pref_key__toolbar_presets_enabled"
+                    android:key="@string/pref_key__toolbar_presets_use_todotxt"
+                    android:title="@string/todo_txt" />
+
+                <CheckBoxPreference
+                    android:defaultValue="true"
+                    android:dependency="@string/pref_key__toolbar_presets_enabled"
+                    android:key="@string/pref_key__toolbar_presets_use_orgmode"
+                    android:title="@string/orgmode" />
+
+                <CheckBoxPreference
+                    android:defaultValue="true"
+                    android:dependency="@string/pref_key__toolbar_presets_enabled"
+                    android:key="@string/pref_key__toolbar_presets_use_plaintext"
+                    android:title="@string/plaintext" />
+
+                <CheckBoxPreference
+                    android:defaultValue="true"
+                    android:dependency="@string/pref_key__toolbar_presets_enabled"
+                    android:key="@string/pref_key__toolbar_presets_use_asciidoc"
+                    android:title="@string/asciidoc" />
+
+                <CheckBoxPreference
+                    android:defaultValue="true"
+                    android:dependency="@string/pref_key__toolbar_presets_enabled"
+                    android:key="@string/pref_key__toolbar_presets_use_wikitext"
+                    android:title="@string/wikitext" />
+            </PreferenceCategory>
+        </PreferenceScreen>
+
     </PreferenceScreen>
 
     <!-- General screen -->

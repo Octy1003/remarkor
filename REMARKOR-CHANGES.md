@@ -51,7 +51,7 @@ These are changed most heavily, or hold build settings. Look at them first after
 | **Settings screens** (presets, app icon, remember the open screen) | `SettingsActivity`, `GsPreferenceFragmentBase`, `MoreInfoFragment` |
 | **First start** (onboarding replaces the intro) | `MainActivity`, `IntroActivity`, `GsBackupUtils` (a settings import that does not close the app) |
 | **Zen mode** (hide the header while writing) | `MainActivity`, `DocumentActivity`, `DocumentEditAndViewFragment` |
-| **Editor toolbar** (default order, hidden unless turned on, bar colors, hide/show from the editor menu) | `ActionButtonBase`, `DocumentEditAndViewFragment`, `AppSettings`, `document__edit__menu.xml`, `document__fragment__edit.xml` |
+| **Editor toolbar** (default order, hidden unless turned on, bar colors, hide/show from the editor menu, toolbar presets) | `ActionButtonBase`, `DocumentEditAndViewFragment`, `AppSettings`, `document__edit__menu.xml`, `document__fragment__edit.xml` |
 | **To-do.txt** (auto date can be turned off, and is off by default) | `TodoTxtAutoTextFormatter`, `FormatRegistry`, `AppSettings` |
 | **New file dialog** (own dialog style, FILE button, Cancel/Folder/File together on the right, can be switched back) | `NewFileDialog` |
 
@@ -68,6 +68,7 @@ Most changes are marked with a `// ReMarkor` comment.
 | `com/google/android/material/color/ReMarkorColorLoader` | Replaces color resources while the app runs, which is how the chosen colors reach the whole app. Lives in a Google package on purpose, to use a package-private part of the Material library |
 | `frontend/BottomBarIndicator` | The circle behind the selected bottom bar tab |
 | `activity/OnboardingActivity` | First start: features, settings import, notes folder |
+| `util/ReMarkorToolbarPresets`, `util/ToolbarPreset`, `activity/ToolbarPresetsActivity` | Toolbar presets: saved toolbar layouts shared by file types. Stored in the app settings. The toolbar settings of each file type are never changed. Main switch "Toolbar presets" off = original behavior. `ToolbarPreset` has unit tests |
 | `activity/ZenModeHost` | Small interface shared by the two screens that support Zen mode |
 | `widget/FileWidget*` | The custom file widget. `FileWidgetRules` holds the parsing rules and has unit tests |
 | `res/...` | Launcher icons, backdrops, widget and onboarding layouts. Values are in `remarkor-flavor.xml` and `attrs-remarkor.xml` |

@@ -415,16 +415,33 @@ public abstract class ActionButtonBase {
         return new ArrayList<>(order);
     }
 
+    // ReMarkor: key of the toolbar settings of this file type, also used to look up its toolbar preset
+    public String getReMarkorFormatKey() {
+        return getResString(getFormatActionsKey());
+    }
+
+    // ReMarkor: the toolbar preset this file type uses, or null if it uses its own settings
+    private net.gsantner.markor.util.ToolbarPreset getReMarkorPreset() {
+        return net.gsantner.markor.util.ReMarkorToolbarPresets.get(getContext()).active(getReMarkorFormatKey());
+    }
+
+    // ReMarkor: a preset shows the toolbar, also for file types that hide it by default
+    public boolean isActionBarShown() {
+        return getReMarkorPreset() != null || loadActionBarVisible();
+    }
+
     @SuppressWarnings("ConstantConditions")
     public void recreateActionButtons(final ViewGroup barLayout, final ActionItem.DisplayMode displayMode) {
-        if (!loadActionBarVisible()) {
+        final net.gsantner.markor.util.ToolbarPreset preset = getReMarkorPreset(); // ReMarkor
+        if (preset == null && !loadActionBarVisible()) {
+            barLayout.removeAllViews(); // ReMarkor: do not leave the buttons of a preset behind
             return;
         }
 
         barLayout.removeAllViews();
         final Map<String, ActionItem> map = getActiveActionMap();
-        final List<String> orderedKeys = getActionOrder();
-        final Set<String> disabledKeys = new HashSet<>(getDisabledActions());
+        final List<String> orderedKeys = preset != null ? preset.keysFor(map.keySet()) : getActionOrder(); // ReMarkor
+        final Set<String> disabledKeys = preset != null ? Collections.<String>emptySet() : new HashSet<>(getDisabledActions()); // ReMarkor
 
         for (final String key : orderedKeys) {
             final ActionItem action = map.get(key);

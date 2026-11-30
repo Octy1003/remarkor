@@ -413,6 +413,10 @@ public class SettingsActivity extends MarkorBaseActivity {
                     _appSettings.setRecreateMainRequired(true);
                     break;
                 }
+                case R.string.pref_key__toolbar_presets_edit: { // ReMarkor
+                    startActivity(new Intent(getActivity(), ToolbarPresetsActivity.class));
+                    break;
+                }
                 case R.string.pref_key__plaintext__reorder_actions:
                 case R.string.pref_key__asciidoc__reorder_actions:
                 case R.string.pref_key__markdown__reorder_actions:

@@ -380,6 +380,8 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         menu.findItem(R.id.action_toggle_toolbar)
                 .setVisible(isText && _appSettings.isToolbarToggleOptionShown())
                 .setTitle(_appSettings.isToolbarHidden() ? R.string.show_toolbar : R.string.hide_toolbar);
+        menu.findItem(R.id.action_toolbar_preset).setVisible(isText && _format != null
+                && net.gsantner.markor.util.ReMarkorToolbarPresets.get(getContext()).isAvailableFor(_format.getActions().getReMarkorFormatKey()));
 
         // Edit / Preview switch
         menu.findItem(R.id.action_edit).setVisible(isText && _isPreviewVisible);
@@ -575,6 +577,13 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
                 if (activity instanceof ZenModeHost) {
                     ((ZenModeHost) activity).setZenMode(true);
                 }
+                return true;
+            }
+            case R.id.action_toolbar_preset: { // ReMarkor
+                net.gsantner.markor.util.ReMarkorToolbarPresets.showPicker(activity, _format.getActions().getReMarkorFormatKey(), () -> {
+                    _format.getActions().recreateActionButtons(_textActionsBar, _isPreviewVisible ? ActionButtonBase.ActionItem.DisplayMode.VIEW : ActionButtonBase.ActionItem.DisplayMode.EDIT);
+                    setActionBarVisibility();
+                });
                 return true;
             }
             case R.id.action_toggle_toolbar: { // ReMarkor
@@ -829,7 +838,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
 
         final View bar = view.findViewById(R.id.document__fragment__edit__text_actions_bar);
         if (bar != null && _verticalScrollView != null) {
-            final boolean visible = !_appSettings.isToolbarHidden() && _format.getActions().loadActionBarVisible() && _textActionsBar.getChildCount() > 0;
+            final boolean visible = !_appSettings.isToolbarHidden() && _format.getActions().isActionBarShown() && _textActionsBar.getChildCount() > 0;
             parent.setVisibility(visible ? View.VISIBLE : View.GONE);
         }
     }
