@@ -80,7 +80,7 @@ Most changes are marked with a `// ReMarkor` comment.
 - `app/proguard-rules.pro`: keeps `ReMarkorUnlockPreference`, which is created by name from the settings XML.
 - `.github/workflows/build-android-project.yml`: build and cache setup.
 - `README.md`, `res/raw/project_team.md`, `res/raw/licenses_3rd_party.md`: ReMarkor texts.
-- Changed resources: `preferences_master.xml`, `strings.xml` (+ Hungarian), `styles.xml`, `colors.xml`, `arrays.xml`,
+- Changed resources: `preferences_master.xml`, `strings.xml` (+ Hungarian and Romanian, new ReMarkor texts need adding to both), `styles.xml`, `colors.xml`, `arrays.xml`,
   `dimens.xml`, a few layouts, and the main launcher icon.
 
 ## When changing things later

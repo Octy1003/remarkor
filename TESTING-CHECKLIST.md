@@ -19,7 +19,7 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 ## Main screen
 
 - [ ] Bottom bar: the selected tab has a circle, switching tabs slides or fades it as set in settings
-- [ ] With tab titles on there is no circle
+- [ ] With tab titles on there is no circle. Without titles the bar is tall enough that the circle and the pill do not touch its edges
 - [ ] "Pill instead of circle" on: the indicator is a wide pill, in all four animation modes (off, fade, open, slide)
 - [ ] "+" button: dialog shows Cancel, Folder, File together on the right. Switch off "Intuitive file/folder creation buttons": Folder is on the left and File says OK again
 - [ ] Share something into ReMarkor, create a new file: there is no Folder button
