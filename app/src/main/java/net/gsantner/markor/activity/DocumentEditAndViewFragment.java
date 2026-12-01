@@ -377,11 +377,12 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
 
         menu.findItem(R.id.action_zen_mode).setVisible(getActivity() instanceof ZenModeHost && _appSettings.isZenModeOptionShown());
         // ReMarkor: hide or show the editor toolbar
-        // One entry: with presets it opens the preset list (which includes "off"), without it just hides or shows the toolbar
+        // One entry: for a file type that uses presets it opens the preset list (which includes "off"), otherwise it hides or shows the toolbar.
+        // With the presets switched off in the settings there is no entry at all, and the toolbar is as it was originally.
         final boolean hasPresets = isText && _format != null
                 && net.gsantner.markor.util.ReMarkorToolbarPresets.get(getContext()).isAvailableFor(_format.getActions().getReMarkorFormatKey());
         menu.findItem(R.id.action_toggle_toolbar)
-                .setVisible(isText && _appSettings.isToolbarToggleOptionShown())
+                .setVisible(isText && _appSettings.isToolbarToggleOptionShown() && net.gsantner.markor.util.ReMarkorToolbarPresets.get(getContext()).isEnabled())
                 .setTitle(hasPresets ? R.string.toolbar : (_appSettings.isToolbarHidden() ? R.string.show_toolbar : R.string.hide_toolbar));
 
         // Edit / Preview switch
@@ -840,7 +841,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
 
         final View bar = view.findViewById(R.id.document__fragment__edit__text_actions_bar);
         if (bar != null && _verticalScrollView != null) {
-            final boolean visible = !_appSettings.isToolbarHidden() && _format.getActions().isActionBarShown() && _textActionsBar.getChildCount() > 0;
+            final boolean visible = (!_appSettings.isToolbarHidden() || !net.gsantner.markor.util.ReMarkorToolbarPresets.get(getContext()).isEnabled()) && _format.getActions().isActionBarShown() && _textActionsBar.getChildCount() > 0;
             parent.setVisibility(visible ? View.VISIBLE : View.GONE);
         }
     }
@@ -850,6 +851,26 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
      *
      * @param searchView the SearchView form OptionsMenu
      */
+    // ReMarkor: icons and text of the search field follow the bar color, so they can be read in light mode too
+    private void tintSearchView(@NonNull final SearchView searchView) {
+        final int color = _appSettings.getBarForegroundColor();
+        final int[] iconIds = {
+                androidx.appcompat.R.id.search_button, androidx.appcompat.R.id.search_mag_icon,
+                androidx.appcompat.R.id.search_close_btn, androidx.appcompat.R.id.search_go_btn,
+                androidx.appcompat.R.id.search_voice_btn};
+        for (final int id : iconIds) {
+            final View icon = searchView.findViewById(id);
+            if (icon instanceof android.widget.ImageView) {
+                ((android.widget.ImageView) icon).setColorFilter(color);
+            }
+        }
+        final View field = searchView.findViewById(androidx.appcompat.R.id.search_src_text);
+        if (field instanceof android.widget.TextView) {
+            ((android.widget.TextView) field).setTextColor(color);
+            ((android.widget.TextView) field).setHintTextColor(_appSettings.getBarSecondaryForegroundColor());
+        }
+    }
+
     private void setupSearchView(SearchView searchView) {
         if (searchView == null) {
             return;
@@ -906,6 +927,8 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
             });
             searchView.setTag(R.id.action_search_view, Boolean.TRUE);
         }
+
+        tintSearchView(searchView); // ReMarkor
 
         // Because SearchView doesn't provide a public API to add custom buttons
         // We must get the searchPlate (the layout containing the text field and close button) from SearchView
@@ -1218,6 +1241,13 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
             webSettings.setDisplayZoomControls(false);
             webSettings.setTextZoom((int) (_appSettings.getDocumentViewFontSize(_document.path) * VIEW_FONT_SCALE));
             webSettings.setCacheMode(WebSettings.LOAD_CACHE_ELSE_NETWORK);
+            if (_appSettings.isFullyOffline()) { // ReMarkor
+                webSettings.setBlockNetworkLoads(true);
+                webSettings.setCacheMode(WebSettings.LOAD_CACHE_ONLY);
+                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                    webSettings.setSafeBrowsingEnabled(false); // No background checks against Google's lists
+                }
+            }
             webSettings.setDatabaseEnabled(true);
             webSettings.setGeolocationEnabled(false);
             webSettings.setJavaScriptEnabled(true);

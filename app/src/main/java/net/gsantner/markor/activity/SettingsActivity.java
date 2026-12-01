@@ -242,7 +242,12 @@ public class SettingsActivity extends MarkorBaseActivity {
                     R.string.pref_key__header_shadow_off)) {
                 FileWidgetProvider.updateFileWidgets();
                 _appSettings.setRecreateMainRequired(true);
-                recreateKeepingScreen();
+                if (getView() != null && eq(key, R.string.pref_key__accent_color_v2, R.string.pref_key__secondary_accent_color_v2, R.string.pref_key__syntax_color)) {
+                    // A color picked in the color dialog: give the dialog time to close and the value time to be stored
+                    getView().postDelayed(this::recreateKeepingScreen, 350);
+                } else {
+                    recreateKeepingScreen();
+                }
             } else if (eq(key, R.string.pref_key__theming_hide_system_statusbar)) {
                 activityRetVal = RESULT.RESTART_REQ;
                 _appSettings.setRecreateMainRequired(true);
@@ -456,20 +461,53 @@ public class SettingsActivity extends MarkorBaseActivity {
         private static int _screenToRestore = -1;
 
         // ReMarkor: restart to apply a color or theme, and come back to the same screen
+        private static int _scrollPosition = -1;
+        private static int _scrollOffset;
+
         private void recreateKeepingScreen() {
             if (getActivity() != null) {
                 _screenToRestore = getOpenScreenIndex();
+                rememberScroll();
                 getActivity().recreate();
+            }
+        }
+
+        // ReMarkor: the first visible entry and how far it is scrolled, to come back to the same place
+        private void rememberScroll() {
+            _scrollPosition = -1;
+            final androidx.recyclerview.widget.RecyclerView list = getListView();
+            if (list != null && list.getLayoutManager() instanceof androidx.recyclerview.widget.LinearLayoutManager) {
+                final androidx.recyclerview.widget.LinearLayoutManager manager = (androidx.recyclerview.widget.LinearLayoutManager) list.getLayoutManager();
+                final int position = manager.findFirstVisibleItemPosition();
+                final View first = manager.findViewByPosition(position);
+                if (position >= 0 && first != null) {
+                    _scrollPosition = position;
+                    _scrollOffset = first.getTop() - list.getPaddingTop();
+                }
+            }
+        }
+
+        private void restoreScroll() {
+            final int position = _scrollPosition;
+            final int offset = _scrollOffset;
+            _scrollPosition = -1;
+            final androidx.recyclerview.widget.RecyclerView list = getListView();
+            if (position >= 0 && list != null && list.getLayoutManager() instanceof androidx.recyclerview.widget.LinearLayoutManager) {
+                final androidx.recyclerview.widget.LinearLayoutManager manager = (androidx.recyclerview.widget.LinearLayoutManager) list.getLayoutManager();
+                list.post(() -> manager.scrollToPositionWithOffset(position, offset));
             }
         }
 
         @Override
         public void onResume() {
             super.onResume();
-            if (_screenToRestore > 0) {
+            if (_screenToRestore >= 0) {
                 final int index = _screenToRestore;
                 _screenToRestore = -1;
-                openScreenIndex(index);
+                if (index > 0) {
+                    openScreenIndex(index);
+                }
+                restoreScroll();
             }
         }
 

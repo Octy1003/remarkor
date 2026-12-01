@@ -11,14 +11,17 @@
 
 ## ReMarkor Features
 
+Everything added here lives in its own **ReMarkor** settings menu. The original Markor settings are left as they were.
+
 ### New Features
 - **Color selector:** a soft green look by default, with color pickers for your own accent and secondary colors, presets (pastel green, grayscale, Markor), or Material You. An optional separate syntax color is available too. Syntax highlighting follows them in the editor, in View mode and in the file widget (it can be turned off for the last two). Custom colors across the app need Android 11 or newer.
 - **App icon selector:** Dark (default) or Light, in the ReMarkor menu.
 - **Custom file widget:** shows any text file you pick, and every widget remembers its own. The file name is optional, and to-do lists get separated rows.
 - **Zen mode:** hides the header in any editor. Press back to bring it back. The menu option can be turned off.
-- **ReMarkor settings:** everything added here lives in its own menu. The original Markor settings are left as they were.
-- **Bottom bar animation:** the circle behind the selected icon can slide, fade in, open or just appear.
-- **Hungarian translation** of everything added here.
+- **Toolbar presets:** save several editor toolbar layouts and pick one from the editor's Toolbar menu, with a choice to turn the toolbar off or keep each file type's own. Presets can be used for some file types and not others, or remembered per file type. A main switch turns the whole thing off and restores the original toolbar behavior. The settings of each file type are never changed.
+- **Fully offline:** a switch that stops the preview from loading anything from the internet.
+- **Bottom bar animation:** the circle behind the selected icon can slide, fade in, open or just appear. It can also be a pill.
+- **Hungarian and Romanian translations** of the newer additions.
 - **Setup screens:** import your settings and choose your notes folder before any files are created.
 
 ### QoL Changes
@@ -26,7 +29,10 @@
 - **Readable bars in light mode:** the text and icons in the top and bottom bars follow the bar color, and light mode swaps the highlight and additional visibility colors.
 - **Default config:** The project aims to give Markor a modern look and additional useful features. This is complemented by a default config of the original Markor settings.
 - **No bar shadows** by default (they can be turned back on).
-- **To-Do:** the date added to new lines can be turned off.
+- **To-Do:** the date added to new lines can be turned off, and it is off by default.
+- **New file dialog:** the buttons read Cancel, Folder and File together on the right, so a folder is harder to create as a file by accident. The old layout is one switch away.
+- **Editor toolbar** uses the color of the top and bottom bars and can be hidden from the editor menu.
+- **Backups** are named after ReMarkor, and the original Markor tour follows the theme.
 - **H1 and H2 underlines** in View mode can be switched on or off (off by default), in the ReMarkor menu.
 - **Calmer More tab:** entries no longer pop in, and it follows the divider setting.
 

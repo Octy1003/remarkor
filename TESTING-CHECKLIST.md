@@ -11,7 +11,7 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Back goes one step back, and closes the app on the first page
 - [ ] Choose a settings file (.json): it shows up on the page and the notes folder from the file is suggested
 - [ ] Choose a notes folder: the page shows the chosen path
-- [ ] "Tour" opens the intro slides and returns
+- [ ] "Tour" opens the intro slides and returns. The slides follow light and dark mode and the text and arrows can be read
 - [ ] Start: the app opens on the main screen, with no changelog popup
 - [ ] Notes folder, quick note and to-do files exist in the chosen folder
 - [ ] Rotating the phone during onboarding keeps the page and the choices
@@ -26,10 +26,16 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Flat bars on/off: both look right and the text and icons can be read
 - [ ] Header shadow off: no shadow under the top bar, the bottom bar and the editor toolbar
 - [ ] Popup menus (three dots) have visible icons
+- [ ] Status bar icons (clock, battery) are dark on light bars and light on dark bars, on every screen
+- [ ] The pill is about 3:2 (wider than high, not twice). The fade animation is slow enough to tell apart from "off"
 
 ## Settings
 
-- [ ] Color preset: each entry changes the colors, then the settings screen stays open on the same page
+- [ ] Color preset: each entry changes the colors, then the settings screen stays open on the same page, scrolled to the same place
+- [ ] Color pickers (accent, secondary, syntax): the app refreshes after picking, without a manual restart
+- [ ] Open a nested settings screen, switch to another app and back, change a color: the same screen is open afterwards. Back still goes to the parent screen
+- [ ] Settings backup file is named BACKUP_remarkor_...
+- [ ] "Fully offline": a note with an online image shows the image with the switch off, and not with it on (open the note again after changing it)
 - [ ] Hand-picked accent and secondary colors apply
 - [ ] Material You on: presets, color pickers and both syntax color entries are greyed out
 - [ ] Material You off, "separate syntax color" off: its color picker is greyed out
@@ -43,6 +49,7 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Markdown editor: headings, links, lists and quotes use the theme colors
 - [ ] Markdown view mode: headings are colored, no underline under headings unless turned on
 - [ ] Search in a note: matches are highlighted and the search panel matches the editor background
+- [ ] Search in view mode, light mode: the search icon, close icon and typed text are dark
 - [ ] Zen mode: the header hides, a hint shows, back shows the header again
 - [ ] Zen mode, then rotate the phone: it stays on
 - [ ] Zen mode in the main screen, then switch tab: it ends
@@ -57,7 +64,7 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] A preset only shows the tools the file type has (Markdown tools do not show in plain text)
 - [ ] "Remember preset for each file type" off: the choice applies to all file types. On: each file type keeps its own
 - [ ] "Use presets for" off for a file type: it uses its own toolbar and the editor menu has no preset entry
-- [ ] Main switch off: no preset entry in the editor menu, every file type has exactly its old toolbar. Per-file-type settings are unchanged after using presets
+- [ ] Main switch off: no Toolbar entry at all in the editor menu (and the "Toolbar toggle" setting is greyed out), every file type has exactly its old toolbar, even if the toolbar was set to off before. Per-file-type settings are unchanged after using presets
 - [ ] Settings: switching off "Toolbar toggle" removes that entry from the editor menu
 
 ## File browser

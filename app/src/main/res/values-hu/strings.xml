@@ -522,9 +522,9 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="file_widget_show_name">Fájlnév megjelenítése</string>
     <string name="onboarding_intro">A Markor egy személyes változata.</string>
     <string name="onboarding_new_title">Új funkciók</string>
-    <string name="onboarding_new">• Saját kiemelőszínek vagy Material You\n• Szintaxiskiemelés ezekkel a színekkel\n• Widget bármelyik fájlhoz\n• Zen mód</string>
+    <string name="onboarding_new">• Saját kiemelőszínek vagy Material You\n• Szintaxiskiemelés ezekkel a színekkel\n• Widget bármelyik fájlhoz\n• Zen mód\n• Eszköztár-előbeállítások\n• Teljesen offline kapcsoló</string>
     <string name="onboarding_qol_title">Kényelmi újítások</string>
-    <string name="onboarding_qol">• Külön kapcsoló az AMOLED feketéhez\n• Ki- és bekapcsolható H1 és H2 aláhúzás\n• Nyugodtabb „Egyebek” fül</string>
+    <string name="onboarding_qol">• Külön kapcsoló az AMOLED feketéhez\n• Ki- és bekapcsolható H1 és H2 aláhúzás\n• Nyugodtabb „Egyebek” fül\n• Pirula alakú alsó sávi jelölő\n• Érthetőbb új fájl gombok</string>
     <string name="show_zen_mode_summary">Zen mód megjelenítése a szerkesztő menüjében</string>
     <string name="onboarding_import_title">Beállítások importálása</string>
     <string name="onboarding_import_text">Van biztonsági mentésed a beállításokról? Válaszd ki itt. A beállítási folyamat végén lép érvénybe.</string>
@@ -578,7 +578,7 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="show_toolbar">Eszköztár megjelenítése</string>
     <string name="toolbar_presets">Eszköztár-előbeállítások</string>
     <string name="toolbar_presets_summary">Mentett eszköztárelrendezések, amelyek több fájltípushoz is használhatók</string>
-    <string name="toolbar_presets_enabled_summary">Kikapcsolva: minden fájltípus a saját eszköztár-beállításait használja, és a szerkesztő Eszköztár menüpontja csak elrejti vagy megjeleníti az eszköztárat</string>
+    <string name="toolbar_presets_enabled_summary">Kikapcsolva: minden fájltípus a saját eszköztár-beállításait használja, és a szerkesztő menüjében nincs Eszköztár menüpont</string>
     <string name="toolbar_presets_edit">Előbeállítások szerkesztése</string>
     <string name="toolbar_presets_remember">Előbeállítás megjegyzése fájltípusonként</string>
     <string name="toolbar_presets_remember_summary">Kikapcsolva: egy közös előbeállítás minden fájltípushoz</string>
@@ -600,4 +600,6 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="bottom_bar_pill_summary">A kijelölt alsó sávi ikon széles, lekerekített hátteret kap</string>
     <string name="intuitive_new_file_buttons">Intuitív fájl-/mappalétrehozó gombok</string>
     <string name="intuitive_new_file_buttons_summary">A Mégse, Mappa és Fájl gomb együtt jobb oldalt az új fájl ablakban</string>
+    <string name="fully_offline">Teljesen offline</string>
+    <string name="fully_offline_summary">Az előnézet soha nem tölt be semmit az internetről, például online képeket. A módosítás után nyisd meg újra a jegyzetet</string>
 </resources>

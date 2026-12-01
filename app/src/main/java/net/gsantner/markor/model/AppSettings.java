@@ -755,6 +755,11 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
         return getBool(R.string.pref_key__todotxt__auto_date_new_tasks, false); // ReMarkor: off by default
     }
 
+    // ReMarkor: the preview never loads anything from the internet
+    public boolean isFullyOffline() {
+        return getBool(R.string.pref_key__fully_offline, false);
+    }
+
     // ReMarkor: the editor toolbar can be hidden from the editor menu
     public boolean isToolbarHidden() {
         return getBool(R.string.pref_key__toolbar_hidden, false);

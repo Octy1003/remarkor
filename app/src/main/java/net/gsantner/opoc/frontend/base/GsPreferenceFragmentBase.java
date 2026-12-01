@@ -336,7 +336,8 @@ public abstract class GsPreferenceFragmentBase<AS extends GsSharedPreferencesPro
 
     @Override
     public void onStop() {
-        _prefScreenBackstack.clear();
+        // ReMarkor: the open screens are kept while the app is in the background (switching apps), so Back and
+        // "remember the open screen" still work afterwards. This list was cleared here originally.
         super.onStop();
     }
 

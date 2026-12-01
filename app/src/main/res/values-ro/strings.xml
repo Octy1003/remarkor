@@ -446,7 +446,7 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="show_toolbar">Arată bara de instrumente</string>
     <string name="toolbar_presets">Presetări bară de instrumente</string>
     <string name="toolbar_presets_summary">Aranjamente salvate ale barei de instrumente, utilizabile pentru mai multe tipuri de fișiere</string>
-    <string name="toolbar_presets_enabled_summary">Dezactivat: fiecare tip de fișier folosește propriile setări, iar intrarea Bară de instrumente din editor doar ascunde sau arată bara</string>
+    <string name="toolbar_presets_enabled_summary">Dezactivat: fiecare tip de fișier folosește propriile setări, iar în meniul editorului nu există intrarea Bară de instrumente</string>
     <string name="toolbar_presets_edit">Editează presetările</string>
     <string name="toolbar_presets_remember">Ține minte presetarea pentru fiecare tip de fișier</string>
     <string name="toolbar_presets_remember_summary">Dezactivat: o singură presetare pentru toate tipurile de fișiere</string>
@@ -468,4 +468,6 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="bottom_bar_pill_summary">Pictograma selectată din bara de jos primește un fundal lat, rotunjit</string>
     <string name="intuitive_new_file_buttons">Butoane intuitive pentru crearea fișierelor/dosarelor</string>
     <string name="intuitive_new_file_buttons_summary">Arată Anulează, Dosar și Fișier împreună, în dreapta, în fereastra de fișier nou</string>
+    <string name="fully_offline">Complet offline</string>
+    <string name="fully_offline_summary">Previzualizarea nu încarcă niciodată nimic de pe internet, de exemplu imagini online. Redeschide o notiță după ce schimbi asta</string>
 </resources>

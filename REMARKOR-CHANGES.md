@@ -49,7 +49,9 @@ These are changed most heavily, or hold build settings. Look at them first after
 | **Top and bottom bars** (flat bars, shadow off, tinted icons, circle or pill behind the selected tab) | `MainActivity`, `MarkorBaseActivity`, `ActionButtonSettingsActivity`, `DocumentEditAndViewFragment`, `GsFileBrowserFragment`, `GsFileBrowserDialog` |
 | **File browser** (favourites with a circle, header colors) | `GsFileBrowserListAdapter`, `GsFileBrowserFragment`, `GsFileBrowserDialog`, `MoreInfoFragment` |
 | **Settings screens** (presets, app icon, remember the open screen) | `SettingsActivity`, `GsPreferenceFragmentBase`, `MoreInfoFragment` |
-| **First start** (onboarding replaces the intro) | `MainActivity`, `IntroActivity`, `GsBackupUtils` (a settings import that does not close the app) |
+| **First start** (onboarding replaces the intro, the tour follows the theme) | `MainActivity`, `IntroActivity`, `GsBackupUtils` (a settings import that does not close the app), `BackupUtils` (backup file name) |
+| **Fully offline** (the preview blocks all network loads) | `DocumentEditAndViewFragment`, `AppSettings` |
+| **Status bar and search icons** (dark icons on light bars) | `MarkorBaseActivity`, `DocumentEditAndViewFragment` |
 | **Zen mode** (hide the header while writing) | `MainActivity`, `DocumentActivity`, `DocumentEditAndViewFragment` |
 | **Editor toolbar** (default order, hidden unless turned on, bar colors, one Toolbar entry in the editor menu for off and presets, toolbar presets) | `ActionButtonBase`, `DocumentEditAndViewFragment`, `AppSettings`, `document__edit__menu.xml`, `document__fragment__edit.xml` |
 | **To-do.txt** (auto date can be turned off, and is off by default) | `TodoTxtAutoTextFormatter`, `FormatRegistry`, `AppSettings` |

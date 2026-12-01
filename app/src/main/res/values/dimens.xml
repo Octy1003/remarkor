@@ -8,6 +8,6 @@
     <dimen name="main_bottom_bar_icon_size">24dp</dimen>
     <dimen name="main_bottom_bar_indicator_size">40dp</dimen>
     <dimen name="main_bottom_bar_min_height_labeled">56dp</dimen>
-    <dimen name="main_bottom_bar_min_height_unlabeled">50dp</dimen>
+    <dimen name="main_bottom_bar_min_height_unlabeled">56dp</dimen>
     <dimen name="dialog_corner_radius">16dp</dimen>
 </resources>

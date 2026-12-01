@@ -32,12 +32,13 @@ public final class BottomBarIndicator {
     public static final String SLIDE = "slide";
 
     private static final long DURATION_MS = 260;
+    private static final long FADE_DURATION_MS = 520; // The fade needs more time to be told apart from "off"
 
     private final BottomNavigationView _bar;
     private final String _mode;
     private final boolean _custom;
     private final float _radius;
-    private final float _halfWidth; // Same as the radius for a circle, twice as much for a pill
+    private final float _halfWidth; // Same as the radius for a circle, one and a half times for a pill
     private final boolean _pill;
     private final View _circle;
     private final View _ghost; // The circle that fades out in "fade" mode
@@ -47,7 +48,7 @@ public final class BottomBarIndicator {
 
     /**
      * @param showCircle whether there is a circle at all
-     * @param pill       a pill (twice as wide as high) instead of a circle
+     * @param pill       a pill (one and a half times as wide as high) instead of a circle
      */
     public BottomBarIndicator(final BottomNavigationView bar, final int barColor, final int circleColor,
                               final float radiusPx, @Nullable final String mode, final boolean showCircle,
@@ -56,7 +57,7 @@ public final class BottomBarIndicator {
         _mode = mode == null ? SLIDE : mode;
         _radius = radiusPx;
         _pill = pill;
-        _halfWidth = pill ? radiusPx * 2 : radiusPx;
+        _halfWidth = pill ? radiusPx * 1.5f : radiusPx; // 3:2, wider than high
         _custom = showCircle && !OPEN.equals(_mode);
         _bar.setBackgroundColor(barColor);
         _bar.setItemActiveIndicatorEnabled(showCircle && !_custom);
@@ -123,7 +124,7 @@ public final class BottomBarIndicator {
         final float x = target[0] - _halfWidth - _circle.getLeft();
         final float y = target[1] - _radius - _circle.getTop();
         final PathInterpolator interpolator = new PathInterpolator(0.2f, 0f, 0f, 1f);
-        _animatingUntil = SystemClock.uptimeMillis() + DURATION_MS;
+        _animatingUntil = SystemClock.uptimeMillis() + (FADE.equals(_mode) ? FADE_DURATION_MS : DURATION_MS);
         if (FADE.equals(_mode)) {
             // The old circle stays where it is and fades out, the new one fades in at its place
             _ghost.setTranslationX(_circle.getTranslationX());
@@ -133,8 +134,8 @@ public final class BottomBarIndicator {
             _circle.setTranslationX(x);
             _circle.setTranslationY(y);
             _circle.setAlpha(0f);
-            _ghost.animate().alpha(0f).setDuration(DURATION_MS).setInterpolator(interpolator).start();
-            _circle.animate().alpha(1f).setDuration(DURATION_MS).setInterpolator(interpolator).start();
+            _ghost.animate().alpha(0f).setDuration(FADE_DURATION_MS).setInterpolator(interpolator).start();
+            _circle.animate().alpha(1f).setDuration(FADE_DURATION_MS).setInterpolator(interpolator).start();
         } else {
             _circle.animate().translationX(x).translationY(y)
                     .setDuration(DURATION_MS).setInterpolator(interpolator).start();

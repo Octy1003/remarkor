@@ -164,6 +164,7 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="pref_key__show_zen_mode" translatable="false">pref_key__show_zen_mode</string>
     <string name="pref_key__show_toolbar_toggle" translatable="false">pref_key__show_toolbar_toggle</string>
     <string name="pref_key__toolbar_hidden" translatable="false">pref_key__toolbar_hidden</string>
+    <string name="pref_key__fully_offline" translatable="false">pref_key__fully_offline</string>
     <string name="pref_key__toolbar_presets_enabled" translatable="false">pref_key__toolbar_presets_enabled</string>
     <string name="pref_key__toolbar_presets_remember" translatable="false">pref_key__toolbar_presets_remember</string>
     <string name="pref_key__toolbar_presets_edit" translatable="false">pref_key__toolbar_presets_edit</string>

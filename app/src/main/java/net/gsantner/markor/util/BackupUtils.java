@@ -11,11 +11,17 @@ import net.gsantner.markor.frontend.filebrowser.MarkorFileBrowserFactory;
 import net.gsantner.markor.model.AppSettings;
 import net.gsantner.opoc.frontend.filebrowser.GsFileBrowserOptions;
 import net.gsantner.opoc.util.GsBackupUtils;
+import net.gsantner.opoc.util.GsFileUtils;
 
 import java.io.File;
 import java.util.List;
 
 public class BackupUtils extends GsBackupUtils {
+
+    // ReMarkor: backup files are named after ReMarkor, not Markor (hides the method of the base class)
+    public static File generateBackupFilepath(final Context context, final File targetFolder) {
+        return new File(targetFolder, GsFileUtils.getFilenameWithTimestamp("BACKUP_remarkor", null, ".json"));
+    }
 
     public static void showBackupSelectFromDialog(final Context context, final FragmentManager manager) {
         if (context instanceof Activity) {

@@ -2,10 +2,10 @@ package net.gsantner.markor.activity;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.graphics.Color;
 import android.os.Bundle;
 
 import androidx.annotation.Nullable;
+import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.fragment.app.Fragment;
 import androidx.preference.PreferenceManager;
 
@@ -35,17 +35,32 @@ public class IntroActivity extends AppIntro {
 
         // Instead of fragments, you can also use our default slide
         // Just set a title, description, background and image. AppIntro will do the rest
-        addSlide(AppIntroFragment.createInstance(getString(R.string.main_view), getString(R.string.notebook_is_the_home_of_your_files), R.drawable.screen1_main_view, R.color.primary));
-        addSlide(AppIntroFragment.createInstance(getString(R.string.view), "", R.drawable.screen3_view, R.color.primary));
-        addSlide(AppIntroFragment.createInstance(getString(R.string.share) + " -> " + getString(R.string.app_name), "", R.drawable.screen4_share_into, R.color.primary));
-        addSlide(AppIntroFragment.createInstance(getString(R.string.todo), getString(R.string.todo_is_the_easiest_way_), R.drawable.ic_launcher_todo, R.color.primary));
-        addSlide(AppIntroFragment.createInstance(getString(R.string.quicknote), getString(R.string.quicknote_is_the_fastest_option_to_write_down_notes), R.drawable.ic_launcher_quicknote, R.color.primary));
+        addSlide(AppIntroFragment.createInstance(getString(R.string.main_view), getString(R.string.notebook_is_the_home_of_your_files), R.drawable.screen1_main_view, R.color.background, R.color.primary_text, R.color.secondary_text));
+        addSlide(AppIntroFragment.createInstance(getString(R.string.view), "", R.drawable.screen3_view, R.color.background, R.color.primary_text, R.color.secondary_text));
+        addSlide(AppIntroFragment.createInstance(getString(R.string.share) + " -> " + getString(R.string.app_name), "", R.drawable.screen4_share_into, R.color.background, R.color.primary_text, R.color.secondary_text));
+        addSlide(AppIntroFragment.createInstance(getString(R.string.todo), getString(R.string.todo_is_the_easiest_way_), R.drawable.ic_launcher_todo, R.color.background, R.color.primary_text, R.color.secondary_text));
+        addSlide(AppIntroFragment.createInstance(getString(R.string.quicknote), getString(R.string.quicknote_is_the_fastest_option_to_write_down_notes), R.drawable.ic_launcher_quicknote, R.color.background, R.color.primary_text, R.color.secondary_text));
 
         // Permissions -- takes a permission and slide number
         setSkipButtonEnabled(false);
         setSwipeLock(false);
-        setSeparatorColor(Color.DKGRAY);
-        setIndicatorColor(GsContextUtils.instance.rcolor(this, R.color.accent), Color.LTGRAY);
+        // ReMarkor: the tour follows the theme (light, dark) instead of a fixed dark background
+        final int background = GsContextUtils.instance.rcolor(this, R.color.background);
+        final int text = GsContextUtils.instance.rcolor(this, R.color.primary_text);
+        final int textSecondary = GsContextUtils.instance.rcolor(this, R.color.secondary_text);
+        setBarColor(background);
+        setSeparatorColor(textSecondary);
+        setNextArrowColor(text);
+        setBackArrowColor(text);
+        setColorDoneText(text);
+        setColorSkipButton(text);
+        setStatusBarColor(background);
+        setNavBarColor(background);
+        final boolean light = !GsContextUtils.instance.isDarkModeEnabled(this);
+        final WindowInsetsControllerCompat bars = new WindowInsetsControllerCompat(getWindow(), getWindow().getDecorView());
+        bars.setAppearanceLightStatusBars(light);
+        bars.setAppearanceLightNavigationBars(light);
+        setIndicatorColor(GsContextUtils.instance.rcolor(this, R.color.accent), textSecondary);
     }
 
     @Override

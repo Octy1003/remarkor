@@ -81,6 +81,9 @@ public abstract class MarkorBaseActivity extends GsActivityBase<AppSettings, Mar
         }
 
         _cu.setStatusbarColor(this, backgroundColor);
+        // ReMarkor: dark status bar icons on a light bar, light icons on a dark bar
+        new androidx.core.view.WindowInsetsControllerCompat(getWindow(), getWindow().getDecorView())
+                .setAppearanceLightStatusBars(!_cu.shouldColorOnTopBeLight(backgroundColor));
     }
 
     // ReMarkor: text and icons follow the bar color, so they can be read in light mode too
