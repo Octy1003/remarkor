@@ -116,9 +116,10 @@ public final class ReMarkorToolbarPresets {
         if (id.equals(_settings.getString(SELECTED, ""))) {
             _settings.setString(SELECTED, "");
         }
-        for (final String key : formatKeys()) {
-            if (id.equals(_settings.getString(SELECTED + "_" + key, null))) {
-                _settings.setString(SELECTED + "_" + key, "");
+        // Every file type that remembers its own choice. Found by name, so a new file type needs nothing added here
+        for (final String key : new ArrayList<>(_settings.getDefaultPreferences().getAll().keySet())) {
+            if (key.startsWith(SELECTED + "_") && id.equals(_settings.getString(key, null))) {
+                _settings.setString(key, "");
             }
         }
     }
@@ -206,13 +207,6 @@ public final class ReMarkorToolbarPresets {
         } catch (Resources.NotFoundException e) {
             return String.valueOf(resId);
         }
-    }
-
-    private static List<String> formatKeys() {
-        return java.util.Arrays.asList(
-                "pref_key__markdown__action_keys", "pref_key__todotxt__action_keys",
-                "pref_key__orgmode__action_keys", "pref_key__plaintext__action_keys",
-                "pref_key__asciidoc__action_keys", "pref_key__wikitext_action_keys");
     }
 
     private static List<String> split(final String joined) {

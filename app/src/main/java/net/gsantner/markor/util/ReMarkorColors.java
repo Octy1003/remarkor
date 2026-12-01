@@ -109,8 +109,21 @@ public final class ReMarkorColors {
         return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && settings.getBool(R.string.pref_key__material_you, false);
     }
 
+    /** The two colors the app is showing right now. In light mode the chosen colors have traded places, see {@link #resolve}. */
+    private static final class InUse {
+        /** Highlights text and icons. */
+        final int accent;
+        /** Sits behind the accent (the "additional visibility" color). */
+        final int secondary;
+
+        InUse(final int accent, final int secondary) {
+            this.accent = accent;
+            this.secondary = secondary;
+        }
+    }
+
     /** The accent and secondary color currently in use. */
-    private static int[] resolve(final Context context, final AppSettings settings) {
+    private static InUse resolve(final Context context, final AppSettings settings) {
         int accent = chosenAccent(settings);
         int secondary = chosenSecondary(settings);
         // Material You replaces both colors with the system palette
@@ -121,9 +134,9 @@ public final class ReMarkorColors {
         } else if (!GsContextUtils.instance.isDarkModeEnabled(context)) {
             // Light mode: the colors trade places. The chosen secondary color highlights text and icons,
             // and the chosen accent color becomes the one behind them (the additional visibility color).
-            return new int[]{secondary, accent};
+            return new InUse(secondary, accent);
         }
-        return new int[]{accent, secondary};
+        return new InUse(accent, secondary);
     }
 
     /** The color of the top and bottom bars when they are not flat: the "additional visibility" color. */
@@ -131,7 +144,7 @@ public final class ReMarkorColors {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
             return fallback;
         }
-        return resolve(context, settings)[1];
+        return resolve(context, settings).secondary;
     }
 
     /** Text and icon color that can be read on the given bar color. */
@@ -148,18 +161,19 @@ public final class ReMarkorColors {
         if (!isMaterialYou(settings) && settings.getBool(R.string.pref_key__syntax_color_custom, false)) {
             return chosenSyntax(settings);
         }
-        final int[] colors = resolve(settings.getContext(), settings);
+        final InUse colors = resolve(settings.getContext(), settings);
         final int background = 0xFF000000 | settings.getEditorBackgroundColor();
-        final double accent = ColorUtils.calculateContrast(colors[0], background);
-        final double secondary = ColorUtils.calculateContrast(colors[1], background);
-        return accent >= 2.5 || accent >= secondary ? colors[0] : colors[1];
+        final double accentContrast = ColorUtils.calculateContrast(colors.accent, background);
+        final double secondaryContrast = ColorUtils.calculateContrast(colors.secondary, background);
+        return accentContrast >= 2.5 || accentContrast >= secondaryContrast ? colors.accent : colors.secondary;
     }
 
     /** Background colors of search results: {the other matches, the active match}. */
     public static int[] searchColors(final AppSettings settings) {
         final boolean dark = GsContextUtils.instance.isDarkModeEnabled(settings.getContext());
         // The accent in dark mode, and the color that trades places with it in light mode
-        final int color = resolve(settings.getContext(), settings)[dark ? 0 : 1];
+        final InUse colors = resolve(settings.getContext(), settings);
+        final int color = dark ? colors.accent : colors.secondary;
         if (dark) {
             return new int[]{ColorUtils.setAlphaComponent(color, 0x40), ColorUtils.setAlphaComponent(color, 0x80)};
         }
@@ -176,9 +190,9 @@ public final class ReMarkorColors {
             return;
         }
         try {
-            final int[] resolved = resolve(context, settings);
-            final int accent = resolved[0];
-            final int secondary = resolved[1];
+            final InUse resolved = resolve(context, settings);
+            final int accent = resolved.accent;
+            final int secondary = resolved.secondary;
             final boolean backdrop = settings.getBool(R.string.pref_key__accent_backdrop, true);
 
             final Map<Integer, Integer> colors = new HashMap<>();

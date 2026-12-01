@@ -30,19 +30,20 @@ public final class ReMarkorIcons {
 
         private final boolean hidden;
 
-        private Icon(final String key, final String alias, final int drawable, final int name, final boolean hidden) {
+        /** The key is what is saved in the settings. The manifest alias is "Launcher" plus the key with a capital first letter. */
+        private Icon(final String key, final int drawable, final int name, final boolean hidden) {
             this.key = key;
-            this.alias = "net.gsantner.markor.Launcher" + alias;
+            this.alias = "net.gsantner.markor.Launcher" + Character.toUpperCase(key.charAt(0)) + key.substring(1);
             this.drawable = drawable;
             this.name = name;
             this.hidden = hidden;
         }
     }
 
-    private static final Icon DARK = new Icon("dark", "Dark", R.drawable.ic_launcher, R.string.app_icon_dark_paper, false);
-    private static final Icon LIGHT = new Icon("light", "Light", R.drawable.ic_launcher_light, R.string.app_icon_light_paper, false);
+    private static final Icon DARK = new Icon("dark", R.drawable.ic_launcher, R.string.app_icon_dark_paper, false);
+    private static final Icon LIGHT = new Icon("light", R.drawable.ic_launcher_light, R.string.app_icon_light_paper, false);
     // Dev builds show Blueprint right away
-    private static final Icon BLUEPRINT = new Icon("blueprint", "Blueprint", R.drawable.ic_launcher_blueprint, R.string.app_icon_blueprint, !BuildConfig.IS_TEST_BUILD);
+    private static final Icon BLUEPRINT = new Icon("blueprint", R.drawable.ic_launcher_blueprint, R.string.app_icon_blueprint, !BuildConfig.IS_TEST_BUILD);
 
     /** The default. Its alias is the only one enabled in the manifest, see remarkor-flavor.xml */
     private static final Icon DEFAULT = BuildConfig.IS_TEST_BUILD ? BLUEPRINT : DARK;
@@ -64,11 +65,11 @@ public final class ReMarkorIcons {
             icons.add(BLUEPRINT);
         }
         // The animals are always hidden until unlocked
-        icons.add(new Icon("chipmunk", "Chipmunk", R.drawable.ic_launcher_chipmunk, R.string.app_icon_chipmunk, true));
-        icons.add(new Icon("octopus", "Octopus", R.drawable.ic_launcher_octopus, R.string.app_icon_octopus, true));
-        icons.add(new Icon("crocodile", "Crocodile", R.drawable.ic_launcher_crocodile, R.string.app_icon_crocodile, true));
-        icons.add(new Icon("ribbon", "Ribbon", R.drawable.ic_launcher_ribbon, R.string.app_icon_ribbon, true));
-        icons.add(new Icon("parrot", "Parrot", R.drawable.ic_launcher_parrot, R.string.app_icon_parrot, true));
+        icons.add(new Icon("chipmunk", R.drawable.ic_launcher_chipmunk, R.string.app_icon_chipmunk, true));
+        icons.add(new Icon("octopus", R.drawable.ic_launcher_octopus, R.string.app_icon_octopus, true));
+        icons.add(new Icon("crocodile", R.drawable.ic_launcher_crocodile, R.string.app_icon_crocodile, true));
+        icons.add(new Icon("ribbon", R.drawable.ic_launcher_ribbon, R.string.app_icon_ribbon, true));
+        icons.add(new Icon("parrot", R.drawable.ic_launcher_parrot, R.string.app_icon_parrot, true));
         return icons.toArray(new Icon[0]);
     }
 

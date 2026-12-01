@@ -114,7 +114,8 @@ public class FileWidgetRemoteViewsFactory implements RemoteViewsService.RemoteVi
         _isTodoList = format == FormatRegistry.FORMAT_TODOTXT
                 || file.getAbsolutePath().equals(appSettings.getTodoFile().getAbsolutePath());
 
-        final boolean isMarkdown = FormatRegistry.CONVERTER_MARKDOWN.isFileOutOfThisFormat(file);
+        // Same as the editor: the format the user chose for this file, else the one its name says
+        final boolean isMarkdown = format == FormatRegistry.FORMAT_MARKDOWN;
         final String[] split = content.split("\n");
         final FileWidgetRules.MarkdownScanner scanner = new FileWidgetRules.MarkdownScanner();
         for (int i = 0; i < split.length && _lines.size() < maxLines; i++) {
