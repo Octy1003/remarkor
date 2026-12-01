@@ -500,28 +500,10 @@ public class SettingsActivity extends MarkorBaseActivity {
             }
         }
 
-        private boolean _restoredEarly;
-
-        // ReMarkor: the screen is opened again while the fragment is created, so the parent screen is never drawn
-        @Override
-        protected void afterOnCreate(Bundle savedInstances, Context context) {
-            super.afterOnCreate(savedInstances, context);
-            if (_screenToRestore > 0) {
-                final int index = _screenToRestore;
-                _screenToRestore = -1;
-                _restoredEarly = true;
-                openScreenIndex(index);
-            }
-        }
-
         @Override
         public void onResume() {
             super.onResume();
-            if (_restoredEarly) {
-                _restoredEarly = false;
-                onPreferenceScreenChanged(this, getPreferenceScreen()); // The toolbar title
-                restoreScroll();
-            } else if (_screenToRestore >= 0) {
+            if (_screenToRestore >= 0) {
                 final int index = _screenToRestore;
                 _screenToRestore = -1;
                 if (index > 0) {

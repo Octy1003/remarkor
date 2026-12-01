@@ -33,7 +33,7 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 
 - [ ] Color preset: each entry changes the colors, then the settings screen stays open on the same page, scrolled to the same place
 - [ ] Color pickers (accent, secondary, syntax): the app refreshes after picking, without a manual restart
-- [ ] Changing a color inside a nested settings screen does not flash the parent screen
+- [ ] Changing a color or theme inside a nested settings screen does not crash; the app returns to the same screen (a brief flash of the parent screen is accepted)
 - [ ] Open a nested settings screen, switch to another app and back, change a color: the same screen is open afterwards. Back still goes to the parent screen
 - [ ] Settings backup file is named BACKUP_remarkor_...
 - [ ] "Fully offline": a note with an online image shows the image with the switch off, and not with it on (open the note again after changing it)
