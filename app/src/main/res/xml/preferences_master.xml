@@ -166,6 +166,30 @@
                 android:key="@string/pref_key__add_widget"
                 android:summary="@string/add_widget_summary"
                 android:title="@string/add_widget" />
+
+            <ListPreference
+                android:defaultValue="500"
+                android:dialogTitle="@string/widget_max_lines"
+                android:entries="@array/pref_arr__widget_max_lines"
+                android:entryValues="@array/pref_arr__widget_max_lines"
+                android:icon="@drawable/ic_list_black_24dp"
+                android:key="@string/pref_key__widget_max_lines"
+                android:summary="%1$s"
+                android:title="@string/widget_max_lines" />
+
+            <ListPreference
+                android:defaultValue="10000"
+                android:dialogTitle="@string/widget_max_chars"
+                android:entries="@array/pref_arr__widget_max_chars"
+                android:entryValues="@array/pref_arr__widget_max_chars"
+                android:icon="@drawable/ic_list_black_24dp"
+                android:key="@string/pref_key__widget_max_chars"
+                android:summary="%1$s"
+                android:title="@string/widget_max_chars" />
+
+            <Preference
+                android:selectable="false"
+                android:summary="@string/widget_limits_warning" />
         </PreferenceCategory>
 
         <PreferenceScreen

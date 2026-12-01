@@ -3,16 +3,20 @@ package net.gsantner.markor.util;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.res.Resources;
 import android.text.TextUtils;
 
 import androidx.appcompat.app.AlertDialog;
 
 import net.gsantner.markor.R;
+import net.gsantner.markor.format.ActionButtonBase;
 import net.gsantner.markor.model.AppSettings;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Saved editor toolbar presets, and which one a file type uses.
@@ -177,6 +181,31 @@ public final class ReMarkorToolbarPresets {
                 })
                 .setNegativeButton(R.string.cancel, null)
                 .show();
+    }
+
+    /**
+     * What makes a tool the same tool in every file type: its icon and its name. The action key is no help,
+     * Bold has one in Markdown, another in Org-mode and so on. Names (not numbers) are used, they stay the same between versions.
+     */
+    public static String signature(final Context context, final ActionButtonBase.ActionItem item) {
+        return entryName(context, item.iconId) + "|" + entryName(context, item.stringId);
+    }
+
+    /** Action key to signature, for the tools of one file type. */
+    public static Map<String, String> signatures(final Context context, final Map<String, ActionButtonBase.ActionItem> tools) {
+        final Map<String, String> signatures = new LinkedHashMap<>();
+        for (final Map.Entry<String, ActionButtonBase.ActionItem> tool : tools.entrySet()) {
+            signatures.put(tool.getKey(), signature(context, tool.getValue()));
+        }
+        return signatures;
+    }
+
+    private static String entryName(final Context context, final int resId) {
+        try {
+            return context.getResources().getResourceEntryName(resId);
+        } catch (Resources.NotFoundException e) {
+            return String.valueOf(resId);
+        }
     }
 
     private static List<String> formatKeys() {

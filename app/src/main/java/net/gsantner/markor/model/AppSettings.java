@@ -755,6 +755,23 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
         return getBool(R.string.pref_key__todotxt__auto_date_new_tasks, false); // ReMarkor: off by default
     }
 
+    // ReMarkor: the file widget shows the first lines of a file, up to these limits (whichever is reached first)
+    public int getFileWidgetMaxLines() {
+        return getIntFromString(R.string.pref_key__widget_max_lines, 500);
+    }
+
+    public int getFileWidgetMaxChars() {
+        return getIntFromString(R.string.pref_key__widget_max_chars, 10000);
+    }
+
+    private int getIntFromString(final int keyResId, final int defaultValue) {
+        try {
+            return Math.max(1, Integer.parseInt(getString(keyResId, String.valueOf(defaultValue))));
+        } catch (NumberFormatException e) {
+            return defaultValue;
+        }
+    }
+
     // ReMarkor: the preview never loads anything from the internet
     public boolean isFullyOffline() {
         return getBool(R.string.pref_key__fully_offline, false);

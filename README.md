@@ -20,6 +20,7 @@ Everything added here lives in its own **ReMarkor** settings menu. The original 
 - **Zen mode:** hides the header in any editor. Press back to bring it back. The menu option can be turned off.
 - **Toolbar presets:** save several editor toolbar layouts and pick one from the editor's Toolbar menu, with a choice to turn the toolbar off or keep each file type's own. Presets can be used for some file types and not others, or remembered per file type. A main switch turns the whole thing off and restores the original toolbar behavior. The settings of each file type are never changed.
 - **Fully offline:** a switch that stops the preview from loading anything from the internet.
+- **File widget limits:** the widget reads only the start of a file, up to a line limit or a character limit (500 lines or 10000 characters by default, both can be changed), so a huge file cannot break it.
 - **Bottom bar animation:** the circle behind the selected icon can slide, fade in, open or just appear. It can also be a pill.
 - **Hungarian and Romanian translations** of the newer additions.
 - **Setup screens:** import your settings and choose your notes folder before any files are created.

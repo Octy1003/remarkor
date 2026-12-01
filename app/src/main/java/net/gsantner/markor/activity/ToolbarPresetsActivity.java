@@ -86,7 +86,7 @@ public class ToolbarPresetsActivity extends MarkorBaseActivity {
         recycler.setAdapter(_adapter);
     }
 
-    /** Every tool of every file type, the first file type to have a tool decides its icon and name. */
+    /** Every tool of every file type, once. Tools are keyed by signature, the first file type to have a tool decides how it is shown. */
     private Map<String, ActionButtonBase.ActionItem> collectTools() {
         final ActionButtonBase[] formats = {
                 new MarkdownActionButtons(this, null),
@@ -100,8 +100,12 @@ public class ToolbarPresetsActivity extends MarkorBaseActivity {
         for (final ActionButtonBase format : formats) {
             final Map<String, ActionButtonBase.ActionItem> own = format.getActiveActionMap();
             for (final String key : format.getActionOrder()) {
-                if (!tools.containsKey(key) && own.containsKey(key)) {
-                    tools.put(key, own.get(key));
+                final ActionButtonBase.ActionItem item = own.get(key);
+                if (item != null) {
+                    final String signature = ReMarkorToolbarPresets.signature(this, item);
+                    if (!tools.containsKey(signature)) { // Bold of Markdown and Bold of Org-mode are one tool
+                        tools.put(signature, item);
+                    }
                 }
             }
         }

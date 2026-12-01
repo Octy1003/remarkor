@@ -20,9 +20,13 @@ import net.gsantner.markor.format.todotxt.TodoTxtTask;
 import net.gsantner.markor.model.AppSettings;
 import net.gsantner.markor.model.Document;
 import net.gsantner.markor.util.ReMarkorColors;
-import net.gsantner.opoc.util.GsFileUtils;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.Reader;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Matcher;
@@ -30,7 +34,6 @@ import java.util.regex.Pattern;
 
 public class FileWidgetRemoteViewsFactory implements RemoteViewsService.RemoteViewsFactory {
 
-    private static final int MAX_LINES = 500;
     private static final float[] HEADING_SIZES = {1.6f, 1.4f, 1.2f};
 
     private static class Line {
@@ -61,6 +64,28 @@ public class FileWidgetRemoteViewsFactory implements RemoteViewsService.RemoteVi
     public void onCreate() {
     }
 
+    /** The first characters of a file. A last line that was cut is dropped, unless it is the only line. */
+    private static String readStart(final File file, final int maxChars) {
+        try (final Reader reader = new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8)) {
+            final char[] buffer = new char[maxChars + 1];
+            int total = 0;
+            int read;
+            while (total < buffer.length && (read = reader.read(buffer, total, buffer.length - total)) != -1) {
+                total += read;
+            }
+            String text = new String(buffer, 0, Math.min(total, maxChars));
+            if (total > maxChars) {
+                final int lastBreak = text.lastIndexOf('\n');
+                if (lastBreak > 0) {
+                    text = text.substring(0, lastBreak);
+                }
+            }
+            return text;
+        } catch (IOException e) {
+            return null;
+        }
+    }
+
     @Override
     public void onDataSetChanged() {
         _lines.clear();
@@ -69,14 +94,16 @@ public class FileWidgetRemoteViewsFactory implements RemoteViewsService.RemoteVi
             return;
         }
 
-        // Read directly, so the widget does not count as having touched the document
-        final String content = GsFileUtils.readTextFileFast(file).first;
+        // Read directly, so the widget does not count as having touched the document.
+        // Only the start is read: a huge file (a long log or JSONL) must not use up the memory of the widget.
+        final AppSettings appSettings = AppSettings.get(_context);
+        final int maxLines = appSettings.getFileWidgetMaxLines();
+        final String content = readStart(file, appSettings.getFileWidgetMaxChars());
         if (content == null) {
             return;
         }
 
         // To-do lists get separated rows. Everything else keeps its empty lines, like the editor.
-        final AppSettings appSettings = AppSettings.get(_context);
         _textColor = appSettings.getEditorForegroundColor();
         _colored = appSettings.isSyntaxInViewEnabled();
         if (_colored) {
@@ -90,7 +117,7 @@ public class FileWidgetRemoteViewsFactory implements RemoteViewsService.RemoteVi
         final boolean isMarkdown = FormatRegistry.CONVERTER_MARKDOWN.isFileOutOfThisFormat(file);
         final String[] split = content.split("\n");
         final FileWidgetRules.MarkdownScanner scanner = new FileWidgetRules.MarkdownScanner();
-        for (int i = 0; i < split.length && _lines.size() < MAX_LINES; i++) {
+        for (int i = 0; i < split.length && _lines.size() < maxLines; i++) {
             String line = split[i].replace("\r", "");
             final boolean isEmpty = line.trim().isEmpty();
             if (isEmpty && _isTodoList) {

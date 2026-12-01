@@ -30,22 +30,24 @@ public class IntroActivity extends AppIntro {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        AppSettings.get(this).applyAppTheme(); // ReMarkor: light or dark as chosen in the app, not as the phone is
         super.onCreate(savedInstanceState);
         GsContextUtils.instance.setAppLanguage(this, AppSettings.get(this).getLanguage());
+        final int backgroundRes = AppSettings.get(this).isAmoledActive() ? android.R.color.black : R.color.background; // ReMarkor
 
         // Instead of fragments, you can also use our default slide
         // Just set a title, description, background and image. AppIntro will do the rest
-        addSlide(AppIntroFragment.createInstance(getString(R.string.main_view), getString(R.string.notebook_is_the_home_of_your_files), R.drawable.screen1_main_view, R.color.background, R.color.primary_text, R.color.secondary_text));
-        addSlide(AppIntroFragment.createInstance(getString(R.string.view), "", R.drawable.screen3_view, R.color.background, R.color.primary_text, R.color.secondary_text));
-        addSlide(AppIntroFragment.createInstance(getString(R.string.share) + " -> " + getString(R.string.app_name), "", R.drawable.screen4_share_into, R.color.background, R.color.primary_text, R.color.secondary_text));
-        addSlide(AppIntroFragment.createInstance(getString(R.string.todo), getString(R.string.todo_is_the_easiest_way_), R.drawable.ic_launcher_todo, R.color.background, R.color.primary_text, R.color.secondary_text));
-        addSlide(AppIntroFragment.createInstance(getString(R.string.quicknote), getString(R.string.quicknote_is_the_fastest_option_to_write_down_notes), R.drawable.ic_launcher_quicknote, R.color.background, R.color.primary_text, R.color.secondary_text));
+        addSlide(AppIntroFragment.createInstance(getString(R.string.main_view), getString(R.string.notebook_is_the_home_of_your_files), R.drawable.screen1_main_view, backgroundRes, R.color.primary_text, R.color.secondary_text));
+        addSlide(AppIntroFragment.createInstance(getString(R.string.view), "", R.drawable.screen3_view, backgroundRes, R.color.primary_text, R.color.secondary_text));
+        addSlide(AppIntroFragment.createInstance(getString(R.string.share) + " -> " + getString(R.string.app_name), "", R.drawable.screen4_share_into, backgroundRes, R.color.primary_text, R.color.secondary_text));
+        addSlide(AppIntroFragment.createInstance(getString(R.string.todo), getString(R.string.todo_is_the_easiest_way_), R.drawable.ic_launcher_todo, backgroundRes, R.color.primary_text, R.color.secondary_text));
+        addSlide(AppIntroFragment.createInstance(getString(R.string.quicknote), getString(R.string.quicknote_is_the_fastest_option_to_write_down_notes), R.drawable.ic_launcher_quicknote, backgroundRes, R.color.primary_text, R.color.secondary_text));
 
         // Permissions -- takes a permission and slide number
         setSkipButtonEnabled(false);
         setSwipeLock(false);
         // ReMarkor: the tour follows the theme (light, dark) instead of a fixed dark background
-        final int background = GsContextUtils.instance.rcolor(this, R.color.background);
+        final int background = AppSettings.get(this).getUiBackgroundColor(); // Pure black with AMOLED black
         final int text = GsContextUtils.instance.rcolor(this, R.color.primary_text);
         final int textSecondary = GsContextUtils.instance.rcolor(this, R.color.secondary_text);
         setBarColor(background);

@@ -440,7 +440,7 @@ public abstract class ActionButtonBase {
 
         barLayout.removeAllViews();
         final Map<String, ActionItem> map = getActiveActionMap();
-        final List<String> orderedKeys = preset != null ? preset.keysFor(map.keySet()) : getActionOrder(); // ReMarkor
+        final List<String> orderedKeys = preset != null ? preset.keysFor(net.gsantner.markor.util.ReMarkorToolbarPresets.signatures(getContext(), map)) : getActionOrder(); // ReMarkor
         final Set<String> disabledKeys = preset != null ? Collections.<String>emptySet() : new HashSet<>(getDisabledActions()); // ReMarkor
 
         for (final String key : orderedKeys) {

@@ -153,6 +153,20 @@
     </string-array>
 
     <!-- ReMarkor: bottom bar icon background animation -->
+    <string-array name="pref_arr__widget_max_lines" translatable="false">
+        <item>100</item>
+        <item>250</item>
+        <item>500</item>
+        <item>1000</item>
+        <item>2000</item>
+    </string-array>
+    <string-array name="pref_arr__widget_max_chars" translatable="false">
+        <item>2000</item>
+        <item>5000</item>
+        <item>10000</item>
+        <item>20000</item>
+        <item>50000</item>
+    </string-array>
     <string-array name="pref_arrdisp__bottom_bar_animation">
         <item>@string/bottom_bar_animation_off</item>
         <item>@string/bottom_bar_animation_fade</item>

@@ -11,7 +11,7 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Back goes one step back, and closes the app on the first page
 - [ ] Choose a settings file (.json): it shows up on the page and the notes folder from the file is suggested
 - [ ] Choose a notes folder: the page shows the chosen path
-- [ ] "Tour" opens the intro slides and returns. The slides follow light and dark mode and the text and arrows can be read
+- [ ] "Tour" opens the intro slides and returns. The slides follow light and dark mode (pure black with AMOLED black) and the text and arrows can be read
 - [ ] Start: the app opens on the main screen, with no changelog popup
 - [ ] Notes folder, quick note and to-do files exist in the chosen folder
 - [ ] Rotating the phone during onboarding keeps the page and the choices
@@ -33,6 +33,7 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 
 - [ ] Color preset: each entry changes the colors, then the settings screen stays open on the same page, scrolled to the same place
 - [ ] Color pickers (accent, secondary, syntax): the app refreshes after picking, without a manual restart
+- [ ] Changing a color inside a nested settings screen does not flash the parent screen
 - [ ] Open a nested settings screen, switch to another app and back, change a color: the same screen is open afterwards. Back still goes to the parent screen
 - [ ] Settings backup file is named BACKUP_remarkor_...
 - [ ] "Fully offline": a note with an online image shows the image with the switch off, and not with it on (open the note again after changing it)
@@ -61,7 +62,9 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Settings > ReMarkor > Toolbar presets: "Edit presets" opens with one preset ("My toolbar"). Toggle and drag tools, go back, reopen: it is kept
 - [ ] Presets: new (empty, or a copy of the open one with the checkbox), rename, delete (the last one cannot be deleted), choose
 - [ ] Choosing "Own toolbar of the file type" shows that file type's own toolbar, a preset shows the preset. The toolbar appears even for Markdown and To-do.txt, which hide theirs by default
-- [ ] A preset only shows the tools the file type has (Markdown tools do not show in plain text)
+- [ ] The preset editor lists every tool once (Bold, Italic, Headings ... appear one time, not once per file type)
+- [ ] A preset only shows the tools the file type has (Markdown tools do not show in plain text), and a tool like Bold appears in each file type that has it, in the preset's place
+- [ ] Turning a tool off in a preset turns it off in every file type
 - [ ] "Remember preset for each file type" off: the choice applies to all file types. On: each file type keeps its own
 - [ ] "Use presets for" off for a file type: it uses its own toolbar and the editor menu has no preset entry
 - [ ] Main switch off: no Toolbar entry at all in the editor menu (and the "Toolbar toggle" setting is greyed out), every file type has exactly its old toolbar, even if the toolbar was set to off before. Per-file-type settings are unchanged after using presets
@@ -79,6 +82,7 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Markdown: headings, bold, italic, links, lists with checkboxes, code blocks and rules look right
 - [ ] To-do.txt: dates are hidden, done tasks are struck through, projects and contexts are colored
 - [ ] A long file only shows the first part and the widget stays smooth
+- [ ] Settings: line limit and character limit (500 lines or 10000 characters by default). A huge one-line file (JSONL) shows only its start and does not break the widget. Changing a limit updates the widget
 - [ ] Tapping a line opens the file at that line
 - [ ] After a file is moved or deleted, the widget asks to choose a file again
 
