@@ -193,7 +193,9 @@ public class MarkdownTextConverter extends TextConverterBase {
         options.set(GitLabExtension.RENDER_BLOCK_MATH, false);
 
         // Checkboxes by default disabled/readonly, unusable thus for "holiday pack list" with temporary checking
-        final String checkedCheckbox = "<input type=checkbox class=task-list-item-checkbox checked=checked style='accent-color: #F04B4B;' />";
+        // ReMarkor: checkbox color follows the chosen accent instead of a hardcoded red
+        final String checkboxColor = String.format("#%06X", ReMarkorColors.highlightColor(as) & 0xFFFFFF);
+        final String checkedCheckbox = "<input type=checkbox class=task-list-item-checkbox checked=checked style='accent-color: " + checkboxColor + ";' />";
         options.set(TaskListExtension.ITEM_NOT_DONE_MARKER, checkedCheckbox.replace("checked=checked", ""))
                 .set(TaskListExtension.ITEM_DONE_MARKER, checkedCheckbox);
         if (!checkboxSourceIndices.isEmpty()) {

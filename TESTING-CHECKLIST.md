@@ -80,6 +80,7 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Adding it asks for a file, and the file name can be shown or hidden
 - [ ] Adding it and pressing Cancel (in the picker, with Back, or in the options dialog) leaves a widget saying to choose a file. Tapping it opens the picker again
 - [ ] Markdown: headings, bold, italic, links, lists with checkboxes, code blocks and rules look right
+- [ ] Markdown view mode: checked/unchecked checkboxes use the accent color (not red) in dark, AMOLED and light themes, with different accent colors
 - [ ] To-do.txt: dates are hidden, done tasks are struck through, projects and contexts are colored
 - [ ] A long file only shows the first part and the widget stays smooth
 - [ ] Settings: line limit and character limit (500 lines or 10000 characters by default). A huge one-line file (JSONL) shows only its start and does not break the widget. Changing a limit updates the widget
