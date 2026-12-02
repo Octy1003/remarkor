@@ -44,6 +44,7 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Hand-picked accent and secondary colors apply
 - [ ] Material You on: presets, color pickers and both syntax color entries are greyed out
 - [ ] Material You off, "separate syntax color" off: its color picker is greyed out
+- [ ] ReMarkor settings: the Color list holds only color choices, and the Visuals list (additional visibility, bottom bar animation and pill, syntax in View mode, header shadow, heading underlines) comes right after it. Turning "additional visibility" off still greys out the animation and pill entries
 - [ ] AMOLED black: pure black in dark mode, also in View mode
 - [ ] App icon dialog: pick Light, then Dark. The launcher shows the new icon (can take a few seconds)
 - [ ] Hold the App icon entry for 3 seconds: hidden icons and looks appear

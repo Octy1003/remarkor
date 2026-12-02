@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor: the Visuals heading in the ReMarkor settings -->
+<resources>
+    <string name="visuals">Visuals</string>
+</resources>

@@ -70,7 +70,10 @@
                 android:key="@string/pref_key__syntax_color"
                 android:dependency="@string/pref_key__syntax_color_custom"
                 android:title="@string/syntax_color" />
+        </PreferenceCategory>
 
+        <!-- ReMarkor: how things look (colors are above) -->
+        <PreferenceCategory android:title="@string/visuals">
             <CheckBoxPreference
                 android:defaultValue="true"
                 android:icon="@drawable/ic_palette_black_24dp"
@@ -103,6 +106,20 @@
                 android:key="@string/pref_key__syntax_in_view"
                 android:summary="@string/syntax_in_view_summary"
                 android:title="@string/syntax_in_view" />
+
+            <CheckBoxPreference
+                android:defaultValue="true"
+                android:icon="@drawable/ic_border_outer_black_24dp"
+                android:key="@string/pref_key__header_shadow_off"
+                android:summary="@string/header_shadow_off_summary"
+                android:title="@string/header_shadow_off" />
+
+            <CheckBoxPreference
+                android:defaultValue="false"
+                android:icon="@drawable/ic_list_black_24dp"
+                android:key="@string/pref_key__markdown_heading_underline"
+                android:summary="@string/heading_underlines_summary"
+                android:title="@string/heading_underlines" />
         </PreferenceCategory>
 
         <PreferenceCategory android:title="@string/features">
@@ -139,20 +156,6 @@
                 android:key="@string/pref_key__intuitive_new_file_buttons"
                 android:summary="@string/intuitive_new_file_buttons_summary"
                 android:title="@string/intuitive_new_file_buttons" />
-
-            <CheckBoxPreference
-                android:defaultValue="true"
-                android:icon="@drawable/ic_border_outer_black_24dp"
-                android:key="@string/pref_key__header_shadow_off"
-                android:summary="@string/header_shadow_off_summary"
-                android:title="@string/header_shadow_off" />
-
-            <CheckBoxPreference
-                android:defaultValue="false"
-                android:icon="@drawable/ic_list_black_24dp"
-                android:key="@string/pref_key__markdown_heading_underline"
-                android:summary="@string/heading_underlines_summary"
-                android:title="@string/heading_underlines" />
 
             <CheckBoxPreference
                 android:defaultValue="false"
@@ -489,7 +492,6 @@
                 android:icon="@drawable/ic_settings_black_24dp"
                 android:key="@string/pref_key__request_external_storage"
                 android:title="@string/storage_permission_required" />
-
         </PreferenceCategory>
 
         <PreferenceCategory android:title="@string/file_browser">
@@ -950,7 +952,6 @@
                     android:title="@string/highlighting_delay"
                     app:min="50"
                     app:showSeekBarValue="true" />
-
             </PreferenceCategory>
 
             <PreferenceCategory android:title="@string/actionbutton">

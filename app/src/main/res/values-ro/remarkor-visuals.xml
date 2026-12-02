@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor: Romanian text of the Visuals heading -->
+<resources>
+    <string name="visuals">Aspect</string>
+</resources>
