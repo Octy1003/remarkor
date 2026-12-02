@@ -70,7 +70,7 @@
         android:id="@+id/fab_quick_access"
         android:layout_width="48dp"
         android:layout_height="48dp"
-        android:layout_marginBottom="4dp"
+        android:layout_marginBottom="16dp"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/quick_access"
         android:src="@drawable/ic_bookmark_black_24dp"

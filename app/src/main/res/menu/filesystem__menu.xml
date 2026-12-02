@@ -24,19 +24,6 @@
         android:title="@string/favourite"
         android:visible="false"
         app:showAsAction="always" />
-    <!-- ReMarkor: Quick access bookmarks -->
-    <item
-        android:id="@+id/action_bookmark"
-        android:icon="@drawable/ic_bookmark_border_black_24dp"
-        android:title="@string/bookmark"
-        android:visible="false"
-        app:showAsAction="never" />
-    <item
-        android:id="@+id/action_bookmark_remove"
-        android:icon="@drawable/ic_bookmark_black_24dp"
-        android:title="@string/remove_bookmark"
-        android:visible="false"
-        app:showAsAction="never" />
     <item
         android:id="@+id/action_fs_copy_to_clipboard"
         android:icon="@drawable/ic_content_copy_black_24dp"
@@ -83,6 +70,19 @@
         android:id="@+id/action_share_files"
         android:icon="@drawable/ic_share_black_24dp"
         android:title="@string/share"
+        android:visible="false"
+        app:showAsAction="never" />
+    <!-- ReMarkor: Quick access bookmarks, under Share (and under the shortcut entry for folders, which have no Share) -->
+    <item
+        android:id="@+id/action_bookmark"
+        android:icon="@drawable/ic_bookmark_border_black_24dp"
+        android:title="@string/bookmark"
+        android:visible="false"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_bookmark_remove"
+        android:icon="@drawable/ic_bookmark_black_24dp"
+        android:title="@string/remove_bookmark"
         android:visible="false"
         app:showAsAction="never" />
 

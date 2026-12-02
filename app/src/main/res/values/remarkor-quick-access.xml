@@ -24,6 +24,7 @@
     <string name="bookmark_added">Added to bookmarks</string>
     <string name="bookmark_removed">Removed from bookmarks</string>
     <string name="quick_access_empty">No bookmarks yet. Choose Bookmark in the menu of a file or folder.</string>
+    <string name="quick_access_last_edited">Last edited: %1$s</string>
     <string name="quick_access_missing">Not found</string>
     <string name="quick_access_remove_question">Remove from bookmarks?</string>
     <string name="quick_access_reorder">Drag to reorder</string>

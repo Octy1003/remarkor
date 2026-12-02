@@ -179,7 +179,9 @@ public final class QuickAccessDialog {
                 _description.setText(DateUtils.formatDateTime(_activity, file.lastModified(),
                         DateUtils.FORMAT_SHOW_TIME | DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_YEAR | DateUtils.FORMAT_NUMERIC_DATE));
             } else {
-                _description.setText(DateUtils.getRelativeTimeSpanString(file.lastModified(), System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS));
+                // The list is in the order files were opened, but only the edit time is known, so the label says so
+                _description.setText(_activity.getString(R.string.quick_access_last_edited,
+                        DateUtils.getRelativeTimeSpanString(file.lastModified(), System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS)));
             }
             itemView.setAlpha(restingAlpha(row));
             itemView.setOnClickListener(v -> open(file));

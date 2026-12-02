@@ -17,6 +17,7 @@
     <string name="bookmark_added">Adăugat la marcaje</string>
     <string name="bookmark_removed">Eliminat din marcaje</string>
     <string name="quick_access_empty">Niciun marcaj încă. Alege Marcaj din meniul unui fișier sau al unui folder.</string>
+    <string name="quick_access_last_edited">Ultima modificare: %1$s</string>
     <string name="quick_access_missing">Negăsit</string>
     <string name="quick_access_remove_question">Elimini din marcaje?</string>
     <string name="quick_access_reorder">Trage pentru a reordona</string>

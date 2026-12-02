@@ -17,6 +17,7 @@
     <string name="bookmark_added">Hozzáadva a könyvjelzőkhöz</string>
     <string name="bookmark_removed">Eltávolítva a könyvjelzők közül</string>
     <string name="quick_access_empty">Még nincs könyvjelző. Válaszd a Könyvjelző menüpontot egy fájl vagy mappa menüjében.</string>
+    <string name="quick_access_last_edited">Utoljára szerkesztve: %1$s</string>
     <string name="quick_access_missing">Nem található</string>
     <string name="quick_access_remove_question">Eltávolítod a könyvjelzők közül?</string>
     <string name="quick_access_reorder">Húzd az átrendezéshez</string>
