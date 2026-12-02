@@ -92,6 +92,17 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Tapping a line opens the file at that line
 - [ ] After a file is moved or deleted, the widget asks to choose a file again
 
+## Toolbar presets: list, order, palettes, Termux, window names
+
+- [ ] Menu > Manage presets: drag to reorder, switch a preset off. Off presets disappear from the editor's Toolbar picker; on again brings them back. A selected preset that is switched off acts as "Off"
+- [ ] Menu > Take order from file types: the tool order and switches match your file types' own toolbar settings; leaving and returning keeps it
+- [ ] Dragging tools in a preset and reopening it keeps the order, in the editor toolbar too
+- [ ] Color preset: saving current colors under a name adds it to the list; holding a saved one offers delete
+- [ ] After unlocking hidden icons the Cutesy palette appears (main ff1493, secondary 390769)
+- [ ] Settings > ReMarkor > Visuals contains the AMOLED switch and the App icon selector
+- [ ] Folder menu (or nothing selected) > Open in Termux: first time asks for permission, then opens a Termux session in that folder (needs allow-external-apps=true)
+- [ ] Separate windows on: the recents entry of an open file shows its file name, the main window still says ReMarkor
+
 ## After syncing with upstream
 
 - [ ] The app builds and starts

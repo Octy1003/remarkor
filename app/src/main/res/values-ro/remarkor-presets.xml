@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor: Romanian texts of the toolbar preset list and order import -->
+<resources>
+    <string name="toolbar_preset_manage">Gestionează presetările</string>
+    <string name="toolbar_preset_manage_hint">Trage pentru a reordona. O presetare oprită este ascunsă din meniul barei de unelte, nu ștearsă.</string>
+    <string name="toolbar_preset_import_order">Preia ordinea din tipurile de fișier</string>
+    <string name="toolbar_preset_import_order_question">Înlocuiești ordinea și comutatoarele acestei presetări cu setările barei de unelte ale tipurilor de fișier?</string>
+    <string name="toolbar_preset_import_order_done">Ordine preluată</string>
+    <string name="done">Gata</string>
+</resources>

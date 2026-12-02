@@ -19,6 +19,8 @@ import android.text.TextUtils;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
+import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -551,20 +553,67 @@ public class SettingsActivity extends MarkorBaseActivity {
             }).show();
         }
 
-        // ReMarkor: sets accent, secondary and syntax color in one go
+        // ReMarkor: sets accent, secondary and syntax color in one go. The last entry saves the colors in use as a new palette.
         private void showColorPresets() {
             final List<ReMarkorColors.Preset> presets = ReMarkorColors.presets(_appSettings);
-            final String[] names = new String[presets.size()];
-            for (int i = 0; i < names.length; i++) {
-                names[i] = getString(presets.get(i).name);
+            final String[] names = new String[presets.size() + 1];
+            for (int i = 0; i < presets.size(); i++) {
+                names[i] = presets.get(i).label(getActivity());
             }
-            new AlertDialog.Builder(getActivity())
+            names[presets.size()] = "+ " + getString(R.string.color_preset_save_current);
+            final AlertDialog dialog = new AlertDialog.Builder(getActivity())
                     .setTitle(R.string.color_preset)
-                    .setItems(names, (dialog, which) -> {
+                    .setItems(names, (d, which) -> {
+                        if (which == presets.size()) {
+                            askPaletteName();
+                            return;
+                        }
                         presets.get(which).applyTo(_appSettings);
                         _appSettings.setRecreateMainRequired(true);
                         recreateKeepingScreen();
                     })
+                    .create();
+            dialog.show();
+            // Hold a saved palette to delete it
+            dialog.getListView().setOnItemLongClickListener((parent, view, position, id) -> {
+                if (position >= presets.size() || !presets.get(position).isCustom()) {
+                    return false;
+                }
+                final ReMarkorColors.Preset preset = presets.get(position);
+                new AlertDialog.Builder(getActivity())
+                        .setTitle(preset.label(getActivity()))
+                        .setMessage(R.string.color_preset_delete_question)
+                        .setPositiveButton(R.string.delete, (d, which) -> {
+                            ReMarkorColors.deleteCustom(_appSettings, preset);
+                            dialog.dismiss();
+                            showColorPresets();
+                        })
+                        .setNegativeButton(R.string.cancel, null)
+                        .show();
+                return true;
+            });
+        }
+
+        private void askPaletteName() {
+            final EditText input = new EditText(getActivity());
+            input.setHint(R.string.color_preset_name);
+            input.setSingleLine(true);
+            final FrameLayout box = new FrameLayout(getActivity());
+            final int pad = Math.round(getResources().getDisplayMetrics().density * 20);
+            box.setPadding(pad, pad / 2, pad, 0);
+            box.addView(input);
+            new AlertDialog.Builder(getActivity())
+                    .setTitle(R.string.color_preset_save_current)
+                    .setMessage(R.string.color_preset_delete_hint)
+                    .setView(box)
+                    .setPositiveButton(android.R.string.ok, (d, which) -> {
+                        final String name = input.getText().toString().trim();
+                        if (!name.isEmpty()) {
+                            ReMarkorColors.saveCurrentAs(_appSettings, name);
+                            Toast.makeText(getActivity(), R.string.color_preset_saved, Toast.LENGTH_SHORT).show();
+                        }
+                    })
+                    .setNegativeButton(R.string.cancel, null)
                     .show();
         }
 

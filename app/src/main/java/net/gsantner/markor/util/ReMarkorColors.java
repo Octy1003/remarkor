@@ -37,16 +37,31 @@ public final class ReMarkorColors {
      * syntax color is switched off.
      */
     public static final class Preset {
-        public final @StringRes int name;
+        private final @StringRes int nameRes; // 0 for a palette the user saved
+        private final String customName;
         private final int accent;
         private final int secondary;
         private final int syntax;
 
         private Preset(final @StringRes int name, final int accent, final int secondary, final int syntax) {
-            this.name = name;
+            this(name, null, accent, secondary, syntax);
+        }
+
+        private Preset(final @StringRes int nameRes, final String customName, final int accent, final int secondary, final int syntax) {
+            this.nameRes = nameRes;
+            this.customName = customName;
             this.accent = accent;
             this.secondary = secondary;
             this.syntax = syntax;
+        }
+
+        public String label(final Context context) {
+            return nameRes != 0 ? context.getString(nameRes) : customName;
+        }
+
+        /** Palettes the user saved can be deleted, the built-in ones cannot. */
+        public boolean isCustom() {
+            return nameRes == 0;
         }
 
         /** Saves the colors of this preset as the colors in use. */
@@ -63,6 +78,8 @@ public final class ReMarkorColors {
     private static final Preset GREEN = new Preset(R.string.color_preset_pastel_green, GREEN_ACCENT, GREEN_SECONDARY, 0);
     private static final Preset BLUEPRINT = new Preset(R.string.app_icon_blueprint, BLUEPRINT_ACCENT, BLUEPRINT_SECONDARY, 0);
     private static final Preset GRAYSCALE = new Preset(R.string.color_preset_grayscale, 0xFFE0E0E0, 0xFF474747, 0);
+    /** Secret palette, listed once the hidden looks are unlocked. */
+    private static final Preset CUTESY = new Preset(R.string.color_preset_cutesy, 0xFFFF1493, 0xFF390769, 0);
     private static final Preset MARKOR = new Preset(R.string.color_preset_markor, 0xFFF04B4B, 0xFF1F1F36, DEFAULT_SYNTAX);
 
     /** The presets to offer. The default of this build comes first. */
@@ -81,7 +98,65 @@ public final class ReMarkorColors {
         if (!BuildConfig.IS_TEST_BUILD && ReMarkorIcons.isUnlocked(settings)) {
             presets.add(BLUEPRINT);
         }
+        // More secret palettes: add them here, listed once the hidden looks are unlocked
+        if (ReMarkorIcons.isUnlocked(settings)) {
+            presets.add(CUTESY);
+        }
+        presets.addAll(customPresets(settings));
         return presets;
+    }
+
+    // Palettes the user saved: one per line, "name<TAB>accent<TAB>secondary<TAB>syntax" with the colors as numbers
+    private static final String CUSTOM_PALETTES = "custom_color_palettes";
+
+    private static List<Preset> customPresets(final AppSettings settings) {
+        final List<Preset> presets = new ArrayList<>();
+        for (final String line : settings.getString(CUSTOM_PALETTES, "").split("\n")) {
+            final String[] parts = line.split("\t");
+            if (parts.length != 4) {
+                continue;
+            }
+            try {
+                presets.add(new Preset(0, parts[0], Integer.parseInt(parts[1]), Integer.parseInt(parts[2]), Integer.parseInt(parts[3])));
+            } catch (NumberFormatException ignored) {
+            }
+        }
+        return presets;
+    }
+
+    private static void saveCustomPresets(final AppSettings settings, final List<Preset> presets) {
+        final StringBuilder out = new StringBuilder();
+        for (final Preset preset : presets) {
+            if (preset.isCustom()) {
+                out.append(preset.customName).append('\t').append(preset.accent).append('\t')
+                        .append(preset.secondary).append('\t').append(preset.syntax).append('\n');
+            }
+        }
+        settings.setString(CUSTOM_PALETTES, out.toString());
+    }
+
+    /** Saves the colors in use as a palette with this name. A palette with the same name is replaced. */
+    public static void saveCurrentAs(final AppSettings settings, final String name) {
+        final String clean = name.replaceAll("[\\t\\n]", " ").trim();
+        final List<Preset> custom = customPresets(settings);
+        for (int i = custom.size() - 1; i >= 0; i--) {
+            if (custom.get(i).customName.equalsIgnoreCase(clean)) {
+                custom.remove(i);
+            }
+        }
+        custom.add(new Preset(0, clean, chosenAccent(settings), chosenSecondary(settings),
+                settings.getBool(R.string.pref_key__syntax_color_custom, false) ? chosenSyntax(settings) : 0));
+        saveCustomPresets(settings, custom);
+    }
+
+    public static void deleteCustom(final AppSettings settings, final Preset preset) {
+        final List<Preset> custom = customPresets(settings);
+        for (int i = custom.size() - 1; i >= 0; i--) {
+            if (custom.get(i).customName.equals(preset.customName)) {
+                custom.remove(i);
+            }
+        }
+        saveCustomPresets(settings, custom);
     }
 
     private ReMarkorColors() {

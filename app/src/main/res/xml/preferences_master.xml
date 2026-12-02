@@ -21,13 +21,6 @@
 
         <PreferenceCategory android:title="@string/color">
             <CheckBoxPreference
-                android:defaultValue="true"
-                android:icon="@drawable/ic_invert_colors_black_24dp"
-                android:key="@string/pref_key__amoled_dark"
-                android:summary="@string/amoled_black_summary"
-                android:title="@string/amoled_black" />
-
-            <CheckBoxPreference
                 android:defaultValue="false"
                 android:disableDependentsState="true"
                 android:icon="@drawable/ic_palette_black_24dp"
@@ -74,6 +67,18 @@
 
         <!-- ReMarkor: how things look (colors are above) -->
         <PreferenceCategory android:title="@string/visuals">
+            <CheckBoxPreference
+                android:defaultValue="true"
+                android:icon="@drawable/ic_invert_colors_black_24dp"
+                android:key="@string/pref_key__amoled_dark"
+                android:summary="@string/amoled_black_summary"
+                android:title="@string/amoled_black" />
+
+            <net.gsantner.markor.util.ReMarkorUnlockPreference
+                android:icon="@drawable/ic_star_black_24dp"
+                android:key="@string/pref_key__app_icon"
+                android:title="@string/app_icon" />
+
             <CheckBoxPreference
                 android:defaultValue="true"
                 android:icon="@drawable/ic_palette_black_24dp"
@@ -123,11 +128,6 @@
         </PreferenceCategory>
 
         <PreferenceCategory android:title="@string/features">
-            <net.gsantner.markor.util.ReMarkorUnlockPreference
-                android:icon="@drawable/ic_star_black_24dp"
-                android:key="@string/pref_key__app_icon"
-                android:title="@string/app_icon" />
-
             <CheckBoxPreference
                 android:defaultValue="true"
                 android:icon="@drawable/ic_fullscreen_black_24dp"

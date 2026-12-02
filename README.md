@@ -15,12 +15,14 @@ Everything added here lives in its own **ReMarkor** settings menu. The original 
 
 ### New Features
 - **Setup screens:** import your settings and choose your notes folder before any files are created.
-- **Color selector:** a soft green look by default, with color pickers for your own accent and secondary colors, presets (pastel green, grayscale, Markor), or Material You. An optional separate syntax color is available too. Syntax highlighting follows them in the editor, in View mode and in the file widget (it can be turned off for the last two). Custom colors across the app need Android 11 or newer.
-- **App icon selector:** Dark (default) or Light, in the ReMarkor menu.
+- **Color selector:** a soft green look by default, with color pickers for your own accent and secondary colors, presets (pastel green, grayscale, Markor, and secret ones to find), your own saved palettes, or Material You. An optional separate syntax color is available too. Syntax highlighting follows them in the editor, in View mode and in the file widget (it can be turned off for the last two). Custom colors across the app need Android 11 or newer.
+- **App icon selector:** Dark by default, Light and other options are available.
 - **Custom file widget:** shows any text file you pick, and every widget remembers its own. The file name is optional, and to-do lists get separated rows. It reads only the start of a file, up to a line limit or a character limit (500 lines or 10000 characters by default, both can be changed), so a huge file cannot break it.
 - **Zen mode:** hides the header in any editor. Press back to bring it back. The menu option can be turned off.
 - **Quick access:** a bookmark button above the + button opens your bookmarked files and folders (drag to reorder, hold to remove) and your recently opened files. Bookmark from a file or folder's menu, or from the editor menu. Holding the button opens the file you opened last. A switch hides the whole thing and keeps your bookmarks.
-- **Toolbar presets:** save several editor toolbar layouts and pick one from the editor's Toolbar menu, with a choice to turn the toolbar off or keep each file type's own. Presets can be used for some file types and not others, or remembered per file type. A main switch turns the whole thing off and restores the original toolbar behavior. The settings of each file type are never changed.
+- **Toolbar presets:** save several editor toolbar layouts and pick one from the editor's Toolbar menu, with a choice to turn the toolbar off or keep each file type's own. Presets keep the order of the tools too, can be reordered and switched off in the list of presets, and can take their order from your file types' toolbar settings. Presets can be used for some file types and not others, or remembered per file type. A main switch turns the whole thing off and restores the original toolbar behavior. The settings of each file type are never changed.
+- **Open in Termux:** a folder's menu (or the open folder's) opens a Termux session there. It needs Termux's permission and allow-external-apps=true in Termux.
+- **Window names:** with separate windows on, each open file is named after the file in the recent apps.
 - **Fully offline:** a switch that stops the preview from loading anything from the internet.
 - **Bottom bar animation:** the circle behind the selected icon can slide, fade in, open or just appear. It can also be a pill.
 - **Hungarian and Romanian translations** of the newer additions.

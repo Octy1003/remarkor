@@ -30,6 +30,7 @@ public final class ReMarkorToolbarPresets {
     private static final String NAME = "toolbar_preset_name_";
     private static final String ORDER = "toolbar_preset_order_";
     private static final String DISABLED = "toolbar_preset_disabled_";
+    private static final String OFF = "toolbar_preset_off_"; // The preset is switched off in the list of presets
     private static final String SELECTED = "toolbar_preset_selected";
     private static final String USE = "toolbar_presets_use_"; // + format key, also used in the settings XML
 
@@ -66,6 +67,31 @@ public final class ReMarkorToolbarPresets {
             }
         }
         return presets;
+    }
+
+    /** Only the presets that are switched on, the ones the toolbar picker offers. */
+    public List<ToolbarPreset> allOn() {
+        final List<ToolbarPreset> presets = new ArrayList<>();
+        for (final ToolbarPreset preset : all()) {
+            if (isOn(preset.id)) {
+                presets.add(preset);
+            }
+        }
+        return presets;
+    }
+
+    public boolean isOn(final String id) {
+        return !_settings.getBool(OFF + id, false);
+    }
+
+    /** A preset that is switched off is hidden from the picker, never deleted. */
+    public void setOn(final String id, final boolean on) {
+        _settings.setBool(OFF + id, !on);
+    }
+
+    /** Saves the order of the presets in the list, by id. */
+    public void setListOrder(final List<String> ids) {
+        _settings.setString(IDS, TextUtils.join(",", ids));
     }
 
     public ToolbarPreset byId(final String id) {
@@ -112,6 +138,7 @@ public final class ReMarkorToolbarPresets {
         _settings.setString(NAME + id, null);
         _settings.setString(ORDER + id, null);
         _settings.setString(DISABLED + id, null);
+        _settings.getDefaultPreferences().edit().remove(OFF + id).apply();
         // Whoever used it is back on "Off"
         if (id.equals(_settings.getString(SELECTED, ""))) {
             _settings.setString(SELECTED, "");
@@ -145,7 +172,11 @@ public final class ReMarkorToolbarPresets {
 
     /** The preset to use for a file type, or null to use the settings of that file type. */
     public ToolbarPreset active(final String formatKey) {
-        return isAvailableFor(formatKey) ? byId(selectedId(formatKey)) : null;
+        if (!isAvailableFor(formatKey)) {
+            return null;
+        }
+        final String id = selectedId(formatKey);
+        return !TextUtils.isEmpty(id) && isOn(id) ? byId(id) : null; // A preset switched off counts as Off
     }
 
     /**
@@ -157,7 +188,7 @@ public final class ReMarkorToolbarPresets {
     public static void showPicker(final Activity activity, final String formatKey, final Runnable onChanged) {
         final AppSettings settings = AppSettings.get(activity);
         final ReMarkorToolbarPresets presets = get(activity);
-        final List<ToolbarPreset> all = presets.all();
+        final List<ToolbarPreset> all = presets.allOn();
         final String selected = presets.selectedId(formatKey);
         final String[] names = new String[all.size() + 2];
         names[0] = activity.getString(R.string.toolbar_off);

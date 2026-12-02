@@ -51,6 +51,7 @@ import net.gsantner.markor.frontend.filesearch.FileSearchEngine;
 import net.gsantner.markor.model.AppSettings;
 import net.gsantner.markor.util.MarkorContextUtils;
 import net.gsantner.markor.util.ReMarkorBookmarks;
+import net.gsantner.markor.util.ReMarkorTermux;
 import net.gsantner.opoc.frontend.GsSearchOrCustomTextDialog;
 import net.gsantner.opoc.frontend.base.GsFragmentBase;
 import net.gsantner.opoc.model.GsSharedPreferencesPropertyBackend;
@@ -240,6 +241,18 @@ public class GsFileBrowserFragment extends GsFragmentBase<GsSharedPreferencesPro
         }
     }
 
+    // ReMarkor: opens a folder in Termux, asking for Termux's permission the first time
+    private void openInTermux(final File folder) {
+        if (!ReMarkorTermux.hasPermission(requireContext())) {
+            requestPermissions(new String[]{ReMarkorTermux.PERMISSION}, 4207);
+            Toast.makeText(requireContext(), R.string.open_in_termux_permission, Toast.LENGTH_LONG).show();
+            return;
+        }
+        if (!ReMarkorTermux.open(requireContext(), folder)) {
+            Toast.makeText(requireContext(), R.string.open_in_termux_failed, Toast.LENGTH_LONG).show();
+        }
+    }
+
     private void updateMenuItems() {
         final Set<File> selFiles = _filesystemViewerAdapter.getCurrentSelection();
         final int selCount = selFiles.size();
@@ -287,6 +300,10 @@ public class GsFileBrowserFragment extends GsFragmentBase<GsSharedPreferencesPro
             final boolean showBookmark = selMultiAny && bookmarks.isEnabled();
             _fragmentMenu.findItem(R.id.action_bookmark).setVisible(showBookmark && !allSelectedBookmarked);
             _fragmentMenu.findItem(R.id.action_bookmark_remove).setVisible(showBookmark && allSelectedBookmarked);
+            // ReMarkor: Open in Termux, for one selected folder or (nothing selected) the open folder
+            final boolean termuxFolder = (selMulti1 && selDirectoriesOnly)
+                    || (!_filesystemViewerAdapter.areItemsSelected() && !_filesystemViewerAdapter.isCurrentFolderVirtual());
+            _fragmentMenu.findItem(R.id.action_open_termux).setVisible(termuxFolder && ReMarkorTermux.isInstalled(requireContext()));
             _fragmentMenu.findItem(R.id.action_fs_copy_to_clipboard).setVisible(selMulti1 && selTextFilesOnly);
             _fragmentMenu.findItem(R.id.action_create_shortcut).setVisible(selMulti1 && (selFilesOnly || selDirectoriesOnly));
             _fragmentMenu.findItem(R.id.action_check_all).setVisible(_filesystemViewerAdapter.areItemsSelected() && selCount < totalCount);
@@ -445,6 +462,11 @@ public class GsFileBrowserFragment extends GsFragmentBase<GsSharedPreferencesPro
                     Toast.makeText(requireContext(), R.string.bookmark_removed, Toast.LENGTH_SHORT).show();
                     updateMenuItems();
                 }
+                return true;
+            }
+            case R.id.action_open_termux: { // ReMarkor
+                final File folder = currentSelection.isEmpty() ? getCurrentFolder() : currentSelection.iterator().next();
+                openInTermux(folder);
                 return true;
             }
             case R.id.action_delete_selected_items: {

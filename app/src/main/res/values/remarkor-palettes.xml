@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor: texts of the secret and saved color palettes -->
+<resources>
+    <string name="color_preset_cutesy">Cutesy</string>
+    <string name="color_preset_save_current">Save current colors…</string>
+    <string name="color_preset_name">Palette name</string>
+    <string name="color_preset_delete_question">Delete this palette?</string>
+    <string name="color_preset_delete_hint">Hold a saved palette to delete it</string>
+    <string name="color_preset_saved">Palette saved</string>
+</resources>

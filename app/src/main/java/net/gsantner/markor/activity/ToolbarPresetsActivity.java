@@ -3,9 +3,11 @@ package net.gsantner.markor.activity;
 
 import static androidx.recyclerview.widget.ItemTouchHelper.ACTION_STATE_DRAG;
 
+import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CheckBox;
@@ -73,7 +75,10 @@ public class ToolbarPresetsActivity extends MarkorBaseActivity {
 
         List<ToolbarPreset> all = _presets.all();
         if (all.isEmpty()) {
-            _presets.create(getString(R.string.toolbar_preset_default_name), new ArrayList<>(_tools.keySet()), new HashSet<>());
+            final List<String> order = new ArrayList<>();
+            final Set<String> disabled = new HashSet<>();
+            importFileTypeSettings(order, disabled);
+            _presets.create(getString(R.string.toolbar_preset_default_name), order, disabled);
             all = _presets.all();
         }
         loadPreset(all.get(0));
@@ -86,9 +91,8 @@ public class ToolbarPresetsActivity extends MarkorBaseActivity {
         recycler.setAdapter(_adapter);
     }
 
-    /** Every tool of every file type, once. Tools are keyed by signature, the first file type to have a tool decides how it is shown. */
-    private Map<String, ActionButtonBase.ActionItem> collectTools() {
-        final ActionButtonBase[] formats = {
+    private ActionButtonBase[] formats() {
+        return new ActionButtonBase[]{
                 new MarkdownActionButtons(this, null),
                 new TodoTxtActionButtons(this, null),
                 new OrgmodeActionButtons(this, null),
@@ -96,8 +100,48 @@ public class ToolbarPresetsActivity extends MarkorBaseActivity {
                 new WikitextActionButtons(this, null),
                 new PlaintextActionButtons(this, null),
         };
+    }
+
+    /**
+     * The toolbar settings of the file types (their own tool order and switches) as one preset:
+     * the order of every file type is kept as far as it goes, a tool is on if any file type that has it shows it.
+     */
+    private void importFileTypeSettings(final List<String> order, final Set<String> disabled) {
+        final Set<String> shown = new HashSet<>();
+        final Set<String> known = new HashSet<>();
+        for (final ActionButtonBase format : formats()) {
+            final Map<String, ActionButtonBase.ActionItem> own = format.getActiveActionMap();
+            final Set<String> off = new HashSet<>(format.getDisabledActions());
+            int at = 0; // Tools new to the list go right after the tool before them in the same file type
+            for (final String key : format.getActionOrder()) {
+                final ActionButtonBase.ActionItem item = own.get(key);
+                if (item == null) {
+                    continue;
+                }
+                final String signature = ReMarkorToolbarPresets.signature(this, item);
+                known.add(signature);
+                if (!off.contains(key)) {
+                    shown.add(signature);
+                }
+                final int index = order.indexOf(signature);
+                if (index >= 0) {
+                    at = index + 1;
+                } else {
+                    order.add(at++, signature);
+                }
+            }
+        }
+        for (final String signature : known) {
+            if (!shown.contains(signature)) {
+                disabled.add(signature);
+            }
+        }
+    }
+
+    /** Every tool of every file type, once. Tools are keyed by signature, the first file type to have a tool decides how it is shown. */
+    private Map<String, ActionButtonBase.ActionItem> collectTools() {
         final Map<String, ActionButtonBase.ActionItem> tools = new LinkedHashMap<>();
-        for (final ActionButtonBase format : formats) {
+        for (final ActionButtonBase format : formats()) {
             final Map<String, ActionButtonBase.ActionItem> own = format.getActiveActionMap();
             for (final String key : format.getActionOrder()) {
                 final ActionButtonBase.ActionItem item = own.get(key);
@@ -169,6 +213,28 @@ public class ToolbarPresetsActivity extends MarkorBaseActivity {
         } else if (id == R.id.action_preset_new) {
             askNewPreset();
             return true;
+        } else if (id == R.id.action_preset_manage) {
+            saveCurrent();
+            showManageDialog();
+            return true;
+        } else if (id == R.id.action_preset_import_order) {
+            new AlertDialog.Builder(this)
+                    .setTitle(R.string.toolbar_preset_import_order)
+                    .setMessage(R.string.toolbar_preset_import_order_question)
+                    .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                        final List<String> order = new ArrayList<>();
+                        final Set<String> disabled = new HashSet<>();
+                        importFileTypeSettings(order, disabled);
+                        _preset.order.clear();
+                        _preset.order.addAll(order);
+                        _preset.disabled.clear();
+                        _preset.disabled.addAll(disabled);
+                        loadPreset(_preset);
+                        Toast.makeText(this, R.string.toolbar_preset_import_order_done, Toast.LENGTH_SHORT).show();
+                    })
+                    .setNegativeButton(R.string.cancel, null)
+                    .show();
+            return true;
         } else if (id == R.id.action_preset_rename) {
             askName(R.string.toolbar_preset_rename, _preset.name, name -> {
                 _preset.name = name;
@@ -201,6 +267,110 @@ public class ToolbarPresetsActivity extends MarkorBaseActivity {
                     dialog.dismiss();
                 })
                 .setNegativeButton(R.string.cancel, null)
+                .show();
+    }
+
+    /** The list of presets: drag to reorder, switch off to hide one from the toolbar menu. */
+    private void showManageDialog() {
+        final List<ToolbarPreset> items = _presets.all();
+        final Set<String> off = new HashSet<>();
+        for (final ToolbarPreset preset : items) {
+            if (!_presets.isOn(preset.id)) {
+                off.add(preset.id);
+            }
+        }
+        final RecyclerView list = new RecyclerView(this);
+        list.setLayoutManager(new LinearLayoutManager(this));
+        final int pad = Math.round(getResources().getDisplayMetrics().density * 12);
+        list.setPadding(pad, pad / 2, pad, pad / 2);
+        final Runnable save = () -> {
+            final List<String> ids = new ArrayList<>();
+            for (final ToolbarPreset preset : items) {
+                ids.add(preset.id);
+                _presets.setOn(preset.id, !off.contains(preset.id));
+            }
+            _presets.setListOrder(ids);
+        };
+        final ItemTouchHelper[] helper = new ItemTouchHelper[1];
+        final RecyclerView.Adapter<RecyclerView.ViewHolder> adapter = new RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+            @NonNull
+            @Override
+            public RecyclerView.ViewHolder onCreateViewHolder(@NonNull final ViewGroup parent, final int viewType) {
+                return new RecyclerView.ViewHolder(getLayoutInflater().inflate(R.layout.toolbar_presets__manage_item, parent, false)) {
+                };
+            }
+
+            @SuppressLint("ClickableViewAccessibility")
+            @Override
+            public void onBindViewHolder(@NonNull final RecyclerView.ViewHolder holder, final int position) {
+                final ToolbarPreset preset = items.get(position);
+                final View row = holder.itemView;
+                ((TextView) row.findViewById(R.id.preset_name)).setText(preset.name);
+                final SwitchCompat on = row.findViewById(R.id.preset_switch);
+                on.setOnCheckedChangeListener(null);
+                on.setChecked(!off.contains(preset.id));
+                on.setOnCheckedChangeListener((button, isChecked) -> {
+                    if (isChecked) {
+                        off.remove(preset.id);
+                    } else {
+                        off.add(preset.id);
+                    }
+                    save.run();
+                });
+                row.findViewById(R.id.preset_drag_handle).setOnTouchListener((v, event) -> {
+                    if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                        helper[0].startDrag(holder);
+                    }
+                    return false;
+                });
+            }
+
+            @Override
+            public int getItemCount() {
+                return items.size();
+            }
+        };
+        helper[0] = new ItemTouchHelper(new ItemTouchHelper.SimpleCallback(ItemTouchHelper.UP | ItemTouchHelper.DOWN, 0) {
+            @Override
+            public boolean isLongPressDragEnabled() {
+                return false;
+            }
+
+            @Override
+            public boolean onMove(@NonNull final RecyclerView recyclerView, @NonNull final RecyclerView.ViewHolder viewHolder, @NonNull final RecyclerView.ViewHolder target) {
+                final int from = viewHolder.getAbsoluteAdapterPosition();
+                final int to = target.getAbsoluteAdapterPosition();
+                items.add(to, items.remove(from));
+                recyclerView.getAdapter().notifyItemMoved(from, to);
+                return true;
+            }
+
+            @Override
+            public void onSwiped(@NonNull final RecyclerView.ViewHolder viewHolder, final int direction) {
+                // No swiping
+            }
+
+            @Override
+            public void clearView(@NonNull final RecyclerView recyclerView, @NonNull final RecyclerView.ViewHolder holder) {
+                super.clearView(recyclerView, holder);
+                save.run();
+            }
+        });
+        list.setAdapter(adapter);
+        helper[0].attachToRecyclerView(list);
+
+        final TextView hint = new TextView(this);
+        hint.setText(R.string.toolbar_preset_manage_hint);
+        hint.setTextSize(13);
+        hint.setPadding(pad * 2, pad, pad * 2, 0);
+        final LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.addView(hint);
+        box.addView(list);
+        new AlertDialog.Builder(this, R.style.Theme_AppCompat_DayNight_Dialog_Rounded)
+                .setTitle(R.string.toolbar_preset_manage)
+                .setView(box)
+                .setPositiveButton(R.string.done, null)
                 .show();
     }
 

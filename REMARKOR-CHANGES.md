@@ -72,7 +72,8 @@ Most changes are marked with a `// ReMarkor` comment.
 | `com/google/android/material/color/ReMarkorColorLoader` | Replaces color resources while the app runs, which is how the chosen colors reach the whole app. Lives in a Google package on purpose, to use a package-private part of the Material library |
 | `frontend/BottomBarIndicator` | The circle behind the selected bottom bar tab |
 | `activity/OnboardingActivity` | First start: features, settings import, notes folder |
-| `util/ReMarkorToolbarPresets`, `util/ToolbarPreset`, `activity/ToolbarPresetsActivity` | Toolbar presets: saved toolbar layouts shared by file types. Stored in the app settings. The toolbar settings of each file type are never changed. Main switch "Toolbar presets" off = original behavior. `ToolbarPreset` has unit tests |
+| `util/ReMarkorTermux` | "Open in Termux" for folders, through Termux's RUN_COMMAND intent. Needs the `com.termux.permission.RUN_COMMAND` permission (in the manifest, with a `queries` entry for Termux) |
+| `util/ReMarkorToolbarPresets`, `util/ToolbarPreset`, `activity/ToolbarPresetsActivity` | Toolbar presets: saved toolbar layouts shared by file types. Stored in the app settings. The toolbar settings of each file type are never changed. Presets can be reordered and switched off (hidden from the picker, not deleted); the toolbar settings of the file types can be imported as a preset's order. Main switch "Toolbar presets" off = original behavior. `ToolbarPreset` has unit tests |
 | `activity/ZenModeHost` | Small interface shared by the two screens that support Zen mode |
 | `widget/FileWidget*` | The custom file widget. `FileWidgetRules` holds the parsing rules and has unit tests |
 | `res/...` | Launcher icons, backdrops, widget and onboarding layouts. Values are in `remarkor-flavor.xml` and `attrs-remarkor.xml` |
@@ -83,6 +84,8 @@ Most changes are marked with a `// ReMarkor` comment.
   signed with a permanent key through the `REMARKOR_KEYSTORE_*` environment variables.
 - `app/proguard-rules.pro`: keeps `ReMarkorUnlockPreference`, which is created by name from the settings XML.
 - `.github/workflows/build-android-project.yml`: build and cache setup.
+- `ReMarkorColors`: built-in palettes, the secret Cutesy palette (shown once hidden looks are unlocked) and palettes saved by the user (a settings string, one per line).
+- `DocumentActivity`: the window name in recents is the file name when separate windows are on.
 - `README.md`, `res/raw/project_team.md`, `res/raw/licenses_3rd_party.md`: ReMarkor texts.
 - Changed resources: `preferences_master.xml`, `strings.xml` (+ Hungarian and Romanian, new ReMarkor texts need adding to both), `styles.xml`, `colors.xml`, `arrays.xml`,
   `dimens.xml`, a few layouts, and the main launcher icon.

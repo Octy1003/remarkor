@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor: Hungarian texts of the toolbar preset list and order import -->
+<resources>
+    <string name="toolbar_preset_manage">Előbeállítások kezelése</string>
+    <string name="toolbar_preset_manage_hint">Húzd az átrendezéshez. A kikapcsolt előbeállítás nem jelenik meg az eszköztár menüjében, de nem törlődik.</string>
+    <string name="toolbar_preset_import_order">Sorrend átvétele a fájltípusokból</string>
+    <string name="toolbar_preset_import_order_question">Lecseréled az előbeállítás eszközsorrendjét és kapcsolóit a fájltípusok eszköztár-beállításaira?</string>
+    <string name="toolbar_preset_import_order_done">Sorrend átvéve</string>
+    <string name="done">Kész</string>
+</resources>

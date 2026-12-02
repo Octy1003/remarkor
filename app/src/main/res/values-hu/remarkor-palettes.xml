@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor: texts of the secret and saved color palettes -->
+<resources>
+    <string name="color_preset_cutesy">Cuki</string>
+    <string name="color_preset_save_current">Jelenlegi színek mentése…</string>
+    <string name="color_preset_name">Paletta neve</string>
+    <string name="color_preset_delete_question">Törlöd ezt a palettát?</string>
+    <string name="color_preset_delete_hint">Mentett paletta törléséhez tartsd nyomva</string>
+    <string name="color_preset_saved">Paletta elmentve</string>
+</resources>

@@ -16,6 +16,18 @@
         app:showAsAction="never" />
 
     <item
+        android:id="@+id/action_preset_manage"
+        android:icon="@drawable/ic_list_black_24dp"
+        android:title="@string/toolbar_preset_manage"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_preset_import_order"
+        android:icon="@drawable/ic_sort_by_alpha_black_24dp"
+        android:title="@string/toolbar_preset_import_order"
+        app:showAsAction="never" />
+
+    <item
         android:id="@+id/action_preset_rename"
         android:icon="@drawable/ic_edit_black_24dp"
         android:title="@string/toolbar_preset_rename"

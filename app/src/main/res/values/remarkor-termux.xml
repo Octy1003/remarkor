@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor: texts of Open in Termux -->
+<resources>
+    <string name="open_in_termux">Open in Termux</string>
+    <string name="open_in_termux_permission">Allow Termux commands for ReMarkor, then try again</string>
+    <string name="open_in_termux_failed">Could not open Termux. In Termux, set allow-external-apps=true in ~/.termux/termux.properties and restart it.</string>
+</resources>

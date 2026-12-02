@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor: texts of the toolbar preset list and order import -->
+<resources>
+    <string name="toolbar_preset_manage">Manage presets</string>
+    <string name="toolbar_preset_manage_hint">Drag to reorder. A preset that is switched off is hidden from the toolbar menu, not deleted.</string>
+    <string name="toolbar_preset_import_order">Take order from file types</string>
+    <string name="toolbar_preset_import_order_question">Replace the tool order and switches of this preset with the toolbar settings of the file types?</string>
+    <string name="toolbar_preset_import_order_done">Order taken over</string>
+    <string name="done">Done</string>
+</resources>

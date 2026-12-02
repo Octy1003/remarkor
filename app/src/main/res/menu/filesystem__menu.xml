@@ -85,6 +85,13 @@
         android:title="@string/remove_bookmark"
         android:visible="false"
         app:showAsAction="never" />
+    <!-- ReMarkor: a folder, or the open folder when nothing is selected, in Termux -->
+    <item
+        android:id="@+id/action_open_termux"
+        android:icon="@drawable/ic_baseline_terminal_24"
+        android:title="@string/open_in_termux"
+        android:visible="false"
+        app:showAsAction="never" />
 
     <item
         android:id="@+id/action_go_to"

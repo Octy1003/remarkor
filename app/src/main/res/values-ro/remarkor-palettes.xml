@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor: texts of the secret and saved color palettes -->
+<resources>
+    <string name="color_preset_cutesy">Drăguț</string>
+    <string name="color_preset_save_current">Salvează culorile curente…</string>
+    <string name="color_preset_name">Numele paletei</string>
+    <string name="color_preset_delete_question">Ștergi această paletă?</string>
+    <string name="color_preset_delete_hint">Ține apăsat pe o paletă salvată pentru a o șterge</string>
+    <string name="color_preset_saved">Paletă salvată</string>
+</resources>

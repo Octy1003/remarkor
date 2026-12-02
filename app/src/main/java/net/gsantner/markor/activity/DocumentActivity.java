@@ -358,11 +358,32 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
         }
     }
 
+    // ReMarkor: the name of this window in the recent apps, the file name
+    private String _taskLabel;
+
     public void setDocumentTitle(final String title) {
         setTitle(title);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP && _appSettings.isMultiWindowEnabled()) {
-            setTaskDescription(new ActivityManager.TaskDescription(title));
+        _taskLabel = title;
+        applyTaskLabel();
+    }
+
+    // Set again when the window comes and goes, so the recents always show the file name
+    private void applyTaskLabel() {
+        if (_taskLabel == null || !_appSettings.isMultiWindowEnabled()) {
+            return;
         }
+        final int color = 0xFF000000 | _appSettings.getConfiguredBarBackgroundColor();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            setTaskDescription(new ActivityManager.TaskDescription.Builder().setLabel(_taskLabel).setPrimaryColor(color).build());
+        } else {
+            setTaskDescription(new ActivityManager.TaskDescription(_taskLabel, null, color));
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        applyTaskLabel();
     }
 
     public void showShareInto(Intent intent) {
@@ -374,6 +395,7 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
     protected void onResume() {
         super.onResume();
         _cu.setKeepScreenOn(this, _appSettings.isKeepScreenOn());
+        applyTaskLabel(); // ReMarkor
     }
 
     @Override
