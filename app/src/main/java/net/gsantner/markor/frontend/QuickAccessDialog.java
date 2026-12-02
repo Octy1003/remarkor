@@ -130,6 +130,23 @@ public final class QuickAccessDialog {
                 .show();
     }
 
+    /** "just now", "34 min ago", "2 h ago", "3 days ago", or the date once it is a month old. Short, so the file name keeps the space. */
+    private String shortAge(final long modified) {
+        final long minutes = Math.max(0, (System.currentTimeMillis() - modified) / DateUtils.MINUTE_IN_MILLIS);
+        final long hours = minutes / 60;
+        final long days = hours / 24;
+        if (minutes < 1) {
+            return _activity.getString(R.string.quick_access_age_now);
+        } else if (hours < 1) {
+            return _activity.getString(R.string.quick_access_age_minutes, (int) minutes);
+        } else if (days < 1) {
+            return _activity.getString(R.string.quick_access_age_hours, (int) hours);
+        } else if (days < 30) {
+            return _activity.getResources().getQuantityString(R.plurals.quick_access_age_days, (int) days, (int) days);
+        }
+        return DateUtils.formatDateTime(_activity, modified, DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_YEAR | DateUtils.FORMAT_NUMERIC_DATE);
+    }
+
     /** Files that are gone are shown dimmed. */
     private static float restingAlpha(final Row row) {
         return row.file != null && !row.file.exists() ? 0.5f : 1f;
@@ -180,8 +197,7 @@ public final class QuickAccessDialog {
                         DateUtils.FORMAT_SHOW_TIME | DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_YEAR | DateUtils.FORMAT_NUMERIC_DATE));
             } else {
                 // The list is in the order files were opened, but only the edit time is known, so the label says so
-                _description.setText(_activity.getString(R.string.quick_access_last_edited,
-                        DateUtils.getRelativeTimeSpanString(file.lastModified(), System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS)));
+                _description.setText(_activity.getString(R.string.quick_access_last_edited, shortAge(file.lastModified())));
             }
             itemView.setAlpha(restingAlpha(row));
             itemView.setOnClickListener(v -> open(file));

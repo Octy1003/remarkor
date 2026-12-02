@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Added for ReMarkor: label above a list in the Quick access dialog -->
+<!-- Added for ReMarkor: label above a list in the Quick access dialog, in the same colors as the settings headings -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
@@ -11,12 +11,8 @@
         android:layout_marginStart="4dp"
         android:layout_marginTop="12dp"
         android:layout_marginBottom="4dp"
-        android:background="@drawable/quick_access_chip"
-        android:paddingStart="14dp"
-        android:paddingTop="6dp"
-        android:paddingEnd="14dp"
-        android:paddingBottom="6dp"
-        android:textColor="@color/primary_text"
+        android:background="@drawable/accent_backdrop_pill"
+        android:textColor="@color/colorAccent"
         android:textSize="15sp"
         android:textStyle="bold" />
 </FrameLayout>

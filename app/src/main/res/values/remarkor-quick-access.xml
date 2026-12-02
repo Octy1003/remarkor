@@ -24,7 +24,14 @@
     <string name="bookmark_added">Added to bookmarks</string>
     <string name="bookmark_removed">Removed from bookmarks</string>
     <string name="quick_access_empty">No bookmarks yet. Choose Bookmark in the menu of a file or folder.</string>
-    <string name="quick_access_last_edited">Last edited: %1$s</string>
+    <string name="quick_access_last_edited">Edited: %1$s</string>
+    <string name="quick_access_age_now">just now</string>
+    <string name="quick_access_age_minutes">%1$d min ago</string>
+    <string name="quick_access_age_hours">%1$d h ago</string>
+    <plurals name="quick_access_age_days">
+        <item quantity="one">%1$d day ago</item>
+        <item quantity="other">%1$d days ago</item>
+    </plurals>
     <string name="quick_access_missing">Not found</string>
     <string name="quick_access_remove_question">Remove from bookmarks?</string>
     <string name="quick_access_reorder">Drag to reorder</string>

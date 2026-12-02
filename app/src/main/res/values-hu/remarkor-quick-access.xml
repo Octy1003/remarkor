@@ -17,7 +17,14 @@
     <string name="bookmark_added">Hozzáadva a könyvjelzőkhöz</string>
     <string name="bookmark_removed">Eltávolítva a könyvjelzők közül</string>
     <string name="quick_access_empty">Még nincs könyvjelző. Válaszd a Könyvjelző menüpontot egy fájl vagy mappa menüjében.</string>
-    <string name="quick_access_last_edited">Utoljára szerkesztve: %1$s</string>
+    <string name="quick_access_last_edited">Szerkesztve: %1$s</string>
+    <string name="quick_access_age_now">most</string>
+    <string name="quick_access_age_minutes">%1$d perce</string>
+    <string name="quick_access_age_hours">%1$d órája</string>
+    <plurals name="quick_access_age_days">
+        <item quantity="one">%1$d napja</item>
+        <item quantity="other">%1$d napja</item>
+    </plurals>
     <string name="quick_access_missing">Nem található</string>
     <string name="quick_access_remove_question">Eltávolítod a könyvjelzők közül?</string>
     <string name="quick_access_reorder">Húzd az átrendezéshez</string>
