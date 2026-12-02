@@ -50,6 +50,7 @@ import net.gsantner.markor.frontend.filebrowser.MarkorFileBrowserFactory;
 import net.gsantner.markor.frontend.filesearch.FileSearchEngine;
 import net.gsantner.markor.model.AppSettings;
 import net.gsantner.markor.util.MarkorContextUtils;
+import net.gsantner.markor.util.ReMarkorBookmarks;
 import net.gsantner.opoc.frontend.GsSearchOrCustomTextDialog;
 import net.gsantner.opoc.frontend.base.GsFragmentBase;
 import net.gsantner.opoc.model.GsSharedPreferencesPropertyBackend;
@@ -277,6 +278,15 @@ public class GsFileBrowserFragment extends GsFragmentBase<GsSharedPreferencesPro
             _fragmentMenu.findItem(R.id.action_settings).setVisible(!_filesystemViewerAdapter.areItemsSelected());
             _fragmentMenu.findItem(R.id.action_favourite).setVisible(selMultiAny && !allSelectedFav);
             _fragmentMenu.findItem(R.id.action_favourite_remove).setVisible(selMultiAny && allSelectedFav);
+            // ReMarkor: Quick access bookmarks, hidden (not deleted) while the feature is off
+            final ReMarkorBookmarks bookmarks = ReMarkorBookmarks.get(requireContext());
+            boolean allSelectedBookmarked = true;
+            for (final File f : selFiles) {
+                allSelectedBookmarked &= bookmarks.contains(f);
+            }
+            final boolean showBookmark = selMultiAny && bookmarks.isEnabled();
+            _fragmentMenu.findItem(R.id.action_bookmark).setVisible(showBookmark && !allSelectedBookmarked);
+            _fragmentMenu.findItem(R.id.action_bookmark_remove).setVisible(showBookmark && allSelectedBookmarked);
             _fragmentMenu.findItem(R.id.action_fs_copy_to_clipboard).setVisible(selMulti1 && selTextFilesOnly);
             _fragmentMenu.findItem(R.id.action_create_shortcut).setVisible(selMulti1 && (selFilesOnly || selDirectoriesOnly));
             _fragmentMenu.findItem(R.id.action_check_all).setVisible(_filesystemViewerAdapter.areItemsSelected() && selCount < totalCount);
@@ -416,6 +426,23 @@ public class GsFileBrowserFragment extends GsFragmentBase<GsSharedPreferencesPro
                 if (_filesystemViewerAdapter.areItemsSelected()) {
                     _dopt.favouriteFiles = GsCollectionUtils.setDiff(_dopt.favouriteFiles, currentSelection);
                     _appSettings.setFavouriteFiles(_dopt.favouriteFiles);
+                    updateMenuItems();
+                }
+                return true;
+            }
+            // ReMarkor: Quick access bookmarks
+            case R.id.action_bookmark: {
+                if (_filesystemViewerAdapter.areItemsSelected()) {
+                    ReMarkorBookmarks.get(requireContext()).add(currentSelection);
+                    Toast.makeText(requireContext(), R.string.bookmark_added, Toast.LENGTH_SHORT).show();
+                    updateMenuItems();
+                }
+                return true;
+            }
+            case R.id.action_bookmark_remove: {
+                if (_filesystemViewerAdapter.areItemsSelected()) {
+                    ReMarkorBookmarks.get(requireContext()).remove(currentSelection);
+                    Toast.makeText(requireContext(), R.string.bookmark_removed, Toast.LENGTH_SHORT).show();
                     updateMenuItems();
                 }
                 return true;

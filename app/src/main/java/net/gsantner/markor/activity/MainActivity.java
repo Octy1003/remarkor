@@ -44,9 +44,11 @@ import net.gsantner.markor.R;
 import net.gsantner.markor.format.FormatRegistry;
 import net.gsantner.markor.frontend.BottomBarIndicator;
 import net.gsantner.markor.frontend.NewFileDialog;
+import net.gsantner.markor.frontend.QuickAccessDialog;
 import net.gsantner.markor.frontend.filebrowser.MarkorFileBrowserFactory;
 import net.gsantner.markor.model.Document;
 import net.gsantner.markor.util.MarkorContextUtils;
+import net.gsantner.markor.util.ReMarkorBookmarks;
 import net.gsantner.markor.util.ReMarkorIcons;
 import net.gsantner.markor.widget.FileWidgetProvider;
 import net.gsantner.markor.widget.TodoWidgetProvider;
@@ -77,6 +79,7 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
     private DocumentEditAndViewFragment _quicknote, _todo;
     private MoreFragment _more;
     private FloatingActionButton _fab;
+    private View _quickAccess; // ReMarkor
 
     private MarkorContextUtils _cu;
     private File _quickSwitchPrevFolder = null;
@@ -119,6 +122,9 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
         _fab = findViewById(R.id.fab_add_new_item);
         _fab.setOnClickListener(this::onClickFab);
         _fab.setOnLongClickListener(this::onLongClickFab);
+        _quickAccess = findViewById(R.id.fab_quick_access); // ReMarkor
+        _quickAccess.setOnClickListener(v -> showQuickAccess());
+        _quickAccess.setOnLongClickListener(v -> onLongClickQuickAccess());
         _viewPager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
             @Override
             public void onPageSelected(int position) {
@@ -335,6 +341,7 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
 
         _cu.setKeepScreenOn(this, _appSettings.isKeepScreenOn());
         applyMainBottomTabBarAppearance();
+        updateQuickAccessButton(_viewPager.getCurrentItem()); // ReMarkor: the setting may have changed
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP && _appSettings.isMultiWindowEnabled()) {
             setTaskDescription(new ActivityManager.TaskDescription(getString(R.string.app_name)));
         }
@@ -571,8 +578,42 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
         } else {
             _fab.hide();
         }
+        updateQuickAccessButton(pos); // ReMarkor
 
         setTitle(getPosTitle(pos));
+    }
+
+    // ReMarkor: the Quick access button shows with the add button, and only while the feature is on
+    private void updateQuickAccessButton(final int pos) {
+        if (_quickAccess != null) {
+            final boolean shown = pos == tabIdToPos(R.id.nav_notebook) && ReMarkorBookmarks.of(_appSettings).isEnabled();
+            _quickAccess.setVisibility(shown ? View.VISIBLE : View.GONE);
+        }
+    }
+
+    // ReMarkor: bookmarks and recently opened files. A file opens in the editor, a folder in the notebook.
+    private void showQuickAccess() {
+        QuickAccessDialog.show(this, target -> {
+            if (target.isDirectory()) {
+                if (_notebook != null && _notebook.getAdapter() != null) {
+                    _notebook.getAdapter().setCurrentFolder(target);
+                }
+            } else {
+                DocumentActivity.launch(MainActivity.this, target, null, null);
+            }
+        });
+    }
+
+    // ReMarkor: holding the button opens the file opened last, or the list if the setting is off or there is none
+    private boolean onLongClickQuickAccess() {
+        final ReMarkorBookmarks bookmarks = ReMarkorBookmarks.of(_appSettings);
+        final File last = bookmarks.doesLongPressOpenLast() ? bookmarks.lastOpened() : null;
+        if (last != null) {
+            DocumentActivity.launch(this, last, null, null);
+        } else {
+            showQuickAccess();
+        }
+        return true;
     }
 
     private GsFileBrowserOptions.Options _filesystemDialogOptions = null;

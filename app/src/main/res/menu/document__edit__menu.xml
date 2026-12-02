@@ -243,6 +243,14 @@
         android:icon="@drawable/ic_folder_gray_24dp"
         android:title="@string/file_browser"
         app:showAsAction="never" />
+    <!-- ReMarkor: Quick access bookmark. Shown from DocumentEditAndViewFragment while the feature is on. -->
+    <item
+        android:id="@+id/action_bookmark_document"
+        android:checkable="true"
+        android:icon="@drawable/ic_bookmark_border_black_24dp"
+        android:title="@string/bookmark"
+        android:visible="false"
+        app:showAsAction="never" />
     <item
         android:id="@+id/action_info"
         android:icon="@drawable/ic_info_black_24dp"

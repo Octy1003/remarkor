@@ -192,6 +192,39 @@
                 android:summary="@string/widget_limits_warning" />
         </PreferenceCategory>
 
+        <!-- Quick access: bookmarks and recently opened files -->
+        <PreferenceScreen
+            android:icon="@drawable/ic_bookmark_black_24dp"
+            android:summary="@string/quick_access_summary"
+            android:title="@string/quick_access">
+
+            <CheckBoxPreference
+                android:defaultValue="true"
+                android:icon="@drawable/ic_bookmark_black_24dp"
+                android:key="@string/pref_key__quick_access_enabled"
+                android:summary="@string/quick_access_enabled_summary"
+                android:title="@string/quick_access_enabled" />
+
+            <ListPreference
+                android:defaultValue="5"
+                android:dependency="@string/pref_key__quick_access_enabled"
+                android:dialogTitle="@string/quick_access_recent_count"
+                android:entries="@array/pref_arrdisp__quick_access_recent"
+                android:entryValues="@array/pref_arrkeys__quick_access_recent"
+                android:icon="@drawable/ic_list_black_24dp"
+                android:key="@string/pref_key__quick_access_recent_count"
+                android:summary="%1$s"
+                android:title="@string/quick_access_recent_count" />
+
+            <CheckBoxPreference
+                android:defaultValue="true"
+                android:dependency="@string/pref_key__quick_access_enabled"
+                android:icon="@drawable/ic_file_gray_24dp"
+                android:key="@string/pref_key__quick_access_long_press"
+                android:summary="@string/quick_access_long_press_summary"
+                android:title="@string/quick_access_long_press" />
+        </PreferenceScreen>
+
         <PreferenceScreen
             android:icon="@drawable/ic_build_black_24dp"
             android:summary="@string/toolbar_presets_summary"

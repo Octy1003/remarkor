@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor: Romanian texts of Quick access -->
+<resources>
+    <string name="quick_access">Acces rapid</string>
+    <string name="quick_access_summary">Marcaje și fișiere deschise recent, la o atingere distanță</string>
+    <string name="quick_access_enabled">Butonul Acces rapid</string>
+    <string name="quick_access_enabled_summary">Afișează un buton de marcaj deasupra butonului +. Marcajele sunt păstrate cât timp este oprit.</string>
+    <string name="quick_access_recent_count">Fișiere deschise recent</string>
+    <string name="quick_access_recent_off">Oprit</string>
+    <string name="quick_access_long_press">Apăsarea lungă deschide ultimul fișier</string>
+    <string name="quick_access_long_press_summary">Ținând apăsat butonul se deschide fișierul deschis ultima dată, fără a afișa lista</string>
+
+    <string name="bookmarks">Marcaje</string>
+    <string name="recently_opened">Deschise recent</string>
+    <string name="bookmark">Marcaj</string>
+    <string name="remove_bookmark">Elimină marcajul</string>
+    <string name="bookmark_added">Adăugat la marcaje</string>
+    <string name="bookmark_removed">Eliminat din marcaje</string>
+    <string name="quick_access_empty">Niciun marcaj încă. Alege Marcaj din meniul unui fișier sau al unui folder.</string>
+    <string name="quick_access_missing">Negăsit</string>
+    <string name="quick_access_remove_question">Elimini din marcaje?</string>
+    <string name="quick_access_reorder">Trage pentru a reordona</string>
+</resources>

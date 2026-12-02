@@ -50,6 +50,7 @@ These are changed most heavily, or hold build settings. Look at them first after
 | **File browser** (favourites with a circle, header colors) | `GsFileBrowserListAdapter`, `GsFileBrowserFragment`, `GsFileBrowserDialog`, `MoreInfoFragment` |
 | **Settings screens** (presets, app icon, remember the open screen) | `SettingsActivity`, `GsPreferenceFragmentBase`, `MoreInfoFragment` |
 | **First start** (onboarding replaces the intro, the tour follows the theme) | `MainActivity`, `IntroActivity`, `GsBackupUtils` (a settings import that does not close the app), `BackupUtils` (backup file name) |
+| **Quick access** (bookmark button above +, bookmark entries in the file and editor menus) | `MainActivity`, `GsFileBrowserFragment`, `DocumentEditAndViewFragment`, `main__activity.xml`, `filesystem__menu.xml`, `document__edit__menu.xml`, `preferences_master.xml`. The rest is new: `ReMarkorBookmarks`, `QuickAccessDialog`, `remarkor-quick-access.xml` (+ hu, ro) |
 | **File widget limits** (lines and characters, only the start of a file is read) | `AppSettings` |
 | **Fully offline** (the preview blocks all network loads) | `DocumentEditAndViewFragment`, `AppSettings` |
 | **Status bar and search icons** (dark icons on light bars) | `MarkorBaseActivity`, `DocumentEditAndViewFragment` |

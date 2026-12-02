@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor: Hungarian texts of Quick access -->
+<resources>
+    <string name="quick_access">Gyors elérés</string>
+    <string name="quick_access_summary">Könyvjelzők és legutóbb megnyitott fájlok, egy koppintásra</string>
+    <string name="quick_access_enabled">Gyors elérés gomb</string>
+    <string name="quick_access_enabled_summary">Egy könyvjelző gombot mutat a + gomb fölött. A könyvjelzők megmaradnak, amíg ki van kapcsolva.</string>
+    <string name="quick_access_recent_count">Legutóbb megnyitott fájlok</string>
+    <string name="quick_access_recent_off">Ki</string>
+    <string name="quick_access_long_press">Hosszú nyomás az utolsó fájlt nyitja meg</string>
+    <string name="quick_access_long_press_summary">A gomb nyomva tartása a legutóbb megnyitott fájlt nyitja meg, a lista megjelenítése nélkül</string>
+
+    <string name="bookmarks">Könyvjelzők</string>
+    <string name="recently_opened">Legutóbb megnyitott</string>
+    <string name="bookmark">Könyvjelző</string>
+    <string name="remove_bookmark">Könyvjelző eltávolítása</string>
+    <string name="bookmark_added">Hozzáadva a könyvjelzőkhöz</string>
+    <string name="bookmark_removed">Eltávolítva a könyvjelzők közül</string>
+    <string name="quick_access_empty">Még nincs könyvjelző. Válaszd a Könyvjelző menüpontot egy fájl vagy mappa menüjében.</string>
+    <string name="quick_access_missing">Nem található</string>
+    <string name="quick_access_remove_question">Eltávolítod a könyvjelzők közül?</string>
+    <string name="quick_access_reorder">Húzd az átrendezéshez</string>
+</resources>

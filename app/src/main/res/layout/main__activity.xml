@@ -65,6 +65,21 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:shapeAppearance="@style/ShapeAppearanceOverlay.Material3.FloatingActionButton" />
 
+    <!-- ReMarkor: Quick access, a bookmark in the highlight color above the add button. Shown from MainActivity. -->
+    <androidx.appcompat.widget.AppCompatImageButton
+        android:id="@+id/fab_quick_access"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginBottom="4dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/quick_access"
+        android:src="@drawable/ic_bookmark_black_24dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/fab_add_new_item"
+        app:layout_constraintEnd_toEndOf="@id/fab_add_new_item"
+        app:layout_constraintStart_toStartOf="@id/fab_add_new_item"
+        app:tint="@color/accent" />
+
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottom_navigation_bar"
         android:layout_width="0dp"

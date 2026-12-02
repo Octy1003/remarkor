@@ -47,6 +47,7 @@ import androidx.fragment.app.FragmentActivity;
 
 import com.google.android.material.snackbar.Snackbar;
 
+import net.gsantner.markor.util.ReMarkorBookmarks;
 import net.gsantner.markor.util.ReMarkorMenus;
 import net.gsantner.markor.ApplicationObject;
 import net.gsantner.markor.BuildConfig;
@@ -78,6 +79,7 @@ import net.gsantner.opoc.wrapper.GsCallback;
 import net.gsantner.opoc.wrapper.GsTextWatcherAdapter;
 
 import java.io.File;
+import java.util.Collections;
 
 @SuppressWarnings({"UnusedReturnValue"})
 @SuppressLint("NonConstantResourceId")
@@ -783,6 +785,18 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
                 });
                 return true;
             }
+            case R.id.action_bookmark_document: { // ReMarkor
+                final ReMarkorBookmarks bookmarks = ReMarkorBookmarks.get(requireContext());
+                final boolean wasBookmarked = bookmarks.contains(_document.file);
+                if (wasBookmarked) {
+                    bookmarks.remove(Collections.singletonList(_document.file));
+                } else {
+                    bookmarks.add(Collections.singletonList(_document.file));
+                }
+                Toast.makeText(requireContext(), wasBookmarked ? R.string.bookmark_removed : R.string.bookmark_added, Toast.LENGTH_SHORT).show();
+                updateMenuToggleStates(0);
+                return true;
+            }
             case R.id.action_show_file_browser: {
                 // Delay because I want menu to close before we open the file browser
                 _hlEditor.postDelayed(() -> MainActivity.launch(activity, _document.file, false), 250);
@@ -1072,6 +1086,11 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         }
         if ((mi = _fragmentMenu.findItem(R.id.action_enable_auto_format)) != null) {
             mi.setChecked(_hlEditor.getAutoFormatEnabled());
+        }
+        if ((mi = _fragmentMenu.findItem(R.id.action_bookmark_document)) != null) { // ReMarkor
+            final ReMarkorBookmarks bookmarks = ReMarkorBookmarks.get(requireContext());
+            mi.setVisible(bookmarks.isEnabled());
+            mi.setChecked(bookmarks.contains(_document.file));
         }
 
         final SubMenu su;

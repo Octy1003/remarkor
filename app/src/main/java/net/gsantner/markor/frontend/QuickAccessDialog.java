@@ -1,0 +1,291 @@
+// Added for ReMarkor
+package net.gsantner.markor.frontend;
+
+import android.annotation.SuppressLint;
+import android.app.Activity;
+import android.text.format.DateUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.StringRes;
+import androidx.appcompat.app.AlertDialog;
+import androidx.recyclerview.widget.ItemTouchHelper;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import net.gsantner.markor.R;
+import net.gsantner.markor.util.ReMarkorBookmarks;
+
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * The Quick access dialog: bookmarked files and folders (drag the handle to reorder, hold a row to remove it)
+ * and the most recently opened files. Tapping a row hands the file or folder to the caller.
+ */
+public final class QuickAccessDialog {
+    private static final int TYPE_HEADER = 0;
+    private static final int TYPE_HINT = 1;
+    private static final int TYPE_BOOKMARK = 2;
+    private static final int TYPE_RECENT = 3;
+
+    public interface OnOpen {
+        void open(File fileOrFolder);
+    }
+
+    private static final class Row {
+        final int type;
+        final File file; // Not for headers and the hint
+        final @StringRes int title; // Only for headers
+
+        Row(final int type, final File file, final @StringRes int title) {
+            this.type = type;
+            this.file = file;
+            this.title = title;
+        }
+    }
+
+    private final Activity _activity;
+    private final ReMarkorBookmarks _bookmarks;
+    private final OnOpen _onOpen;
+    private final List<Row> _rows = new ArrayList<>();
+    private RowAdapter _adapter;
+    private ItemTouchHelper _touchHelper;
+    private AlertDialog _dialog;
+
+    private QuickAccessDialog(final Activity activity, final OnOpen onOpen) {
+        _activity = activity;
+        _bookmarks = ReMarkorBookmarks.get(activity);
+        _onOpen = onOpen;
+    }
+
+    public static void show(final Activity activity, final OnOpen onOpen) {
+        new QuickAccessDialog(activity, onOpen).show();
+    }
+
+    private void show() {
+        final RecyclerView list = (RecyclerView) _activity.getLayoutInflater().inflate(R.layout.quick_access__dialog, null);
+        list.setLayoutManager(new LinearLayoutManager(_activity));
+        rebuildRows();
+        _adapter = new RowAdapter();
+        list.setAdapter(_adapter);
+        _touchHelper = new ItemTouchHelper(new ReorderCallback());
+        _touchHelper.attachToRecyclerView(list);
+
+        _dialog = new AlertDialog.Builder(_activity, R.style.Theme_AppCompat_DayNight_Dialog_Rounded)
+                .setTitle(R.string.quick_access)
+                .setView(list)
+                .setNegativeButton(R.string.cancel, null)
+                .create();
+        _dialog.show();
+    }
+
+    private void rebuildRows() {
+        _rows.clear();
+        _rows.add(new Row(TYPE_HEADER, null, R.string.bookmarks));
+        final List<File> bookmarks = _bookmarks.all();
+        if (bookmarks.isEmpty()) {
+            _rows.add(new Row(TYPE_HINT, null, 0));
+        }
+        for (final File file : bookmarks) {
+            _rows.add(new Row(TYPE_BOOKMARK, file, 0));
+        }
+        final List<File> recent = _bookmarks.recent();
+        if (!recent.isEmpty()) {
+            _rows.add(new Row(TYPE_HEADER, null, R.string.recently_opened));
+            for (final File file : recent) {
+                _rows.add(new Row(TYPE_RECENT, file, 0));
+            }
+        }
+        if (_adapter != null) {
+            _adapter.notifyDataSetChanged();
+        }
+    }
+
+    private void open(final File file) {
+        if (!file.exists()) {
+            Toast.makeText(_activity, R.string.quick_access_missing, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        _dialog.dismiss();
+        _onOpen.open(file);
+    }
+
+    private void askRemove(final File file) {
+        new AlertDialog.Builder(_activity, R.style.Theme_AppCompat_DayNight_Dialog_Rounded)
+                .setTitle(file.getName())
+                .setMessage(R.string.quick_access_remove_question)
+                .setPositiveButton(R.string.remove_bookmark, (dialog, which) -> {
+                    _bookmarks.remove(Collections.singletonList(file));
+                    rebuildRows();
+                })
+                .setNegativeButton(R.string.cancel, null)
+                .show();
+    }
+
+    /** Files that are gone are shown dimmed. */
+    private static float restingAlpha(final Row row) {
+        return row.file != null && !row.file.exists() ? 0.5f : 1f;
+    }
+
+    private void saveOrder() {
+        final List<File> ordered = new ArrayList<>();
+        for (final Row row : _rows) {
+            if (row.type == TYPE_BOOKMARK) {
+                ordered.add(row.file);
+            }
+        }
+        _bookmarks.setOrder(ordered);
+    }
+
+    private static final class SimpleHolder extends RecyclerView.ViewHolder {
+        private SimpleHolder(final View view) {
+            super(view);
+        }
+    }
+
+    private final class ItemHolder extends RecyclerView.ViewHolder {
+        private final ImageView _icon;
+        private final TextView _title;
+        private final TextView _description;
+        private final ImageView _handle;
+
+        private ItemHolder(final View view) {
+            super(view);
+            _icon = view.findViewById(R.id.quick_access__icon);
+            _title = view.findViewById(R.id.quick_access__title);
+            _description = view.findViewById(R.id.quick_access__description);
+            _handle = view.findViewById(R.id.quick_access__drag_handle);
+        }
+
+        @SuppressLint("ClickableViewAccessibility")
+        private void bind(final Row row) {
+            final File file = row.file;
+            final boolean exists = file.exists();
+            final boolean isBookmark = row.type == TYPE_BOOKMARK;
+
+            _icon.setImageResource(file.isDirectory() ? R.drawable.ic_folder_gray_24dp : R.drawable.ic_file_gray_24dp);
+            _title.setText(file.getName());
+            if (!exists) {
+                _description.setText(R.string.quick_access_missing);
+            } else if (isBookmark) {
+                _description.setText(DateUtils.formatDateTime(_activity, file.lastModified(),
+                        DateUtils.FORMAT_SHOW_TIME | DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_YEAR | DateUtils.FORMAT_NUMERIC_DATE));
+            } else {
+                _description.setText(DateUtils.getRelativeTimeSpanString(file.lastModified(), System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS));
+            }
+            itemView.setAlpha(restingAlpha(row));
+            itemView.setOnClickListener(v -> open(file));
+
+            _handle.setVisibility(isBookmark ? View.VISIBLE : View.GONE);
+            if (isBookmark) {
+                itemView.setOnLongClickListener(v -> {
+                    askRemove(file);
+                    return true;
+                });
+                // Only the handle drags, so holding the row itself can ask to remove it
+                _handle.setOnTouchListener((v, event) -> {
+                    if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                        _touchHelper.startDrag(this);
+                    }
+                    return false;
+                });
+            } else {
+                itemView.setOnLongClickListener(null);
+                _handle.setOnTouchListener(null);
+            }
+        }
+    }
+
+    private final class RowAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+        @Override
+        public int getItemViewType(final int position) {
+            return _rows.get(position).type;
+        }
+
+        @NonNull
+        @Override
+        public RecyclerView.ViewHolder onCreateViewHolder(@NonNull final ViewGroup parent, final int viewType) {
+            // The activity's inflater, so the tint set in the layouts is applied
+            switch (viewType) {
+                case TYPE_HEADER:
+                    return new SimpleHolder(_activity.getLayoutInflater().inflate(R.layout.quick_access__header, parent, false));
+                case TYPE_HINT:
+                    return new SimpleHolder(_activity.getLayoutInflater().inflate(R.layout.quick_access__hint, parent, false));
+                default:
+                    return new ItemHolder(_activity.getLayoutInflater().inflate(R.layout.quick_access__item, parent, false));
+            }
+        }
+
+        @Override
+        public void onBindViewHolder(@NonNull final RecyclerView.ViewHolder holder, final int position) {
+            final Row row = _rows.get(position);
+            if (holder instanceof ItemHolder) {
+                ((ItemHolder) holder).bind(row);
+            } else if (row.type == TYPE_HEADER) {
+                ((TextView) holder.itemView.findViewById(R.id.quick_access__header_text)).setText(row.title);
+            }
+        }
+
+        @Override
+        public int getItemCount() {
+            return _rows.size();
+        }
+    }
+
+    private final class ReorderCallback extends ItemTouchHelper.SimpleCallback {
+        private ReorderCallback() {
+            super(ItemTouchHelper.UP | ItemTouchHelper.DOWN, 0);
+        }
+
+        @Override
+        public boolean isLongPressDragEnabled() {
+            return false;
+        }
+
+        @Override
+        public boolean canDropOver(@NonNull final RecyclerView recyclerView, @NonNull final RecyclerView.ViewHolder current, @NonNull final RecyclerView.ViewHolder target) {
+            return target.getItemViewType() == TYPE_BOOKMARK;
+        }
+
+        @Override
+        public boolean onMove(@NonNull final RecyclerView recyclerView, @NonNull final RecyclerView.ViewHolder viewHolder, @NonNull final RecyclerView.ViewHolder target) {
+            final int from = viewHolder.getAbsoluteAdapterPosition();
+            final int to = target.getAbsoluteAdapterPosition();
+            if (from < 0 || to < 0) {
+                return false;
+            }
+            _rows.add(to, _rows.remove(from));
+            _adapter.notifyItemMoved(from, to);
+            return true;
+        }
+
+        @Override
+        public void onSwiped(@NonNull final RecyclerView.ViewHolder viewHolder, final int direction) {
+            // No swiping
+        }
+
+        @Override
+        public void onSelectedChanged(final RecyclerView.ViewHolder holder, final int actionState) {
+            super.onSelectedChanged(holder, actionState);
+            if (actionState == ItemTouchHelper.ACTION_STATE_DRAG && holder != null) {
+                holder.itemView.setAlpha(0.5f);
+            }
+        }
+
+        @Override
+        public void clearView(@NonNull final RecyclerView recyclerView, @NonNull final RecyclerView.ViewHolder holder) {
+            super.clearView(recyclerView, holder);
+            final int position = holder.getAbsoluteAdapterPosition();
+            holder.itemView.setAlpha(position >= 0 && position < _rows.size() ? restingAlpha(_rows.get(position)) : 1f);
+            saveOrder();
+        }
+    }
+}

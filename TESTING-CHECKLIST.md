@@ -26,6 +26,10 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Flat bars on/off: both look right and the text and icons can be read
 - [ ] Header shadow off: no shadow under the top bar, the bottom bar and the editor toolbar
 - [ ] Popup menus (three dots) have visible icons
+- [ ] Quick access: a bookmark button in the highlight color sits above "+", only on the Notebook tab. With the switch off in settings it is gone and the Bookmark menu entries too, and the bookmarks are back when it is turned on again
+- [ ] Bookmark a file and a folder from the file browser menu (select, three dots) and a file from the editor menu. The list shows them in that order, drag the handle to reorder (the order stays after closing), hold a row to remove
+- [ ] A bookmarked file that was deleted or moved is dimmed and says Not found, tapping it does not crash. A folder opens in the Notebook tab, a file in the editor
+- [ ] "Recently opened" lists as many files as set (Off hides it). Holding the button opens the last opened file, or the list if that setting is off
 - [ ] Status bar icons (clock, battery) are dark on light bars and light on dark bars, on every screen
 - [ ] The pill is about 3:2 (wider than high, not twice). The fade animation is slow enough to tell apart from "off"
 

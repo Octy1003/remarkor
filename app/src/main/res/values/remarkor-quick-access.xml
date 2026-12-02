@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor: everything for Quick access (bookmarks and recently opened files) -->
+<resources>
+    <!-- Settings keys -->
+    <string name="pref_key__quick_access_enabled" translatable="false">pref_key__quick_access_enabled</string>
+    <string name="pref_key__quick_access_recent_count" translatable="false">pref_key__quick_access_recent_count</string>
+    <string name="pref_key__quick_access_long_press" translatable="false">pref_key__quick_access_long_press</string>
+
+    <!-- Settings -->
+    <string name="quick_access">Quick access</string>
+    <string name="quick_access_summary">Bookmarks and recently opened files, one tap away</string>
+    <string name="quick_access_enabled">Quick access button</string>
+    <string name="quick_access_enabled_summary">Shows a bookmark button above the + button. Your bookmarks are kept while it is off.</string>
+    <string name="quick_access_recent_count">Recently opened files</string>
+    <string name="quick_access_recent_off">Off</string>
+    <string name="quick_access_long_press">Long press opens the last file</string>
+    <string name="quick_access_long_press_summary">Holding the button opens the file you opened last, without showing the list</string>
+
+    <!-- Dialog and menus -->
+    <string name="bookmarks">Bookmarks</string>
+    <string name="recently_opened">Recently opened</string>
+    <string name="bookmark">Bookmark</string>
+    <string name="remove_bookmark">Remove bookmark</string>
+    <string name="bookmark_added">Added to bookmarks</string>
+    <string name="bookmark_removed">Removed from bookmarks</string>
+    <string name="quick_access_empty">No bookmarks yet. Choose Bookmark in the menu of a file or folder.</string>
+    <string name="quick_access_missing">Not found</string>
+    <string name="quick_access_remove_question">Remove from bookmarks?</string>
+    <string name="quick_access_reorder">Drag to reorder</string>
+
+    <!-- How many recently opened files to list. Values are the numbers, 0 means none. -->
+    <string-array name="pref_arrdisp__quick_access_recent">
+        <item>@string/quick_access_recent_off</item>
+        <item>3</item>
+        <item>5</item>
+        <item>10</item>
+        <item>20</item>
+    </string-array>
+    <string-array name="pref_arrkeys__quick_access_recent" translatable="false">
+        <item>0</item>
+        <item>3</item>
+        <item>5</item>
+        <item>10</item>
+        <item>20</item>
+    </string-array>
+</resources>
