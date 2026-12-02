@@ -93,6 +93,23 @@ public final class ReMarkorBookmarks {
         _settings.setStringList(LIST, paths);
     }
 
+    /** Swaps a bookmark for another file or folder (one that was renamed or moved) and keeps its place in the list. */
+    public void replace(final File oldFile, final File newFile) {
+        final List<String> paths = _settings.getStringList(LIST);
+        final String oldPath = GsFileUtils.getPath(oldFile);
+        final String newPath = GsFileUtils.getPath(newFile);
+        final int index = paths.indexOf(oldPath);
+        if (index < 0) {
+            return;
+        }
+        if (paths.contains(newPath)) {
+            paths.remove(index); // Already bookmarked, so just drop the old entry
+        } else {
+            paths.set(index, newPath);
+        }
+        _settings.setStringList(LIST, paths);
+    }
+
     /** Saves the bookmarks in the given order, after they were reordered. */
     public void setOrder(final List<File> files) {
         final List<String> paths = new ArrayList<>();

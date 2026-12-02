@@ -73,6 +73,7 @@ Most changes are marked with a `// ReMarkor` comment.
 | `frontend/BottomBarIndicator` | The circle behind the selected bottom bar tab |
 | `activity/OnboardingActivity` | First start: features, settings import, notes folder |
 | `util/ReMarkorDefaultPresets` | The four toolbar presets every install starts with (one shared tool order, different tools on). Missing ones can be added again from the presets menu |
+| `util/ReMarkorFileFinder` | Finds likely new places of a renamed or moved bookmark (Quick access "Not found" rows) |
 | `util/ReMarkorTermux` | "Open in Termux" for folders, through Termux's RUN_COMMAND intent. Needs the `com.termux.permission.RUN_COMMAND` permission (in the manifest, with a `queries` entry for Termux) |
 | `util/ReMarkorToolbarPresets`, `util/ToolbarPreset`, `activity/ToolbarPresetsActivity` | Toolbar presets: saved toolbar layouts shared by file types. Stored in the app settings. The toolbar settings of each file type are never changed. Presets can be reordered and switched off (hidden from the picker, not deleted); the toolbar settings of the file types can be imported as a preset's order. Main switch "Toolbar presets" off = original behavior. `ToolbarPreset` has unit tests |
 | `activity/ZenModeHost` | Small interface shared by the two screens that support Zen mode |
@@ -86,6 +87,7 @@ Most changes are marked with a `// ReMarkor` comment.
 - `app/proguard-rules.pro`: keeps `ReMarkorUnlockPreference`, which is created by name from the settings XML.
 - `.github/workflows/build-android-project.yml`: build and cache setup.
 - `ReMarkorColors`: built-in palettes, the secret Cutesy palette (shown once hidden looks are unlocked) and palettes saved by the user (a settings string, one per line).
+- `TextConverterBase`: View mode `::selection` uses the editor's text highlight color.
 - `DocumentActivity`: the window name in recents is the file name when separate windows are on.
 - `README.md`, `res/raw/project_team.md`, `res/raw/licenses_3rd_party.md`: ReMarkor texts.
 - Changed resources: `preferences_master.xml`, `strings.xml` (+ Hungarian and Romanian, new ReMarkor texts need adding to both), `styles.xml`, `colors.xml`, `arrays.xml`,

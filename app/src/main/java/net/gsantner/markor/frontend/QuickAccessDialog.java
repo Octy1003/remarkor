@@ -19,7 +19,9 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import net.gsantner.markor.R;
+import net.gsantner.markor.model.AppSettings;
 import net.gsantner.markor.util.ReMarkorBookmarks;
+import net.gsantner.markor.util.ReMarkorFileFinder;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -54,6 +56,7 @@ public final class QuickAccessDialog {
 
     private final Activity _activity;
     private final ReMarkorBookmarks _bookmarks;
+    private final AppSettings _appSettings;
     private final OnOpen _onOpen;
     private final List<Row> _rows = new ArrayList<>();
     private RowAdapter _adapter;
@@ -63,6 +66,7 @@ public final class QuickAccessDialog {
     private QuickAccessDialog(final Activity activity, final OnOpen onOpen) {
         _activity = activity;
         _bookmarks = ReMarkorBookmarks.get(activity);
+        _appSettings = AppSettings.get(activity);
         _onOpen = onOpen;
     }
 
@@ -109,13 +113,48 @@ public final class QuickAccessDialog {
         }
     }
 
-    private void open(final File file) {
+    private void open(final File file, final boolean isBookmark) {
         if (!file.exists()) {
-            Toast.makeText(_activity, R.string.quick_access_missing, Toast.LENGTH_SHORT).show();
+            findReplacement(file, isBookmark);
             return;
         }
         _dialog.dismiss();
         _onOpen.open(file);
+    }
+
+    /**
+     * For an entry that is gone (renamed or moved): lists files that look like it so the person can point to the new one.
+     * A bookmark is swapped in place, so it keeps its position. A recent file is just opened.
+     */
+    private void findReplacement(final File missing, final boolean isBookmark) {
+        final Toast searching = Toast.makeText(_activity, R.string.quick_access_searching, Toast.LENGTH_SHORT);
+        searching.show();
+        new Thread(() -> {
+            final List<File> candidates = ReMarkorFileFinder.similarTo(missing, _appSettings.getNotebookDirectory());
+            _activity.runOnUiThread(() -> {
+                searching.cancel();
+                if (_activity.isFinishing()) {
+                    return;
+                }
+                if (candidates.isEmpty()) {
+                    Toast.makeText(_activity, R.string.quick_access_nothing_found, Toast.LENGTH_LONG).show();
+                    return;
+                }
+                final String root = _appSettings.getNotebookDirectory().getAbsolutePath();
+                MarkorDialogFactory.selectItemDialog(_activity, R.string.quick_access_find, candidates, f -> {
+                    final String path = f.getAbsolutePath();
+                    return path.startsWith(root) ? path.substring(root.length()).replaceFirst("^/", "") : path;
+                }, found -> {
+                    if (isBookmark) {
+                        _bookmarks.replace(missing, found);
+                        rebuildRows();
+                    } else {
+                        _dialog.dismiss();
+                        _onOpen.open(found);
+                    }
+                });
+            });
+        }).start();
     }
 
     private void askRemove(final File file) {
@@ -200,7 +239,7 @@ public final class QuickAccessDialog {
                 _description.setText(_activity.getString(R.string.quick_access_last_edited, shortAge(file.lastModified())));
             }
             itemView.setAlpha(restingAlpha(row));
-            itemView.setOnClickListener(v -> open(file));
+            itemView.setOnClickListener(v -> open(file, isBookmark));
 
             _handle.setVisibility(isBookmark ? View.VISIBLE : View.GONE);
             if (isBookmark) {

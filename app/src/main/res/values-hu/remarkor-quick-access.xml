@@ -25,7 +25,10 @@
         <item quantity="one">%1$d napja</item>
         <item quantity="other">%1$d napja</item>
     </plurals>
-    <string name="quick_access_missing">Nem található</string>
+    <string name="quick_access_missing">Nem található, koppints a kereséshez</string>
     <string name="quick_access_remove_question">Eltávolítod a könyvjelzők közül?</string>
     <string name="quick_access_reorder">Húzd az átrendezéshez</string>
+    <string name="quick_access_searching">Keresés…</string>
+    <string name="quick_access_nothing_found">Nem található hasonló fájl</string>
+    <string name="quick_access_find">Fájl keresése</string>
 </resources>

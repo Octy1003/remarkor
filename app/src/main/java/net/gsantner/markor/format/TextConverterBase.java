@@ -9,7 +9,9 @@ package net.gsantner.markor.format;
 
 import android.app.Activity;
 import android.content.Context;
+import android.graphics.Color;
 import android.net.Uri;
+import android.util.TypedValue;
 import android.text.format.DateFormat;
 import android.webkit.WebView;
 
@@ -176,6 +178,8 @@ public abstract class TextConverterBase {
             }
         }
 
+        html += CSS_S + "::selection{background-color:" + selectionColorCss(context) + ";}" + CSS_E; // ReMarkor
+
         // Load content
         html += HTML500_BODY;
         html += as.getInjectedBody();
@@ -209,4 +213,19 @@ public abstract class TextConverterBase {
     }
 
     protected abstract boolean isFileOutOfThisFormat(final File file, final String name, final String ext);
+
+    /**
+     * ReMarkor: the color of selected text in the editor (the theme's text highlight color), so View mode selects the same way.
+     * Falls back to the accent color, translucent, when the theme gives none.
+     */
+    private static String selectionColorCss(final Context context) {
+        int color = ContextCompat.getColor(context, R.color.accent);
+        color = Color.argb(0x59, Color.red(color), Color.green(color), Color.blue(color));
+        final TypedValue value = new TypedValue();
+        if (context.getTheme().resolveAttribute(android.R.attr.textColorHighlight, value, true)
+                && value.type >= TypedValue.TYPE_FIRST_COLOR_INT && value.type <= TypedValue.TYPE_LAST_COLOR_INT) {
+            color = value.data;
+        }
+        return String.format(Locale.ROOT, "rgba(%d,%d,%d,%.2f)", Color.red(color), Color.green(color), Color.blue(color), Color.alpha(color) / 255f);
+    }
 }

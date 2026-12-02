@@ -26,7 +26,10 @@
         <item quantity="few">acum %1$d zile</item>
         <item quantity="other">acum %1$d de zile</item>
     </plurals>
-    <string name="quick_access_missing">Negăsit</string>
+    <string name="quick_access_missing">Negăsit, atinge pentru a-l căuta</string>
     <string name="quick_access_remove_question">Elimini din marcaje?</string>
     <string name="quick_access_reorder">Trage pentru a reordona</string>
+    <string name="quick_access_searching">Se caută…</string>
+    <string name="quick_access_nothing_found">Niciun fișier similar găsit</string>
+    <string name="quick_access_find">Găsește acest fișier</string>
 </resources>

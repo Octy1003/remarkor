@@ -32,7 +32,7 @@
         <item quantity="one">%1$d day ago</item>
         <item quantity="other">%1$d days ago</item>
     </plurals>
-    <string name="quick_access_missing">Not found</string>
+    <string name="quick_access_missing">Not found, tap to find it</string>
     <string name="quick_access_remove_question">Remove from bookmarks?</string>
     <string name="quick_access_reorder">Drag to reorder</string>
 
@@ -51,4 +51,7 @@
         <item>10</item>
         <item>20</item>
     </string-array>
+    <string name="quick_access_searching">Searching…</string>
+    <string name="quick_access_nothing_found">No similar file found</string>
+    <string name="quick_access_find">Find this file</string>
 </resources>

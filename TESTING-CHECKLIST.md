@@ -105,6 +105,12 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Folder menu (or nothing selected) > Open in Termux: first time asks for permission, then opens a Termux session in that folder (needs allow-external-apps=true)
 - [ ] Separate windows on: the recents entry of an open file shows its file name, the main window still says ReMarkor
 
+## View mode selection and missing Quick access entries
+
+- [ ] View mode: selected text is highlighted in the same color as in the editor, in light and dark
+- [ ] Rename a bookmarked file outside the app: its Quick access row says "Not found, tap to find it". Tapping lists similar files (best match first, searchable); picking one swaps the bookmark in place, same position. Holding the row still removes it
+- [ ] The same on a missing recent file opens the picked file; a missing folder lists folders
+
 ## After syncing with upstream
 
 - [ ] The app builds and starts
