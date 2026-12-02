@@ -303,7 +303,7 @@ public class GsFileBrowserFragment extends GsFragmentBase<GsSharedPreferencesPro
             // ReMarkor: Open in Termux, for one selected folder or (nothing selected) the open folder
             final boolean termuxFolder = (selMulti1 && selDirectoriesOnly)
                     || (!_filesystemViewerAdapter.areItemsSelected() && !_filesystemViewerAdapter.isCurrentFolderVirtual());
-            _fragmentMenu.findItem(R.id.action_open_termux).setVisible(termuxFolder && ReMarkorTermux.isInstalled(requireContext()));
+            _fragmentMenu.findItem(R.id.action_open_termux).setVisible(termuxFolder && _appSettings.getBool(R.string.pref_key__termux_enabled, true) && ReMarkorTermux.isInstalled(requireContext()));
             _fragmentMenu.findItem(R.id.action_fs_copy_to_clipboard).setVisible(selMulti1 && selTextFilesOnly);
             _fragmentMenu.findItem(R.id.action_create_shortcut).setVisible(selMulti1 && (selFilesOnly || selDirectoriesOnly));
             _fragmentMenu.findItem(R.id.action_check_all).setVisible(_filesystemViewerAdapter.areItemsSelected() && selCount < totalCount);

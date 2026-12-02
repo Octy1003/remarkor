@@ -7,4 +7,6 @@
     <string name="toolbar_preset_import_order_question">Lecseréled az előbeállítás eszközsorrendjét és kapcsolóit a fájltípusok eszköztár-beállításaira?</string>
     <string name="toolbar_preset_import_order_done">Sorrend átvéve</string>
     <string name="done">Kész</string>
+    <string name="toolbar_preset_add_defaults">Alapértelmezett előbeállítások hozzáadása</string>
+    <string name="toolbar_preset_defaults_added">%1$d előbeállítás hozzáadva</string>
 </resources>

@@ -7,4 +7,6 @@
     <string name="toolbar_preset_import_order_question">Replace the tool order and switches of this preset with the toolbar settings of the file types?</string>
     <string name="toolbar_preset_import_order_done">Order taken over</string>
     <string name="done">Done</string>
+    <string name="toolbar_preset_add_defaults">Add the default presets</string>
+    <string name="toolbar_preset_defaults_added">Added %1$d presets</string>
 </resources>

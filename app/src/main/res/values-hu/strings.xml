@@ -586,7 +586,7 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="toolbar">Eszköztár</string>
     <string name="toolbar_off">Eszköztár kikapcsolva</string>
     <string name="toolbar_preset_off">A fájltípus saját eszköztára</string>
-    <string name="toolbar_preset_default_name">Az én eszköztáram</string>
+    <string name="toolbar_preset_default_name">Alapértelmezett</string>
     <string name="toolbar_preset_new">Új előbeállítás</string>
     <string name="toolbar_preset_copy_open">A megnyitott előbeállítás másolása</string>
     <string name="toolbar_preset_rename">Előbeállítás átnevezése</string>

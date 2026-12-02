@@ -7,4 +7,6 @@
     <string name="toolbar_preset_import_order_question">Înlocuiești ordinea și comutatoarele acestei presetări cu setările barei de unelte ale tipurilor de fișier?</string>
     <string name="toolbar_preset_import_order_done">Ordine preluată</string>
     <string name="done">Gata</string>
+    <string name="toolbar_preset_add_defaults">Adaugă presetările implicite</string>
+    <string name="toolbar_preset_defaults_added">%1$d presetări adăugate</string>
 </resources>

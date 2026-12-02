@@ -454,7 +454,7 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="toolbar">Bară de instrumente</string>
     <string name="toolbar_off">Bară de instrumente dezactivată</string>
     <string name="toolbar_preset_off">Bara proprie a tipului de fișier</string>
-    <string name="toolbar_preset_default_name">Bara mea</string>
+    <string name="toolbar_preset_default_name">Implicit</string>
     <string name="toolbar_preset_new">Presetare nouă</string>
     <string name="toolbar_preset_copy_open">Copiază presetarea deschisă</string>
     <string name="toolbar_preset_rename">Redenumește presetarea</string>

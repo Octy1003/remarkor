@@ -562,7 +562,7 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="fully_offline_summary">The preview never loads anything from the internet, such as online images. Open a note again after changing this</string>
     <string name="toolbar_off">Toolbar off</string>
     <string name="toolbar_preset_off">Own toolbar of the file type</string>
-    <string name="toolbar_preset_default_name">My toolbar</string>
+    <string name="toolbar_preset_default_name">Default</string>
     <string name="toolbar_preset_new">New preset</string>
     <string name="toolbar_preset_copy_open">Copy the open preset</string>
     <string name="toolbar_preset_rename">Rename preset</string>

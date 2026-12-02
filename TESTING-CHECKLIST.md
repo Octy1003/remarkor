@@ -96,6 +96,8 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 
 - [ ] Menu > Manage presets: drag to reorder, switch a preset off. Off presets disappear from the editor's Toolbar picker; on again brings them back. A selected preset that is switched off acts as "Off"
 - [ ] Menu > Take order from file types: the tool order and switches match your file types' own toolbar settings; leaving and returning keeps it
+- [ ] A fresh install has four presets (Default, Formatting and Links, Editing and Shortcuts, Power User) with the shared tool order. Menu > Add the default presets re-adds deleted ones
+- [ ] Settings > ReMarkor > Features: the Open in Termux switch hides the folder menu entry. Widget is its own submenu with the add button and limits
 - [ ] Dragging tools in a preset and reopening it keeps the order, in the editor toolbar too
 - [ ] Color preset: saving current colors under a name adds it to the list; holding a saved one offers delete
 - [ ] After unlocking hidden icons the Cutesy palette appears (main ff1493, secondary 390769)

@@ -130,6 +130,13 @@
         <PreferenceCategory android:title="@string/features">
             <CheckBoxPreference
                 android:defaultValue="true"
+                android:icon="@drawable/ic_baseline_terminal_24"
+                android:key="@string/pref_key__termux_enabled"
+                android:summary="@string/termux_enabled_summary"
+                android:title="@string/open_in_termux" />
+
+            <CheckBoxPreference
+                android:defaultValue="true"
                 android:icon="@drawable/ic_fullscreen_black_24dp"
                 android:key="@string/pref_key__show_zen_mode"
                 android:summary="@string/show_zen_mode_summary"
@@ -164,6 +171,14 @@
                 android:summary="@string/auto_date_new_tasks_summary"
                 android:title="@string/auto_date_new_tasks" />
 
+        </PreferenceCategory>
+
+        <!-- Widget: the file widget and its limits -->
+        <PreferenceScreen
+            android:icon="@drawable/ic_widgets_black_24dp"
+            android:summary="@string/widget_settings_summary"
+            android:title="@string/widget_settings">
+
             <Preference
                 android:icon="@drawable/ic_widgets_black_24dp"
                 android:key="@string/pref_key__add_widget"
@@ -193,7 +208,7 @@
             <Preference
                 android:selectable="false"
                 android:summary="@string/widget_limits_warning" />
-        </PreferenceCategory>
+        </PreferenceScreen>
 
         <!-- Quick access: bookmarks and recently opened files -->
         <PreferenceScreen

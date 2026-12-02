@@ -36,6 +36,7 @@ import net.gsantner.markor.format.plaintext.PlaintextActionButtons;
 import net.gsantner.markor.format.todotxt.TodoTxtActionButtons;
 import net.gsantner.markor.format.wikitext.WikitextActionButtons;
 import net.gsantner.markor.util.ReMarkorMenus;
+import net.gsantner.markor.util.ReMarkorDefaultPresets;
 import net.gsantner.markor.util.ReMarkorToolbarPresets;
 import net.gsantner.markor.util.ToolbarPreset;
 
@@ -75,10 +76,7 @@ public class ToolbarPresetsActivity extends MarkorBaseActivity {
 
         List<ToolbarPreset> all = _presets.all();
         if (all.isEmpty()) {
-            final List<String> order = new ArrayList<>();
-            final Set<String> disabled = new HashSet<>();
-            importFileTypeSettings(order, disabled);
-            _presets.create(getString(R.string.toolbar_preset_default_name), order, disabled);
+            ReMarkorDefaultPresets.addMissing(this, _presets);
             all = _presets.all();
         }
         loadPreset(all.get(0));
@@ -216,6 +214,12 @@ public class ToolbarPresetsActivity extends MarkorBaseActivity {
         } else if (id == R.id.action_preset_manage) {
             saveCurrent();
             showManageDialog();
+            return true;
+        } else if (id == R.id.action_preset_add_defaults) {
+            saveCurrent();
+            final int before = _presets.all().size();
+            ReMarkorDefaultPresets.addMissing(this, _presets);
+            Toast.makeText(this, getString(R.string.toolbar_preset_defaults_added, _presets.all().size() - before), Toast.LENGTH_SHORT).show();
             return true;
         } else if (id == R.id.action_preset_import_order) {
             new AlertDialog.Builder(this)
