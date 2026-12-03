@@ -78,6 +78,7 @@ Most changes are marked with a `// ReMarkor` comment.
 | `util/ReMarkorTermux` | "Open in Termux" for folders, through Termux's RUN_COMMAND intent. Needs the `com.termux.permission.RUN_COMMAND` permission (in the manifest, with a `queries` entry for Termux) |
 | `util/ReMarkorToolbarPresets`, `util/ToolbarPreset`, `activity/ToolbarPresetsActivity` | Toolbar presets: saved toolbar layouts shared by file types. Stored in the app settings. The toolbar settings of each file type are never changed. Presets can be reordered and switched off (hidden from the picker, not deleted); the toolbar settings of the file types can be imported as a preset's order. Main switch "Toolbar presets" off = original behavior. `ToolbarPreset` has unit tests |
 | `activity/ZenModeHost` | Small interface shared by the two screens that support Zen mode |
+| `util/ReMarkorViewSearch.java` | View-mode search in the accent colors (matches are marked in the page, the WebView's own find is fixed orange/yellow) |
 | `res/values/remarkor-windows.xml` (+ hu, ro) | Texts of the read-only window (Tools > Open read-only window) |
 | `widget/FileWidget*` | The custom file widget. `FileWidgetRules` holds the parsing rules and has unit tests |
 | `res/...` | Launcher icons, backdrops, widget and onboarding layouts. Values are in `remarkor-flavor.xml` and `attrs-remarkor.xml` |

@@ -125,6 +125,9 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Read-only window: a refresh button, always visible in the header, loads the file again (after changes made in the normal window)
 - [ ] Read-only window, raw syntax view: Search works (find, next/previous, result count), but there is no replace toggle, replace field or replace buttons, also not after picking something from the search history
 - [ ] Open a file that is already visible in a split-screen window (from the other half, e.g. the main screen): nothing opens or moves, a toast says "The file is open in split screen." The same for a read-only window. If the window is not visible (the pair was replaced by another screen) it comes to the front as before
+- [ ] Window titles: normal window "name (rw)", read-only window "name (r-)". Editor menu > Tools > "Mark windows (rw / r-) in the title" off: the normal window has just the name, the read-only one "(read-only)". The switch is for all windows (the others follow when they come back to the front) and is remembered
+- [ ] Read-only window header order: refresh comes before the eye / code button
+- [ ] View-mode search (also in normal windows): matches are in the accent color (the active one strong, the others lighter), text on the active one is readable. Next/previous/Enter go through them and scroll to them, the counter (e.g. 2/7) is right. Clearing the text or closing the search removes the marks. Matches over formatting (half bold word) are found too. Checkboxes and links on the page still work after a search
 - [ ] The entry is not shown inside a read-only window, nor for Quick note and To-do on the main screen
 
 ## After syncing with upstream

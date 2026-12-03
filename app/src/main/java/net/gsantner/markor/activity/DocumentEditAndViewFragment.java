@@ -96,6 +96,24 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         return newInstance(document, lineNumber, preview, false);
     }
 
+    public static final String WINDOW_MARKS_KEY = "pref_key__remarkor_window_marks";
+
+    // ReMarkor: marker in the title of a window: "(rw)" and "(r-)", or (switched off in the menu) only "(read-only)" for the read-only one
+    private void updateWindowTitle() {
+        final Activity activity = getActivity();
+        if (!(activity instanceof DocumentActivity) || _document == null) {
+            return;
+        }
+        final boolean marks = _appSettings.getBool(WINDOW_MARKS_KEY, true);
+        final String title;
+        if (_readOnly) {
+            title = _document.title + " (" + (marks ? "r-" : getString(R.string.read_only_window_suffix)) + ")";
+        } else {
+            title = marks ? _document.title + " (rw)" : _document.title;
+        }
+        ((DocumentActivity) activity).setDocumentTitle(title);
+    }
+
     public boolean isReadOnly() { // ReMarkor
         return _readOnly;
     }
@@ -205,8 +223,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
 
         if (activity instanceof DocumentActivity) {
             // ReMarkor: a read-only window says so in its title and in the recents
-            ((DocumentActivity) activity).setDocumentTitle(_readOnly
-                    ? _document.title + " (" + getString(R.string.read_only_window_suffix) + ")" : _document.title);
+            updateWindowTitle();
             if (_readOnly && savedInstanceState == null) {
                 Toast.makeText(activity, R.string.read_only_window_hint, Toast.LENGTH_SHORT).show();
             }
@@ -344,6 +361,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         if (_webView != null) {
             _webView.onResume();
         }
+        updateWindowTitle(); // ReMarkor: the marker switch is for all windows
         loadDocument();
         if (_editTextUndoRedoHelper != null && _editTextUndoRedoHelper.getTextView() != _hlEditor) {
             _editTextUndoRedoHelper.setTextView(_hlEditor);
@@ -432,6 +450,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         // The entry that opens such a window is only for normal ones.
         menu.findItem(R.id.action_open_read_only_window).setVisible(isText && !_readOnly && !isDisplayedAtMainActivity());
         menu.findItem(R.id.action_view_raw).setVisible(isText && _readOnly && _isPreviewVisible);
+        menu.findItem(R.id.action_window_marks).setVisible(isText && getActivity() instanceof DocumentActivity);
         menu.findItem(R.id.action_refresh_read_only).setVisible(isText && _readOnly);
         if (_readOnly) {
             menu.findItem(R.id.action_edit).setVisible(false);
@@ -764,6 +783,12 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
                 GsCoolExperimentalStuff.showSpeedReadDialog(activity, getTextString());
                 return true;
             }
+            case R.id.action_window_marks: { // ReMarkor: switch for the markers in the window titles
+                _appSettings.setBool(WINDOW_MARKS_KEY, !_appSettings.getBool(WINDOW_MARKS_KEY, true));
+                updateWindowTitle();
+                updateMenuToggleStates(0);
+                return true;
+            }
             case R.id.action_open_read_only_window: { // ReMarkor
                 if (saveDocument(false)) { // The new window shows what is on disk
                     DocumentActivity.launchReadOnly(activity, _document.file, null);
@@ -949,7 +974,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
                     return false;
                 }
                 if (searchTask == null) {
-                    searchTask = TextViewUtils.makeDebounced(_webView.getHandler(), 500, () -> _webView.findAllAsync(searchText));
+                    searchTask = TextViewUtils.makeDebounced(_webView.getHandler(), 500, () -> viewSearch(searchText)); // ReMarkor: accent colored matches
                 }
 
                 searchText = text;
@@ -960,7 +985,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
             @Override
             public boolean onQueryTextSubmit(String query) {
                 if (_webView != null) {
-                    _webView.findNext(true);
+                    viewSearchNext(true);
                     return true;
                 }
                 return false;
@@ -1069,15 +1094,34 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         // Set listeners
         previousButton.setOnClickListener(v -> {
             if (_webView != null) {
-                _webView.findNext(false);
+                viewSearchNext(false);
             }
         });
         nextButton.setOnClickListener(v -> {
             if (_webView != null) {
-                _webView.findNext(true);
+                viewSearchNext(true);
             }
         });
         bindWebViewSearchListener();
+    }
+
+    // ReMarkor: view-mode search, matches in the accent colors (the WebView's own find paints them orange and yellow)
+    private void viewSearch(final String text) {
+        if (_webView != null) {
+            net.gsantner.markor.util.ReMarkorViewSearch.find(_webView, text, _cu.rcolor(getContext(), R.color.accent), this::showViewSearchResult);
+        }
+    }
+
+    private void viewSearchNext(final boolean forward) {
+        if (_webView != null) {
+            net.gsantner.markor.util.ReMarkorViewSearch.next(_webView, forward, this::showViewSearchResult);
+        }
+    }
+
+    private void showViewSearchResult(final int active, final int total) {
+        if (_searchResultTextView != null) {
+            _searchResultTextView.setText(total > 0 ? active + "/" + total : "");
+        }
     }
 
     private void bindWebViewSearchListener() {
@@ -1124,6 +1168,9 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
 
     private void updateMenuToggleStates(final int selectedFormatActionId) {
         MenuItem mi;
+        if ((mi = _fragmentMenu.findItem(R.id.action_window_marks)) != null) { // ReMarkor
+            mi.setChecked(_appSettings.getBool(WINDOW_MARKS_KEY, true));
+        }
         if ((mi = _fragmentMenu.findItem(R.id.action_wrap_words)) != null) {
             mi.setChecked(isWrapped());
         }

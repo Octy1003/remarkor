@@ -49,17 +49,17 @@
         android:visible="false"
         app:showAsAction="never" />
 
-    <item
-        android:id="@+id/action_preview"
-        android:icon="@drawable/ic_visibility_black_24dp"
-        android:title="@string/view_mode"
-        app:showAsAction="always" />
-
     <!-- ReMarkor: read-only window, loads the file again -->
     <item
         android:id="@+id/action_refresh_read_only"
         android:icon="@drawable/ic_sync_black_24dp"
         android:title="@string/reload"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/action_preview"
+        android:icon="@drawable/ic_visibility_black_24dp"
+        android:title="@string/view_mode"
         app:showAsAction="always" />
 
     <!-- ReMarkor: read-only window, shows the raw text -->
@@ -249,6 +249,10 @@
                 android:id="@+id/action_open_read_only_window"
                 android:icon="@drawable/ic_baseline_open_in_new_24"
                 android:title="@string/open_read_only_window" />
+            <item
+                android:id="@+id/action_window_marks"
+                android:checkable="true"
+                android:title="@string/window_marks" />
             <item
                 android:id="@+id/action_send_debug_log"
                 android:icon="@drawable/ic_bug_report_black_24dp"
