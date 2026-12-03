@@ -72,19 +72,14 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
             existing.showLine(lineNumber);
             return true;
         }
-        // The window of the other kind (normal <-> read-only) of this file comes along, so a pair that was side by side in split screen comes back as a pair
-        final DocumentActivity partner = findOpenWindow(file, !readOnly);
-        if (partner != null && partner != from) {
-            moveTaskToFront(from, partner);
+        if (existing.isShownNextToThisOne()) {
+            // Already visible in split screen: leave the screen as it is, so a pair of windows is not broken up
+            Toast.makeText(from, R.string.file_is_open_in_split_screen, Toast.LENGTH_SHORT).show();
+            existing.showLine(lineNumber);
+            return true;
         }
         if (moveTaskToFront(from, existing)) {
             existing.showLine(lineNumber);
-            if (!readOnly && partner != null && partner != from) {
-                // Moving tasks forward does not put them side by side again. So the read-only window is opened anew, next to this one
-                // (the old one is closed, it only loses its scroll position)
-                partner.finishAndRemoveTask();
-                launchReadOnly(existing, file, null);
-            }
             return true;
         }
         return false;
@@ -114,6 +109,25 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
             Log.w(DocumentActivity.class.getName(), "Could not switch to the open window", e);
         }
         return false;
+    }
+
+    private boolean _started;
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        _started = true;
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        _started = false;
+    }
+
+    // ReMarkor: this window is on screen in split screen (or another multi-window mode), so it can already be seen
+    private boolean isShownNextToThisOne() {
+        return _started && Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && isInMultiWindowMode();
     }
 
     private void showLine(final Integer lineNumber) {

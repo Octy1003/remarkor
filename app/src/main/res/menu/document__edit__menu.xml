@@ -60,7 +60,7 @@
         android:id="@+id/action_refresh_read_only"
         android:icon="@drawable/ic_sync_black_24dp"
         android:title="@string/reload"
-        app:showAsAction="ifRoom" />
+        app:showAsAction="always" />
 
     <!-- ReMarkor: read-only window, shows the raw text -->
     <item
