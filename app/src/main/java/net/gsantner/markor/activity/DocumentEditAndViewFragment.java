@@ -96,6 +96,10 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         return newInstance(document, lineNumber, preview, false);
     }
 
+    public boolean isReadOnly() { // ReMarkor
+        return _readOnly;
+    }
+
     // ReMarkor: a read-only fragment is always in view mode and never writes the file
     public static DocumentEditAndViewFragment newInstance(final @NonNull Document document, final Integer lineNumber, final Boolean preview, final boolean readOnly) {
         DocumentEditAndViewFragment f = new DocumentEditAndViewFragment();
@@ -428,13 +432,13 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         // The entry that opens such a window is only for normal ones.
         menu.findItem(R.id.action_open_read_only_window).setVisible(isText && !_readOnly && !isDisplayedAtMainActivity());
         menu.findItem(R.id.action_view_raw).setVisible(isText && _readOnly && _isPreviewVisible);
+        menu.findItem(R.id.action_refresh_read_only).setVisible(isText && _readOnly);
         if (_readOnly) {
             menu.findItem(R.id.action_edit).setVisible(false);
             // Everything that would change the text
             menu.findItem(R.id.action_undo).setVisible(false);
             menu.findItem(R.id.action_redo).setVisible(false);
             menu.findItem(R.id.action_save).setVisible(false);
-            menu.findItem(R.id.action_search).setVisible(false);
             menu.findItem(R.id.submenu_format_selection).setVisible(false);
         }
 
@@ -633,7 +637,8 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
                 saveDocument(true);
                 return true;
             }
-            case R.id.action_reload: {
+            case R.id.action_reload:
+            case R.id.action_refresh_read_only: { // ReMarkor: the second one is the button in the header of a read-only window
                 reload();
                 return true;
             }

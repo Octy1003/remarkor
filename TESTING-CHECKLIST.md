@@ -122,6 +122,9 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Opening the read-only window twice brings the first one forward. A normal window and a read-only window of the same file can both be open
 - [ ] A normal window and a read-only window of the same file side by side in split screen, then open the main screen and open that file from there: both windows come back (the pair), not the normal window next to the main screen. (Android decides how split screen is rearranged, check on the real device)
 - [ ] Read-only window: there is no pencil, a "code" button instead. It shows the raw text with its syntax highlighting, the text can be selected and copied (formatting characters included) but no keyboard appears and nothing can be typed or pasted. No undo/redo/save/search/format entries, no formatting toolbar. The eye button goes back to the rendered page
+- [ ] Read-only window: a refresh button in the header loads the file again (after changes made in the normal window)
+- [ ] Read-only window, raw syntax view: Search works (find, next/previous, result count), but there is no replace toggle, replace field or replace buttons, also not after picking something from the search history
+- [ ] Pair: when the pair is brought back from the main screen, the read-only window is opened anew next to the normal one (it loses its scroll position and goes back to the rendered page). The old read-only window does not stay in recents
 - [ ] The entry is not shown inside a read-only window, nor for Quick note and To-do on the main screen
 
 ## After syncing with upstream

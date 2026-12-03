@@ -57,7 +57,7 @@ These are changed most heavily, or hold build settings. Look at them first after
 | **Zen mode** (hide the header while writing) | `MainActivity`, `DocumentActivity`, `DocumentEditAndViewFragment` |
 | **Editor toolbar** (default order, hidden unless turned on, bar colors, one Toolbar entry in the editor menu for off and presets, toolbar presets) | `ActionButtonBase`, `DocumentEditAndViewFragment`, `AppSettings`, `document__edit__menu.xml`, `document__fragment__edit.xml` |
 | **To-do.txt** (auto date can be turned off, and is off by default) | `TodoTxtAutoTextFormatter`, `FormatRegistry`, `AppSettings` |
-| **Windows** (a file already open in a window comes forward instead of opening again - together with its read-only/normal partner window, read-only window with a raw syntax view) | `DocumentActivity`, `DocumentEditAndViewFragment`, `document__edit__menu.xml` |
+| **Windows** (a file already open in a window comes forward instead of opening again - together with its read-only/normal partner window, read-only window with a raw syntax view, refresh button and search without replace; also touches `TextSearchViewHolder`) | `DocumentActivity`, `DocumentEditAndViewFragment`, `document__edit__menu.xml` |
 | **New file dialog** (own dialog style, FILE button, Cancel/Folder/File together on the right, can be switched back) | `NewFileDialog` |
 
 Most changes are marked with a `// ReMarkor` comment.

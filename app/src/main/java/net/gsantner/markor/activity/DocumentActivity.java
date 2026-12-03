@@ -79,6 +79,12 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
         }
         if (moveTaskToFront(from, existing)) {
             existing.showLine(lineNumber);
+            if (!readOnly && partner != null && partner != from) {
+                // Moving tasks forward does not put them side by side again. So the read-only window is opened anew, next to this one
+                // (the old one is closed, it only loses its scroll position)
+                partner.finishAndRemoveTask();
+                launchReadOnly(existing, file, null);
+            }
             return true;
         }
         return false;

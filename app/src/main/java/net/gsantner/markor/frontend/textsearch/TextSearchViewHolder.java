@@ -221,6 +221,11 @@ public class TextSearchViewHolder {
         textSearchView.findViewById(R.id.historyImageButton).setOnClickListener(this::showHistoryPopup);
         textSearchView.findViewById(R.id.newLineSearchTextView).setOnClickListener(view -> TextViewUtils.replaceSelection(searchEditText.getText(), "\n"));
 
+        if (parentFragment.isReadOnly()) { // ReMarkor: no replace in a read-only window
+            toggleImageButton.setVisibility(View.GONE);
+            textSearchView.findViewById(R.id.replaceLinearLayout).setVisibility(View.GONE);
+        }
+
         initialized = true;
     }
 
@@ -261,6 +266,7 @@ public class TextSearchViewHolder {
     }
 
     private void setReplaceLayoutVisibility(boolean visible) {
+        visible &= !parentFragment.isReadOnly(); // ReMarkor: a read-only window can search but not replace
         if (!initialized && textSearchView == null) {
             replaceVisible = visible;
             return;
