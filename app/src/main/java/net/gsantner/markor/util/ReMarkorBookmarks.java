@@ -22,7 +22,7 @@ import java.util.List;
  */
 public final class ReMarkorBookmarks {
     private static final String LIST = "quick_access_bookmarks";
-    private static final int DEFAULT_RECENT_COUNT = 5;
+    private static final int DEFAULT_RECENT_COUNT = 3;
 
     private final AppSettings _settings;
 

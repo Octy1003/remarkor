@@ -128,12 +128,16 @@
         </PreferenceCategory>
 
         <PreferenceCategory android:title="@string/features">
-            <CheckBoxPreference
-                android:defaultValue="true"
+            <!-- ReMarkor: what the Termux entry in the folder menu does (the old on/off switch is read once, see ReMarkorTermux.mode) -->
+            <ListPreference
+                android:defaultValue="termux"
+                android:dialogTitle="@string/termux_action"
+                android:entries="@array/pref_arrdisp__termux_action"
+                android:entryValues="@array/pref_arrkeys__termux_action"
                 android:icon="@drawable/ic_baseline_terminal_24"
-                android:key="@string/pref_key__termux_enabled"
-                android:summary="@string/termux_enabled_summary"
-                android:title="@string/open_in_termux" />
+                android:key="@string/pref_key__termux_action"
+                android:summary="%1$s"
+                android:title="@string/termux_action" />
 
             <CheckBoxPreference
                 android:defaultValue="true"
@@ -235,7 +239,7 @@
                 android:title="@string/quick_access_enabled" />
 
             <ListPreference
-                android:defaultValue="5"
+                android:defaultValue="3"
                 android:dependency="@string/pref_key__quick_access_enabled"
                 android:dialogTitle="@string/quick_access_recent_count"
                 android:entries="@array/pref_arrdisp__quick_access_recent"

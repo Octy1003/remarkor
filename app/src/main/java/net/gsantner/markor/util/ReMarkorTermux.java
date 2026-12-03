@@ -7,6 +7,9 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.util.Log;
 
+import net.gsantner.markor.R;
+import net.gsantner.markor.model.AppSettings;
+
 import java.io.File;
 
 /**
@@ -19,7 +22,20 @@ public final class ReMarkorTermux {
     private static final String PACKAGE = "com.termux";
     private static final String BASH = "/data/data/com.termux/files/usr/bin/bash";
 
+    public static final String MODE_OFF = "off";
+    public static final String MODE_TERMUX = "termux";
+    public static final String MODE_COPY = "copy";
+
     private ReMarkorTermux() {
+    }
+
+    /** What the folder menu entry does: off, open in Termux, or copy the path. Takes the old on/off switch into account until the new setting is chosen. */
+    public static String mode(final AppSettings settings) {
+        final String mode = settings.getString(R.string.pref_key__termux_action, "");
+        if (mode == null || mode.isEmpty()) {
+            return settings.getBool(R.string.pref_key__termux_enabled, true) ? MODE_TERMUX : MODE_OFF;
+        }
+        return mode;
     }
 
     public static boolean isInstalled(final Context context) {

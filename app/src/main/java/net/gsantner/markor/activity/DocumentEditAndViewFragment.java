@@ -104,17 +104,30 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
             return;
         }
         final String mode = _appSettings.getString(R.string.pref_key__window_markers, "both");
-        String title = _document.title;
+        String marker = null;
         if (_readOnly) {
             if ("both".equals(mode)) {
-                title += " (r-)";
+                marker = "(r-)";
             } else if ("readonly".equals(mode)) {
-                title += " (" + getString(R.string.read_only_window_suffix) + ")";
+                marker = "(" + getString(R.string.read_only_window_suffix) + ")";
             }
         } else if ("both".equals(mode) && DocumentActivity.hasOpenWindow(_document.file, true)) {
-            title += " (rw)";
+            marker = "(rw)";
         }
-        ((DocumentActivity) activity).setDocumentTitle(title);
+        final String plain = marker == null ? _document.title : _document.title + " " + marker;
+        CharSequence shown = plain;
+        if (marker != null) { // The marker is smaller, and in the accent color when that can be read on the bar
+            final android.text.SpannableStringBuilder styled = new android.text.SpannableStringBuilder(plain);
+            final int start = plain.length() - marker.length();
+            styled.setSpan(new android.text.style.RelativeSizeSpan(0.7f), start, plain.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            final int accent = 0xFF000000 | _cu.rcolor(activity, R.color.accent);
+            final int bar = 0xFF000000 | _appSettings.getConfiguredBarBackgroundColor();
+            if (androidx.core.graphics.ColorUtils.calculateContrast(accent, bar) >= 2.5) {
+                styled.setSpan(new android.text.style.ForegroundColorSpan(accent), start, plain.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            }
+            shown = styled;
+        }
+        ((DocumentActivity) activity).setDocumentTitle(plain, shown);
     }
 
     public boolean isReadOnly() { // ReMarkor

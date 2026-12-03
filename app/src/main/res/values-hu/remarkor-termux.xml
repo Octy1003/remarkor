@@ -6,5 +6,7 @@
     <string name="open_in_termux_failed">Nem sikerült megnyitni a Termuxot. Termuxban állítsd be az allow-external-apps=true sort a ~/.termux/termux.properties fájlban, és indítsd újra.</string>
     <string name="widget_settings">Widget</string>
     <string name="widget_settings_summary">Fájl widget hozzáadása és korlátainak beállítása</string>
-    <string name="termux_enabled_summary">Megjeleníti a Megnyitás Termuxban menüpontot a mappák menüjében</string>
+    <string name="termux_action">Termux a mappák menüjében</string>
+    <string name="remarkor_copy_path">Útvonal másolása</string>
+    <string name="remarkor_path_copied">Útvonal kimásolva</string>
 </resources>

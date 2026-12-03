@@ -97,12 +97,14 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Menu > Manage presets: drag to reorder, switch a preset off. Off presets disappear from the editor's Toolbar picker; on again brings them back. A selected preset that is switched off acts as "Off"
 - [ ] Menu > Take order from file types: the tool order and switches match your file types' own toolbar settings; leaving and returning keeps it
 - [ ] A fresh install has four presets (Default, Formatting and Links, Editing and Shortcuts, Power User) with the shared tool order. Menu > Add the default presets re-adds deleted ones
-- [ ] Settings > ReMarkor > Features: the Open in Termux switch hides the folder menu entry. Widget is its own submenu with the add button and limits
+- [ ] Settings > ReMarkor > Features > "Termux in the folder menu": Off hides the folder menu entry, Open in Termux (default) shows it, Copy path shows "Copy path" instead (it also works without Termux installed). Someone who had the old switch off still has it off until they pick something. Widget is its own submenu with the add button and limits
 - [ ] Dragging tools in a preset and reopening it keeps the order, in the editor toolbar too
 - [ ] Color preset: saving current colors under a name adds it to the list; holding a saved one offers delete
 - [ ] After unlocking hidden icons the Cutesy palette appears (main ff1493, secondary 390769)
 - [ ] Settings > ReMarkor > Visuals contains the AMOLED switch and the App icon selector
 - [ ] Folder menu (or nothing selected) > Open in Termux: first time asks for permission, then opens a Termux session in that folder (needs allow-external-apps=true)
+- [ ] Folder menu (or nothing selected) > Copy path (with the setting on Copy path): the path of that folder is in the clipboard, a toast says so
+- [ ] Fresh install (or Quick access settings never changed): recently opened files shows 3
 - [ ] Separate windows on: the recents entry of an open file shows its file name, the main window still says ReMarkor
 
 ## View mode selection and missing Quick access entries
@@ -124,8 +126,9 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Read-only window: there is no pencil, a "code" button instead. It shows the raw text with its syntax highlighting, the text can be selected and copied (formatting characters included) but no keyboard appears and nothing can be typed or pasted. No undo/redo/save/search/format entries, no formatting toolbar. The eye button goes back to the rendered page
 - [ ] Read-only window: a refresh button, always visible in the header, loads the file again (after changes made in the normal window)
 - [ ] Read-only window, raw syntax view: Search works (find, next/previous, result count), but there is no replace toggle, replace field or replace buttons, also not after picking something from the search history
-- [ ] Open a file that is already visible in split screen, from the other half (e.g. the main screen): nothing opens or moves, a toast says "The file is open in split screen." This also holds when only one window of a normal + read-only pair is still visible (the other one was covered by the main screen). If none of its windows is visible, the window comes to the front as before
-- [ ] Settings > ReMarkor > Features > "Markers in the window title": Off = no markers at all. "(read-only)" = only the read-only window says "name (read-only)". "(rw) and (r-)" (default) = the read-only window says "name (r-)", and the normal window says "name (rw)" only while that file has a read-only window open: it appears when the read-only window opens and disappears when it is closed. Other files' windows are not affected
+- [ ] Normal and read-only window of a file are both open (no matter where they are on screen). Open that file from the main screen or another window: nothing opens or moves, a toast says it is already open in two windows. The "Open read-only window" entry inside the normal window still brings its read-only window to the front
+- [ ] Only one window of a file is open and it is visible in split screen: opening the file again gives a toast, nothing moves. If it is not visible it comes to the front
+- [ ] Settings > ReMarkor > Features > "Markers in the window title": Off = no markers at all. "(read-only)" = only the read-only window says "name (read-only)". "(rw) and (r-)" (default) = the read-only window says "name (r-)", and the normal window says "name (rw)" only while that file has a read-only window open: it appears when the read-only window opens and disappears when it is closed. Other files' windows are not affected. The marker text is smaller than the name and in the accent color (not colored if the accent can not be read on the header)
 - [ ] Read-only window header order: refresh comes before the eye / code button
 - [ ] View-mode search (also in normal windows): matches look like in the editor's search (the same colors and square corners, the text keeps its color, the active match stronger) in dark and light mode. Next/previous/Enter go through them and scroll to them, the counter (e.g. 2/7) is right. Clearing the text or closing the search removes the marks. Matches over formatting (half bold word) are found too. Checkboxes and links on the page still work after a search
 - [ ] The entry is not shown inside a read-only window, nor for Quick note and To-do on the main screen

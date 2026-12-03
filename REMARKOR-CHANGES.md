@@ -75,7 +75,7 @@ Most changes are marked with a `// ReMarkor` comment.
 | `activity/OnboardingActivity` | First start: features, settings import, notes folder |
 | `util/ReMarkorDefaultPresets` | The four toolbar presets every install starts with (one shared tool order, different tools on). Missing ones can be added again from the presets menu |
 | `util/ReMarkorFileFinder` | Finds likely new places of a renamed or moved bookmark (Quick access "Not found" rows) |
-| `util/ReMarkorTermux` | "Open in Termux" for folders, through Termux's RUN_COMMAND intent. Needs the `com.termux.permission.RUN_COMMAND` permission (in the manifest, with a `queries` entry for Termux) |
+| `util/ReMarkorTermux` | "Open in Termux" for folders, through Termux's RUN_COMMAND intent. The setting is a list: off / open in Termux / copy path (the old on/off switch is still read until the list is used). Needs the `com.termux.permission.RUN_COMMAND` permission (in the manifest, with a `queries` entry for Termux) |
 | `util/ReMarkorToolbarPresets`, `util/ToolbarPreset`, `activity/ToolbarPresetsActivity` | Toolbar presets: saved toolbar layouts shared by file types. Stored in the app settings. The toolbar settings of each file type are never changed. Presets can be reordered and switched off (hidden from the picker, not deleted); the toolbar settings of the file types can be imported as a preset's order. Main switch "Toolbar presets" off = original behavior. `ToolbarPreset` has unit tests |
 | `activity/ZenModeHost` | Small interface shared by the two screens that support Zen mode |
 | `util/ReMarkorViewSearch.java` | View-mode search painted like the editor's search (matches are marked in the page, the WebView's own find is fixed orange/yellow) |

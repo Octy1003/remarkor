@@ -19,4 +19,5 @@
         <item>(read-only) in the read-only window</item>
         <item>(rw) and (r-), (rw) while a read-only window is open</item>
     </string-array>
+    <string name="file_is_open_in_pair">This file is already open in two windows (rw and r-).</string>
 </resources>

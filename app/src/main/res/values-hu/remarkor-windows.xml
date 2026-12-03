@@ -13,4 +13,5 @@
         <item>(csak olvasható) a csak olvasható ablakban</item>
         <item>(rw) és (r-), az (rw) csak amíg van csak olvasható ablak</item>
     </string-array>
+    <string name="file_is_open_in_pair">Ez a fájl már két ablakban meg van nyitva (rw és r-).</string>
 </resources>

@@ -303,7 +303,11 @@ public class GsFileBrowserFragment extends GsFragmentBase<GsSharedPreferencesPro
             // ReMarkor: Open in Termux, for one selected folder or (nothing selected) the open folder
             final boolean termuxFolder = (selMulti1 && selDirectoriesOnly)
                     || (!_filesystemViewerAdapter.areItemsSelected() && !_filesystemViewerAdapter.isCurrentFolderVirtual());
-            _fragmentMenu.findItem(R.id.action_open_termux).setVisible(termuxFolder && _appSettings.getBool(R.string.pref_key__termux_enabled, true) && ReMarkorTermux.isInstalled(requireContext()));
+            final String termuxMode = ReMarkorTermux.mode(_appSettings);
+            final boolean termuxCopy = ReMarkorTermux.MODE_COPY.equals(termuxMode);
+            final MenuItem termuxItem = _fragmentMenu.findItem(R.id.action_open_termux);
+            termuxItem.setTitle(termuxCopy ? R.string.remarkor_copy_path : R.string.open_in_termux);
+            termuxItem.setVisible(termuxFolder && (termuxCopy || (ReMarkorTermux.MODE_TERMUX.equals(termuxMode) && ReMarkorTermux.isInstalled(requireContext()))));
             _fragmentMenu.findItem(R.id.action_fs_copy_to_clipboard).setVisible(selMulti1 && selTextFilesOnly);
             _fragmentMenu.findItem(R.id.action_create_shortcut).setVisible(selMulti1 && (selFilesOnly || selDirectoriesOnly));
             _fragmentMenu.findItem(R.id.action_check_all).setVisible(_filesystemViewerAdapter.areItemsSelected() && selCount < totalCount);
@@ -466,7 +470,12 @@ public class GsFileBrowserFragment extends GsFragmentBase<GsSharedPreferencesPro
             }
             case R.id.action_open_termux: { // ReMarkor
                 final File folder = currentSelection.isEmpty() ? getCurrentFolder() : currentSelection.iterator().next();
-                openInTermux(folder);
+                if (ReMarkorTermux.MODE_COPY.equals(ReMarkorTermux.mode(_appSettings))) {
+                    _cu.setClipboard(requireContext(), folder.getAbsolutePath());
+                    Toast.makeText(requireContext(), R.string.remarkor_path_copied, Toast.LENGTH_SHORT).show();
+                } else {
+                    openInTermux(folder);
+                }
                 return true;
             }
             case R.id.action_delete_selected_items: {

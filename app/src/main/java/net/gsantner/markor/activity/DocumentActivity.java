@@ -74,8 +74,14 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
             return true;
         }
         final DocumentActivity partner = findOpenWindow(file, !readOnly);
-        if (existing.isShownNextToThisOne() || (partner != null && partner.isShownNextToThisOne())) {
-            // Already visible in split screen: leave the screen as it is, so a pair of windows is not broken up
+        if (partner != null && partner != from) {
+            // Both the normal and the read-only window of this file are open: leave them as they are, do not break up the pair
+            Toast.makeText(from, R.string.file_is_open_in_pair, Toast.LENGTH_SHORT).show();
+            existing.showLine(lineNumber);
+            return true;
+        }
+        if (existing.isShownNextToThisOne()) {
+            // Already visible in split screen
             Toast.makeText(from, R.string.file_is_open_in_split_screen, Toast.LENGTH_SHORT).show();
             existing.showLine(lineNumber);
             return true;
@@ -508,7 +514,12 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
     private String _taskLabel;
 
     public void setDocumentTitle(final String title) {
-        setTitle(title);
+        setDocumentTitle(title, title);
+    }
+
+    /** ReMarkor: @param title the plain name (recents), @param shown what the toolbar shows (can have a smaller, colored marker) */
+    public void setDocumentTitle(final String title, final CharSequence shown) {
+        setTitle(shown);
         _taskLabel = title;
         applyTaskLabel();
     }

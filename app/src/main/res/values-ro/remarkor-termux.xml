@@ -6,5 +6,7 @@
     <string name="open_in_termux_failed">Termux nu a putut fi deschis. În Termux, setează allow-external-apps=true în ~/.termux/termux.properties și repornește-l.</string>
     <string name="widget_settings">Widget</string>
     <string name="widget_settings_summary">Adaugă un widget de fișier și setează limitele</string>
-    <string name="termux_enabled_summary">Afișează Deschide în Termux în meniul folderelor</string>
+    <string name="termux_action">Termux în meniul dosarelor</string>
+    <string name="remarkor_copy_path">Copiază calea</string>
+    <string name="remarkor_path_copied">Cale copiată</string>
 </resources>

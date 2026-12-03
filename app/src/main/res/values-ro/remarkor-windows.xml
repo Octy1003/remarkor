@@ -13,4 +13,5 @@
         <item>(doar citire) în fereastra doar pentru citire</item>
         <item>(rw) și (r-), (rw) doar cât timp există o fereastră doar pentru citire</item>
     </string-array>
+    <string name="file_is_open_in_pair">Fișierul este deja deschis în două ferestre (rw și r-).</string>
 </resources>
