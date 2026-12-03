@@ -4,4 +4,5 @@
     <string name="open_read_only_window">Deschide fereastră doar pentru citire</string>
     <string name="read_only_window_suffix">doar citire</string>
     <string name="read_only_window_hint">Fereastră doar pentru citire: editarea este dezactivată</string>
+    <string name="view_raw_syntax">Afișează sintaxa brută</string>
 </resources>

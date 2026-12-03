@@ -120,6 +120,8 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] In the read-only window the Edit button is greyed out and does nothing. Swiping to change mode, search, undo and Save are not available. Ticking a Markdown checkbox in view mode does nothing
 - [ ] Type something in the normal window: the read-only window shows the change after Reload or when it comes back to the front. Leaving the read-only window never changes the file, nor the remembered view mode or cursor position of the normal window
 - [ ] Opening the read-only window twice brings the first one forward. A normal window and a read-only window of the same file can both be open
+- [ ] A normal window and a read-only window of the same file side by side in split screen, then open the main screen and open that file from there: both windows come back (the pair), not the normal window next to the main screen. (Android decides how split screen is rearranged, check on the real device)
+- [ ] Read-only window: there is no pencil, a "code" button instead. It shows the raw text with its syntax highlighting, the text can be selected and copied (formatting characters included) but no keyboard appears and nothing can be typed or pasted. No undo/redo/save/search/format entries, no formatting toolbar. The eye button goes back to the rendered page
 - [ ] The entry is not shown inside a read-only window, nor for Quick note and To-do on the main screen
 
 ## After syncing with upstream

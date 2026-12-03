@@ -55,6 +55,13 @@
         android:title="@string/view_mode"
         app:showAsAction="always" />
 
+    <!-- ReMarkor: read-only window, shows the raw text -->
+    <item
+        android:id="@+id/action_view_raw"
+        android:icon="@drawable/ic_code_black_24dp"
+        android:title="@string/view_raw_syntax"
+        app:showAsAction="always" />
+
     <item
         android:id="@+id/action_edit"
         android:icon="@drawable/ic_edit_black_24dp"

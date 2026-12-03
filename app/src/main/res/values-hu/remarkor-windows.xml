@@ -4,4 +4,5 @@
     <string name="open_read_only_window">Csak olvasható ablak megnyitása</string>
     <string name="read_only_window_suffix">csak olvasható</string>
     <string name="read_only_window_hint">Csak olvasható ablak: a szerkesztés ki van kapcsolva</string>
+    <string name="view_raw_syntax">Nyers szintaxis megjelenítése</string>
 </resources>

@@ -130,6 +130,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
     private MenuItem _saveMenuItem, _undoMenuItem, _redoMenuItem;
     private boolean _isPreviewVisible;
     private boolean _readOnly; // ReMarkor
+    private boolean _rawMode; // ReMarkor: read-only window showing the raw text (not the rendered page)
     private boolean _nextConvertToPrintMode = false;
 
     public DocumentEditAndViewFragment() {
@@ -423,13 +424,18 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         menu.findItem(R.id.action_share_image).setVisible(true);
         menu.findItem(R.id.action_load_epub).setVisible(isExperimentalFeaturesEnabled && !_readOnly);
 
-        // ReMarkor: read-only window. The Edit button stays but is greyed out. The entry that opens such a window is only for normal ones.
+        // ReMarkor: read-only window. No Edit button: a "raw syntax" button in its place (rendered page <-> raw text, neither can be edited).
+        // The entry that opens such a window is only for normal ones.
         menu.findItem(R.id.action_open_read_only_window).setVisible(isText && !_readOnly && !isDisplayedAtMainActivity());
+        menu.findItem(R.id.action_view_raw).setVisible(isText && _readOnly && _isPreviewVisible);
         if (_readOnly) {
-            final MenuItem edit = menu.findItem(R.id.action_edit).setEnabled(false);
-            if (edit.getIcon() != null) {
-                edit.getIcon().mutate().setAlpha(40);
-            }
+            menu.findItem(R.id.action_edit).setVisible(false);
+            // Everything that would change the text
+            menu.findItem(R.id.action_undo).setVisible(false);
+            menu.findItem(R.id.action_redo).setVisible(false);
+            menu.findItem(R.id.action_save).setVisible(false);
+            menu.findItem(R.id.action_search).setVisible(false);
+            menu.findItem(R.id.submenu_format_selection).setVisible(false);
         }
 
         // Setup SearchView for view-mode
@@ -632,7 +638,13 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
                 return true;
             }
             case R.id.action_preview: {
+                _rawMode = false; // ReMarkor
                 setViewModeVisibility(true);
+                return true;
+            }
+            case R.id.action_view_raw: { // ReMarkor: raw text with syntax highlighting, selectable for copying but not editable
+                _rawMode = true;
+                setViewModeVisibility(false);
                 return true;
             }
             case R.id.action_edit: {
@@ -1359,9 +1371,14 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
             _format.getActions().hideTextSearchUi();
         }
 
-        show |= _readOnly; // ReMarkor: a read-only window stays in view mode
+        if (_readOnly) { // ReMarkor: a read-only window shows the rendered page or the raw text, never the editing tools
+            show = !_rawMode;
+            _hlEditor.setKeyListener(null);
+            _hlEditor.setTextIsSelectable(true);
+            _hlEditor.setShowSoftInputOnFocus(false);
+        }
         show |= _document.isBinaryFileNoTextLoading();
-        _format.getActions().recreateActionButtons(_textActionsBar, show ? ActionButtonBase.ActionItem.DisplayMode.VIEW : ActionButtonBase.ActionItem.DisplayMode.EDIT);
+        _format.getActions().recreateActionButtons(_textActionsBar, (show || _readOnly) ? ActionButtonBase.ActionItem.DisplayMode.VIEW : ActionButtonBase.ActionItem.DisplayMode.EDIT);
         if (show) {
             setupWebViewIfNeeded(activity);
             updateViewModeText();

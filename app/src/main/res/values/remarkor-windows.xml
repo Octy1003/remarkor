@@ -4,4 +4,5 @@
     <string name="open_read_only_window">Open read-only window</string>
     <string name="read_only_window_suffix">read-only</string>
     <string name="read_only_window_hint">Read-only window: editing is turned off</string>
+    <string name="view_raw_syntax">View raw syntax</string>
 </resources>

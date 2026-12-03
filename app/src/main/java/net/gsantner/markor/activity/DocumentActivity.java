@@ -64,26 +64,43 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
      * instead of opening another one. Returns false if there is none, and a new window is needed.
      */
     private static boolean focusOpenWindow(final Activity from, final File file, final boolean readOnly, final Integer lineNumber) {
-        final DocumentActivity existing;
-        synchronized (OPEN_WINDOWS) {
-            final WeakReference<DocumentActivity> ref = OPEN_WINDOWS.get(windowKey(file, readOnly));
-            existing = ref != null ? ref.get() : null;
-        }
-        if (existing == null || existing.isFinishing() || existing.isDestroyed()) {
+        final DocumentActivity existing = findOpenWindow(file, readOnly);
+        if (existing == null) {
             return false;
         }
         if (existing == from) {
             existing.showLine(lineNumber);
             return true;
         }
+        // The window of the other kind (normal <-> read-only) of this file comes along, so a pair that was side by side in split screen comes back as a pair
+        final DocumentActivity partner = findOpenWindow(file, !readOnly);
+        if (partner != null && partner != from) {
+            moveTaskToFront(from, partner);
+        }
+        if (moveTaskToFront(from, existing)) {
+            existing.showLine(lineNumber);
+            return true;
+        }
+        return false;
+    }
+
+    private static DocumentActivity findOpenWindow(final File file, final boolean readOnly) {
+        final DocumentActivity window;
+        synchronized (OPEN_WINDOWS) {
+            final WeakReference<DocumentActivity> ref = OPEN_WINDOWS.get(windowKey(file, readOnly));
+            window = ref != null ? ref.get() : null;
+        }
+        return (window == null || window.isFinishing() || window.isDestroyed()) ? null : window;
+    }
+
+    private static boolean moveTaskToFront(final Activity from, final DocumentActivity window) {
         try {
             final ActivityManager manager = (ActivityManager) from.getSystemService(ACTIVITY_SERVICE);
             for (final ActivityManager.AppTask task : manager.getAppTasks()) {
                 final ActivityManager.RecentTaskInfo info = task.getTaskInfo();
                 final int id = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q ? info.taskId : info.id;
-                if (id == existing.getTaskId()) {
+                if (id == window.getTaskId()) {
                     task.moveToFront();
-                    existing.showLine(lineNumber);
                     return true;
                 }
             }
