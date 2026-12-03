@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor: read-only window -->
+<resources>
+    <string name="open_read_only_window">Open read-only window</string>
+    <string name="read_only_window_suffix">read-only</string>
+    <string name="read_only_window_hint">Read-only window: editing is turned off</string>
+</resources>

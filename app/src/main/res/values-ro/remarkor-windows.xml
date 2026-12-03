@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor: read-only window -->
+<resources>
+    <string name="open_read_only_window">Deschide fereastră doar pentru citire</string>
+    <string name="read_only_window_suffix">doar citire</string>
+    <string name="read_only_window_hint">Fereastră doar pentru citire: editarea este dezactivată</string>
+</resources>

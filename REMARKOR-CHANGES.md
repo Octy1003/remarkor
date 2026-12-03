@@ -57,6 +57,7 @@ These are changed most heavily, or hold build settings. Look at them first after
 | **Zen mode** (hide the header while writing) | `MainActivity`, `DocumentActivity`, `DocumentEditAndViewFragment` |
 | **Editor toolbar** (default order, hidden unless turned on, bar colors, one Toolbar entry in the editor menu for off and presets, toolbar presets) | `ActionButtonBase`, `DocumentEditAndViewFragment`, `AppSettings`, `document__edit__menu.xml`, `document__fragment__edit.xml` |
 | **To-do.txt** (auto date can be turned off, and is off by default) | `TodoTxtAutoTextFormatter`, `FormatRegistry`, `AppSettings` |
+| **Windows** (a file already open in a window comes forward instead of opening again, read-only window) | `DocumentActivity`, `DocumentEditAndViewFragment`, `document__edit__menu.xml` |
 | **New file dialog** (own dialog style, FILE button, Cancel/Folder/File together on the right, can be switched back) | `NewFileDialog` |
 
 Most changes are marked with a `// ReMarkor` comment.
@@ -77,6 +78,7 @@ Most changes are marked with a `// ReMarkor` comment.
 | `util/ReMarkorTermux` | "Open in Termux" for folders, through Termux's RUN_COMMAND intent. Needs the `com.termux.permission.RUN_COMMAND` permission (in the manifest, with a `queries` entry for Termux) |
 | `util/ReMarkorToolbarPresets`, `util/ToolbarPreset`, `activity/ToolbarPresetsActivity` | Toolbar presets: saved toolbar layouts shared by file types. Stored in the app settings. The toolbar settings of each file type are never changed. Presets can be reordered and switched off (hidden from the picker, not deleted); the toolbar settings of the file types can be imported as a preset's order. Main switch "Toolbar presets" off = original behavior. `ToolbarPreset` has unit tests |
 | `activity/ZenModeHost` | Small interface shared by the two screens that support Zen mode |
+| `res/values/remarkor-windows.xml` (+ hu, ro) | Texts of the read-only window (Tools > Open read-only window) |
 | `widget/FileWidget*` | The custom file widget. `FileWidgetRules` holds the parsing rules and has unit tests |
 | `res/...` | Launcher icons, backdrops, widget and onboarding layouts. Values are in `remarkor-flavor.xml` and `attrs-remarkor.xml` |
 

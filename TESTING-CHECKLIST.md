@@ -111,6 +111,17 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Rename a bookmarked file outside the app: its Quick access row says "Not found, tap to find it". Tapping lists similar files (best match first, searchable); picking one swaps the bookmark in place, same position. Holding the row still removes it
 - [ ] The same on a missing recent file opens the picked file; a missing folder lists folders
 
+## Windows and read-only window
+
+- [ ] "Open each file in a new window" on: open a file, go back to the file browser (or split screen) and open the same file again. The existing window comes forward, no second one appears. Opening it with a line number (search result, bookmark) jumps to that line
+- [ ] Close that window with Back and open the file again: a new window opens. After rotating the phone the file is still found, not opened twice
+- [ ] Different files still get their own windows. With the setting off nothing changed
+- [ ] Editor menu > Tools > Open read-only window: a new window opens (next to the current one in split screen) in view mode, the title says "(read-only)" and the recents entry has that name too. A hint shows once
+- [ ] In the read-only window the Edit button is greyed out and does nothing. Swiping to change mode, search, undo and Save are not available. Ticking a Markdown checkbox in view mode does nothing
+- [ ] Type something in the normal window: the read-only window shows the change after Reload or when it comes back to the front. Leaving the read-only window never changes the file, nor the remembered view mode or cursor position of the normal window
+- [ ] Opening the read-only window twice brings the first one forward. A normal window and a read-only window of the same file can both be open
+- [ ] The entry is not shown inside a read-only window, nor for Quick note and To-do on the main screen
+
 ## After syncing with upstream
 
 - [ ] The app builds and starts

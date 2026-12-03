@@ -90,9 +90,17 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
 
     public static float VIEW_FONT_SCALE = 100f / 15.7f;
 
+    public static final String READ_ONLY = "REMARKOR_READ_ONLY"; // ReMarkor
+
     public static DocumentEditAndViewFragment newInstance(final @NonNull Document document, final Integer lineNumber, final Boolean preview) {
+        return newInstance(document, lineNumber, preview, false);
+    }
+
+    // ReMarkor: a read-only fragment is always in view mode and never writes the file
+    public static DocumentEditAndViewFragment newInstance(final @NonNull Document document, final Integer lineNumber, final Boolean preview, final boolean readOnly) {
         DocumentEditAndViewFragment f = new DocumentEditAndViewFragment();
         Bundle args = new Bundle();
+        args.putBoolean(READ_ONLY, readOnly);
         args.putSerializable(Document.EXTRA_DOCUMENT, document);
         if (lineNumber != null) {
             args.putInt(Document.EXTRA_FILE_LINE_NUMBER, lineNumber);
@@ -121,6 +129,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
     private TextViewUndoRedo _editTextUndoRedoHelper;
     private MenuItem _saveMenuItem, _undoMenuItem, _redoMenuItem;
     private boolean _isPreviewVisible;
+    private boolean _readOnly; // ReMarkor
     private boolean _nextConvertToPrintMode = false;
 
     public DocumentEditAndViewFragment() {
@@ -131,6 +140,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
     public void onCreate(final Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         final Bundle args = getArguments();
+        _readOnly = args != null && args.getBoolean(READ_ONLY, false); // ReMarkor
         if (savedInstanceState != null && savedInstanceState.containsKey(SAVESTATE_DOCUMENT)) {
             _document = (Document) savedInstanceState.getSerializable(SAVESTATE_DOCUMENT);
         } else if (args != null && args.containsKey(Document.EXTRA_DOCUMENT)) {
@@ -189,7 +199,12 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         applyTextFormat(_appSettings.getDocumentFormat(_document.path, _document.getFormat()));
 
         if (activity instanceof DocumentActivity) {
-            ((DocumentActivity) activity).setDocumentTitle(_document.title);
+            // ReMarkor: a read-only window says so in its title and in the recents
+            ((DocumentActivity) activity).setDocumentTitle(_readOnly
+                    ? _document.title + " (" + getString(R.string.read_only_window_suffix) + ")" : _document.title);
+            if (_readOnly && savedInstanceState == null) {
+                Toast.makeText(activity, R.string.read_only_window_hint, Toast.LENGTH_SHORT).show();
+            }
         }
 
         // Preview mode set before loadDocument to prevent flicker
@@ -339,11 +354,13 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
             _appSettings.setLastViewScrollY(_document.path, _webView.getScrollY());
             _appSettings.setLastViewHeight(_document.path, _webView.getHeight());
         }
-        _appSettings.addRecentFile(_document.file);
-        _appSettings.setDocumentPreviewState(_document.path, _isPreviewVisible);
-        _appSettings.setLastEditPosition(_document.path, TextViewUtils.getSelection(_hlEditor)[0]);
-        _appSettings.setLastEditScrollY(_document.path, _verticalScrollView.getScrollY());
-        _appSettings.setLastEditHeight(_document.path, _verticalScrollView.getHeight());
+        if (!_readOnly) { // ReMarkor: a read-only window must not change what the normal window remembers
+            _appSettings.addRecentFile(_document.file);
+            _appSettings.setDocumentPreviewState(_document.path, _isPreviewVisible);
+            _appSettings.setLastEditPosition(_document.path, TextViewUtils.getSelection(_hlEditor)[0]);
+            _appSettings.setLastEditScrollY(_document.path, _verticalScrollView.getScrollY());
+            _appSettings.setLastEditHeight(_document.path, _verticalScrollView.getHeight());
+        }
         if (_document.path.equals(_appSettings.getTodoFile().getAbsolutePath())) {
             TodoWidgetProvider.updateTodoWidgets();
         }
@@ -404,7 +421,16 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
 
         menu.findItem(R.id.action_share_pdf).setVisible(true);
         menu.findItem(R.id.action_share_image).setVisible(true);
-        menu.findItem(R.id.action_load_epub).setVisible(isExperimentalFeaturesEnabled);
+        menu.findItem(R.id.action_load_epub).setVisible(isExperimentalFeaturesEnabled && !_readOnly);
+
+        // ReMarkor: read-only window. The Edit button stays but is greyed out. The entry that opens such a window is only for normal ones.
+        menu.findItem(R.id.action_open_read_only_window).setVisible(isText && !_readOnly && !isDisplayedAtMainActivity());
+        if (_readOnly) {
+            final MenuItem edit = menu.findItem(R.id.action_edit).setEnabled(false);
+            if (edit.getIcon() != null) {
+                edit.getIcon().mutate().setAlpha(40);
+            }
+        }
 
         // Setup SearchView for view-mode
         setupSearchView((SearchView) menu.findItem(R.id.action_search_view).getActionView());
@@ -719,6 +745,12 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
             }
             case R.id.action_speed_read: {
                 GsCoolExperimentalStuff.showSpeedReadDialog(activity, getTextString());
+                return true;
+            }
+            case R.id.action_open_read_only_window: { // ReMarkor
+                if (saveDocument(false)) { // The new window shows what is on disk
+                    DocumentActivity.launchReadOnly(activity, _document.file, null);
+                }
                 return true;
             }
             case R.id.action_wrap_words: {
@@ -1190,6 +1222,9 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
 
     // Save the file
     public boolean saveDocument(final boolean forceSaveEmpty) {
+        if (_readOnly) { // ReMarkor: never writes. Nothing to save, so report success
+            return true;
+        }
         final Activity activity = getActivity();
         if (activity == null || isSdStatusBad() || isStateBad()) {
             errorClipText();
@@ -1324,6 +1359,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
             _format.getActions().hideTextSearchUi();
         }
 
+        show |= _readOnly; // ReMarkor: a read-only window stays in view mode
         show |= _document.isBinaryFileNoTextLoading();
         _format.getActions().recreateActionButtons(_textActionsBar, show ? ActionButtonBase.ActionItem.DisplayMode.VIEW : ActionButtonBase.ActionItem.DisplayMode.EDIT);
         if (show) {
@@ -1353,7 +1389,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
     public void webViewJavascriptCallback(final String[] jsArgs) {
         final String[] args = (jsArgs == null || jsArgs.length == 0 || jsArgs[0] == null) ? new String[0] : jsArgs;
         final Activity activity = getActivity();
-        if (activity != null) {
+        if (activity != null && !_readOnly) { // ReMarkor: view mode can change the text (checkboxes), a read-only window cannot
             activity.runOnUiThread(() -> {
                 if (_format != null) {
                     _format.getActions().onWebViewJavascriptCallback(args);

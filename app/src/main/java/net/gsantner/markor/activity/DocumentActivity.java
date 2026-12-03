@@ -39,12 +39,95 @@ import net.gsantner.opoc.util.GsContextUtils;
 import net.gsantner.opoc.util.GsFileUtils;
 
 import java.io.File;
+import java.lang.ref.WeakReference; // ReMarkor
+import java.util.HashMap; // ReMarkor
+import java.util.Map; // ReMarkor
 
 import other.so.AndroidBug5497Workaround;
 
 public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost {
     private Toolbar _toolbar;
     private FragmentManager _fragManager;
+
+    // ReMarkor: one window per file, and read-only windows
+    public static final String EXTRA_READ_ONLY = "REMARKOR_READ_ONLY";
+    private static final Map<String, WeakReference<DocumentActivity>> OPEN_WINDOWS = new HashMap<>();
+    private String _windowKey;
+    private boolean _readOnly;
+
+    private static String windowKey(final File file, final boolean readOnly) {
+        return file.getAbsolutePath() + (readOnly ? "|ro" : "|rw");
+    }
+
+    /**
+     * ReMarkor: if this file is already open in a window (of the same kind), bring that window to the front
+     * instead of opening another one. Returns false if there is none, and a new window is needed.
+     */
+    private static boolean focusOpenWindow(final Activity from, final File file, final boolean readOnly, final Integer lineNumber) {
+        final DocumentActivity existing;
+        synchronized (OPEN_WINDOWS) {
+            final WeakReference<DocumentActivity> ref = OPEN_WINDOWS.get(windowKey(file, readOnly));
+            existing = ref != null ? ref.get() : null;
+        }
+        if (existing == null || existing.isFinishing() || existing.isDestroyed()) {
+            return false;
+        }
+        if (existing == from) {
+            existing.showLine(lineNumber);
+            return true;
+        }
+        try {
+            final ActivityManager manager = (ActivityManager) from.getSystemService(ACTIVITY_SERVICE);
+            for (final ActivityManager.AppTask task : manager.getAppTasks()) {
+                final ActivityManager.RecentTaskInfo info = task.getTaskInfo();
+                final int id = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q ? info.taskId : info.id;
+                if (id == existing.getTaskId()) {
+                    task.moveToFront();
+                    existing.showLine(lineNumber);
+                    return true;
+                }
+            }
+        } catch (Exception e) {
+            Log.w(DocumentActivity.class.getName(), "Could not switch to the open window", e);
+        }
+        return false;
+    }
+
+    private void showLine(final Integer lineNumber) {
+        final GsFragmentBase<?, ?> frag = getCurrentVisibleFragment();
+        if (lineNumber != null && frag instanceof DocumentEditAndViewFragment) {
+            TextViewUtils.selectLines(((DocumentEditAndViewFragment) frag).getEditor(), lineNumber);
+        }
+    }
+
+    private void registerWindow(final File file) {
+        _windowKey = windowKey(file, _readOnly);
+        synchronized (OPEN_WINDOWS) {
+            OPEN_WINDOWS.put(_windowKey, new WeakReference<>(this));
+        }
+    }
+
+    /** ReMarkor: opens the file in a separate window that shows it in view mode and cannot be edited. */
+    public static void launchReadOnly(final Activity activity, final File file, final Integer lineNumber) {
+        if (activity == null || file == null || !file.isFile()) {
+            return;
+        }
+        if (focusOpenWindow(activity, file, true, lineNumber)) {
+            return;
+        }
+        final Intent intent = new Intent(activity, DocumentActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_DOCUMENT | Intent.FLAG_ACTIVITY_MULTIPLE_TASK);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            intent.addFlags(Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT); // Next to this one in split screen
+        }
+        intent.putExtra(Document.EXTRA_FILE, file);
+        intent.putExtra(EXTRA_READ_ONLY, true);
+        intent.putExtra(Document.EXTRA_DO_PREVIEW, true);
+        if (lineNumber != null) {
+            intent.putExtra(Document.EXTRA_FILE_LINE_NUMBER, lineNumber);
+        }
+        activity.startActivity(intent);
+    }
 
     private static final String SAVESTATE_ZEN_MODE = "SAVESTATE_ZEN_MODE";
     private boolean _isZenMode;
@@ -105,6 +188,10 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
         if (GsFileUtils.isDirectory(file)) {
             intent = new Intent(activity, MainActivity.class);
         } else {
+            // ReMarkor: a file that is already open in a window is not opened again, that window comes forward
+            if (as.isMultiWindowEnabled() && focusOpenWindow(activity, file, false, lineNumber)) {
+                return;
+            }
             intent = new Intent(activity, DocumentActivity.class);
 
             final boolean lollipop = Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP;
@@ -217,6 +304,7 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
         } else {
             // Open in editor/viewer
             final Document doc = new Document(file);
+            _readOnly = intent.getBooleanExtra(EXTRA_READ_ONLY, false); // ReMarkor
             final Integer startLine;
             if (intent.hasExtra(Document.EXTRA_FILE_LINE_NUMBER)) {
                 startLine = intent.getIntExtra(Document.EXTRA_FILE_LINE_NUMBER, -1);
@@ -243,6 +331,7 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
                 if (frag instanceof DocumentEditAndViewFragment) {
                     final DocumentEditAndViewFragment editFrag = (DocumentEditAndViewFragment) frag;
                     if (editFrag.getDocument().path.equals(doc.path)) {
+                        registerWindow(file); // ReMarkor
                         if (startLine != null) {
                             // Same document requested, show the requested line
                             TextViewUtils.selectLines(editFrag.getEditor(), startLine);
@@ -257,7 +346,8 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
                 }
             } else {
                 // No fragment open - open the document
-                showFragment(DocumentEditAndViewFragment.newInstance(doc, startLine, startInPreview));
+                registerWindow(file); // ReMarkor
+                showFragment(DocumentEditAndViewFragment.newInstance(doc, startLine, _readOnly ? Boolean.TRUE : startInPreview, _readOnly));
             }
         }
     }
@@ -369,7 +459,7 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
 
     // Set again when the window comes and goes, so the recents always show the file name
     private void applyTaskLabel() {
-        if (_taskLabel == null || !_appSettings.isMultiWindowEnabled()) {
+        if (_taskLabel == null || (!_appSettings.isMultiWindowEnabled() && !_readOnly)) {
             return;
         }
         final int color = 0xFF000000 | _appSettings.getConfiguredBarBackgroundColor();
@@ -384,6 +474,20 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
     protected void onPause() {
         super.onPause();
         applyTaskLabel();
+    }
+
+    // ReMarkor: this window is no longer there to switch to
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (_windowKey != null) {
+            synchronized (OPEN_WINDOWS) {
+                final WeakReference<DocumentActivity> ref = OPEN_WINDOWS.get(_windowKey);
+                if (ref != null && ref.get() == this) {
+                    OPEN_WINDOWS.remove(_windowKey);
+                }
+            }
+        }
     }
 
     public void showShareInto(Intent intent) {
