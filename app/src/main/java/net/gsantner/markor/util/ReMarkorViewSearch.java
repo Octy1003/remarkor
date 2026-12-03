@@ -1,5 +1,5 @@
 /*#######################################################
- * ReMarkor: search in the view mode (rendered page) with the accent colors.
+ * ReMarkor: search in the view mode (rendered page) with the same colors as in the editor.
  *
  * The WebView's own find-in-page always paints the matches orange and yellow, and that can not be changed.
  * So the matches are marked in the page itself (<mark> elements), which can have any color.
@@ -9,9 +9,9 @@ package net.gsantner.markor.util;
 import android.graphics.Color;
 import android.webkit.WebView;
 
-import androidx.core.graphics.ColorUtils;
-
 import org.json.JSONObject;
+
+import java.util.Locale;
 
 public class ReMarkorViewSearch {
     public interface ResultListener {
@@ -22,10 +22,11 @@ public class ReMarkorViewSearch {
     private static final String JS = ""
             + "(function(){"
             + "if(!window.__rmk){window.__rmk={hits:[],idx:-1,"
-            + "style:function(a,i,t){var s=document.getElementById('rmk-style');"
+            + "style:function(a,i){var s=document.getElementById('rmk-style');"
             + "if(!s){s=document.createElement('style');s.id='rmk-style';document.head.appendChild(s);}"
-            + "s.textContent='mark.rmk-hit{background:'+i+';color:inherit;border-radius:2px;}"
-            + "mark.rmk-active{background:'+a+';color:'+t+';}';},"
+            // Same as in the editor: square, the text keeps its own color
+            + "s.textContent='mark.rmk-hit{background:'+i+';color:inherit;padding:0;}"
+            + "mark.rmk-active{background:'+a+';}';},"
             + "clear:function(){var m=document.querySelectorAll('mark.rmk-hit');"
             + "for(var k=0;k<m.length;k++){var p=m[k].parentNode;while(m[k].firstChild){p.insertBefore(m[k].firstChild,m[k]);}"
             + "p.removeChild(m[k]);p.normalize();}this.hits=[];this.idx=-1;},"
@@ -51,7 +52,7 @@ public class ReMarkorViewSearch {
             + "})();";
 
     private static String css(final int color) {
-        return String.format("#%06X", color & 0xFFFFFF);
+        return String.format(Locale.ROOT, "rgba(%d,%d,%d,%.3f)", Color.red(color), Color.green(color), Color.blue(color), Color.alpha(color) / 255f);
     }
 
     private static void run(final WebView webView, final String call, final ResultListener listener) {
@@ -67,12 +68,13 @@ public class ReMarkorViewSearch {
         });
     }
 
-    /** Marks all matches of the text (all of them with the accent color, the active one stronger) and goes to the first one. */
-    public static void find(final WebView webView, final String text, final int accentColor, final ResultListener listener) {
-        final int textOnAccent = ColorUtils.calculateLuminance(accentColor) > 0.5 ? Color.BLACK : Color.WHITE;
-        final String rgba = String.format("rgba(%d,%d,%d,0.35)", Color.red(accentColor), Color.green(accentColor), Color.blue(accentColor));
-        run(webView, "window.__rmk.style(" + JSONObject.quote(css(accentColor)) + "," + JSONObject.quote(rgba) + ","
-                + JSONObject.quote(css(textOnAccent)) + ");window.__rmk.find(" + JSONObject.quote(text == null ? "" : text) + ");", listener);
+    /**
+     * Marks all matches of the text and goes to the first one.
+     * @param colors {the other matches, the active match}: the colors the editor uses for search results ({@link ReMarkorColors#searchColors})
+     */
+    public static void find(final WebView webView, final String text, final int[] colors, final ResultListener listener) {
+        run(webView, "window.__rmk.style(" + JSONObject.quote(css(colors[1])) + "," + JSONObject.quote(css(colors[0]))
+                + ");window.__rmk.find(" + JSONObject.quote(text == null ? "" : text) + ");", listener);
     }
 
     public static void next(final WebView webView, final boolean forward, final ResultListener listener) {

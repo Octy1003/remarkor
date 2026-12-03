@@ -1101,10 +1101,10 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         bindWebViewSearchListener();
     }
 
-    // ReMarkor: view-mode search, matches in the accent colors (the WebView's own find paints them orange and yellow)
+    // ReMarkor: view-mode search, matches painted like in the editor (the WebView's own find paints them orange and yellow)
     private void viewSearch(final String text) {
         if (_webView != null) {
-            net.gsantner.markor.util.ReMarkorViewSearch.find(_webView, text, _cu.rcolor(getContext(), R.color.accent), this::showViewSearchResult);
+            net.gsantner.markor.util.ReMarkorViewSearch.find(_webView, text, net.gsantner.markor.util.ReMarkorColors.searchColors(_appSettings), this::showViewSearchResult);
         }
     }
 
