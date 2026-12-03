@@ -96,20 +96,23 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         return newInstance(document, lineNumber, preview, false);
     }
 
-    public static final String WINDOW_MARKS_KEY = "pref_key__remarkor_window_marks";
-
-    // ReMarkor: marker in the title of a window: "(rw)" and "(r-)", or (switched off in the menu) only "(read-only)" for the read-only one
-    private void updateWindowTitle() {
+    // ReMarkor: marker in the window title, chosen in the settings (off / "(read-only)" / "(rw)" and "(r-)").
+    // "(rw)" is only shown while this file also has a read-only window open.
+    public void updateWindowTitle() {
         final Activity activity = getActivity();
         if (!(activity instanceof DocumentActivity) || _document == null) {
             return;
         }
-        final boolean marks = _appSettings.getBool(WINDOW_MARKS_KEY, true);
-        final String title;
+        final String mode = _appSettings.getString(R.string.pref_key__window_markers, "both");
+        String title = _document.title;
         if (_readOnly) {
-            title = _document.title + " (" + (marks ? "r-" : getString(R.string.read_only_window_suffix)) + ")";
-        } else {
-            title = marks ? _document.title + " (rw)" : _document.title;
+            if ("both".equals(mode)) {
+                title += " (r-)";
+            } else if ("readonly".equals(mode)) {
+                title += " (" + getString(R.string.read_only_window_suffix) + ")";
+            }
+        } else if ("both".equals(mode) && DocumentActivity.hasOpenWindow(_document.file, true)) {
+            title += " (rw)";
         }
         ((DocumentActivity) activity).setDocumentTitle(title);
     }
@@ -450,7 +453,6 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         // The entry that opens such a window is only for normal ones.
         menu.findItem(R.id.action_open_read_only_window).setVisible(isText && !_readOnly && !isDisplayedAtMainActivity());
         menu.findItem(R.id.action_view_raw).setVisible(isText && _readOnly && _isPreviewVisible);
-        menu.findItem(R.id.action_window_marks).setVisible(isText && getActivity() instanceof DocumentActivity);
         menu.findItem(R.id.action_refresh_read_only).setVisible(isText && _readOnly);
         if (_readOnly) {
             menu.findItem(R.id.action_edit).setVisible(false);
@@ -781,12 +783,6 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
             }
             case R.id.action_speed_read: {
                 GsCoolExperimentalStuff.showSpeedReadDialog(activity, getTextString());
-                return true;
-            }
-            case R.id.action_window_marks: { // ReMarkor: switch for the markers in the window titles
-                _appSettings.setBool(WINDOW_MARKS_KEY, !_appSettings.getBool(WINDOW_MARKS_KEY, true));
-                updateWindowTitle();
-                updateMenuToggleStates(0);
                 return true;
             }
             case R.id.action_open_read_only_window: { // ReMarkor
@@ -1168,9 +1164,6 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
 
     private void updateMenuToggleStates(final int selectedFormatActionId) {
         MenuItem mi;
-        if ((mi = _fragmentMenu.findItem(R.id.action_window_marks)) != null) { // ReMarkor
-            mi.setChecked(_appSettings.getBool(WINDOW_MARKS_KEY, true));
-        }
         if ((mi = _fragmentMenu.findItem(R.id.action_wrap_words)) != null) {
             mi.setChecked(isWrapped());
         }

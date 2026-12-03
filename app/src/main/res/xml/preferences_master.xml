@@ -157,6 +157,17 @@
                 android:summary="@string/show_toolbar_toggle_summary"
                 android:title="@string/show_toolbar_toggle" />
 
+            <!-- ReMarkor: marker in the title of editable / read-only windows -->
+            <ListPreference
+                android:defaultValue="both"
+                android:dialogTitle="@string/window_markers"
+                android:entries="@array/pref_arrdisp__window_markers"
+                android:entryValues="@array/pref_arrkeys__window_markers"
+                android:icon="@drawable/ic_baseline_open_in_new_24"
+                android:key="@string/pref_key__window_markers"
+                android:summary="%1$s"
+                android:title="@string/window_markers" />
+
             <CheckBoxPreference
                 android:defaultValue="true"
                 android:icon="@drawable/baseline_create_new_folder_24"

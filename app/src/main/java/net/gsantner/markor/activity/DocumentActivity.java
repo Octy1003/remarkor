@@ -53,6 +53,7 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
     public static final String EXTRA_READ_ONLY = "REMARKOR_READ_ONLY";
     private static final Map<String, WeakReference<DocumentActivity>> OPEN_WINDOWS = new HashMap<>();
     private String _windowKey;
+    private File _windowFile;
     private boolean _readOnly;
 
     private static String windowKey(final File file, final boolean readOnly) {
@@ -72,7 +73,8 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
             existing.showLine(lineNumber);
             return true;
         }
-        if (existing.isShownNextToThisOne()) {
+        final DocumentActivity partner = findOpenWindow(file, !readOnly);
+        if (existing.isShownNextToThisOne() || (partner != null && partner.isShownNextToThisOne())) {
             // Already visible in split screen: leave the screen as it is, so a pair of windows is not broken up
             Toast.makeText(from, R.string.file_is_open_in_split_screen, Toast.LENGTH_SHORT).show();
             existing.showLine(lineNumber);
@@ -83,6 +85,21 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
             return true;
         }
         return false;
+    }
+
+    public static boolean hasOpenWindow(final File file, final boolean readOnly) {
+        return file != null && findOpenWindow(file, readOnly) != null;
+    }
+
+    // The "(rw)" marker of a window depends on whether the file has a read-only window, so it is updated when one comes or goes
+    private void refreshPartnerTitle(final File file) {
+        final DocumentActivity partner = findOpenWindow(file, !_readOnly);
+        if (partner != null && partner != this) {
+            final GsFragmentBase<?, ?> frag = partner.getCurrentVisibleFragment();
+            if (frag instanceof DocumentEditAndViewFragment) {
+                ((DocumentEditAndViewFragment) frag).updateWindowTitle();
+            }
+        }
     }
 
     private static DocumentActivity findOpenWindow(final File file, final boolean readOnly) {
@@ -142,6 +159,8 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
         synchronized (OPEN_WINDOWS) {
             OPEN_WINDOWS.put(_windowKey, new WeakReference<>(this));
         }
+        _windowFile = file;
+        refreshPartnerTitle(file);
     }
 
     /** ReMarkor: opens the file in a separate window that shows it in view mode and cannot be edited. */
@@ -523,6 +542,9 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
                 if (ref != null && ref.get() == this) {
                     OPEN_WINDOWS.remove(_windowKey);
                 }
+            }
+            if (isFinishing() && _windowFile != null) {
+                refreshPartnerTitle(_windowFile);
             }
         }
     }

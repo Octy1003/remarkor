@@ -6,5 +6,11 @@
     <string name="read_only_window_hint">Fereastră doar pentru citire: editarea este dezactivată</string>
     <string name="view_raw_syntax">Afișează sintaxa brută</string>
     <string name="file_is_open_in_split_screen">Fișierul este deschis în ecran divizat.</string>
-    <string name="window_marks">Marcarea ferestrelor (rw / r-) în titlu</string>
+    <string name="window_markers">Marcaj în titlul ferestrei</string>
+    <string name="window_markers_summary">Arată care fereastră poate fi editată și care este doar pentru citire</string>
+    <string-array name="pref_arrdisp__window_markers">
+        <item>Oprit</item>
+        <item>(doar citire) în fereastra doar pentru citire</item>
+        <item>(rw) și (r-), (rw) doar cât timp există o fereastră doar pentru citire</item>
+    </string-array>
 </resources>

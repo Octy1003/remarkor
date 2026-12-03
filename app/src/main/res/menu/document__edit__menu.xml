@@ -250,10 +250,6 @@
                 android:icon="@drawable/ic_baseline_open_in_new_24"
                 android:title="@string/open_read_only_window" />
             <item
-                android:id="@+id/action_window_marks"
-                android:checkable="true"
-                android:title="@string/window_marks" />
-            <item
                 android:id="@+id/action_send_debug_log"
                 android:icon="@drawable/ic_bug_report_black_24dp"
                 android:title="@string/send_debug_log"
