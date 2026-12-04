@@ -2,16 +2,15 @@
 <!-- Added for ReMarkor: read-only window -->
 <resources>
     <string name="open_read_only_window">Csak olvasható ablak megnyitása</string>
-    <string name="read_only_window_suffix">csak olvasható</string>
     <string name="read_only_window_hint">Csak olvasható ablak: a szerkesztés ki van kapcsolva</string>
     <string name="view_raw_syntax">Nyers szintaxis megjelenítése</string>
     <string name="file_is_open_in_split_screen">A fájl meg van nyitva osztott képernyőn.</string>
-    <string name="window_markers">Jelölés az ablak címében</string>
+    <string name="window_markers">Ablakikonok a fejlécben</string>
     <string name="window_markers_summary">Megmutatja, melyik ablak szerkeszthető és melyik csak olvasható</string>
     <string-array name="pref_arrdisp__window_markers">
         <item>Ki</item>
-        <item>(csak olvasható) a csak olvasható ablakban</item>
-        <item>(rw) és (r-), az (rw) csak amíg van csak olvasható ablak</item>
+        <item>Csak a csak olvasható ablak</item>
+        <item>Mindkét ablak (a szerkeszthető csak amíg van csak olvasható ablak)</item>
     </string-array>
     <string name="file_is_open_in_pair">Ez a fájl már két ablakban meg van nyitva (rw és r-).</string>
 </resources>

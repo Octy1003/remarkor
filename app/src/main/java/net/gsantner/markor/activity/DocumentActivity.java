@@ -514,13 +514,27 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
     private String _taskLabel;
 
     public void setDocumentTitle(final String title) {
-        setDocumentTitle(title, title);
+        setDocumentTitle(title, title, 0, 0);
     }
 
-    /** ReMarkor: @param title the plain name (recents), @param shown what the toolbar shows (can have a smaller, colored marker) */
-    public void setDocumentTitle(final String title, final CharSequence shown) {
-        setTitle(shown);
-        _taskLabel = title;
+    /**
+     * ReMarkor: @param title what the header shows, @param taskLabel the name in the recent apps,
+     * @param markerIcon icon shown before the title (the marker of a normal / read-only window), 0 for none
+     */
+    public void setDocumentTitle(final String title, final String taskLabel, @androidx.annotation.DrawableRes final int markerIcon, final int markerColor) {
+        setTitle(title);
+        if (_toolbar != null) {
+            if (markerIcon == 0) {
+                _toolbar.setLogo(null);
+            } else {
+                final android.graphics.drawable.Drawable icon = androidx.core.graphics.drawable.DrawableCompat.wrap(
+                        androidx.core.content.ContextCompat.getDrawable(this, markerIcon).mutate());
+                androidx.core.graphics.drawable.DrawableCompat.setTint(icon, markerColor);
+                final int gap = (int) (8 * getResources().getDisplayMetrics().density);
+                _toolbar.setLogo(new android.graphics.drawable.InsetDrawable(icon, 0, 0, gap, 0));
+            }
+        }
+        _taskLabel = taskLabel;
         applyTaskLabel();
     }
 

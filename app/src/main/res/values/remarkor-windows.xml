@@ -2,12 +2,11 @@
 <!-- Added for ReMarkor: read-only window -->
 <resources>
     <string name="open_read_only_window">Open read-only window</string>
-    <string name="read_only_window_suffix">read-only</string>
     <string name="read_only_window_hint">Read-only window: editing is turned off</string>
     <string name="view_raw_syntax">View raw syntax</string>
     <string name="file_is_open_in_split_screen">The file is open in split screen.</string>
     <string name="pref_key__window_markers" translatable="false">pref_key__window_markers</string>
-    <string name="window_markers">Markers in the window title</string>
+    <string name="window_markers">Window icons in the header</string>
     <string name="window_markers_summary">Shows which window can be edited and which is read-only</string>
     <string-array name="pref_arrkeys__window_markers" translatable="false">
         <item>off</item>
@@ -16,8 +15,8 @@
     </string-array>
     <string-array name="pref_arrdisp__window_markers">
         <item>Off</item>
-        <item>(read-only) in the read-only window</item>
-        <item>(rw) and (r-), (rw) while a read-only window is open</item>
+        <item>Read-only window only</item>
+        <item>Both windows (the normal one only while a read-only window is open)</item>
     </string-array>
     <string name="file_is_open_in_pair">This file is already open in two windows (rw and r-).</string>
 </resources>

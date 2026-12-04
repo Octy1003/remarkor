@@ -2,16 +2,15 @@
 <!-- Added for ReMarkor: read-only window -->
 <resources>
     <string name="open_read_only_window">Deschide fereastră doar pentru citire</string>
-    <string name="read_only_window_suffix">doar citire</string>
     <string name="read_only_window_hint">Fereastră doar pentru citire: editarea este dezactivată</string>
     <string name="view_raw_syntax">Afișează sintaxa brută</string>
     <string name="file_is_open_in_split_screen">Fișierul este deschis în ecran divizat.</string>
-    <string name="window_markers">Marcaj în titlul ferestrei</string>
+    <string name="window_markers">Pictograme de fereastră în antet</string>
     <string name="window_markers_summary">Arată care fereastră poate fi editată și care este doar pentru citire</string>
     <string-array name="pref_arrdisp__window_markers">
         <item>Oprit</item>
-        <item>(doar citire) în fereastra doar pentru citire</item>
-        <item>(rw) și (r-), (rw) doar cât timp există o fereastră doar pentru citire</item>
+        <item>Doar fereastra doar pentru citire</item>
+        <item>Ambele ferestre (cea normală doar cât timp există una doar pentru citire)</item>
     </string-array>
     <string name="file_is_open_in_pair">Fișierul este deja deschis în două ferestre (rw și r-).</string>
 </resources>
