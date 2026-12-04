@@ -18,6 +18,7 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 
 ## Main screen
 
+- [ ] Fresh install: the selected tab has a pill, with the "Open" animation
 - [ ] Bottom bar: the selected tab has a circle, switching tabs slides or fades it as set in settings
 - [ ] With tab titles on there is no circle. Without titles the bar is tall enough that the circle and the pill do not touch its edges
 - [ ] "Pill instead of circle" on: the indicator is a wide pill, in all four animation modes (off, fade, open, slide)
@@ -47,7 +48,7 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] ReMarkor settings: the Color list holds only color choices, and the Visuals list (additional visibility, bottom bar animation and pill, syntax in View mode, header shadow, heading underlines) comes right after it. Turning "additional visibility" off still greys out the animation and pill entries
 - [ ] AMOLED black: pure black in dark mode, also in View mode
 - [ ] App icon dialog: pick Light, then Dark. The launcher shows the new icon (can take a few seconds)
-- [ ] Hold the App icon entry for 3 seconds: hidden icons and looks appear
+- [ ] Hold the App icon entry for 1.5 seconds: hidden icons and looks appear
 - [ ] "Add custom file widget" opens the pin dialog (or explains how to add it by hand)
 
 ## Editor and viewer

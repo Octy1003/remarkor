@@ -18,7 +18,7 @@
     <string name="remarkor_what_is">Mi az a ReMarkor</string>
     <string name="remarkor_what_is_summary">Egy Markor fork, amelynek célja a modernebb megjelenés, kényelmi fejlesztések és további hasznos funkciók, például saját fájl widget, gyorselérés menü, testreszabható eszköztár-sablonok és még sok más!</string>
     <string name="remarkor_developers">Fejlesztők</string>
-    <string name="remarkor_dev_em_summary">Magyar hobbista, szereti a nyílt forráskódot és a testreszabást</string>
+    <string name="remarkor_dev_em_summary">Magyar hobbista, szereti a nyílt forráskódot és a testreszabást. A ReMarkor UI/UX tervezője</string>
     <string name="remarkor_dev_claude_summary">Az Anthropic nagy nyelvi modellje, a ReMarkor kódjának nagy részét írta</string>
     <string name="remarkor_github">GitHub oldal</string>
     <string name="remarkor_github_summary">Olvass a projektről, nézd meg a forráskódot és küldj visszajelzést!</string>

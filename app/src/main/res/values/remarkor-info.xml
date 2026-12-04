@@ -37,7 +37,7 @@
     <string name="remarkor_what_is">What is ReMarkor</string>
     <string name="remarkor_what_is_summary">A Markor fork aiming to modernize visuals, add QoL improvements and additional useful features like a custom file widget, quick access menu, customizable toolbar presets and more!</string>
     <string name="remarkor_developers">Developers</string>
-    <string name="remarkor_dev_em_summary">Hungarian hobbyist, loves Open Source and customization</string>
+    <string name="remarkor_dev_em_summary">Hungarian hobbyist, loves Open Source and customization. Designed ReMarkor\'s UI/UX</string>
     <string name="remarkor_dev_claude_summary">Large Language Model created by Anthropic, wrote most of the ReMarkor code</string>
     <string name="remarkor_github">GitHub page</string>
     <string name="remarkor_github_summary">Read about the project, view the source code and give feedback!</string>

@@ -792,7 +792,7 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
 
     // ReMarkor: pill instead of circle behind the selected bottom bar icon
     public boolean isBottomBarPill() {
-        return getBool(R.string.pref_key__bottom_bar_pill, false);
+        return getBool(R.string.pref_key__bottom_bar_pill, true);
     }
 
     // ReMarkor: new file dialog shows CANCEL, FOLDER, FILE together on the right

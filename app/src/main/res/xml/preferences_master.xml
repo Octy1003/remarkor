@@ -87,7 +87,7 @@
                 android:title="@string/additional_visibility" />
 
             <ListPreference
-                android:defaultValue="slide"
+                android:defaultValue="open"
                 android:dependency="@string/pref_key__accent_backdrop"
                 android:dialogTitle="@string/bottom_bar_animation"
                 android:entries="@array/pref_arrdisp__bottom_bar_animation"
@@ -98,7 +98,7 @@
                 android:title="@string/bottom_bar_animation" />
 
             <CheckBoxPreference
-                android:defaultValue="false"
+                android:defaultValue="true"
                 android:dependency="@string/pref_key__accent_backdrop"
                 android:icon="@drawable/ic_palette_black_24dp"
                 android:key="@string/pref_key__bottom_bar_pill"

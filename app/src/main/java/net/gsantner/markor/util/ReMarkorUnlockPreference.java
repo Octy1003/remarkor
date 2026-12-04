@@ -15,7 +15,7 @@ import androidx.preference.PreferenceViewHolder;
 
 /** A preference that also reacts to being held for a while. A shorter press is a normal click. */
 public class ReMarkorUnlockPreference extends Preference {
-    private static final long HOLD_MILLIS = 3000;
+    private static final long HOLD_MILLIS = 1500;
 
     private Runnable _onHold;
     private View _pressed;

@@ -75,7 +75,7 @@ Most changes are marked with a `// ReMarkor` comment.
 | `util/ReMarkorColors` | All color rules: accent colors, presets, readable text on a color |
 | `util/ReMarkorIcons` | The app icons and switching between them |
 | `util/ReMarkorMenus` | Tints the icons in popup menus |
-| `util/ReMarkorUnlockPreference` | Hold the App icon entry for 3 seconds to unlock hidden icons and looks |
+| `util/ReMarkorUnlockPreference` | Hold the App icon entry for 1.5 seconds to unlock hidden icons and looks |
 | `com/google/android/material/color/ReMarkorColorLoader` | Replaces color resources while the app runs, which is how the chosen colors reach the whole app. Lives in a Google package on purpose, to use a package-private part of the Material library |
 | `frontend/BottomBarIndicator` | The circle behind the selected bottom bar tab |
 | `activity/OnboardingActivity` | First start: features, settings import, notes folder |

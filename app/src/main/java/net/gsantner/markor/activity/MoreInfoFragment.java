@@ -177,7 +177,7 @@ public class MoreInfoFragment extends GsPreferenceFragmentBase<AppSettings> {
             // ReMarkor: this also runs while the activity is being restored, before it has its settings,
             // so they are read through the application context
             pref.setIcon(ReMarkorIcons.selected(AppSettings.get(context.getApplicationContext())).drawable);
-            pref.setSummary(String.format(locale, "%s\nVersion v%s (%d)", _cu.getAppIdFlavorSpecific(context), _cu.getAppVersionName(context), _cu.bcint(context, "VERSION_CODE", 0)));
+            pref.setSummary(String.format(locale, "%s\nv%s (%d)", _cu.getAppIdFlavorSpecific(context), _cu.getAppVersionName(context), _cu.bcint(context, "VERSION_CODE", 0)));
         }
 
         // Extract some build information and publish in summary
