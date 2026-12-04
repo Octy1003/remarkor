@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/remarkor_about_remarkor">
+
+    <Preference
+        android:icon="@drawable/ic_info_black_24dp"
+        android:summary="@string/remarkor_what_is_summary"
+        android:title="@string/remarkor_what_is"
+        android:selectable="false" />
+
+    <PreferenceCategory
+        android:title="@string/remarkor_developers">
+
+        <Preference
+            android:icon="@drawable/ic_person_black_24dp"
+            android:summary="@string/remarkor_dev_em_summary"
+            android:title="@string/remarkor_dev_em">
+            <intent
+                android:action="android.intent.action.VIEW"
+                android:data="https://github.com/Octy1003" />
+        </Preference>
+
+        <Preference
+            android:icon="@drawable/ic_person_black_24dp"
+            android:summary="@string/remarkor_dev_claude_summary"
+            android:title="@string/remarkor_dev_claude">
+            <intent
+                android:action="android.intent.action.VIEW"
+                android:data="https://claude.ai" />
+        </Preference>
+    </PreferenceCategory>
+
+    <Preference
+        android:icon="@drawable/ic_code_black_24dp"
+        android:summary="@string/remarkor_github_summary"
+        android:title="@string/remarkor_github">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="https://github.com/Octy1003/remarkor" />
+    </Preference>
+
+</PreferenceScreen>

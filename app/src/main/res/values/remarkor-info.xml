@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor: texts of the Others tab -->
+<resources>
+    <string name="pref_key__remarkor_licenses" translatable="false">pref_key__remarkor_licenses</string>
+    <string name="pref_key__remarkor_about_markor" translatable="false">pref_key__remarkor_about_markor</string>
+    <string name="pref_key__remarkor_about_remarkor" translatable="false">pref_key__remarkor_about_remarkor</string>
+    <string name="pref_key__remarkor_license" translatable="false">pref_key__remarkor_license</string>
+    <string name="pref_key__remarkor_markor_github" translatable="false">pref_key__remarkor_markor_github</string>
+    <string name="pref_key__remarkor_base_build" translatable="false">pref_key__remarkor_base_build</string>
+    <string name="pref_key__remarkor_copy_build" translatable="false">pref_key__remarkor_copy_build</string>
+    <string name="pref_key__remarkor_changelog" translatable="false">pref_key__remarkor_changelog</string>
+    <string name="pref_key__remarkor_base_info" translatable="false">pref_key__remarkor_base_info</string>
+    <string name="pref_key__remarkor_markor_changelog" translatable="false">pref_key__remarkor_markor_changelog</string>
+    <string name="remarkor_dev_em" translatable="false">Em (Octy1003)</string>
+    <string name="remarkor_dev_claude" translatable="false">Claude (Sonnet 5.5)</string>
+
+    <!-- The Markor version ReMarkor is based on. Update after every upstream sync. -->
+    <string name="remarkor_base_version" translatable="false">2026.10.0</string>
+    <string name="remarkor_base_version_code" translatable="false">164</string>
+    <string name="remarkor_base_commit" translatable="false">8bb06aa</string>
+    <string name="remarkor_base_date" translatable="false">2026-11-18</string>
+
+    <string name="remarkor_about_markor">About Markor</string>
+    <string name="remarkor_about_markor_summary">Resources and information about the upstream project and its creators.</string>
+    <string name="remarkor_about_remarkor">About ReMarkor</string>
+    <string name="remarkor_about_remarkor_summary">Resources and information about the downstream project and its creators.</string>
+    <string name="remarkor_markor_license">Markor License</string>
+    <string name="remarkor_remarkor_license">ReMarkor License</string>
+    <string name="remarkor_license_text">ReMarkor is a modified version of Markor. The changes made for ReMarkor are Copyright 2026 Em (Octy1003) and licensed under Apache 2.0. The full license text is in the Markor License.</string>
+    <string name="remarkor_markor_github">GitHub main page</string>
+    <string name="remarkor_build_information">Build information</string>
+    <string name="remarkor_copy_build_information">Copy build information</string>
+    <string name="remarkor_build_copied">Build information copied</string>
+    <string name="remarkor_changelog">ReMarkor changelog</string>
+    <string name="remarkor_base_build">Base build information</string>
+    <string name="remarkor_markor_changelog">Markor changelog</string>
+    <string name="remarkor_what_is">What is ReMarkor</string>
+    <string name="remarkor_what_is_summary">A Markor fork aiming to modernize visuals, add QoL improvements and additional useful features like a custom file widget, quick access menu, customizable toolbar presets and more!</string>
+    <string name="remarkor_developers">Developers</string>
+    <string name="remarkor_dev_em_summary">Hungarian hobbyist, loves Open Source and customization</string>
+    <string name="remarkor_dev_claude_summary">Large Language Model created by Anthropic, wrote most of the ReMarkor code</string>
+    <string name="remarkor_github">GitHub page</string>
+    <string name="remarkor_github_summary">Read about the project, view the source code and give feedback!</string>
+</resources>

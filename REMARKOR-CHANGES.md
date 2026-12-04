@@ -24,6 +24,9 @@ If git reports conflicts:
    Usually both parts are wanted. Lines marked `// ReMarkor` are ours and must stay.
 3. When all are resolved: `git add -A && git commit` and `git push`.
 4. Update the commit hash at the top of this file, then go through `TESTING-CHECKLIST.md`.
+5. Update the `remarkor_base_*` values in `res/values/remarkor-info.xml` (shown in About Markor).
+6. See if upstream changed `res/xml/prefactions__more_information.xml`. ReMarkor does not use that file,
+   so new entries have to be copied into `res/xml/remarkor_about_markor.xml` (or another `remarkor_*` page).
 
 Small, frequent syncs are much easier than one big one.
 
@@ -59,6 +62,9 @@ These are changed most heavily, or hold build settings. Look at them first after
 | **To-do.txt** (auto date can be turned off, and is off by default) | `TodoTxtAutoTextFormatter`, `FormatRegistry`, `AppSettings` |
 | **Windows** (a file already open in a window comes forward instead of opening again (or, if it is visible in split screen, only a toast), read-only window with a raw syntax view, refresh button and search without replace; also touches `TextSearchViewHolder`) | `DocumentActivity`, `DocumentEditAndViewFragment`, `document__edit__menu.xml`, `preferences_master.xml` (marker setting) |
 | **New file dialog** (own dialog style, FILE button, Cancel/Folder/File together on the right, can be switched back) | `NewFileDialog` |
+| **Others tab** (short menu with sub pages) | `MoreFragment` (one line), `AndroidManifest.xml`. The rest is new |
+| **No rating popup or rating entry** (ReMarkor is not on the Play Store) | `MainActivity` |
+| **Version** `[Markor version]-R[ReMarkor version]` | `app/build.gradle` |
 
 Most changes are marked with a `// ReMarkor` comment.
 
@@ -77,6 +83,8 @@ Most changes are marked with a `// ReMarkor` comment.
 | `util/ReMarkorFileFinder` | Finds likely new places of a renamed or moved bookmark (Quick access "Not found" rows) |
 | `util/ReMarkorTermux` | "Open in Termux" for folders, through Termux's RUN_COMMAND intent. The setting is a list: off / open in Termux / copy path (the old on/off switch is still read until the list is used). Needs the `com.termux.permission.RUN_COMMAND` permission (in the manifest, with a `queries` entry for Termux) |
 | `util/ReMarkorToolbarPresets`, `util/ToolbarPreset`, `activity/ToolbarPresetsActivity` | Toolbar presets: saved toolbar layouts shared by file types. Stored in the app settings. The toolbar settings of each file type are never changed. Presets can be reordered and switched off (hidden from the picker, not deleted); the toolbar settings of the file types can be imported as a preset's order. Main switch "Toolbar presets" off = original behavior. `ToolbarPreset` has unit tests |
+| `activity/ReMarkorInfoFragment`, `activity/ReMarkorInfoActivity`, `res/xml/remarkor_*.xml` (more, build, licenses, about, base build), `res/values*/remarkor-info.xml` | The Others tab and its sub pages. The fragment extends upstream's `MoreInfoFragment` and reuses its keys |
+| `res/raw/remarkor_changelog.md` | The changelog users see |
 | `activity/ZenModeHost` | Small interface shared by the two screens that support Zen mode |
 | `res/drawable/ic_remarkor_window_rw.xml`, `ic_remarkor_window_ro.xml` | Header icons of the normal / read-only window (Material Symbols `draft_orders`, `highlight_text_cursor`, outlined 400, Apache 2.0), shown in the toolbar logo slot before the title |
 | Read-only window start mode | A read-only window opens in the raw text view (`_rawMode = _readOnly`); the menu still switches to the rendered view |
@@ -95,12 +103,14 @@ Most changes are marked with a `// ReMarkor` comment.
 - `ReMarkorColors`: built-in palettes, the secret Cutesy palette (shown once hidden looks are unlocked) and palettes saved by the user (a settings string, one per line).
 - `TextConverterBase`: View mode `::selection` uses the editor's text highlight color.
 - `DocumentActivity`: the window name in recents is the file name when separate windows are on.
-- `README.md`, `res/raw/project_team.md`, `res/raw/licenses_3rd_party.md`: ReMarkor texts.
+- `README.md`, `res/raw/licenses_3rd_party.md`: ReMarkor texts.
 - Changed resources: `preferences_master.xml`, `strings.xml` (+ Hungarian and Romanian, new ReMarkor texts need adding to both), `styles.xml`, `colors.xml`, `arrays.xml`,
   `dimens.xml`, a few layouts, and the main launcher icon.
 
 ## When changing things later
 
+- For a new ReMarkor version, raise the `R` number in `app/build.gradle` and add an entry on top of
+  `res/raw/remarkor_changelog.md`.
 - Prefer a new file over editing an upstream one. A new file never conflicts.
 - When an upstream file has to change, keep the change small and mark it `// ReMarkor`.
 - Do not reformat or reorder imports in upstream files, it only creates conflicts.

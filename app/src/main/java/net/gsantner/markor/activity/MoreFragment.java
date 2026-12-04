@@ -48,7 +48,7 @@ public class MoreFragment extends GsFragmentBase<GsSharedPreferencesPropertyBack
         MoreInfoFragment moreInfoFragment;
         if (_savedInstanceState == null) {
             FragmentTransaction t = getChildFragmentManager().beginTransaction();
-            moreInfoFragment = MoreInfoFragment.newInstance();
+            moreInfoFragment = ReMarkorInfoFragment.newInstance(ReMarkorInfoFragment.Page.MAIN); // ReMarkor
             t.replace(R.id.more__fragment__placeholder_fragment, moreInfoFragment, MoreInfoFragment.TAG).commit();
         } else {
             moreInfoFragment = (MoreInfoFragment) getChildFragmentManager().findFragmentByTag(MoreInfoFragment.TAG);

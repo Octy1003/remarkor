@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/more">
+
+    <Preference
+        android:key="@string/pref_key__more_info__app"
+        android:title="@string/app_name" />
+
+    <Preference
+        android:icon="@drawable/ic_copyright_black_24dp"
+        android:key="@string/pref_key__remarkor_licenses"
+        android:title="@string/licenses" />
+
+    <Preference
+        android:icon="@drawable/ic_settings_black_24dp"
+        android:key="@string/pref_key__more_info__settings"
+        android:title="@string/settings" />
+
+    <Preference
+        android:icon="@drawable/ic_info_black_24dp"
+        android:key="@string/pref_key__remarkor_about_markor"
+        android:summary="@string/remarkor_about_markor_summary"
+        android:title="@string/remarkor_about_markor" />
+
+    <Preference
+        android:icon="@drawable/ic_info_black_24dp"
+        android:key="@string/pref_key__remarkor_about_remarkor"
+        android:summary="@string/remarkor_about_remarkor_summary"
+        android:title="@string/remarkor_about_remarkor" />
+
+</PreferenceScreen>

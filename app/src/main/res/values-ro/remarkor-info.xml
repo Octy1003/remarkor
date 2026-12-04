@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor: texts of the Others tab -->
+<resources>
+    <string name="remarkor_about_markor">Despre Markor</string>
+    <string name="remarkor_about_markor_summary">Resurse și informații despre proiectul original și creatorii săi.</string>
+    <string name="remarkor_about_remarkor">Despre ReMarkor</string>
+    <string name="remarkor_about_remarkor_summary">Resurse și informații despre proiectul derivat și creatorii săi.</string>
+    <string name="remarkor_markor_license">Licența Markor</string>
+    <string name="remarkor_remarkor_license">Licența ReMarkor</string>
+    <string name="remarkor_license_text">ReMarkor este o versiune modificată a Markor. Modificările făcute pentru ReMarkor sunt Copyright 2026 Em (Octy1003) și sunt licențiate sub Apache 2.0. Textul complet al licenței se găsește la Licența Markor.</string>
+    <string name="remarkor_markor_github">Pagina principală GitHub</string>
+    <string name="remarkor_build_information">Informații despre build</string>
+    <string name="remarkor_copy_build_information">Copiază informațiile despre build</string>
+    <string name="remarkor_build_copied">Informațiile despre build au fost copiate</string>
+    <string name="remarkor_changelog">Jurnalul modificărilor ReMarkor</string>
+    <string name="remarkor_base_build">Informații despre build-ul de bază</string>
+    <string name="remarkor_markor_changelog">Jurnalul modificărilor Markor</string>
+    <string name="remarkor_what_is">Ce este ReMarkor</string>
+    <string name="remarkor_what_is_summary">Un fork Markor care își propune un aspect mai modern, îmbunătățiri de confort și funcții utile în plus, precum un widget de fișier propriu, un meniu de acces rapid, șabloane personalizabile pentru bara de unelte și altele!</string>
+    <string name="remarkor_developers">Dezvoltatori</string>
+    <string name="remarkor_dev_em_summary">Face asta din pasiune, în Ungaria; iubește open source și personalizarea</string>
+    <string name="remarkor_dev_claude_summary">Model lingvistic mare creat de Anthropic, a scris cea mai mare parte a codului ReMarkor</string>
+    <string name="remarkor_github">Pagina GitHub</string>
+    <string name="remarkor_github_summary">Citește despre proiect, vezi codul sursă și trimite părerea ta!</string>
+</resources>

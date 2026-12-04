@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/app_name">
+
+    <Preference
+        android:icon="@drawable/ic_info_black_24dp"
+        android:key="@string/pref_key__more_info__copy_build_information"
+        android:title="@string/remarkor_build_information"
+        android:selectable="false" />
+
+    <Preference
+        android:icon="@drawable/ic_content_copy_black_24dp"
+        android:key="@string/pref_key__remarkor_copy_build"
+        android:title="@string/remarkor_copy_build_information" />
+
+    <Preference
+        android:icon="@drawable/ic_info_black_24dp"
+        android:key="@string/pref_key__remarkor_changelog"
+        android:title="@string/remarkor_changelog" />
+
+</PreferenceScreen>

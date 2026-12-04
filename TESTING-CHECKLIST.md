@@ -133,10 +133,22 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Read-only window header order: refresh comes before the eye / code button
 - [ ] View-mode search (also in normal windows): matches look like in the editor's search (the same colors and square corners, the text keeps its color, the active match stronger) in dark and light mode. Next/previous/Enter go through them and scroll to them, the counter (e.g. 2/7) is right. Clearing the text or closing the search removes the marks. Matches over formatting (half bold word) are found too. Checkboxes and links on the page still work after a search
 - [ ] The entry is not shown inside a read-only window, nor for Quick note and To-do on the main screen
+- [ ] A read-only window opens in the raw text view (not the rendered page) for every file type; the menu still switches to the rendered view and back
+
+## Others tab
+
+- [ ] The tab has five entries: ReMarkor (icon, package, version), Licenses, Settings, About Markor, About ReMarkor
+- [ ] Version reads like 2026.10.0-R1.0 (test builds add the build time)
+- [ ] ReMarkor opens the build information; Copy puts it in the clipboard; the ReMarkor changelog opens and is readable in light and dark
+- [ ] Licenses: the Markor license, ReMarkor notice and open source licenses all open
+- [ ] About Markor: every link and dialog works, the project team only lists Gregor, base build information and the Markor changelog open
+- [ ] About ReMarkor: the whole description is visible, the developer and GitHub entries open the browser
+- [ ] Every sub page has a readable header and a working Back, also after rotating
+- [ ] Changing the app icon or colors is reflected in the tab
+- [ ] No rating popup appears after opening the app several times
 
 ## After syncing with upstream
 
 - [ ] The app builds and starts
 - [ ] Skim every section above once
 - [ ] `REMARKOR-CHANGES.md` has the new upstream commit at the top
-- [ ] A read-only window opens in the raw text view (not the rendered page) for every file type; the menu still switches to the rendered view and back

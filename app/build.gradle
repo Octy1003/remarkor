@@ -22,7 +22,7 @@ android {
     defaultConfig {
         resValue "string", "manifest_package_id", "net.gsantner.markor"
         applicationId "io.github.octy1003.remarkor" // Modified for ReMarkor
-        versionName "2026.10.0"
+        versionName "2026.10.0" + "-R1.0" // ReMarkor: [Markor version]-R[ReMarkor version]
         versionCode 164
 
         minSdkVersion rootProject.ext.version_minSdk

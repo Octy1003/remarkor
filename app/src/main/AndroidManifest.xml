@@ -226,6 +226,11 @@
                 android:value=".activity.SettingsActivity" />
         </activity>
 
+        <!-- ReMarkor: sub pages of the Others tab -->
+        <activity
+            android:name=".activity.ReMarkorInfoActivity"
+            android:parentActivityName=".activity.MainActivity" />
+
         <activity
             android:name=".activity.ActionButtonSettingsActivity"
             android:parentActivityName=".activity.SettingsActivity">

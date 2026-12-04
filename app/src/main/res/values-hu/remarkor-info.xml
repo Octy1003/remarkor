@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor: texts of the Others tab -->
+<resources>
+    <string name="remarkor_about_markor">A Markorról</string>
+    <string name="remarkor_about_markor_summary">Források és információk az eredeti projektről és készítőiről.</string>
+    <string name="remarkor_about_remarkor">A ReMarkorról</string>
+    <string name="remarkor_about_remarkor_summary">Források és információk a leágaztatott projektről és készítőiről.</string>
+    <string name="remarkor_markor_license">Markor licenc</string>
+    <string name="remarkor_remarkor_license">ReMarkor licenc</string>
+    <string name="remarkor_license_text">A ReMarkor a Markor módosított változata. A ReMarkorhoz készült módosítások: Copyright 2026 Em (Octy1003), Apache 2.0 licenc alatt. A licenc teljes szövege a Markor licencnél olvasható.</string>
+    <string name="remarkor_markor_github">GitHub főoldal</string>
+    <string name="remarkor_build_information">Build információk</string>
+    <string name="remarkor_copy_build_information">Build információk másolása</string>
+    <string name="remarkor_build_copied">Build információk másolva</string>
+    <string name="remarkor_changelog">ReMarkor változásnapló</string>
+    <string name="remarkor_base_build">Alap build információk</string>
+    <string name="remarkor_markor_changelog">Markor változásnapló</string>
+    <string name="remarkor_what_is">Mi az a ReMarkor</string>
+    <string name="remarkor_what_is_summary">Egy Markor fork, amelynek célja a modernebb megjelenés, kényelmi fejlesztések és további hasznos funkciók, például saját fájl widget, gyorselérés menü, testreszabható eszköztár-sablonok és még sok más!</string>
+    <string name="remarkor_developers">Fejlesztők</string>
+    <string name="remarkor_dev_em_summary">Magyar hobbista, szereti a nyílt forráskódot és a testreszabást</string>
+    <string name="remarkor_dev_claude_summary">Az Anthropic nagy nyelvi modellje, a ReMarkor kódjának nagy részét írta</string>
+    <string name="remarkor_github">GitHub oldal</string>
+    <string name="remarkor_github_summary">Olvass a projektről, nézd meg a forráskódot és küldj visszajelzést!</string>
+</resources>

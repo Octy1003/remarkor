@@ -136,7 +136,7 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
         setSupportActionBar(findViewById(R.id.toolbar));
         applyActivityBarBackgroundColors();
         applyMainBottomTabBarAppearance();
-        optShowRate();
+        // optShowRate(); // ReMarkor: no rating popup, ReMarkor is not on the Play Store
 
         // Setup viewpager
         _sectionsAdapter = new SectionsPagerAdapter(getSupportFragmentManager());
