@@ -22,4 +22,12 @@
     <string name="remarkor_dev_claude_summary">Model lingvistic mare creat de Anthropic, a scris cea mai mare parte a codului ReMarkor</string>
     <string name="remarkor_github">Pagina GitHub</string>
     <string name="remarkor_github_summary">Citește despre proiect, vezi codul sursă și trimite părerea ta!</string>
+    <string name="remarkor_crash_last">Ultimul raport de eroare</string>
+    <string name="remarkor_crash_title">ReMarkor s-a oprit neașteptat data trecută</string>
+    <string name="remarkor_crash_none">Încă nu există niciun raport de eroare.</string>
+    <string name="remarkor_crash_test">Eroare de test</string>
+    <string name="remarkor_crash_share">Distribuie</string>
+    <string name="remarkor_crash_copy">Copiază</string>
+    <string name="remarkor_crash_dismiss">Închide</string>
+    <string name="remarkor_crash_copied">Raportul de eroare a fost copiat</string>
 </resources>

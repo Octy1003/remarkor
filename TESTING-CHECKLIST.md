@@ -148,6 +148,12 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Changing the app icon or colors is reflected in the tab
 - [ ] No rating popup appears after opening the app several times
 
+## Crash reports (test builds)
+
+- [ ] ReMarkor > Last crash report, with no report yet: "Test crash" closes the app
+- [ ] Open the app again: the report dialog appears once, with version, commit, device and the error
+- [ ] Copy and Share both give the whole report, and it can be opened again from Last crash report
+
 ## After syncing with upstream
 
 - [ ] The app builds and starts

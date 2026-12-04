@@ -11,6 +11,7 @@ import android.app.Application;
 import android.webkit.WebView;
 
 import net.gsantner.markor.model.AppSettings;
+import net.gsantner.markor.util.ReMarkorCrashReporter;
 
 public class ApplicationObject extends Application {
     // Make resources not marked as unused
@@ -37,6 +38,7 @@ public class ApplicationObject extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
+        ReMarkorCrashReporter.install(this); // ReMarkor: crash reports on test builds
         _app = this;
         _appSettings = new AppSettings(getApplicationContext());
 
