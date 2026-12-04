@@ -104,23 +104,35 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
             return;
         }
         final String mode = _appSettings.getString(R.string.pref_key__window_markers, "both");
+        final boolean textMode = "text".equals(mode);
         int icon = 0;
-        String label = null; // Only for the recent apps, where there are no icons
+        String label = null; // The text marker; also used in the recent apps, where there are no icons
         if (_readOnly) {
             if (!"off".equals(mode)) {
                 icon = R.drawable.ic_remarkor_window_ro;
-                label = "(r-)";
+                label = "r-";
             }
-        } else if ("both".equals(mode) && DocumentActivity.hasOpenWindow(_document.file, true)) {
+        } else if (("both".equals(mode) || textMode) && DocumentActivity.hasOpenWindow(_document.file, true)) {
             icon = R.drawable.ic_remarkor_window_rw;
-            label = "(rw)";
+            label = "rw";
         }
         // The accent color, if it can be read on the header. Otherwise the color the header text has
         final int bar = 0xFF000000 | _appSettings.getConfiguredBarBackgroundColor();
         final int accent = 0xFF000000 | _cu.rcolor(activity, R.color.accent);
         final int color = androidx.core.graphics.ColorUtils.calculateContrast(accent, bar) >= 2.5
                 ? accent : net.gsantner.markor.util.ReMarkorColors.readableOn(bar, android.graphics.Color.WHITE, android.graphics.Color.BLACK);
-        ((DocumentActivity) activity).setDocumentTitle(_document.title, label == null ? _document.title : _document.title + " " + label, icon, color);
+        CharSequence shown = _document.title;
+        if (textMode && label != null) {
+            // Smaller marker in the accent color after the title
+            final android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder(_document.title + " ");
+            final int start = sb.length();
+            sb.append(label);
+            sb.setSpan(new android.text.style.RelativeSizeSpan(0.7f), start, sb.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            sb.setSpan(new android.text.style.ForegroundColorSpan(color), start, sb.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            shown = sb;
+            icon = 0;
+        }
+        ((DocumentActivity) activity).setDocumentTitle(shown, label == null ? _document.title : _document.title + " " + label, icon, color);
     }
 
     public boolean isReadOnly() { // ReMarkor
@@ -173,6 +185,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         super.onCreate(savedInstanceState);
         final Bundle args = getArguments();
         _readOnly = args != null && args.getBoolean(READ_ONLY, false); // ReMarkor
+        _rawMode = _readOnly; // ReMarkor: a read-only window starts with the raw text
         if (savedInstanceState != null && savedInstanceState.containsKey(SAVESTATE_DOCUMENT)) {
             _document = (Document) savedInstanceState.getSerializable(SAVESTATE_DOCUMENT);
         } else if (args != null && args.containsKey(Document.EXTRA_DOCUMENT)) {

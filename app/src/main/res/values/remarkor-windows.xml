@@ -12,11 +12,13 @@
         <item>off</item>
         <item>readonly</item>
         <item>both</item>
+        <item>text</item>
     </string-array>
     <string-array name="pref_arrdisp__window_markers">
         <item>Off</item>
         <item>Read-only window only</item>
         <item>Both windows (the normal one only while a read-only window is open)</item>
+        <item>Text marker: rw / r-</item>
     </string-array>
     <string name="file_is_open_in_pair">This file is already open in two windows (rw and r-).</string>
 </resources>

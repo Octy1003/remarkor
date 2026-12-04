@@ -97,7 +97,7 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
         return file != null && findOpenWindow(file, readOnly) != null;
     }
 
-    // The "(rw)" marker of a window depends on whether the file has a read-only window, so it is updated when one comes or goes
+    // The "rw" marker of a window depends on whether the file has a read-only window, so it is updated when one comes or goes
     private void refreshPartnerTitle(final File file) {
         final DocumentActivity partner = findOpenWindow(file, !_readOnly);
         if (partner != null && partner != this) {
@@ -521,7 +521,7 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
      * ReMarkor: @param title what the header shows, @param taskLabel the name in the recent apps,
      * @param markerIcon icon shown before the title (the marker of a normal / read-only window), 0 for none
      */
-    public void setDocumentTitle(final String title, final String taskLabel, @androidx.annotation.DrawableRes final int markerIcon, final int markerColor) {
+    public void setDocumentTitle(final CharSequence title, final String taskLabel, @androidx.annotation.DrawableRes final int markerIcon, final int markerColor) {
         setTitle(title);
         if (_toolbar != null) {
             if (markerIcon == 0) {

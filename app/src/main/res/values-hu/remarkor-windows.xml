@@ -11,6 +11,7 @@
         <item>Ki</item>
         <item>Csak a csak olvasható ablak</item>
         <item>Mindkét ablak (a szerkeszthető csak amíg van csak olvasható ablak)</item>
+        <item>Szöveges jelölés: rw / r-</item>
     </string-array>
     <string name="file_is_open_in_pair">Ez a fájl már két ablakban meg van nyitva (rw és r-).</string>
 </resources>

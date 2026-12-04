@@ -11,6 +11,7 @@
         <item>Oprit</item>
         <item>Doar fereastra doar pentru citire</item>
         <item>Ambele ferestre (cea normală doar cât timp există una doar pentru citire)</item>
+        <item>Marcaj text: rw / r-</item>
     </string-array>
     <string name="file_is_open_in_pair">Fișierul este deja deschis în două ferestre (rw și r-).</string>
 </resources>
