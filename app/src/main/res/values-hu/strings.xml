@@ -520,8 +520,7 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="file_widget_choose">Válassz fájlt</string>
     <string name="file_widget_unavailable">A fájl nem érhető el. Koppints egy fájl kiválasztásához.</string>
     <string name="file_widget_show_name">Fájlnév megjelenítése</string>
-    <string name="file_widget_edit">Widget szerkesztése</string>
-    <string name="file_widget_pick_new">Új fájl választása</string>
+    <string name="file_widget_use_current">Jelenlegi fájl használata</string>
     <string name="onboarding_intro">A Markor egy személyes változata.</string>
     <string name="onboarding_new_title">Új funkciók</string>
     <string name="onboarding_new">• Saját kiemelőszínek vagy Material You\n• Szintaxiskiemelés ezekkel a színekkel\n• Widget bármelyik fájlhoz\n• Zen mód\n• Eszköztár-előbeállítások\n• Teljesen offline kapcsoló</string>

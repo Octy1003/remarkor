@@ -5,6 +5,7 @@
     <color name="colorPrimary">@color/primary</color>
     <color name="primary_text">@color/dark__primary_text</color>
     <color name="secondary_text">@color/dark__secondary_text</color>
+    <color name="remarkor_notice_text">#FFFFFF</color> <!-- ReMarkor -->
     <color name="file">@color/dark__file</color>
     <color name="folder">@color/dark__folder</color>
     <color name="background">@color/dark__background</color>

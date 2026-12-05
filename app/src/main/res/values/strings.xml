@@ -539,8 +539,7 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="file_widget_choose">Choose a file</string>
     <string name="file_widget_unavailable">File not available. Tap to choose a file.</string>
     <string name="file_widget_show_name">Show file name</string>
-    <string name="file_widget_edit">Edit widget</string>
-    <string name="file_widget_pick_new">Pick new file</string>
+    <string name="file_widget_use_current">Use current file</string>
     <string name="onboarding_intro">A personal fork of Markor.</string>
     <string name="onboarding_new_title">New features</string>
     <string name="onboarding_new">• Your own accent colors, or Material You\n• Syntax highlighting in those colors\n• A widget for any file\n• Zen mode\n• Toolbar presets\n• A fully offline switch</string>

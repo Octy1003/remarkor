@@ -487,7 +487,7 @@ public class GsFileBrowserFragment extends GsFragmentBase<GsSharedPreferencesPro
             case R.id.action_open_termux: { // ReMarkor
                 final File folder = currentSelection.isEmpty() ? getCurrentFolder() : currentSelection.iterator().next();
                 if (ReMarkorTermux.MODE_COPY.equals(ReMarkorTermux.mode(_appSettings))) {
-                    _cu.setClipboard(requireContext(), folder.getAbsolutePath());
+                    _cu.setClipboard(requireContext(), ReMarkorTermux.shellEscape(folder.getAbsolutePath()));
                     Toast.makeText(requireContext(), R.string.remarkor_path_copied, Toast.LENGTH_SHORT).show();
                 } else {
                     openInTermux(folder);

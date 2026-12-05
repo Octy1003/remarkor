@@ -14,6 +14,7 @@ import net.gsantner.markor.activity.MarkorBaseActivity;
 import net.gsantner.markor.format.FormatRegistry;
 import net.gsantner.markor.frontend.filebrowser.MarkorFileBrowserFactory;
 import net.gsantner.markor.model.Document;
+import net.gsantner.opoc.frontend.filebrowser.GsFileBrowserDialog;
 import net.gsantner.opoc.frontend.filebrowser.GsFileBrowserListAdapter;
 import net.gsantner.opoc.frontend.filebrowser.GsFileBrowserOptions;
 
@@ -47,54 +48,36 @@ public class FileWidgetConfigure extends MarkorBaseActivity {
         setResult(RESULT_OK, new Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, _appWidgetId));
         FileWidgetProvider.render(this, _appWidgetId);
 
-        // A widget which already shows a file is being edited
+        showSelectFileDialog();
+    }
+
+    private void showSelectFileDialog() {
+        // A widget which already shows a file can keep it, to only change whether the name is shown
         final File current = FileWidgetProvider.getFile(this, _appWidgetId);
-        if (FileWidgetProvider.isReadable(current)) {
-            showEditDialog(current);
-        } else {
-            showSelectFileDialog(FileWidgetProvider.isNameShown(this, _appWidgetId));
-        }
-    }
-
-    private void showEditDialog(final File file) {
-        final boolean[] showName = {FileWidgetProvider.isNameShown(this, _appWidgetId)};
-        final boolean[] picking = {false};
-        new AlertDialog.Builder(this, R.style.Theme_AppCompat_DayNight_Dialog_Rounded)
-                .setTitle(R.string.file_widget_edit)
-                .setMultiChoiceItems(new String[]{getString(R.string.file_widget_show_name)}, showName,
-                        (d, which, isChecked) -> showName[0] = isChecked)
-                .setPositiveButton(android.R.string.ok, (d, which) -> save(file, showName[0]))
-                .setNegativeButton(android.R.string.cancel, null)
-                .setNeutralButton(R.string.file_widget_pick_new, (d, which) -> {
-                    picking[0] = true;
-                    showSelectFileDialog(showName[0]);
-                })
-                .setOnDismissListener(d -> {
-                    if (!picking[0]) {
-                        finish();
-                    }
-                })
-                .show();
-    }
-
-    private void save(final File file, final boolean showName) {
-        FileWidgetProvider.configure(this, _appWidgetId, file, showName);
-        FileWidgetProvider.render(this, _appWidgetId);
-        FileWidgetProvider.updateFileWidgets();
-    }
-
-    private void showSelectFileDialog(final boolean showName) {
         final Fragment dialog = MarkorFileBrowserFactory.showFileDialog(new GsFileBrowserOptions.SelectionListenerAdapter() {
             @Override
             public void onFsViewerSelected(String request, File file, final Integer lineNumber) {
                 _isFileChosen = true;
-                showOptionsDialog(file, showName);
+                showOptionsDialog(file);
             }
 
             @Override
             public void onFsViewerConfig(GsFileBrowserOptions.Options dopt) {
                 dopt.titleText = R.string.select;
                 dopt.rootFolder = GsFileBrowserListAdapter.VIRTUAL_STORAGE_ROOT;
+                if (FileWidgetProvider.isReadable(current)) {
+                    dopt.neutralButtonText = R.string.file_widget_use_current;
+                }
+            }
+
+            @Override
+            public void onFsViewerNeutralButtonPressed(final File currentFolder) {
+                _isFileChosen = true;
+                final Fragment picker = getSupportFragmentManager().findFragmentByTag(GsFileBrowserDialog.FRAGMENT_TAG);
+                if (picker instanceof GsFileBrowserDialog) {
+                    ((GsFileBrowserDialog) picker).dismiss();
+                }
+                showOptionsDialog(current);
             }
 
             @Override
@@ -115,13 +98,17 @@ public class FileWidgetConfigure extends MarkorBaseActivity {
         }, false);
     }
 
-    private void showOptionsDialog(final File file, final boolean nameShown) {
-        final boolean[] showName = {nameShown};
+    private void showOptionsDialog(final File file) {
+        final boolean[] showName = {FileWidgetProvider.isNameShown(this, _appWidgetId)};
         new AlertDialog.Builder(this, R.style.Theme_AppCompat_DayNight_Dialog_Rounded)
                 .setTitle(file.getName())
                 .setMultiChoiceItems(new String[]{getString(R.string.file_widget_show_name)}, showName,
                         (d, which, isChecked) -> showName[0] = isChecked)
-                .setPositiveButton(android.R.string.ok, (d, which) -> save(file, showName[0]))
+                .setPositiveButton(android.R.string.ok, (d, which) -> {
+                    FileWidgetProvider.configure(this, _appWidgetId, file, showName[0]);
+                    FileWidgetProvider.render(this, _appWidgetId);
+                    FileWidgetProvider.updateFileWidgets();
+                })
                 .setNegativeButton(android.R.string.cancel, null)
                 .setOnDismissListener(d -> finish())
                 .show();

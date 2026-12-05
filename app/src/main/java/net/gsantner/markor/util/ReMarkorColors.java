@@ -30,7 +30,7 @@ public final class ReMarkorColors {
     public static final int GREEN_SECONDARY = 0xFF263126;
     public static final int BLUEPRINT_ACCENT = 0xFF64F0E2;
     public static final int BLUEPRINT_SECONDARY = 0xFF2C4A5C;
-    public static final int BLUEPRINT_SYNTAX = 0xFF6CEFAC;
+    public static final int BLUEPRINT_SYNTAX = 0xFF06AC7C;
     public static final int DEFAULT_ACCENT = BuildConfig.IS_TEST_BUILD ? BLUEPRINT_ACCENT : GREEN_ACCENT;
     public static final int DEFAULT_SECONDARY = BuildConfig.IS_TEST_BUILD ? BLUEPRINT_SECONDARY : GREEN_SECONDARY;
     public static final int DEFAULT_SYNTAX = 0xFFEF6D01;
@@ -234,6 +234,17 @@ public final class ReMarkorColors {
      * the settings screen used to store on its own.
      */
     public static void updateStoredColors(final AppSettings settings) {
+        updateOldColors(settings);
+        // Blueprint got a darker syntax color, which can be read in light mode too
+        if (!settings.getBool("remarkor_colors_updated_2", false)) {
+            settings.setBool("remarkor_colors_updated_2", true);
+            if ((0xFF000000 | settings.getInt(R.string.pref_key__syntax_color, 0)) == 0xFF6CEFAC) {
+                settings.setInt(R.string.pref_key__syntax_color, BLUEPRINT_SYNTAX);
+            }
+        }
+    }
+
+    private static void updateOldColors(final AppSettings settings) {
         if (settings.getBool(COLORS_UPDATED, false)) {
             return;
         }

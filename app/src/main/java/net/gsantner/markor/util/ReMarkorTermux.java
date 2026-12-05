@@ -38,6 +38,22 @@ public final class ReMarkorTermux {
         return mode;
     }
 
+    // Everything a shell would read as more than a plain character
+    private static final String SHELL_SPECIAL = " \t\\'\"`$&|;<>()[]{}*?!#~^";
+
+    /** The path with a backslash before spaces and other special characters, ready to paste after "cd ". */
+    public static String shellEscape(final String path) {
+        final StringBuilder escaped = new StringBuilder();
+        for (int i = 0; i < path.length(); i++) {
+            final char c = path.charAt(i);
+            if (SHELL_SPECIAL.indexOf(c) >= 0) {
+                escaped.append('\\');
+            }
+            escaped.append(c);
+        }
+        return escaped.toString();
+    }
+
     public static boolean isInstalled(final Context context) {
         try {
             context.getPackageManager().getPackageInfo(PACKAGE, 0);

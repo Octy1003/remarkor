@@ -13,6 +13,7 @@
     <color name="colorPrimaryDark">@color/primary</color>
     <color name="primary_text">@color/light__primary_text</color>
     <color name="secondary_text">@color/light__secondary_text</color>
+    <color name="remarkor_notice_text">@color/light__primary_text</color> <!-- ReMarkor -->
     <color name="file">@color/light__file</color>
     <color name="folder">@color/light__folder</color>
     <color name="background">@color/light__background</color>

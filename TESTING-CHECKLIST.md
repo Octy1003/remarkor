@@ -9,6 +9,7 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 
 - [ ] The onboarding opens before anything else, with logo and feature list
 - [ ] Back goes one step back, and closes the app on the first page
+- [ ] The vibe-code notice is white in dark mode and dark in light mode
 - [ ] Choose a settings file (.json): it shows up on the page and the notes folder from the file is suggested
 - [ ] Choose a notes folder: the page shows the chosen path
 - [ ] "Tour" opens the intro slides and returns. The slides follow light and dark mode (pure black with AMOLED black) and the text and arrows can be read
@@ -84,7 +85,7 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 
 - [ ] Adding it asks for a file, and the file name can be shown or hidden
 - [ ] Adding it and pressing Cancel (in the picker, with Back, or in the options dialog) leaves a widget saying to choose a file. Tapping it opens the picker again
-- [ ] Editing a widget which shows a file (long press, reconfigure): "Edit widget" with the file name switch, Pick new file, Cancel, OK
+- [ ] Editing a widget which shows a file (long press, reconfigure): the file picker has "Use current file" at the bottom, looking like Cancel. It opens the file name switch for that file. A new widget has no such button
 - [ ] Markdown: headings, bold, italic, links, lists with checkboxes, code blocks and rules look right
 - [ ] Markdown view mode: checked/unchecked checkboxes use the accent color (not red) in dark, AMOLED and light themes, with different accent colors
 - [ ] To-do.txt: dates are hidden, done tasks are struck through, projects and contexts are colored
@@ -101,12 +102,12 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Settings > ReMarkor > Features > "Termux in the folder menu": Copy path (default) shows "Copy path" in the folder menu (it also works without Termux installed), Open in Termux shows that, Off hides the entry. Someone who had the old switch off still has it off until they pick something. The setting is named "Use folder path to". Widget is its own submenu with the add button and limits
 - [ ] Dragging tools in a preset and reopening it keeps the order, in the editor toolbar too
 - [ ] Color preset: saving current colors under a name adds it to the list; holding any palette offers delete, except the last one left. "Restore default palettes" brings the built-in ones back
-- [ ] Blueprint: accent 64f0e2, secondary 2c4a5c, syntax 6cefac (check light mode readability too)
+- [ ] Blueprint: accent 64f0e2, secondary 2c4a5c, syntax 06ac7c (check light mode readability too)
 - [ ] "Separate syntax color" on without ever picking one: highlighting uses the accent, not orange, also after opening the settings screen again. Switching from the Markor palette to another leaves no orange
 - [ ] After unlocking hidden icons the Cutesy palette appears (main ff1493, secondary 390769)
 - [ ] Settings > ReMarkor > Visuals contains the AMOLED switch and the App icon selector
 - [ ] Folder menu (or nothing selected) > Open in Termux: first time asks for permission, then opens a Termux session in that folder (needs allow-external-apps=true)
-- [ ] Folder menu (or nothing selected) > Copy path (the default): the path of that folder is in the clipboard, a toast says so
+- [ ] Folder menu (or nothing selected) > Copy path (the default): the path of that folder is in the clipboard, a toast says so. For a folder with spaces or brackets in its name, `cd ` plus a paste works in Termux
 - [ ] Fresh install (or Quick access settings never changed): recently opened files shows 3
 - [ ] Separate windows on: the recents entry of an open file shows its file name, the main window still says ReMarkor
 
