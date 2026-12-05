@@ -1,7 +1,7 @@
 # ReMarkor
 <img src="/app/src/main/ic_launcher-web.png" align="left" width="128" hspace="10" vspace="10">
 <b>A personal project based on <a href="https://github.com/gsantner/markor">Markor</a>, not affiliated with the original.</b>
-<br/>It's ReMarkor as in reply and remark. Get it? (God I'm so funny :3)<br/><br/>
+<br/>It's ReMarkor as in reply and remark. Get it? (idk)<br/><br/>
 <br clear="left"/>
 
 > [!CAUTION]
