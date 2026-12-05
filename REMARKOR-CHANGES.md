@@ -115,6 +115,19 @@ Most changes are marked with a `// ReMarkor` comment.
 - Changed resources: `preferences_master.xml`, `strings.xml` (+ Hungarian and Romanian, new ReMarkor texts need adding to both), `styles.xml`, `colors.xml`, `arrays.xml`,
   `dimens.xml`, a few layouts, and the main launcher icon.
 
+## Known issues
+
+Accepted on purpose, not planned to be fixed.
+
+- **The app closes shortly after setup if its storage was cleared while a non-default app icon was set.**
+  Not a crash: Android remembers the switched-on launcher entry, but ReMarkor has forgotten the choice and
+  switches back to the default. Disabling the entry the app was opened with makes Android close it (about
+  10 seconds later). No crash report is written; `dumpsys activity exit-info` shows `REMOVE TASK`. Happens
+  once, nothing is lost. A possible fix, if ever wanted: in `ReMarkorIcons.selected`, with no saved choice,
+  keep the launcher entry that is switched on.
+- Not tested, but may do the same for the same reason: picking another icon in the settings, and importing
+  settings with a different icon during setup.
+
 ## When changing things later
 
 - For a new ReMarkor version, raise the `R` number in `app/build.gradle` and add an entry on top of
