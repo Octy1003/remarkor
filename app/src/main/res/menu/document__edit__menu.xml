@@ -280,4 +280,11 @@
         android:icon="@drawable/ic_redo_black_24dp"
         android:title="@string/reload"
         app:showAsAction="never" />
+    <!-- ReMarkor: optional, Light / Dark / AMOLED black -->
+    <item
+        android:id="@+id/action_remarkor_theme"
+        android:icon="@drawable/ic_invert_colors_black_24dp"
+        android:title="@string/remarkor_switch_theme"
+        android:visible="false"
+        app:showAsAction="never" />
 </menu>

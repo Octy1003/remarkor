@@ -21,10 +21,12 @@ import net.gsantner.opoc.frontend.base.GsActivityBase;
 import net.gsantner.opoc.frontend.base.GsFragmentBase;
 
 public abstract class MarkorBaseActivity extends GsActivityBase<AppSettings, MarkorContextUtils> {
+    private int _themeChanges; // ReMarkor
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        _themeChanges = net.gsantner.markor.util.ReMarkorThemeButton.changes(); // ReMarkor
 
         _appSettings.applyAppTheme();
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
@@ -44,6 +46,9 @@ public abstract class MarkorBaseActivity extends GsActivityBase<AppSettings, Mar
     @Override
     protected void onResume() {
         super.onResume();
+        if (_themeChanges != net.gsantner.markor.util.ReMarkorThemeButton.changes()) { // ReMarkor: theme button used elsewhere
+            recreate();
+        }
         applyActivityBarBackgroundColors();
     }
 

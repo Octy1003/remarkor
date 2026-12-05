@@ -130,7 +130,7 @@
         <PreferenceCategory android:title="@string/features">
             <!-- ReMarkor: what the Termux entry in the folder menu does (the old on/off switch is read once, see ReMarkorTermux.mode) -->
             <ListPreference
-                android:defaultValue="termux"
+                android:defaultValue="copy"
                 android:dialogTitle="@string/termux_action"
                 android:entries="@array/pref_arrdisp__termux_action"
                 android:entryValues="@array/pref_arrkeys__termux_action"
@@ -145,6 +145,21 @@
                 android:key="@string/pref_key__show_zen_mode"
                 android:summary="@string/show_zen_mode_summary"
                 android:title="@string/zen_mode" />
+
+            <CheckBoxPreference
+                android:defaultValue="false"
+                android:dependency="@string/pref_key__show_zen_mode"
+                android:icon="@drawable/ic_fullscreen_black_24dp"
+                android:key="@string/pref_key__ultra_zen"
+                android:summary="@string/remarkor_ultra_zen_summary"
+                android:title="@string/remarkor_ultra_zen" />
+
+            <CheckBoxPreference
+                android:defaultValue="false"
+                android:icon="@drawable/ic_invert_colors_black_24dp"
+                android:key="@string/pref_key__theme_button"
+                android:summary="@string/remarkor_theme_button_summary"
+                android:title="@string/remarkor_theme_button" />
 
             <CheckBoxPreference
                 android:defaultValue="false"

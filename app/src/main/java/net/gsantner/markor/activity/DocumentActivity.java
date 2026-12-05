@@ -330,6 +330,15 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
         }
         _isZenMode = enabled;
         findViewById(R.id.document__appbar).setVisibility(enabled ? View.GONE : View.VISIBLE);
+        net.gsantner.markor.util.ReMarkorUltraZen.apply(this, enabled); // ReMarkor
+    }
+
+    @Override
+    public void onWindowFocusChanged(final boolean hasFocus) { // ReMarkor: dialogs bring the system bars back
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) {
+            net.gsantner.markor.util.ReMarkorUltraZen.apply(this, _isZenMode);
+        }
     }
 
     @Override

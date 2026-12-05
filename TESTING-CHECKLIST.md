@@ -98,13 +98,13 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Menu > Manage presets: drag to reorder, switch a preset off. Off presets disappear from the editor's Toolbar picker; on again brings them back. A selected preset that is switched off acts as "Off"
 - [ ] Menu > Take order from file types: the tool order and switches match your file types' own toolbar settings; leaving and returning keeps it
 - [ ] A fresh install has four presets (Default, Formatting and Links, Editing and Shortcuts, Power User) with the shared tool order. Menu > Add the default presets re-adds deleted ones
-- [ ] Settings > ReMarkor > Features > "Termux in the folder menu": Off hides the folder menu entry, Open in Termux (default) shows it, Copy path shows "Copy path" instead (it also works without Termux installed). Someone who had the old switch off still has it off until they pick something. Widget is its own submenu with the add button and limits
+- [ ] Settings > ReMarkor > Features > "Termux in the folder menu": Copy path (default) shows "Copy path" in the folder menu (it also works without Termux installed), Open in Termux shows that, Off hides the entry. Someone who had the old switch off still has it off until they pick something. The setting is named "Use folder path to". Widget is its own submenu with the add button and limits
 - [ ] Dragging tools in a preset and reopening it keeps the order, in the editor toolbar too
 - [ ] Color preset: saving current colors under a name adds it to the list; holding a saved one offers delete
 - [ ] After unlocking hidden icons the Cutesy palette appears (main ff1493, secondary 390769)
 - [ ] Settings > ReMarkor > Visuals contains the AMOLED switch and the App icon selector
 - [ ] Folder menu (or nothing selected) > Open in Termux: first time asks for permission, then opens a Termux session in that folder (needs allow-external-apps=true)
-- [ ] Folder menu (or nothing selected) > Copy path (with the setting on Copy path): the path of that folder is in the clipboard, a toast says so
+- [ ] Folder menu (or nothing selected) > Copy path (the default): the path of that folder is in the clipboard, a toast says so
 - [ ] Fresh install (or Quick access settings never changed): recently opened files shows 3
 - [ ] Separate windows on: the recents entry of an open file shows its file name, the main window still says ReMarkor
 
@@ -129,8 +129,8 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Read-only window, raw syntax view: Search works (find, next/previous, result count), but there is no replace toggle, replace field or replace buttons, also not after picking something from the search history
 - [ ] Normal and read-only window of a file are both open (no matter where they are on screen). Open that file from the main screen or another window: nothing opens or moves, a toast says it is already open in two windows. The "Open read-only window" entry inside the normal window still brings its read-only window to the front
 - [ ] Only one window of a file is open and it is visible in split screen: opening the file again gives a toast, nothing moves. If it is not visible it comes to the front
-- [ ] Settings > ReMarkor > Features > "Window icons in the header": Off = no icons. "Read-only window only" = the read-only window has a text-cursor icon before the title. "Both windows" (default) = the read-only window has the text-cursor icon, the normal window a pencil-in-circle icon, but only while that file has a read-only window open: it appears when the read-only window opens and goes away when it is closed. Other files' windows are not affected. The icons are in the accent color (or the header text color if the accent can not be read on the header), vertically centered with the title. The file name stays the same size and style in both windows, before and after the window opening animation, in the top and in the bottom half of split screen. Recent apps still show "rw" / "r-" after the name
-- [ ] Same setting, "Text marker: rw / r-": no icons; the title gets a smaller, accent-colored "r-" in the read-only window, and "rw" in the normal window only while that file has a read-only window open. It goes away when the read-only window closes
+- [ ] Settings > ReMarkor > Features > "Window icons in the header": Off = no icons. "Read-only window only" = the read-only window has a text-cursor icon before the title. "Both windows" (default) = the read-only window has the text-cursor icon, the normal window a pencil-in-circle icon, but only while that file has a read-only window open: it appears when the read-only window opens and goes away when it is closed. Other files' windows are not affected. The icons are in the accent color (or the header text color if the accent can not be read on the header), vertically centered with the title. The file name stays the same size and style in both windows, before and after the window opening animation, in the top and in the bottom half of split screen. Recent apps show "rw" / "r-" before the name
+- [ ] Same setting, "Text marker: rw / r-": no icons; the title starts with a smaller, accent-colored "r-" in the read-only window, and "rw" in the normal window only while that file has a read-only window open. It goes away when the read-only window closes
 - [ ] Read-only window header order: refresh comes before the eye / code button
 - [ ] View-mode search (also in normal windows): matches look like in the editor's search (the same colors and square corners, the text keeps its color, the active match stronger) in dark and light mode. Next/previous/Enter go through them and scroll to them, the counter (e.g. 2/7) is right. Clearing the text or closing the search removes the marks. Matches over formatting (half bold word) are found too. Checkboxes and links on the page still work after a search
 - [ ] The entry is not shown inside a read-only window, nor for Quick note and To-do on the main screen
@@ -153,6 +153,17 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] ReMarkor > Last crash report, with no report yet: "Test crash" closes the app
 - [ ] Open the app again: the report dialog appears once, with version, commit, device and the error
 - [ ] Copy and Share both give the whole report, and it can be opened again from Last crash report
+
+## Search, theme button, Ultra Zen, Back, offline
+
+- [ ] Search: "2026, .md, .txt" only finds files matching one of them, no folders; empty finds everything
+- [ ] Search: files over the size limit are not searched inside (still found by name); the default is 1 MB; the fields keep their values
+- [ ] Theme button (off by default): turned on, it is in the file browser and editor menus and goes Light, Dark, AMOLED, Light, also starting from System. Screens behind follow
+- [ ] Ultra Zen (off by default): Zen mode hides both system bars, also after closing a dialog; leaving brings them back
+- [ ] With files selected, Back ends the selection and does not leave the app or folder
+- [ ] Fully offline: turn it on after an online image was already shown, open the note again: no image
+- [ ] Crash report dialog is as wide as the new file dialog and the buttons fit
+- [ ] Window text markers are before the file name, also with a very long name
 
 ## After syncing with upstream
 

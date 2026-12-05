@@ -123,16 +123,15 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
                 ? accent : net.gsantner.markor.util.ReMarkorColors.readableOn(bar, android.graphics.Color.WHITE, android.graphics.Color.BLACK);
         CharSequence shown = _document.title;
         if (textMode && label != null) {
-            // Smaller marker in the accent color after the title
-            final android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder(_document.title + " ");
-            final int start = sb.length();
-            sb.append(label);
-            sb.setSpan(new android.text.style.RelativeSizeSpan(0.7f), start, sb.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            sb.setSpan(new android.text.style.ForegroundColorSpan(color), start, sb.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            // Smaller marker in the accent color before the title, so a long name cannot cut it off
+            final android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder(label);
+            sb.setSpan(new android.text.style.RelativeSizeSpan(0.7f), 0, sb.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            sb.setSpan(new android.text.style.ForegroundColorSpan(color), 0, sb.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            sb.append(" ").append(_document.title);
             shown = sb;
             icon = 0;
         }
-        ((DocumentActivity) activity).setDocumentTitle(shown, label == null ? _document.title : _document.title + " " + label, icon, color);
+        ((DocumentActivity) activity).setDocumentTitle(shown, label == null ? _document.title : label + " " + _document.title, icon, color);
     }
 
     public boolean isReadOnly() { // ReMarkor
@@ -449,6 +448,8 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
                 .setVisible(isText && _appSettings.isToolbarToggleOptionShown() && net.gsantner.markor.util.ReMarkorToolbarPresets.get(getContext()).isEnabled())
                 .setTitle(hasPresets ? R.string.toolbar : (_appSettings.isToolbarHidden() ? R.string.show_toolbar : R.string.hide_toolbar));
 
+        menu.findItem(R.id.action_remarkor_theme).setVisible(net.gsantner.markor.util.ReMarkorThemeButton.isShown(_appSettings)); // ReMarkor
+
         // Edit / Preview switch
         menu.findItem(R.id.action_edit).setVisible(isText && _isPreviewVisible);
         menu.findItem(R.id.action_preview).setVisible(isText && !_isPreviewVisible);
@@ -657,6 +658,11 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
                 if (activity instanceof ZenModeHost) {
                     ((ZenModeHost) activity).setZenMode(true);
                 }
+                return true;
+            }
+            case R.id.action_remarkor_theme: { // ReMarkor
+                saveDocument(false);
+                net.gsantner.markor.util.ReMarkorThemeButton.next(activity);
                 return true;
             }
             case R.id.action_toggle_toolbar: { // ReMarkor
@@ -1336,6 +1342,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         if (_webView == null) {
             return;
         }
+        net.gsantner.markor.util.ReMarkorOffline.apply(_webView, _appSettings); // ReMarkor
         // Don't let text to view mode crash app
         try {
             _format.getConverter().convertMarkupShowInWebView(_document, getTextString(), getActivity(), _webView, _nextConvertToPrintMode, _lineNumbersView.isLineNumbersEnabled());

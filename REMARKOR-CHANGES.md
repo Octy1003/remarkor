@@ -57,6 +57,7 @@ These are changed most heavily, or hold build settings. Look at them first after
 | **File widget limits** (lines and characters, only the start of a file is read) | `AppSettings` |
 | **Fully offline** (the preview blocks all network loads) | `DocumentEditAndViewFragment`, `AppSettings` |
 | **Status bar and search icons** (dark icons on light bars) | `MarkorBaseActivity`, `DocumentEditAndViewFragment` |
+| **Back ends the file selection** | `GsFileBrowserFragment` |
 | **Zen mode** (hide the header while writing) | `MainActivity`, `DocumentActivity`, `DocumentEditAndViewFragment` |
 | **Editor toolbar** (default order, hidden unless turned on, bar colors, one Toolbar entry in the editor menu for off and presets, toolbar presets) | `ActionButtonBase`, `DocumentEditAndViewFragment`, `AppSettings`, `document__edit__menu.xml`, `document__fragment__edit.xml` |
 | **To-do.txt** (auto date can be turned off, and is off by default) | `TodoTxtAutoTextFormatter`, `FormatRegistry`, `AppSettings` |
@@ -85,7 +86,11 @@ Most changes are marked with a `// ReMarkor` comment.
 | `util/ReMarkorToolbarPresets`, `util/ToolbarPreset`, `activity/ToolbarPresetsActivity` | Toolbar presets: saved toolbar layouts shared by file types. Stored in the app settings. The toolbar settings of each file type are never changed. Presets can be reordered and switched off (hidden from the picker, not deleted); the toolbar settings of the file types can be imported as a preset's order. Main switch "Toolbar presets" off = original behavior. `ToolbarPreset` has unit tests |
 | `activity/ReMarkorInfoFragment`, `activity/ReMarkorInfoActivity`, `res/xml/remarkor_*.xml` (more, build, licenses, about, base build), `res/values*/remarkor-info.xml` | The Others tab and its sub pages. The fragment extends upstream's `MoreInfoFragment` and reuses its keys |
 | `res/raw/remarkor_changelog.md` | The changelog users see |
-| `util/ReMarkorCrashReporter` | Test builds only: saves a report on a crash and offers it (Share, Copy) on the next start. Also under ReMarkor > Last crash report. Hooked in with one line in upstream's `ApplicationObject` |
+| `util/ReMarkorCrashReporter` | All builds: saves a report on a crash and offers it (Share, Copy) on the next start. Also under ReMarkor > Last crash report. Hooked in with one line in upstream's `ApplicationObject` |
+| `util/ReMarkorSearchFilter` | Search limited by file name and size. Hooked into `FileSearchEngine` and `FileSearchDialog`. Has unit tests |
+| `util/ReMarkorThemeButton` | Optional Light / Dark / AMOLED menu entry. Hooked into both menus, `GsFileBrowserFragment`, `DocumentEditAndViewFragment` and `MarkorBaseActivity` |
+| `util/ReMarkorUltraZen` | Optional full screen Zen mode. Hooked into `MainActivity` and `DocumentActivity` |
+| `util/ReMarkorOffline` | Fully offline. Hooked into `DocumentEditAndViewFragment` and `MarkorWebViewClient` |
 | `activity/ZenModeHost` | Small interface shared by the two screens that support Zen mode |
 | `res/drawable/ic_remarkor_window_rw.xml`, `ic_remarkor_window_ro.xml` | Header icons of the normal / read-only window (Material Symbols `draft_orders`, `highlight_text_cursor`, outlined 400, Apache 2.0), shown in the toolbar logo slot before the title |
 | Read-only window start mode | A read-only window opens in the raw text view (`_rawMode = _readOnly`); the menu still switches to the rendered view |

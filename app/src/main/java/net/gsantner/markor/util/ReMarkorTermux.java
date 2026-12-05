@@ -33,7 +33,7 @@ public final class ReMarkorTermux {
     public static String mode(final AppSettings settings) {
         final String mode = settings.getString(R.string.pref_key__termux_action, "");
         if (mode == null || mode.isEmpty()) {
-            return settings.getBool(R.string.pref_key__termux_enabled, true) ? MODE_TERMUX : MODE_OFF;
+            return settings.getBool(R.string.pref_key__termux_enabled, true) ? MODE_COPY : MODE_OFF;
         }
         return mode;
     }

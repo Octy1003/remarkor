@@ -1,6 +1,7 @@
 package net.gsantner.markor.frontend.filesearch;
 
 import android.app.Activity;
+import android.text.InputType;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.Window;
@@ -20,6 +21,7 @@ import androidx.core.content.ContextCompat;
 
 import net.gsantner.markor.R;
 import net.gsantner.markor.model.AppSettings;
+import net.gsantner.markor.util.ReMarkorSearchFilter;
 import net.gsantner.opoc.util.GsContextUtils;
 import net.gsantner.opoc.wrapper.GsCallback;
 
@@ -132,6 +134,19 @@ public class FileSearchDialog {
             onlyFirstContentMatchCheckBox.setVisibility(View.GONE);
         }
 
+        // ReMarkor: limit the search by file name and size
+        final AppCompatEditText nameFilterEditText = new AppCompatEditText(activity);
+        final AppCompatEditText maxSizeEditText = new AppCompatEditText(activity);
+        addLabeledInput(dialogLayout, margins, textColor, R.string.remarkor_search_name_filter, nameFilterEditText,
+                appSettings.getString(R.string.pref_key__search_name_filter, ""));
+        nameFilterEditText.setHint(R.string.remarkor_search_name_filter_hint);
+        nameFilterEditText.setHintTextColor((textColor & 0x00FFFFFF) | 0x99000000);
+        if (options.enableSearchInContent) {
+            addLabeledInput(dialogLayout, margins, textColor, R.string.remarkor_search_max_size, maxSizeEditText,
+                    appSettings.getString(R.string.pref_key__search_max_size_mb, "1"));
+            maxSizeEditText.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        }
+
         // ScrollView
         scrollView.addView(dialogLayout);
 
@@ -156,6 +171,14 @@ public class FileSearchDialog {
                 opt.maxSearchDepth = appSettings.getSearchMaxDepth();
                 if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
                     opt.password = appSettings.getDefaultPassword();
+                }
+                // ReMarkor
+                opt.nameFilter = nameFilterEditText.getText().toString();
+                appSettings.setString(R.string.pref_key__search_name_filter, opt.nameFilter);
+                if (options.enableSearchInContent) {
+                    final String maxSize = maxSizeEditText.getText().toString();
+                    opt.maxContentBytes = ReMarkorSearchFilter.bytes(maxSize);
+                    appSettings.setString(R.string.pref_key__search_max_size_mb, maxSize);
                 }
                 appSettings.setSearchQueryRegexUsing(opt.isRegexQuery);
                 appSettings.setSearchQueryCaseSensitivity(opt.isCaseSensitiveQuery);
@@ -185,5 +208,17 @@ public class FileSearchDialog {
             window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE | WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
             window.setLayout(WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT);
         }
+    }
+
+    // ReMarkor: a small title with a text field under it
+    private static void addLabeledInput(final LinearLayout layout, final LinearLayout.LayoutParams margins, final int textColor,
+                                        final @StringRes int label, final AppCompatEditText input, final String value) {
+        final TextView title = new TextView(layout.getContext());
+        title.setText(label);
+        layout.addView(title, margins);
+        input.setSingleLine(true);
+        input.setTextColor(textColor);
+        input.setText(value);
+        layout.addView(input, margins);
     }
 }

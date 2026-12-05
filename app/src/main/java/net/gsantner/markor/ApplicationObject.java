@@ -38,7 +38,7 @@ public class ApplicationObject extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
-        ReMarkorCrashReporter.install(this); // ReMarkor: crash reports on test builds
+        ReMarkorCrashReporter.install(this); // ReMarkor: crash reports
         _app = this;
         _appSettings = new AppSettings(getApplicationContext());
 

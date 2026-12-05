@@ -19,7 +19,6 @@
         android:key="@string/pref_key__remarkor_changelog"
         android:title="@string/remarkor_changelog" />
 
-    <!-- Only shown in test builds -->
     <Preference
         android:icon="@drawable/ic_bug_report_black_24dp"
         android:key="@string/pref_key__remarkor_crash_report"

@@ -10,6 +10,7 @@ import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.WindowManager;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -34,7 +35,7 @@ import java.util.Date;
 import java.util.Locale;
 
 /**
- * Saves a report when the app crashes and offers it on the next start. Test builds only.
+ * Saves a report when the app crashes and offers it on the next start.
  * Nothing is sent anywhere, the report stays on the device until the user copies or shares it.
  * Only Java crashes are caught, not freezes or crashes in native code.
  */
@@ -44,10 +45,6 @@ public class ReMarkorCrashReporter {
     private static final int MAX_LENGTH = 60000; // Android limits how much text can be shared or copied
 
     public static void install(final Application app) {
-        if (!BuildConfig.IS_TEST_BUILD) {
-            return;
-        }
-
         final Thread.UncaughtExceptionHandler previous = Thread.getDefaultUncaughtExceptionHandler();
         Thread.setDefaultUncaughtExceptionHandler((thread, error) -> {
             try {
@@ -101,14 +98,14 @@ public class ReMarkorCrashReporter {
         if (new File(activity.getFilesDir(), REPORT_FILE).exists()) {
             showReport(activity, R.string.remarkor_crash_last);
         } else {
-            new AlertDialog.Builder(activity)
+            widen(new AlertDialog.Builder(activity)
                     .setTitle(R.string.remarkor_crash_last)
                     .setMessage(R.string.remarkor_crash_none)
                     .setPositiveButton(android.R.string.ok, null)
                     .setNeutralButton(R.string.remarkor_crash_test, (dialog, which) -> {
                         throw new RuntimeException("ReMarkor test crash");
                     })
-                    .show();
+                    .show());
         }
     }
 
@@ -151,7 +148,7 @@ public class ReMarkorCrashReporter {
 
     private static void showReport(final Activity activity, final int title) {
         final String report = read(activity);
-        new AlertDialog.Builder(activity)
+        widen(new AlertDialog.Builder(activity)
                 .setTitle(title)
                 .setMessage(report)
                 .setPositiveButton(R.string.remarkor_crash_share, (dialog, which) -> {
@@ -166,6 +163,13 @@ public class ReMarkorCrashReporter {
                     Toast.makeText(activity, R.string.remarkor_crash_copied, Toast.LENGTH_SHORT).show();
                 })
                 .setNegativeButton(R.string.remarkor_crash_dismiss, null)
-                .show();
+                .show());
+    }
+
+    // As wide as the new file dialog, so the buttons fit
+    private static void widen(final AlertDialog dialog) {
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
+        }
     }
 }

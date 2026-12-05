@@ -310,6 +310,8 @@ public class GsFileBrowserFragment extends GsFragmentBase<GsSharedPreferencesPro
             termuxItem.setVisible(termuxFolder && (termuxCopy || (ReMarkorTermux.MODE_TERMUX.equals(termuxMode) && ReMarkorTermux.isInstalled(requireContext()))));
             _fragmentMenu.findItem(R.id.action_fs_copy_to_clipboard).setVisible(selMulti1 && selTextFilesOnly);
             _fragmentMenu.findItem(R.id.action_create_shortcut).setVisible(selMulti1 && (selFilesOnly || selDirectoriesOnly));
+            _fragmentMenu.findItem(R.id.action_remarkor_theme).setVisible(!_filesystemViewerAdapter.areItemsSelected()
+                    && net.gsantner.markor.util.ReMarkorThemeButton.isShown(_appSettings)); // ReMarkor
             _fragmentMenu.findItem(R.id.action_check_all).setVisible(_filesystemViewerAdapter.areItemsSelected() && selCount < totalCount);
             _fragmentMenu.findItem(R.id.action_clear_selection).setVisible(_filesystemViewerAdapter.areItemsSelected());
 
@@ -339,6 +341,11 @@ public class GsFileBrowserFragment extends GsFragmentBase<GsSharedPreferencesPro
 
     @Override
     public boolean onBackPressed() {
+        // ReMarkor: Back first ends the selection
+        if (_filesystemViewerAdapter != null && _filesystemViewerAdapter.areItemsSelected()) {
+            _filesystemViewerAdapter.unselectAll();
+            return true;
+        }
         if (_filesystemViewerAdapter != null && _filesystemViewerAdapter.goBack()) {
             return true;
         }
@@ -424,6 +431,10 @@ public class GsFileBrowserFragment extends GsFragmentBase<GsSharedPreferencesPro
             }
             case R.id.action_import: {
                 showImportDialog();
+                return true;
+            }
+            case R.id.action_remarkor_theme: { // ReMarkor
+                net.gsantner.markor.util.ReMarkorThemeButton.next(requireActivity());
                 return true;
             }
             case R.id.action_search: {

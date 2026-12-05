@@ -8,7 +8,6 @@ import android.widget.Toast;
 
 import androidx.preference.Preference;
 
-import net.gsantner.markor.BuildConfig;
 import net.gsantner.markor.R;
 import net.gsantner.markor.util.ReMarkorCrashReporter;
 import net.gsantner.opoc.format.GsSimpleMarkdownParser;
@@ -97,7 +96,6 @@ public class ReMarkorInfoFragment extends MoreInfoFragment {
     @Override
     public synchronized void doUpdatePreferences() {
         super.doUpdatePreferences();
-        setPreferenceVisible(R.string.pref_key__remarkor_crash_report, BuildConfig.IS_TEST_BUILD);
         if (getContext() != null && findPreference(R.string.pref_key__remarkor_base_info) != null) {
             updateSummary(R.string.pref_key__remarkor_base_info, String.format("Version: v%s (%s)\nCommit: %s\nCommit date: %s",
                     getString(R.string.remarkor_base_version), getString(R.string.remarkor_base_version_code),

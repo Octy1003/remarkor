@@ -75,6 +75,8 @@ public class FileSearchEngine {
         public boolean isShowMatchPreview = true;
         public char[] password = new char[0];
         public int message = 0;
+        public String nameFilter = ""; // ReMarkor: see ReMarkorSearchFilter
+        public long maxContentBytes = 0; // ReMarkor: larger files are not searched inside, 0 for no limit
     }
 
     public static class FitFile {
@@ -123,6 +125,7 @@ public class FileSearchEngine {
         // _matcher.reset() is _not_ thread safe. Will need alternate approach when we make search parallel
         private final Matcher _matcher;
 
+        private final net.gsantner.markor.util.ReMarkorSearchFilter _nameFilter; // ReMarkor
         private Snackbar _snackBar;
         private Integer _countCheckedFiles = 0;
         private final List<FitFile> _result = new ArrayList<>();
@@ -132,6 +135,7 @@ public class FileSearchEngine {
         public QueueSearchFilesTask(final SearchOptions config, final GsCallback.a1<List<FitFile>> callback) {
             _config = config;
             _callback = callback;
+            _nameFilter = new net.gsantner.markor.util.ReMarkorSearchFilter(config.nameFilter); // ReMarkor
 
             _config.query = _config.isCaseSensitiveQuery ? _config.query : _config.query.toLowerCase();
             splitRegexExactFiles(config.ignoredDirectories, _ignoredExactDirs, _ignoredRegexDirs);
@@ -240,12 +244,15 @@ public class FileSearchEngine {
                     final String relPath = file.getAbsolutePath().substring(trimSize);
 
                     final int beforeContentCount = _result.size();
-                    if (_config.isSearchInContent && !isDir && file.canRead() && GsFileUtils.isTextFile(file)) {
+                    // ReMarkor: with a name filter only matching files are results (folders are still gone through)
+                    final boolean wanted = _nameFilter.isEmpty() || (!isDir && _nameFilter.matches(file.getName()));
+                    final boolean smallEnough = _config.maxContentBytes <= 0 || file.length() <= _config.maxContentBytes; // ReMarkor
+                    if (wanted && smallEnough && _config.isSearchInContent && !isDir && file.canRead() && GsFileUtils.isTextFile(file)) {
                         getContentMatches(file, relPath, _config.isOnlyFirstContentMatch);
                     }
 
                     // Search name if directory or not already included due to content
-                    if (isDir || _result.size() == beforeContentCount) {
+                    if (wanted && (isDir || _result.size() == beforeContentCount)) {
                         if (_config.isRegexQuery ? _matcher.reset(name).matches() : name.contains(_config.query)) {
                             _result.add(new FitFile(file, relPath, isDir, null));
                         }

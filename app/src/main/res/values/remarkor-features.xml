@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor: search filters, theme button, Ultra Zen -->
+<resources>
+    <string name="pref_key__search_name_filter" translatable="false">pref_key__search_name_filter</string>
+    <string name="pref_key__search_max_size_mb" translatable="false">pref_key__search_max_size_mb</string>
+    <string name="pref_key__ultra_zen" translatable="false">pref_key__ultra_zen</string>
+    <string name="pref_key__theme_button" translatable="false">pref_key__theme_button</string>
+    <string name="remarkor_search_name_filter">File name must contain either:</string>
+    <string name="remarkor_search_name_filter_hint">2026, .md, .txt (regex or extensions)</string>
+    <string name="remarkor_search_max_size">Search inside files up to (MB), empty for no limit</string>
+    <string name="remarkor_switch_theme">Switch theme</string>
+    <string name="remarkor_theme_button">Theme button in menus</string>
+    <string name="remarkor_theme_button_summary">A menu entry which goes through Light, Dark and AMOLED black</string>
+    <string name="remarkor_ultra_zen">Ultra Zen mode</string>
+    <string name="remarkor_ultra_zen_summary">Zen mode also hides the status and navigation bars and fills the whole screen</string>
+</resources>
