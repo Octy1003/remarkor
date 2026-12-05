@@ -34,7 +34,6 @@
     <!-- ReMarkor: defaults shown by the color pickers, see ReMarkorColors -->
     <color name="remarkor_default_accent">#C1F7C1</color>
     <color name="remarkor_default_secondary">#263126</color>
-    <color name="remarkor_default_syntax">#EF6D01</color>
 
     <!-- ReMarkor: app icon backgrounds -->
     <color name="ic_remarkor_bg_blueprint">#0083BC</color>

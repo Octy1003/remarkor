@@ -462,8 +462,6 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="toolbar_preset_choose">Alege presetarea</string>
     <string name="toolbar_preset_name">Nume</string>
     <string name="toolbar_preset_keep_one">Cel puțin o presetare rămâne</string>
-    <string name="show_toolbar_toggle">Comutator bară de instrumente</string>
-    <string name="show_toolbar_toggle_summary">Arată intrarea Bară de instrumente (dezactivare și presetări) în meniul editorului</string>
     <string name="bottom_bar_pill">Pastilă în loc de cerc</string>
     <string name="bottom_bar_pill_summary">Pictograma selectată din bara de jos primește un fundal lat, rotunjit</string>
     <string name="intuitive_new_file_buttons">Butoane intuitive pentru crearea fișierelor/dosarelor</string>
@@ -473,4 +471,6 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="widget_max_chars">Limita de caractere a widgetului</string>
     <string name="widget_limits_warning">Widgetul afișează începutul unui fișier, până la prima limită atinsă. Limitele mai mari fac widgetul mai lent, iar fișierele foarte mari îl pot opri din funcționare.</string>
     <string name="fully_offline_summary">Previzualizarea nu încarcă niciodată nimic de pe internet, de exemplu imagini online. Redeschide o notiță după ce schimbi asta. Imaginile descărcate anterior rămân în cache.</string>
+    <string name="file_widget_edit">Editează widgetul</string>
+    <string name="file_widget_pick_new">Alege alt fișier</string>
 </resources>

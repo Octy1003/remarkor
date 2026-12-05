@@ -57,11 +57,12 @@ These are changed most heavily, or hold build settings. Look at them first after
 | **File widget limits** (lines and characters, only the start of a file is read) | `AppSettings` |
 | **Fully offline** (the preview blocks all network loads) | `DocumentEditAndViewFragment`, `AppSettings` |
 | **Status bar and search icons** (dark icons on light bars) | `MarkorBaseActivity`, `DocumentEditAndViewFragment` |
-| **Search progress** (files checked / all files, with a bar) | `FileSearchEngine` |
+| **Search progress** (files checked / all files, with a bar, colored like the menus) | `FileSearchEngine` |
+| **Changelog popup** shows the ReMarkor changelog, once per version name | `MainActivity`, `AppSettings` |
 | **Link long press in view mode** opens a small dialog | `DocumentEditAndViewFragment` |
 | **Back ends the file selection** | `GsFileBrowserFragment` |
 | **Zen mode** (hide the header while writing) | `MainActivity`, `DocumentActivity`, `DocumentEditAndViewFragment` |
-| **Editor toolbar** (default order, hidden unless turned on, bar colors, one Toolbar entry in the editor menu for off and presets, toolbar presets) | `ActionButtonBase`, `DocumentEditAndViewFragment`, `AppSettings`, `document__edit__menu.xml`, `document__fragment__edit.xml` |
+| **Editor toolbar** (default order, bar colors, one Toolbar entry in the editor menu for off and presets, toolbar presets) | `ActionButtonBase`, `DocumentEditAndViewFragment`, `AppSettings`, `document__edit__menu.xml`, `document__fragment__edit.xml` |
 | **To-do.txt** (auto date can be turned off, and is off by default) | `TodoTxtAutoTextFormatter`, `FormatRegistry`, `AppSettings` |
 | **Windows** (a file already open in a window comes forward instead of opening again (or, if it is visible in split screen, only a toast), read-only window with a raw syntax view, refresh button and search without replace; also touches `TextSearchViewHolder`) | `DocumentActivity`, `DocumentEditAndViewFragment`, `document__edit__menu.xml`, `preferences_master.xml` (marker setting) |
 | **New file dialog** (own dialog style, FILE button, Cancel/Folder/File together on the right, can be switched back) | `NewFileDialog` |
@@ -107,7 +108,7 @@ Most changes are marked with a `// ReMarkor` comment.
   signed with a permanent key through the `REMARKOR_KEYSTORE_*` environment variables.
 - `app/proguard-rules.pro`: keeps `ReMarkorUnlockPreference`, which is created by name from the settings XML.
 - `.github/workflows/build-android-project.yml`: build and cache setup.
-- `ReMarkorColors`: built-in palettes, the secret Cutesy palette (shown once hidden looks are unlocked) and palettes saved by the user (a settings string, one per line).
+- `ReMarkorColors`: built-in palettes, the secret Cutesy palette (shown once hidden looks are unlocked) and palettes saved by the user (a settings string, one per line). Any palette can be removed except the last one; built-in ones can be restored. `updateStoredColors` runs once (from `ApplicationObject`).
 - `TextConverterBase`: View mode `::selection` uses the editor's text highlight color.
 - `DocumentActivity`: the window name in recents is the file name when separate windows are on.
 - `README.md`, `res/raw/licenses_3rd_party.md`: ReMarkor texts.

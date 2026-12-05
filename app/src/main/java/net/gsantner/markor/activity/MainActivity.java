@@ -349,15 +349,10 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
         // Show changelog etc.
         try {
             if (_appSettings.isAppCurrentVersionFirstStart(true)) {
-                GsSimpleMarkdownParser smp = GsSimpleMarkdownParser.get().setDefaultSmpFilter(GsSimpleMarkdownParser.FILTER_ANDROID_TEXTVIEW);
-                String html = "";
-                html += smp.parse(getString(R.string.copyright_license_text_official).replace("\n", "  \n"), "").getHtml();
-                html += "<br/><br/><br/><big><big>" + getString(R.string.changelog) + "</big></big><br/>" + smp.parse(getResources().openRawResource(R.raw.changelog), "", GsSimpleMarkdownParser.FILTER_ANDROID_TEXTVIEW);
-                html += "<br/><br/><br/><big><big>" + getString(R.string.licenses) + "</big></big><br/>" + smp.parse(getResources().openRawResource(R.raw.licenses_3rd_party), "").getHtml();
-                if (GsContextUtils.instance.isDarkModeEnabled(this)) {
-                    html = html.replace("font color='#000000'", "font color='#D3D3D3'");
-                }
-                _cu.showDialogWithHtmlTextView(this, 0, html);
+                // ReMarkor: only the ReMarkor changelog. Licenses and the Markor changelog are in the Others tab
+                final String html = GsSimpleMarkdownParser.get().parse(getResources().openRawResource(R.raw.remarkor_changelog),
+                        "", GsSimpleMarkdownParser.FILTER_ANDROID_TEXTVIEW).getHtml();
+                _cu.showDialogWithHtmlTextView(this, R.string.remarkor_changelog, html);
             }
         } catch (IOException e) {
             e.printStackTrace();

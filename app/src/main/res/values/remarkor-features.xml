@@ -14,6 +14,7 @@
     <string name="remarkor_search_progress">%1$d / %2$d files · %3$d matches</string>
     <string name="remarkor_theme_system">Theme: follows the system</string>
 
+    <string name="remarkor_ultra_zen" translatable="false">Ultra Zen</string>
     <string name="pref_key__zen_mode_type" translatable="false">pref_key__zen_mode_type</string>
     <string-array name="pref_arrkeys__zen_mode" translatable="false">
         <item>off</item>
@@ -23,6 +24,6 @@
     <string-array name="pref_arrdisp__zen_mode">
         <item>@string/quick_access_recent_off</item>
         <item>Zen</item>
-        <item>Ultra Zen</item>
+        <item>@string/remarkor_ultra_zen</item>
     </string-array>
 </resources>

@@ -4,6 +4,7 @@ package net.gsantner.markor.util;
 import android.content.Context;
 import android.graphics.Color;
 import android.os.Build;
+import android.text.TextUtils;
 import android.util.Log;
 
 import androidx.annotation.StringRes;
@@ -17,6 +18,7 @@ import net.gsantner.markor.model.AppSettings;
 import net.gsantner.opoc.util.GsContextUtils;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -26,8 +28,9 @@ public final class ReMarkorColors {
     // The color sets. Dev builds default to Blueprint, see also flavorAtest/res/values/colors.xml
     public static final int GREEN_ACCENT = 0xFFC1F7C1;
     public static final int GREEN_SECONDARY = 0xFF263126;
-    public static final int BLUEPRINT_ACCENT = 0xFFBDE6FA;
-    public static final int BLUEPRINT_SECONDARY = 0xFF0A3A55;
+    public static final int BLUEPRINT_ACCENT = 0xFF64F0E2;
+    public static final int BLUEPRINT_SECONDARY = 0xFF2C4A5C;
+    public static final int BLUEPRINT_SYNTAX = 0xFF6CEFAC;
     public static final int DEFAULT_ACCENT = BuildConfig.IS_TEST_BUILD ? BLUEPRINT_ACCENT : GREEN_ACCENT;
     public static final int DEFAULT_SECONDARY = BuildConfig.IS_TEST_BUILD ? BLUEPRINT_SECONDARY : GREEN_SECONDARY;
     public static final int DEFAULT_SYNTAX = 0xFFEF6D01;
@@ -42,9 +45,11 @@ public final class ReMarkorColors {
         private final int accent;
         private final int secondary;
         private final int syntax;
+        private String key; // Names a built-in palette, to remember that it was removed
 
-        private Preset(final @StringRes int name, final int accent, final int secondary, final int syntax) {
+        private Preset(final String key, final @StringRes int name, final int accent, final int secondary, final int syntax) {
             this(name, null, accent, secondary, syntax);
+            this.key = key;
         }
 
         private Preset(final @StringRes int nameRes, final String customName, final int accent, final int secondary, final int syntax) {
@@ -59,7 +64,7 @@ public final class ReMarkorColors {
             return nameRes != 0 ? context.getString(nameRes) : customName;
         }
 
-        /** Palettes the user saved can be deleted, the built-in ones cannot. */
+        /** A palette the user saved. */
         public boolean isCustom() {
             return nameRes == 0;
         }
@@ -71,16 +76,19 @@ public final class ReMarkorColors {
             settings.setBool(R.string.pref_key__syntax_color_custom, syntax != 0);
             if (syntax != 0) {
                 settings.setInt(R.string.pref_key__syntax_color, syntax);
+            } else {
+                // Do not keep the syntax color of the previous palette around
+                settings.remove(R.string.pref_key__syntax_color);
             }
         }
     }
 
-    private static final Preset GREEN = new Preset(R.string.color_preset_pastel_green, GREEN_ACCENT, GREEN_SECONDARY, 0);
-    private static final Preset BLUEPRINT = new Preset(R.string.app_icon_blueprint, BLUEPRINT_ACCENT, BLUEPRINT_SECONDARY, 0);
-    private static final Preset GRAYSCALE = new Preset(R.string.color_preset_grayscale, 0xFFE0E0E0, 0xFF474747, 0);
+    private static final Preset GREEN = new Preset("green", R.string.color_preset_pastel_green, GREEN_ACCENT, GREEN_SECONDARY, 0);
+    private static final Preset BLUEPRINT = new Preset("blueprint", R.string.app_icon_blueprint, BLUEPRINT_ACCENT, BLUEPRINT_SECONDARY, BLUEPRINT_SYNTAX);
+    private static final Preset GRAYSCALE = new Preset("grayscale", R.string.color_preset_grayscale, 0xFFE0E0E0, 0xFF474747, 0);
     /** Secret palette, listed once the hidden looks are unlocked. */
-    private static final Preset CUTESY = new Preset(R.string.color_preset_cutesy, 0xFFFF1493, 0xFF390769, 0);
-    private static final Preset MARKOR = new Preset(R.string.color_preset_markor, 0xFFF04B4B, 0xFF1F1F36, DEFAULT_SYNTAX);
+    private static final Preset CUTESY = new Preset("cutesy", R.string.color_preset_cutesy, 0xFFFF1493, 0xFF390769, 0);
+    private static final Preset MARKOR = new Preset("markor", R.string.color_preset_markor, 0xFFF04B4B, 0xFF1F1F36, DEFAULT_SYNTAX);
 
     /** The presets to offer. The default of this build comes first. */
     public static List<Preset> presets(final AppSettings settings) {
@@ -102,8 +110,41 @@ public final class ReMarkorColors {
         if (ReMarkorIcons.isUnlocked(settings)) {
             presets.add(CUTESY);
         }
+        final List<String> removed = removedBuiltIns(settings);
+        for (int i = presets.size() - 1; i >= 0; i--) {
+            if (removed.contains(presets.get(i).key)) {
+                presets.remove(i);
+            }
+        }
         presets.addAll(customPresets(settings));
         return presets;
+    }
+
+    // Built-in palettes the user removed, comma separated keys
+    private static final String REMOVED_PALETTES = "removed_color_palettes";
+
+    private static List<String> removedBuiltIns(final AppSettings settings) {
+        return new ArrayList<>(Arrays.asList(settings.getString(REMOVED_PALETTES, "").split(",")));
+    }
+
+    public static boolean hasRemovedBuiltIns(final AppSettings settings) {
+        return !settings.getString(REMOVED_PALETTES, "").isEmpty();
+    }
+
+    public static void restoreBuiltIns(final AppSettings settings) {
+        settings.setString(REMOVED_PALETTES, "");
+    }
+
+    /** Removes a palette from the list. Built-in ones can be brought back with {@link #restoreBuiltIns}. */
+    public static void remove(final AppSettings settings, final Preset preset) {
+        if (preset.isCustom()) {
+            deleteCustom(settings, preset);
+            return;
+        }
+        final List<String> removed = removedBuiltIns(settings);
+        removed.remove("");
+        removed.add(preset.key);
+        settings.setString(REMOVED_PALETTES, TextUtils.join(",", removed));
     }
 
     // Palettes the user saved: one per line, "name<TAB>accent<TAB>secondary<TAB>syntax" with the colors as numbers
@@ -145,11 +186,11 @@ public final class ReMarkorColors {
             }
         }
         custom.add(new Preset(0, clean, chosenAccent(settings), chosenSecondary(settings),
-                settings.getBool(R.string.pref_key__syntax_color_custom, false) ? chosenSyntax(settings) : 0));
+                hasOwnSyntaxColor(settings) ? chosenSyntax(settings) : 0));
         saveCustomPresets(settings, custom);
     }
 
-    public static void deleteCustom(final AppSettings settings, final Preset preset) {
+    private static void deleteCustom(final AppSettings settings, final Preset preset) {
         final List<Preset> custom = customPresets(settings);
         for (int i = custom.size() - 1; i >= 0; i--) {
             if (custom.get(i).customName.equals(preset.customName)) {
@@ -178,6 +219,41 @@ public final class ReMarkorColors {
 
     public static int chosenSyntax(final AppSettings settings) {
         return chosen(settings, R.string.pref_key__syntax_color, DEFAULT_SYNTAX);
+    }
+
+    /** The separate syntax color is switched on, and a color has actually been set for it. */
+    private static boolean hasOwnSyntaxColor(final AppSettings settings) {
+        return settings.getBool(R.string.pref_key__syntax_color_custom, false)
+                && settings.getInt(R.string.pref_key__syntax_color, 0) != 0;
+    }
+
+    private static final String COLORS_UPDATED = "remarkor_colors_updated_1";
+
+    /**
+     * Runs once. Moves Blueprint users to its new colors, and forgets the orange syntax color which
+     * the settings screen used to store on its own.
+     */
+    public static void updateStoredColors(final AppSettings settings) {
+        if (settings.getBool(COLORS_UPDATED, false)) {
+            return;
+        }
+        settings.setBool(COLORS_UPDATED, true);
+        final int accent = chosenAccent(settings);
+        final int secondary = chosenSecondary(settings);
+        final int stored = settings.getInt(R.string.pref_key__syntax_color, 0);
+        final boolean ownSyntax = hasOwnSyntaxColor(settings) && (0xFF000000 | stored) != DEFAULT_SYNTAX;
+        final boolean blueprint = (accent == 0xFFBDE6FA && secondary == 0xFF0A3A55)
+                || (accent == BLUEPRINT_ACCENT && secondary == BLUEPRINT_SECONDARY);
+        if (blueprint) {
+            if (ownSyntax) { // Keep a hand picked syntax color
+                settings.setInt(R.string.pref_key__accent_color_v2, BLUEPRINT_ACCENT);
+                settings.setInt(R.string.pref_key__secondary_accent_color_v2, BLUEPRINT_SECONDARY);
+            } else {
+                BLUEPRINT.applyTo(settings);
+            }
+        } else if (stored != 0 && (0xFF000000 | stored) == DEFAULT_SYNTAX && accent != MARKOR.accent) {
+            settings.remove(R.string.pref_key__syntax_color);
+        }
     }
 
     private static boolean isMaterialYou(final AppSettings settings) {
@@ -233,7 +309,7 @@ public final class ReMarkorColors {
      * if it is readable on the editor background, or whichever of the two colors stands out more.
      */
     public static int highlightColor(final AppSettings settings) {
-        if (!isMaterialYou(settings) && settings.getBool(R.string.pref_key__syntax_color_custom, false)) {
+        if (!isMaterialYou(settings) && hasOwnSyntaxColor(settings)) {
             return chosenSyntax(settings);
         }
         final InUse colors = resolve(settings.getContext(), settings);

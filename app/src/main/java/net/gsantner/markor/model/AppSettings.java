@@ -358,12 +358,16 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
         return getBool(R.string.pref_key__todotxt__add_completion_date_for_todos, true);
     }
 
+    // ReMarkor: goes by the version name, which also changes with a new ReMarkor version.
+    // The build time of test builds is left out, so the changelog does not show after every build.
     public boolean isAppCurrentVersionFirstStart(boolean doSet) {
-        int value = getInt(R.string.pref_key__app_first_start_current_version, -1);
+        final String version = BuildConfig.IS_TEST_BUILD
+                ? BuildConfig.VERSION_NAME.replaceFirst("-[0-9]{4}$", "") : BuildConfig.VERSION_NAME;
+        final String value = getString("remarkor_changelog_shown_for", "");
         if (doSet) {
-            setInt(R.string.pref_key__app_first_start_current_version, BuildConfig.VERSION_CODE);
+            setString("remarkor_changelog_shown_for", version);
         }
-        return value != BuildConfig.VERSION_CODE;
+        return !version.equals(value);
     }
 
     public float getEditorLineSpacing() {
@@ -784,10 +788,6 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
 
     public void setToolbarHidden(final boolean hidden) {
         setBool(R.string.pref_key__toolbar_hidden, hidden);
-    }
-
-    public boolean isToolbarToggleOptionShown() {
-        return getBool(R.string.pref_key__show_toolbar_toggle, true);
     }
 
     // ReMarkor: pill instead of circle behind the selected bottom bar icon

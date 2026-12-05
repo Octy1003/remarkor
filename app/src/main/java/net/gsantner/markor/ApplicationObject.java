@@ -42,6 +42,7 @@ public class ApplicationObject extends Application {
         _app = this;
         _appSettings = new AppSettings(getApplicationContext());
         _appSettings.getZenMode(); // ReMarkor: set before the settings screen shows it
+        net.gsantner.markor.util.ReMarkorColors.updateStoredColors(_appSettings); // ReMarkor
 
         // Per https://stackoverflow.com/a/54191884/4717438
         try {

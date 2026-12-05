@@ -167,6 +167,12 @@ public class SettingsActivity extends MarkorBaseActivity {
 
         @Override
         public void doUpdatePreferences() {
+            // ReMarkor: until one is picked, the syntax color shown is the automatic one. No XML default,
+            // as the color preference would store it right away.
+            final Preference syntaxColor = findPreference(R.string.pref_key__syntax_color);
+            if (syntaxColor != null && getContext() != null) {
+                syntaxColor.setDefaultValue(ReMarkorColors.highlightColor(_appSettings));
+            }
             String remove = "/storage/emulated/0/";
             updateSummary(R.string.pref_key__notebook_directory,
                     _cu.htmlToSpanned("<small><small>" + _appSettings.getNotebookDirectory().getAbsolutePath().replace(remove, "") + "</small></small>")
@@ -556,16 +562,25 @@ public class SettingsActivity extends MarkorBaseActivity {
         // ReMarkor: sets accent, secondary and syntax color in one go. The last entry saves the colors in use as a new palette.
         private void showColorPresets() {
             final List<ReMarkorColors.Preset> presets = ReMarkorColors.presets(_appSettings);
-            final String[] names = new String[presets.size() + 1];
+            final boolean canRestore = ReMarkorColors.hasRemovedBuiltIns(_appSettings);
+            final String[] names = new String[presets.size() + (canRestore ? 2 : 1)];
             for (int i = 0; i < presets.size(); i++) {
                 names[i] = presets.get(i).label(getActivity());
             }
             names[presets.size()] = "+ " + getString(R.string.color_preset_save_current);
+            if (canRestore) {
+                names[presets.size() + 1] = getString(R.string.color_preset_restore);
+            }
             final AlertDialog dialog = new AlertDialog.Builder(getActivity())
                     .setTitle(R.string.color_preset)
                     .setItems(names, (d, which) -> {
                         if (which == presets.size()) {
                             askPaletteName();
+                            return;
+                        }
+                        if (which > presets.size()) {
+                            ReMarkorColors.restoreBuiltIns(_appSettings);
+                            showColorPresets();
                             return;
                         }
                         presets.get(which).applyTo(_appSettings);
@@ -574,9 +589,9 @@ public class SettingsActivity extends MarkorBaseActivity {
                     })
                     .create();
             dialog.show();
-            // Hold a saved palette to delete it
+            // Hold a palette to delete it. The last one stays
             dialog.getListView().setOnItemLongClickListener((parent, view, position, id) -> {
-                if (position >= presets.size() || !presets.get(position).isCustom()) {
+                if (position >= presets.size() || presets.size() <= 1) {
                     return false;
                 }
                 final ReMarkorColors.Preset preset = presets.get(position);
@@ -584,7 +599,7 @@ public class SettingsActivity extends MarkorBaseActivity {
                         .setTitle(preset.label(getActivity()))
                         .setMessage(R.string.color_preset_delete_question)
                         .setPositiveButton(R.string.delete, (d, which) -> {
-                            ReMarkorColors.deleteCustom(_appSettings, preset);
+                            ReMarkorColors.remove(_appSettings, preset);
                             dialog.dismiss();
                             showColorPresets();
                         })

@@ -13,6 +13,7 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Choose a notes folder: the page shows the chosen path
 - [ ] "Tour" opens the intro slides and returns. The slides follow light and dark mode (pure black with AMOLED black) and the text and arrows can be read
 - [ ] Start: the app opens on the main screen, with no changelog popup
+- [ ] Updating an existing install: the ReMarkor changelog pops up once, readable in light and dark, and not again after the next test build
 - [ ] Notes folder, quick note and to-do files exist in the chosen folder
 - [ ] Rotating the phone during onboarding keeps the page and the choices
 
@@ -61,20 +62,18 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Zen mode, then rotate the phone: it stays on
 - [ ] Zen mode in the main screen, then switch tab: it ends
 - [ ] To-do.txt: a new line has no date by default, and gets today's date when the setting is on
-- [ ] Editor toolbar: Markdown and To-do toolbars start hidden, and the order is as expected when turned on
+- [ ] Editor toolbar: Markdown and To-do toolbars are shown by default ("show toolbar" on in the tool order screen), in the expected order
 - [ ] Editor toolbar color matches the top and bottom bars (flat and colored bars, light and dark), and the icons can be read
 - [ ] Editor menu "Toolbar" (wrench): the list has Toolbar off, Own toolbar of the file type, and the presets. Off hides the toolbar in every file type and is kept after reopening a file
-- [ ] With the main presets switch off, the entry is "Hide toolbar" / "Show toolbar" and just flips it
 - [ ] Settings > ReMarkor > Toolbar presets: "Edit presets" opens with one preset ("My toolbar"). Toggle and drag tools, go back, reopen: it is kept
 - [ ] Presets: new (empty, or a copy of the open one with the checkbox), rename, delete (the last one cannot be deleted), choose
-- [ ] Choosing "Own toolbar of the file type" shows that file type's own toolbar, a preset shows the preset. The toolbar appears even for Markdown and To-do.txt, which hide theirs by default
+- [ ] Choosing "Own toolbar of the file type" shows that file type's own toolbar, a preset shows the preset. The toolbar appears even for a file type with "show toolbar" off
 - [ ] The preset editor lists every tool once (Bold, Italic, Headings ... appear one time, not once per file type)
 - [ ] A preset only shows the tools the file type has (Markdown tools do not show in plain text), and a tool like Bold appears in each file type that has it, in the preset's place
 - [ ] Turning a tool off in a preset turns it off in every file type
 - [ ] "Remember preset for each file type" off: the choice applies to all file types. On: each file type keeps its own
 - [ ] "Use presets for" off for a file type: it uses its own toolbar and the editor menu has no preset entry
-- [ ] Main switch off: no Toolbar entry at all in the editor menu (and the "Toolbar toggle" setting is greyed out), every file type has exactly its old toolbar, even if the toolbar was set to off before. Per-file-type settings are unchanged after using presets
-- [ ] Settings: switching off "Toolbar toggle" removes that entry from the editor menu
+- [ ] Main switch off: no Toolbar entry at all in the editor menu, every file type has exactly its old toolbar, even if the toolbar was set to off before. Per-file-type settings are unchanged after using presets
 
 ## File browser
 
@@ -85,6 +84,7 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 
 - [ ] Adding it asks for a file, and the file name can be shown or hidden
 - [ ] Adding it and pressing Cancel (in the picker, with Back, or in the options dialog) leaves a widget saying to choose a file. Tapping it opens the picker again
+- [ ] Editing a widget which shows a file (long press, reconfigure): "Edit widget" with the file name switch, Pick new file, Cancel, OK
 - [ ] Markdown: headings, bold, italic, links, lists with checkboxes, code blocks and rules look right
 - [ ] Markdown view mode: checked/unchecked checkboxes use the accent color (not red) in dark, AMOLED and light themes, with different accent colors
 - [ ] To-do.txt: dates are hidden, done tasks are struck through, projects and contexts are colored
@@ -100,7 +100,9 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] A fresh install has four presets (Default, Formatting and Links, Editing and Shortcuts, Power User) with the shared tool order. Menu > Add the default presets re-adds deleted ones
 - [ ] Settings > ReMarkor > Features > "Termux in the folder menu": Copy path (default) shows "Copy path" in the folder menu (it also works without Termux installed), Open in Termux shows that, Off hides the entry. Someone who had the old switch off still has it off until they pick something. The setting is named "Use folder path to". Widget is its own submenu with the add button and limits
 - [ ] Dragging tools in a preset and reopening it keeps the order, in the editor toolbar too
-- [ ] Color preset: saving current colors under a name adds it to the list; holding a saved one offers delete
+- [ ] Color preset: saving current colors under a name adds it to the list; holding any palette offers delete, except the last one left. "Restore default palettes" brings the built-in ones back
+- [ ] Blueprint: accent 64f0e2, secondary 2c4a5c, syntax 6cefac (check light mode readability too)
+- [ ] "Separate syntax color" on without ever picking one: highlighting uses the accent, not orange, also after opening the settings screen again. Switching from the Markor palette to another leaves no orange
 - [ ] After unlocking hidden icons the Cutesy palette appears (main ff1493, secondary 390769)
 - [ ] Settings > ReMarkor > Visuals contains the AMOLED switch and the App icon selector
 - [ ] Folder menu (or nothing selected) > Open in Termux: first time asks for permission, then opens a Termux session in that folder (needs allow-external-apps=true)
@@ -160,6 +162,8 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Search: files over the size limit are not searched inside (still found by name); the default is 1 MB; the fields keep their values
 - [ ] Theme button (off by default): turned on, it is in the file browser and editor menus and goes Light, Dark, AMOLED, System (with a toast), Light. Screens behind follow
 - [ ] Zen setting Off / Zen / Ultra Zen: Off hides the menu entry; Ultra Zen hides both system bars, also after closing a dialog; leaving brings them back. An earlier Zen choice is kept after updating
+- [ ] The search progress message has the menu background and is readable in light, dark and AMOLED
+- [ ] With the Zen setting on Ultra Zen, the menu entry says "Ultra Zen"
 - [ ] With files selected, Back ends the selection and does not leave the app or folder
 - [ ] Crash report dialog is wide; Cancel, Share, Copy are on the right in that order, Share and Copy highlighted
 - [ ] Search shows files checked / all files and matches so far, with a bar that fills up; the Cancel button is readable and works

@@ -364,11 +364,7 @@ public abstract class ActionButtonBase {
     public boolean loadActionBarVisible() {
         final SharedPreferences settings = getContext().getSharedPreferences(ACTION_ORDER_PREF_NAME, Context.MODE_PRIVATE);
         final String formatKey = getResString(getFormatActionsKey()) + VISIBLE_SUFFIX;
-        // ReMarkor: the Markdown and To-Do toolbars are hidden unless turned on
-        final int actionsKey = getFormatActionsKey();
-        final boolean hiddenByDefault = actionsKey == R.string.pref_key__markdown__action_keys
-                || actionsKey == R.string.pref_key__todotxt__action_keys;
-        return settings.getBoolean(formatKey, !hiddenByDefault);
+        return settings.getBoolean(formatKey, true);
     }
 
     /**

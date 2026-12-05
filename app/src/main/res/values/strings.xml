@@ -539,6 +539,8 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="file_widget_choose">Choose a file</string>
     <string name="file_widget_unavailable">File not available. Tap to choose a file.</string>
     <string name="file_widget_show_name">Show file name</string>
+    <string name="file_widget_edit">Edit widget</string>
+    <string name="file_widget_pick_new">Pick new file</string>
     <string name="onboarding_intro">A personal fork of Markor.</string>
     <string name="onboarding_new_title">New features</string>
     <string name="onboarding_new">• Your own accent colors, or Material You\n• Syntax highlighting in those colors\n• A widget for any file\n• Zen mode\n• Toolbar presets\n• A fully offline switch</string>
@@ -570,8 +572,6 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="toolbar_preset_choose">Choose preset</string>
     <string name="toolbar_preset_name">Name</string>
     <string name="toolbar_preset_keep_one">At least one preset is kept</string>
-    <string name="show_toolbar_toggle">Toolbar toggle</string>
-    <string name="show_toolbar_toggle_summary">Show the Toolbar entry (off and presets) in the editor menu</string>
     <string name="onboarding_import_title">Import settings</string>
     <string name="onboarding_import_text">Have a settings backup? Choose it here. It is applied when the setup is finished.</string>
     <string name="onboarding_choose_file">Choose settings file</string>

@@ -437,14 +437,15 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         _redoMenuItem = menu.findItem(R.id.action_redo).setVisible(isText && !_isPreviewVisible);
         _saveMenuItem = menu.findItem(R.id.action_save).setVisible(isText && !_isPreviewVisible);
 
-        menu.findItem(R.id.action_zen_mode).setVisible(getActivity() instanceof ZenModeHost && _appSettings.isZenModeOptionShown());
+        menu.findItem(R.id.action_zen_mode).setVisible(getActivity() instanceof ZenModeHost && _appSettings.isZenModeOptionShown())
+                .setTitle("ultra".equals(_appSettings.getZenMode()) ? R.string.remarkor_ultra_zen : R.string.zen_mode); // ReMarkor
         // ReMarkor: hide or show the editor toolbar
         // One entry: for a file type that uses presets it opens the preset list (which includes "off"), otherwise it hides or shows the toolbar.
         // With the presets switched off in the settings there is no entry at all, and the toolbar is as it was originally.
         final boolean hasPresets = isText && _format != null
                 && net.gsantner.markor.util.ReMarkorToolbarPresets.get(getContext()).isAvailableFor(_format.getActions().getReMarkorFormatKey());
         menu.findItem(R.id.action_toggle_toolbar)
-                .setVisible(isText && _appSettings.isToolbarToggleOptionShown() && net.gsantner.markor.util.ReMarkorToolbarPresets.get(getContext()).isEnabled())
+                .setVisible(isText && net.gsantner.markor.util.ReMarkorToolbarPresets.get(getContext()).isEnabled())
                 .setTitle(hasPresets ? R.string.toolbar : (_appSettings.isToolbarHidden() ? R.string.show_toolbar : R.string.hide_toolbar));
 
         menu.findItem(R.id.action_remarkor_theme).setVisible(net.gsantner.markor.util.ReMarkorThemeButton.isShown(_appSettings)); // ReMarkor

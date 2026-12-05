@@ -5,6 +5,7 @@
     <string name="color_preset_save_current">Save current colors…</string>
     <string name="color_preset_name">Palette name</string>
     <string name="color_preset_delete_question">Delete this palette?</string>
-    <string name="color_preset_delete_hint">Hold a saved palette to delete it</string>
+    <string name="color_preset_delete_hint">Hold a palette to delete it</string>
     <string name="color_preset_saved">Palette saved</string>
+    <string name="color_preset_restore">Restore default palettes</string>
 </resources>

@@ -1,6 +1,7 @@
 package net.gsantner.markor.frontend.filesearch;
 
 import android.app.Activity;
+import android.content.Context;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.util.Pair;
@@ -13,6 +14,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 
 import com.google.android.material.snackbar.Snackbar;
 
@@ -192,13 +194,23 @@ public class FileSearchEngine {
                         .setAction(android.R.string.cancel, (v) -> {
                             _snackBar.dismiss();
                             cancel(true);
-                        })
-                        .setActionTextColor(android.graphics.Color.WHITE); // ReMarkor: readable on the dark message
+                        });
+                styleLikeMenus(); // ReMarkor
                 addProgressBar(); // ReMarkor
                 _snackBar.show();
             } catch (Exception ignored) {
                 cancel(true);
             }
+        }
+
+        // ReMarkor: the same background and text colors as the menus
+        private void styleLikeMenus() {
+            final View snack = _snackBar.getView();
+            final Context context = snack.getContext();
+            snack.setBackgroundTintList(null);
+            snack.setBackground(ContextCompat.getDrawable(context, R.drawable.popup_menu_background));
+            _snackBar.setTextColor(ContextCompat.getColor(context, R.color.primary_text));
+            _snackBar.setActionTextColor(ContextCompat.getColor(context, R.color.accent));
         }
 
         // ReMarkor: a thin bar along the bottom of the message

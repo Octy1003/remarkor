@@ -162,7 +162,6 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="pref_key__ui_flat_top_bottom_bars" translatable="false">pref_key__ui_flat_top_bottom_bars</string>
     <string name="pref_key__main_bottom_bar_show_tab_titles" translatable="false">pref_key__main_bottom_bar_show_tab_titles</string>
     <string name="pref_key__show_zen_mode" translatable="false">pref_key__show_zen_mode</string>
-    <string name="pref_key__show_toolbar_toggle" translatable="false">pref_key__show_toolbar_toggle</string>
     <string name="pref_key__toolbar_hidden" translatable="false">pref_key__toolbar_hidden</string>
     <string name="pref_key__fully_offline" translatable="false">pref_key__fully_offline</string>
     <string name="pref_key__widget_max_lines" translatable="false">pref_key__widget_max_lines</string>

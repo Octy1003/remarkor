@@ -58,7 +58,6 @@
                 android:title="@string/separate_syntax_color" />
 
             <com.rarepebble.colorpicker.ColorPreference
-                android:defaultValue="@color/remarkor_default_syntax"
                 android:icon="@drawable/ic_palette_black_24dp"
                 android:key="@string/pref_key__syntax_color"
                 android:dependency="@string/pref_key__syntax_color_custom"
@@ -162,14 +161,6 @@
                 android:key="@string/pref_key__fully_offline"
                 android:summary="@string/fully_offline_summary"
                 android:title="@string/fully_offline" />
-
-            <CheckBoxPreference
-                android:defaultValue="true"
-                android:dependency="@string/pref_key__toolbar_presets_enabled"
-                android:icon="@drawable/ic_build_black_24dp"
-                android:key="@string/pref_key__show_toolbar_toggle"
-                android:summary="@string/show_toolbar_toggle_summary"
-                android:title="@string/show_toolbar_toggle" />
 
             <!-- ReMarkor: marker in the title of editable / read-only windows -->
             <ListPreference

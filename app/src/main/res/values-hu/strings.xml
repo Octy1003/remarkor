@@ -520,6 +520,8 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="file_widget_choose">Válassz fájlt</string>
     <string name="file_widget_unavailable">A fájl nem érhető el. Koppints egy fájl kiválasztásához.</string>
     <string name="file_widget_show_name">Fájlnév megjelenítése</string>
+    <string name="file_widget_edit">Widget szerkesztése</string>
+    <string name="file_widget_pick_new">Új fájl választása</string>
     <string name="onboarding_intro">A Markor egy személyes változata.</string>
     <string name="onboarding_new_title">Új funkciók</string>
     <string name="onboarding_new">• Saját kiemelőszínek vagy Material You\n• Szintaxiskiemelés ezekkel a színekkel\n• Widget bármelyik fájlhoz\n• Zen mód\n• Eszköztár-előbeállítások\n• Teljesen offline kapcsoló</string>
@@ -594,8 +596,6 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="toolbar_preset_choose">Előbeállítás választása</string>
     <string name="toolbar_preset_name">Név</string>
     <string name="toolbar_preset_keep_one">Legalább egy előbeállítás megmarad</string>
-    <string name="show_toolbar_toggle">Eszköztár-kapcsoló</string>
-    <string name="show_toolbar_toggle_summary">Az Eszköztár menüpont (kikapcsolás és előbeállítások) megjelenítése a szerkesztő menüjében</string>
     <string name="bottom_bar_pill">Pirula kör helyett</string>
     <string name="bottom_bar_pill_summary">A kijelölt alsó sávi ikon széles, lekerekített hátteret kap</string>
     <string name="intuitive_new_file_buttons">Intuitív fájl-/mappalétrehozó gombok</string>

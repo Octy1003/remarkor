@@ -5,6 +5,7 @@
     <string name="color_preset_save_current">Jelenlegi színek mentése…</string>
     <string name="color_preset_name">Paletta neve</string>
     <string name="color_preset_delete_question">Törlöd ezt a palettát?</string>
-    <string name="color_preset_delete_hint">Mentett paletta törléséhez tartsd nyomva</string>
+    <string name="color_preset_delete_hint">Paletta törléséhez tartsd nyomva</string>
     <string name="color_preset_saved">Paletta elmentve</string>
+    <string name="color_preset_restore">Alapértelmezett paletták visszaállítása</string>
 </resources>

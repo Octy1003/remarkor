@@ -5,6 +5,7 @@
     <string name="color_preset_save_current">Salvează culorile curente…</string>
     <string name="color_preset_name">Numele paletei</string>
     <string name="color_preset_delete_question">Ștergi această paletă?</string>
-    <string name="color_preset_delete_hint">Ține apăsat pe o paletă salvată pentru a o șterge</string>
+    <string name="color_preset_delete_hint">Ține apăsat pe o paletă pentru a o șterge</string>
     <string name="color_preset_saved">Paletă salvată</string>
+    <string name="color_preset_restore">Restaurează paletele implicite</string>
 </resources>
