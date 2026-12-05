@@ -817,7 +817,18 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
     }
 
     public boolean isZenModeOptionShown() {
-        return getBool(R.string.pref_key__show_zen_mode, true);
+        return !"off".equals(getZenMode()); // ReMarkor
+    }
+
+    // ReMarkor: "off", "zen" or "ultra". The first time it is taken from the two switches used before
+    public String getZenMode() {
+        String mode = getString(R.string.pref_key__zen_mode_type, "");
+        if (mode == null || mode.isEmpty()) {
+            mode = !getBool(R.string.pref_key__show_zen_mode, true) ? "off"
+                    : getBool(R.string.pref_key__ultra_zen, false) ? "ultra" : "zen";
+            setString(R.string.pref_key__zen_mode_type, mode);
+        }
+        return mode;
     }
 
     public boolean isFileBrowserDividerEnabled() {

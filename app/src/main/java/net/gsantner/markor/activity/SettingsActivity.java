@@ -261,7 +261,7 @@ public class SettingsActivity extends MarkorBaseActivity {
                     ((MarkorBaseActivity) activity).applyActivityBarBackgroundColors();
                 }
                 _appSettings.setRecreateMainRequired(true); // ReMarkor: the bottom bar circle depends on it
-            } else if (eq(key, R.string.pref_key__file_browser_show_dividers, R.string.pref_key__show_zen_mode,
+            } else if (eq(key, R.string.pref_key__file_browser_show_dividers, R.string.pref_key__zen_mode_type,
                     R.string.pref_key__main_bottom_bar_show_tab_titles)) { // ReMarkor: the circle depends on the titles
                 _appSettings.setRecreateMainRequired(true);
             } else if (eq(key, R.string.pref_key__is_launcher_for_special_files_enabled)) {

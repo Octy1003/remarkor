@@ -25,13 +25,6 @@ public class MarkorWebViewClient extends GsWebViewClient {
         _activity = activity;
     }
 
-    // ReMarkor: fully offline
-    @Override
-    public android.webkit.WebResourceResponse shouldInterceptRequest(WebView view, android.webkit.WebResourceRequest request) {
-        // Called off the main thread, only the context of the activity is used there
-        return net.gsantner.markor.util.ReMarkorOffline.block(_activity, request);
-    }
-
     @Override
     public boolean shouldOverrideUrlLoading(WebView view, String url) {
         try {

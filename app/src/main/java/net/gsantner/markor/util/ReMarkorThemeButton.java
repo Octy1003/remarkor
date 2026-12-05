@@ -2,12 +2,12 @@
 package net.gsantner.markor.util;
 
 import android.app.Activity;
+import android.widget.Toast;
 
 import net.gsantner.markor.R;
 import net.gsantner.markor.model.AppSettings;
-import net.gsantner.opoc.util.GsContextUtils;
 
-/** The optional menu entry which goes Light -> Dark -> AMOLED black -> Light */
+/** The optional menu entry which goes through the themes */
 public final class ReMarkorThemeButton {
     private static int _changes; // Counts uses, so screens in the background know to redraw
 
@@ -22,16 +22,21 @@ public final class ReMarkorThemeButton {
         return _changes;
     }
 
-    /** Switches to the theme after the one on screen. "System" and the automatic themes are replaced. */
+    /** Light -> Dark -> AMOLED black -> System. The automatic themes count as System. */
     public static void next(final Activity activity) {
         final AppSettings settings = AppSettings.get(activity);
-        final boolean dark = GsContextUtils.instance.isDarkModeEnabled(activity);
-        final boolean black = settings.isAmoledActive();
-        final boolean toLight = dark && black;
-        if (!toLight) {
-            settings.setBool(R.string.pref_key__amoled_dark, dark); // Light -> dark, dark -> black
+        final String theme = settings.getString(R.string.pref_key__app_theme, "system");
+        if ("light".equals(theme)) {
+            settings.setBool(R.string.pref_key__amoled_dark, false);
+            settings.setString(R.string.pref_key__app_theme, "dark");
+        } else if ("dark".equals(theme) && !settings.getBool(R.string.pref_key__amoled_dark, true)) {
+            settings.setBool(R.string.pref_key__amoled_dark, true);
+        } else if (theme.startsWith("dark")) {
+            settings.setString(R.string.pref_key__app_theme, "system");
+            Toast.makeText(activity.getApplicationContext(), R.string.remarkor_theme_system, Toast.LENGTH_SHORT).show();
+        } else {
+            settings.setString(R.string.pref_key__app_theme, "light");
         }
-        settings.setString(R.string.pref_key__app_theme, toLight ? "light" : "dark");
         _changes++;
         settings.applyAppTheme();
         activity.recreate();

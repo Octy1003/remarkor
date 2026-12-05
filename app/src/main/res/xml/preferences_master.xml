@@ -139,20 +139,15 @@
                 android:summary="%1$s"
                 android:title="@string/termux_action" />
 
-            <CheckBoxPreference
-                android:defaultValue="true"
+            <!-- ReMarkor: no default value here, AppSettings.getZenMode takes it from the old switches -->
+            <ListPreference
+                android:dialogTitle="@string/zen_mode"
+                android:entries="@array/pref_arrdisp__zen_mode"
+                android:entryValues="@array/pref_arrkeys__zen_mode"
                 android:icon="@drawable/ic_fullscreen_black_24dp"
-                android:key="@string/pref_key__show_zen_mode"
-                android:summary="@string/show_zen_mode_summary"
+                android:key="@string/pref_key__zen_mode_type"
+                android:summary="%1$s"
                 android:title="@string/zen_mode" />
-
-            <CheckBoxPreference
-                android:defaultValue="false"
-                android:dependency="@string/pref_key__show_zen_mode"
-                android:icon="@drawable/ic_fullscreen_black_24dp"
-                android:key="@string/pref_key__ultra_zen"
-                android:summary="@string/remarkor_ultra_zen_summary"
-                android:title="@string/remarkor_ultra_zen" />
 
             <CheckBoxPreference
                 android:defaultValue="false"

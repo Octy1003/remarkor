@@ -158,12 +158,17 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 
 - [ ] Search: "2026, .md, .txt" only finds files matching one of them, no folders; empty finds everything
 - [ ] Search: files over the size limit are not searched inside (still found by name); the default is 1 MB; the fields keep their values
-- [ ] Theme button (off by default): turned on, it is in the file browser and editor menus and goes Light, Dark, AMOLED, Light, also starting from System. Screens behind follow
-- [ ] Ultra Zen (off by default): Zen mode hides both system bars, also after closing a dialog; leaving brings them back
+- [ ] Theme button (off by default): turned on, it is in the file browser and editor menus and goes Light, Dark, AMOLED, System (with a toast), Light. Screens behind follow
+- [ ] Zen setting Off / Zen / Ultra Zen: Off hides the menu entry; Ultra Zen hides both system bars, also after closing a dialog; leaving brings them back. An earlier Zen choice is kept after updating
 - [ ] With files selected, Back ends the selection and does not leave the app or folder
-- [ ] Fully offline: turn it on after an online image was already shown, open the note again: no image
-- [ ] Crash report dialog is as wide as the new file dialog and the buttons fit
+- [ ] Crash report dialog is wide; Cancel, Share, Copy are on the right in that order, Share and Copy highlighted
+- [ ] Search shows files checked / all files and matches so far, with a bar that fills up; the Cancel button is readable and works
+- [ ] View mode search: the counter and arrows are readable in light and dark
+- [ ] Long press a link in view mode: a small dialog with the address, Cancel and Copy
+- [ ] Ultra Zen leaves no empty strip at the top; the keyboard does not cover the text; leaving restores the normal layout
 - [ ] Window text markers are before the file name, also with a very long name
+
+- [ ] Switching the theme repeatedly and quickly in a large folder does not crash
 
 ## After syncing with upstream
 

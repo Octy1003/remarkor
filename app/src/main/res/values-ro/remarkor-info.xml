@@ -28,6 +28,5 @@
     <string name="remarkor_crash_test">Eroare de test</string>
     <string name="remarkor_crash_share">Distribuie</string>
     <string name="remarkor_crash_copy">Copiază</string>
-    <string name="remarkor_crash_dismiss">Închide</string>
     <string name="remarkor_crash_copied">Raportul de eroare a fost copiat</string>
 </resources>

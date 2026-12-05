@@ -41,6 +41,7 @@ public class ApplicationObject extends Application {
         ReMarkorCrashReporter.install(this); // ReMarkor: crash reports
         _app = this;
         _appSettings = new AppSettings(getApplicationContext());
+        _appSettings.getZenMode(); // ReMarkor: set before the settings screen shows it
 
         // Per https://stackoverflow.com/a/54191884/4717438
         try {

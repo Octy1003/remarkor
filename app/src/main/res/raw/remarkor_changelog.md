@@ -14,7 +14,7 @@
 • Editor toolbar presets<br/>
 • Zen mode, with an optional Ultra Zen mode<br/>
 • Search can be limited by file name and size<br/>
-• Optional Light / Dark / AMOLED button in the menus<br/>
+• Optional theme button in the menus<br/>
 • Crash reports you can view and share<br/>
 • Back ends a file selection<br/>
 • Read-only window with a raw syntax view<br/>

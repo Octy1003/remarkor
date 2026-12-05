@@ -2,11 +2,11 @@
 <!-- Added for ReMarkor: search filters, theme button, Ultra Zen -->
 <resources>
     <string name="remarkor_search_name_filter">Numele fișierului trebuie să conțină una dintre:</string>
-    <string name="remarkor_search_name_filter_hint">2026, .md, .txt (regex sau extensii)</string>
+    <string name="remarkor_search_name_filter_hint">regex sau extensii</string>
     <string name="remarkor_search_max_size">Caută în fișiere de cel mult (MB), gol pentru fără limită</string>
     <string name="remarkor_switch_theme">Schimbă tema</string>
     <string name="remarkor_theme_button">Buton de temă în meniuri</string>
-    <string name="remarkor_theme_button_summary">O intrare de meniu care trece prin Luminos, Întunecat și negru AMOLED</string>
-    <string name="remarkor_ultra_zen">Mod Ultra Zen</string>
-    <string name="remarkor_ultra_zen_summary">Modul Zen ascunde și barele de stare și de navigare și umple tot ecranul</string>
+    <string name="remarkor_theme_button_summary">O intrare de meniu care trece prin Luminos, Întunecat, negru AMOLED și Sistem</string>
+    <string name="remarkor_search_progress">%1$d / %2$d fișiere · %3$d potriviri</string>
+    <string name="remarkor_theme_system">Temă: urmează sistemul</string>
 </resources>

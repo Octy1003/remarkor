@@ -6,11 +6,23 @@
     <string name="pref_key__ultra_zen" translatable="false">pref_key__ultra_zen</string>
     <string name="pref_key__theme_button" translatable="false">pref_key__theme_button</string>
     <string name="remarkor_search_name_filter">File name must contain either:</string>
-    <string name="remarkor_search_name_filter_hint">2026, .md, .txt (regex or extensions)</string>
+    <string name="remarkor_search_name_filter_hint">regex or extensions</string>
     <string name="remarkor_search_max_size">Search inside files up to (MB), empty for no limit</string>
     <string name="remarkor_switch_theme">Switch theme</string>
     <string name="remarkor_theme_button">Theme button in menus</string>
-    <string name="remarkor_theme_button_summary">A menu entry which goes through Light, Dark and AMOLED black</string>
-    <string name="remarkor_ultra_zen">Ultra Zen mode</string>
-    <string name="remarkor_ultra_zen_summary">Zen mode also hides the status and navigation bars and fills the whole screen</string>
+    <string name="remarkor_theme_button_summary">A menu entry which goes through Light, Dark, AMOLED black and System</string>
+    <string name="remarkor_search_progress">%1$d / %2$d files · %3$d matches</string>
+    <string name="remarkor_theme_system">Theme: follows the system</string>
+
+    <string name="pref_key__zen_mode_type" translatable="false">pref_key__zen_mode_type</string>
+    <string-array name="pref_arrkeys__zen_mode" translatable="false">
+        <item>off</item>
+        <item>zen</item>
+        <item>ultra</item>
+    </string-array>
+    <string-array name="pref_arrdisp__zen_mode">
+        <item>@string/quick_access_recent_off</item>
+        <item>Zen</item>
+        <item>Ultra Zen</item>
+    </string-array>
 </resources>

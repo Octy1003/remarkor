@@ -10,7 +10,9 @@ import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.ViewGroup;
 import android.view.WindowManager;
+import android.widget.Button;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -148,22 +150,44 @@ public class ReMarkorCrashReporter {
 
     private static void showReport(final Activity activity, final int title) {
         final String report = read(activity);
-        widen(new AlertDialog.Builder(activity)
+        // Shown left to right: Cancel (negative), Share (neutral), Copy (positive)
+        final AlertDialog dialog = new AlertDialog.Builder(activity)
                 .setTitle(title)
                 .setMessage(report)
-                .setPositiveButton(R.string.remarkor_crash_share, (dialog, which) -> {
+                .setNegativeButton(android.R.string.cancel, null)
+                .setNeutralButton(R.string.remarkor_crash_share, (d, which) -> {
                     final Intent send = new Intent(Intent.ACTION_SEND)
                             .setType("text/plain")
                             .putExtra(Intent.EXTRA_TEXT, report);
                     activity.startActivity(Intent.createChooser(send, null));
                 })
-                .setNeutralButton(R.string.remarkor_crash_copy, (dialog, which) -> {
+                .setPositiveButton(R.string.remarkor_crash_copy, (d, which) -> {
                     final ClipboardManager clipboard = (ClipboardManager) activity.getSystemService(Context.CLIPBOARD_SERVICE);
                     clipboard.setPrimaryClip(ClipData.newPlainText("ReMarkor crash report", report));
                     Toast.makeText(activity, R.string.remarkor_crash_copied, Toast.LENGTH_SHORT).show();
                 })
-                .setNegativeButton(R.string.remarkor_crash_dismiss, null)
-                .show());
+                .show();
+        widen(dialog);
+        alignShareWithCopy(dialog);
+    }
+
+    // The neutral button sits on the far left by default. Move it next to Copy and give it the same look
+    private static void alignShareWithCopy(final AlertDialog dialog) {
+        final Button share = dialog.getButton(AlertDialog.BUTTON_NEUTRAL);
+        final Button copy = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
+        if (share == null || copy == null || share.getParent() != copy.getParent() || !(share.getParent() instanceof ViewGroup)) {
+            return;
+        }
+        final ViewGroup bar = (ViewGroup) share.getParent();
+        bar.removeView(share);
+        bar.addView(share, bar.indexOfChild(copy));
+
+        if (copy.getBackground() != null && copy.getBackground().getConstantState() != null) {
+            final int left = share.getPaddingLeft(), top = share.getPaddingTop(), right = share.getPaddingRight(), bottom = share.getPaddingBottom();
+            share.setBackground(copy.getBackground().getConstantState().newDrawable().mutate());
+            share.setPadding(left, top, right, bottom);
+            share.setTextColor(copy.getTextColors());
+        }
     }
 
     // As wide as the new file dialog, so the buttons fit

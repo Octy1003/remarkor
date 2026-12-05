@@ -28,6 +28,5 @@
     <string name="remarkor_crash_test">Teszt összeomlás</string>
     <string name="remarkor_crash_share">Megosztás</string>
     <string name="remarkor_crash_copy">Másolás</string>
-    <string name="remarkor_crash_dismiss">Elvetés</string>
     <string name="remarkor_crash_copied">Összeomlási jelentés másolva</string>
 </resources>

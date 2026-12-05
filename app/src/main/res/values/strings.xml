@@ -559,7 +559,7 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="widget_max_lines">Widget line limit</string>
     <string name="widget_max_chars">Widget character limit</string>
     <string name="widget_limits_warning">The widget shows the start of a file, up to whichever limit is reached first. Higher limits make the widget slower, and very large files can stop it from working.</string>
-    <string name="fully_offline_summary">The preview never loads anything from the internet, such as online images. Open a note again after changing this</string>
+    <string name="fully_offline_summary">The preview never loads anything from the internet, such as online images. Open a note again after changing this. Previously downloaded images stay in cache.</string>
     <string name="toolbar_off">Toolbar off</string>
     <string name="toolbar_preset_off">Own toolbar of the file type</string>
     <string name="toolbar_preset_default_name">Default</string>

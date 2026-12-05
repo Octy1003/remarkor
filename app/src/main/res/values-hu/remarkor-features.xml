@@ -2,11 +2,11 @@
 <!-- Added for ReMarkor: search filters, theme button, Ultra Zen -->
 <resources>
     <string name="remarkor_search_name_filter">A fájlnév tartalmazza valamelyiket:</string>
-    <string name="remarkor_search_name_filter_hint">2026, .md, .txt (regex vagy kiterjesztés)</string>
+    <string name="remarkor_search_name_filter_hint">regex vagy kiterjesztés</string>
     <string name="remarkor_search_max_size">Keresés a fájlokban eddig a méretig (MB), üresen nincs korlát</string>
     <string name="remarkor_switch_theme">Téma váltása</string>
     <string name="remarkor_theme_button">Témaváltó gomb a menükben</string>
-    <string name="remarkor_theme_button_summary">Menüpont, amely a Világos, Sötét és AMOLED fekete között vált</string>
-    <string name="remarkor_ultra_zen">Ultra Zen mód</string>
-    <string name="remarkor_ultra_zen_summary">A Zen mód az állapotsort és a navigációs sávot is elrejti, és kitölti az egész képernyőt</string>
+    <string name="remarkor_theme_button_summary">Menüpont, amely a Világos, Sötét, AMOLED fekete és Rendszer között vált</string>
+    <string name="remarkor_search_progress">%1$d / %2$d fájl · %3$d találat</string>
+    <string name="remarkor_theme_system">Téma: a rendszert követi</string>
 </resources>

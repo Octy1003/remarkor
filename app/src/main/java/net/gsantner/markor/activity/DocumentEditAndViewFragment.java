@@ -45,7 +45,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SearchView;
 import androidx.fragment.app.FragmentActivity;
 
-import com.google.android.material.snackbar.Snackbar;
 
 import net.gsantner.markor.util.ReMarkorBookmarks;
 import net.gsantner.markor.util.ReMarkorMenus;
@@ -1110,6 +1109,16 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
             previousButton = (ImageButton) linearLayout.getChildAt(1);
             nextButton = (ImageButton) linearLayout.getChildAt(2);
         }
+        // ReMarkor: the match counter and the arrows follow the header color, like the rest of the search field
+        for (int i = 0; linearLayout != null && i < linearLayout.getChildCount(); i++) {
+            final View child = linearLayout.getChildAt(i);
+            if (child instanceof android.widget.ImageView) {
+                ((android.widget.ImageView) child).setColorFilter(_appSettings.getBarForegroundColor());
+            } else if (child instanceof TextView) {
+                ((TextView) child).setTextColor(_appSettings.getBarForegroundColor());
+            }
+        }
+
         _searchResultTextView = resultTextView;
 
         // Set listeners
@@ -1342,7 +1351,6 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         if (_webView == null) {
             return;
         }
-        net.gsantner.markor.util.ReMarkorOffline.apply(_webView, _appSettings); // ReMarkor
         // Don't let text to view mode crash app
         try {
             _format.getConverter().convertMarkupShowInWebView(_document, getTextString(), getActivity(), _webView, _nextConvertToPrintMode, _lineNumbersView.isLineNumbersEnabled());
@@ -1412,13 +1420,16 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
                 if (hitResult.getType() == WebView.HitTestResult.SRC_ANCHOR_TYPE) {
                     final String url = hitResult.getExtra();
                     if (url != null) {
-                        Snackbar snackbar = Snackbar.make(_webView, url, Snackbar.LENGTH_LONG).setAction(getString(R.string.copy), view -> {
-                            Context context = getContext();
-                            _cu.setClipboard(context, url);
-                            Toast.makeText(context, getString(R.string.link_copied), Toast.LENGTH_SHORT).show();
-                        });
-                        snackbar.setAnchorView(_textActionsBar);
-                        snackbar.show();
+                        // ReMarkor: a small dialog instead of a message at the bottom
+                        new androidx.appcompat.app.AlertDialog.Builder(v.getContext(), R.style.Theme_AppCompat_DayNight_Dialog_Rounded)
+                                .setMessage(url)
+                                .setNegativeButton(android.R.string.cancel, null)
+                                .setPositiveButton(R.string.copy, (dialog, which) -> {
+                                    final Context context = getContext();
+                                    _cu.setClipboard(context, url);
+                                    Toast.makeText(context, getString(R.string.link_copied), Toast.LENGTH_SHORT).show();
+                                })
+                                .show();
                         return true;
                     }
                 }

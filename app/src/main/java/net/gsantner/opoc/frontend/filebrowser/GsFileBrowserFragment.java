@@ -226,6 +226,11 @@ public class GsFileBrowserFragment extends GsFragmentBase<GsSharedPreferencesPro
     @Override
     @SuppressLint("SetTextI18n")
     public void onFsViewerDoUiUpdate(GsFileBrowserListAdapter adapter) {
+        // ReMarkor: a folder can finish loading after its screen is already gone (e.g. redrawn for a new theme)
+        if (getContext() == null) {
+            return;
+        }
+
         if (_callback != null) {
             _callback.onFsViewerDoUiUpdate(adapter);
         }

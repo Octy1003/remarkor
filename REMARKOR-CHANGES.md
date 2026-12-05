@@ -57,6 +57,8 @@ These are changed most heavily, or hold build settings. Look at them first after
 | **File widget limits** (lines and characters, only the start of a file is read) | `AppSettings` |
 | **Fully offline** (the preview blocks all network loads) | `DocumentEditAndViewFragment`, `AppSettings` |
 | **Status bar and search icons** (dark icons on light bars) | `MarkorBaseActivity`, `DocumentEditAndViewFragment` |
+| **Search progress** (files checked / all files, with a bar) | `FileSearchEngine` |
+| **Link long press in view mode** opens a small dialog | `DocumentEditAndViewFragment` |
 | **Back ends the file selection** | `GsFileBrowserFragment` |
 | **Zen mode** (hide the header while writing) | `MainActivity`, `DocumentActivity`, `DocumentEditAndViewFragment` |
 | **Editor toolbar** (default order, hidden unless turned on, bar colors, one Toolbar entry in the editor menu for off and presets, toolbar presets) | `ActionButtonBase`, `DocumentEditAndViewFragment`, `AppSettings`, `document__edit__menu.xml`, `document__fragment__edit.xml` |
@@ -88,9 +90,8 @@ Most changes are marked with a `// ReMarkor` comment.
 | `res/raw/remarkor_changelog.md` | The changelog users see |
 | `util/ReMarkorCrashReporter` | All builds: saves a report on a crash and offers it (Share, Copy) on the next start. Also under ReMarkor > Last crash report. Hooked in with one line in upstream's `ApplicationObject` |
 | `util/ReMarkorSearchFilter` | Search limited by file name and size. Hooked into `FileSearchEngine` and `FileSearchDialog`. Has unit tests |
-| `util/ReMarkorThemeButton` | Optional Light / Dark / AMOLED menu entry. Hooked into both menus, `GsFileBrowserFragment`, `DocumentEditAndViewFragment` and `MarkorBaseActivity` |
-| `util/ReMarkorUltraZen` | Optional full screen Zen mode. Hooked into `MainActivity` and `DocumentActivity` |
-| `util/ReMarkorOffline` | Fully offline. Hooked into `DocumentEditAndViewFragment` and `MarkorWebViewClient` |
+| `util/ReMarkorThemeButton` | Optional menu entry: Light, Dark, AMOLED, System. Hooked into both menus, `GsFileBrowserFragment`, `DocumentEditAndViewFragment` and `MarkorBaseActivity` |
+| `util/ReMarkorUltraZen` | Full screen Zen mode (the Zen setting is Off / Zen / Ultra Zen, see `AppSettings.getZenMode`). Hooked into `MainActivity`, `DocumentActivity`, `ApplicationObject` and `SettingsActivity` |
 | `activity/ZenModeHost` | Small interface shared by the two screens that support Zen mode |
 | `res/drawable/ic_remarkor_window_rw.xml`, `ic_remarkor_window_ro.xml` | Header icons of the normal / read-only window (Material Symbols `draft_orders`, `highlight_text_cursor`, outlined 400, Apache 2.0), shown in the toolbar logo slot before the title |
 | Read-only window start mode | A read-only window opens in the raw text view (`_rawMode = _readOnly`); the menu still switches to the rendered view |

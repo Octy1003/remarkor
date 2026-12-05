@@ -4,7 +4,11 @@ import android.app.Activity;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.util.Pair;
+import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -128,6 +132,8 @@ public class FileSearchEngine {
         private final net.gsantner.markor.util.ReMarkorSearchFilter _nameFilter; // ReMarkor
         private Snackbar _snackBar;
         private Integer _countCheckedFiles = 0;
+        private int _countAllFiles = 0; // ReMarkor: 0 while still counting
+        private ProgressBar _progressBar; // ReMarkor
         private final List<FitFile> _result = new ArrayList<>();
         private final Set<Matcher> _ignoredRegexDirs = new HashSet<>();
         private final Set<String> _ignoredExactDirs = new HashSet<>();
@@ -187,14 +193,57 @@ public class FileSearchEngine {
                             _snackBar.dismiss();
                             cancel(true);
                         })
-                        .show();
+                        .setActionTextColor(android.graphics.Color.WHITE); // ReMarkor: readable on the dark message
+                addProgressBar(); // ReMarkor
+                _snackBar.show();
             } catch (Exception ignored) {
                 cancel(true);
             }
         }
 
+        // ReMarkor: a thin bar along the bottom of the message
+        private void addProgressBar() {
+            final View snack = _snackBar.getView();
+            if (snack instanceof ViewGroup) {
+                _progressBar = new ProgressBar(snack.getContext(), null, android.R.attr.progressBarStyleHorizontal);
+                _progressBar.setIndeterminate(_countAllFiles == 0);
+                _progressBar.setMax(Math.max(1, _countAllFiles));
+                _progressBar.setProgress(_countCheckedFiles);
+                ((ViewGroup) snack).addView(_progressBar, new FrameLayout.LayoutParams(
+                        FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM));
+            }
+        }
+
+        // ReMarkor: how many files the search will go through, with the same ignore and depth rules
+        private int countFiles() {
+            final ArrayDeque<Pair<File, Integer>> stack = new ArrayDeque<>();
+            stack.add(Pair.create(_config.rootSearchDir, 0));
+            int count = 0;
+            Pair<File, Integer> pair;
+            while ((pair = stack.pollLast()) != null && !isCancelled()) {
+                final int depth = pair.second;
+                final File[] files = depth < _config.maxSearchDepth && pair.first.canRead() ? pair.first.listFiles() : null;
+                if (files == null) {
+                    continue;
+                }
+                for (final File file : files) {
+                    if (isIgnored(_config.isCaseSensitiveQuery ? file.getName() : file.getName().toLowerCase())) {
+                        continue;
+                    }
+                    if (!file.isDirectory()) {
+                        count++;
+                    } else if (depth < _config.maxSearchDepth && !GsFileUtils.isSymbolicLink(file)) {
+                        stack.addLast(Pair.create(file, depth + 1));
+                    }
+                }
+            }
+            return count;
+        }
+
         @Override
         protected List<FitFile> doInBackground(final Void... ignored) {
+            _countAllFiles = countFiles(); // ReMarkor
+            publishProgress(0, _countAllFiles, 0);
             final ArrayDeque<Pair<File, Integer>> stack = new ArrayDeque<>();
             stack.add(Pair.create(_config.rootSearchDir, 0));
             final int trimLength = _config.rootSearchDir.getAbsolutePath().length() + 1;
@@ -206,7 +255,6 @@ public class FileSearchEngine {
 
                 if (depth < _config.maxSearchDepth && dir.canRead()) {
                     handleDirectory(dir, trimLength, depth, stack::addLast);
-                    publishProgress(stack.size(), depth, _result.size(), _countCheckedFiles);
                 }
             }
 
@@ -227,8 +275,6 @@ public class FileSearchEngine {
             if (files == null) {
                 return;
             }
-
-            _countCheckedFiles += files.length;
 
             for (final File file : files) {
 
@@ -258,6 +304,10 @@ public class FileSearchEngine {
                         }
                     }
 
+                    if (!isDir) { // ReMarkor
+                        publishProgress(++_countCheckedFiles, _countAllFiles, _result.size());
+                    }
+
                     // Only check for symbolic link directories
                     if (isDir && depth < _config.maxSearchDepth && !GsFileUtils.isSymbolicLink(file)) {
                         pushToStack.callback(Pair.create(file, depth + 1));
@@ -269,9 +319,15 @@ public class FileSearchEngine {
         @Override
         protected void onProgressUpdate(Integer... values) {
             super.onProgressUpdate(values);
-            if (_snackBar != null) {
-                // _currentQueueLength, _currentSearchDepth, _result.size(), _countCheckedFiles
-                _snackBar.setText("⭕" + values[2] + " || \uD83D\uDD0D" + values[0] + " || ⬇️ " + values[1] + " || \uD83D\uDC41️" + values[3] + "\n" + _config.query);
+            // ReMarkor: checked files / all files
+            if (_snackBar != null && values[1] > 0) {
+                _snackBar.setText(_snackBar.getView().getContext().getString(R.string.remarkor_search_progress, values[0], values[1], values[2])
+                        + "\n" + _config.query);
+                if (_progressBar != null) {
+                    _progressBar.setIndeterminate(false);
+                    _progressBar.setMax(values[1]);
+                    _progressBar.setProgress(values[0]);
+                }
             }
         }
 

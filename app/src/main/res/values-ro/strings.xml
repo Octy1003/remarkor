@@ -472,5 +472,5 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="widget_max_lines">Limita de linii a widgetului</string>
     <string name="widget_max_chars">Limita de caractere a widgetului</string>
     <string name="widget_limits_warning">Widgetul afișează începutul unui fișier, până la prima limită atinsă. Limitele mai mari fac widgetul mai lent, iar fișierele foarte mari îl pot opri din funcționare.</string>
-    <string name="fully_offline_summary">Previzualizarea nu încarcă niciodată nimic de pe internet, de exemplu imagini online. Redeschide o notiță după ce schimbi asta</string>
+    <string name="fully_offline_summary">Previzualizarea nu încarcă niciodată nimic de pe internet, de exemplu imagini online. Redeschide o notiță după ce schimbi asta. Imaginile descărcate anterior rămân în cache.</string>
 </resources>
