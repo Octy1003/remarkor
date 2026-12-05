@@ -547,6 +547,8 @@ public class SettingsActivity extends MarkorBaseActivity {
                     view.setCompoundDrawablesRelative(preview, null, null, null);
                     view.setCompoundDrawablePadding((int) (16 * density));
                     view.setPadding((int) (24 * density), (int) (8 * density), (int) (24 * density), (int) (8 * density));
+                    // The dialog is measured without the icon, so say how tall a row is, or it comes out too short
+                    view.setMinHeight((int) (64 * density));
                     view.setText((icon == selected ? "\u2713 " : "") + getString(icon.name));
                     return view;
                 }

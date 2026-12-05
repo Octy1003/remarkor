@@ -9,4 +9,7 @@
     <string name="done">Gata</string>
     <string name="toolbar_preset_add_defaults">Adaugă presetările implicite</string>
     <string name="toolbar_preset_defaults_added">%1$d presetări adăugate</string>
+    <string name="remarkor_preset_formatting">Formatare și linkuri</string>
+    <string name="remarkor_preset_editing">Editare și scurtături</string>
+    <string name="remarkor_preset_power">Utilizator avansat</string>
 </resources>

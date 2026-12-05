@@ -173,13 +173,40 @@ public final class ReMarkorDefaultPresets {
             "ic_keyboard_voice_black_24dp|audio"
     };
 
+    // The default presets are saved under these names, and shown in the language of the app
+    private static final String[] NAMES = {"Default", "Formatting and Links", "Editing and Shortcuts", "Power User"};
+    private static final int[] LABELS = {R.string.toolbar_preset_default_name, R.string.remarkor_preset_formatting,
+            R.string.remarkor_preset_editing, R.string.remarkor_preset_power};
+
+    /** What to show for a saved preset name. Names the user chose are shown as they are. */
+    static String shownName(final Context context, final String saved) {
+        for (int i = 0; i < NAMES.length; i++) {
+            if (NAMES[i].equals(saved)) {
+                return context.getString(LABELS[i]);
+            }
+        }
+        return saved;
+    }
+
+    /** The reverse of {@link #shownName}. */
+    static String savedName(final Context context, final String shown) {
+        for (int i = 0; i < NAMES.length; i++) {
+            if (context.getString(LABELS[i]).equals(shown)) {
+                return NAMES[i];
+            }
+        }
+        return shown;
+    }
+
     /**
      * Adds the default presets that are missing, by name. Presets the user made or changed are left alone.
      * Returns the id of the preset called Default.
      */
     public static String addMissing(final Context context, final ReMarkorToolbarPresets presets) {
-        final String defaultName = context.getString(R.string.toolbar_preset_default_name);
-        final String[] names = {defaultName, "Formatting and Links", "Editing and Shortcuts", "Power User"};
+        final String[] names = new String[LABELS.length];
+        for (int i = 0; i < names.length; i++) {
+            names[i] = context.getString(LABELS[i]);
+        }
         final String[][] off = {new String[0], OFF_FORMATTING, OFF_EDITING, OFF_POWER};
         String defaultId = null;
         for (int i = 0; i < names.length; i++) {

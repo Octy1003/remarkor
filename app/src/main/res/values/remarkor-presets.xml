@@ -9,4 +9,7 @@
     <string name="done">Done</string>
     <string name="toolbar_preset_add_defaults">Add the default presets</string>
     <string name="toolbar_preset_defaults_added">Added %1$d presets</string>
+    <string name="remarkor_preset_formatting">Formatting and Links</string>
+    <string name="remarkor_preset_editing">Editing and Shortcuts</string>
+    <string name="remarkor_preset_power">Power User</string>
 </resources>

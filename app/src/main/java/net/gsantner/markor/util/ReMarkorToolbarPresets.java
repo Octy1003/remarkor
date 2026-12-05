@@ -35,13 +35,15 @@ public final class ReMarkorToolbarPresets {
     private static final String USE = "toolbar_presets_use_"; // + format key, also used in the settings XML
 
     private final AppSettings _settings;
+    private final Context _context; // Has the language of the app, for the names of the default presets
 
-    private ReMarkorToolbarPresets(final AppSettings settings) {
-        _settings = settings;
+    private ReMarkorToolbarPresets(final Context context) {
+        _context = context;
+        _settings = AppSettings.get(context);
     }
 
     public static ReMarkorToolbarPresets get(final Context context) {
-        return new ReMarkorToolbarPresets(AppSettings.get(context));
+        return new ReMarkorToolbarPresets(context);
     }
 
     /** The main switch. Off means the original toolbar behavior, with no presets anywhere. */
@@ -102,7 +104,7 @@ public final class ReMarkorToolbarPresets {
         if (name == null) {
             return null;
         }
-        final ToolbarPreset preset = new ToolbarPreset(id, name);
+        final ToolbarPreset preset = new ToolbarPreset(id, ReMarkorDefaultPresets.shownName(_context, name));
         preset.order.addAll(split(_settings.getString(ORDER + id, "")));
         preset.disabled.addAll(split(_settings.getString(DISABLED + id, "")));
         return preset;
@@ -126,7 +128,7 @@ public final class ReMarkorToolbarPresets {
     }
 
     public void save(final ToolbarPreset preset) {
-        _settings.setString(NAME + preset.id, preset.name);
+        _settings.setString(NAME + preset.id, ReMarkorDefaultPresets.savedName(_context, preset.name));
         _settings.setString(ORDER + preset.id, TextUtils.join(",", preset.order));
         _settings.setString(DISABLED + preset.id, TextUtils.join(",", preset.disabled));
     }
@@ -188,6 +190,10 @@ public final class ReMarkorToolbarPresets {
     public static void showPicker(final Activity activity, final String formatKey, final Runnable onChanged) {
         final AppSettings settings = AppSettings.get(activity);
         final ReMarkorToolbarPresets presets = get(activity);
+        if (presets.all().isEmpty()) {
+            // Nobody opened the preset editor yet, which would have added them
+            ReMarkorDefaultPresets.addMissing(activity, presets);
+        }
         final List<ToolbarPreset> all = presets.allOn();
         final String selected = presets.selectedId(formatKey);
         final String[] names = new String[all.size() + 2];

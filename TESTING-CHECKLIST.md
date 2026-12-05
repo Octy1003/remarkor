@@ -49,6 +49,7 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Material You off, "separate syntax color" off: its color picker is greyed out
 - [ ] ReMarkor settings: the Color list holds only color choices, and the Visuals list (additional visibility, bottom bar animation and pill, syntax in View mode, header shadow, heading underlines) comes right after it. Turning "additional visibility" off still greys out the animation and pill entries
 - [ ] AMOLED black: pure black in dark mode, also in View mode
+- [ ] App icon dialog before unlocking: all three icons are visible without scrolling
 - [ ] App icon dialog: pick Light, then Dark. The launcher shows the new icon (can take a few seconds)
 - [ ] Hold the App icon entry for 1.5 seconds: hidden icons and looks appear
 - [ ] "Add custom file widget" opens the pin dialog (or explains how to add it by hand)
@@ -66,7 +67,7 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Editor toolbar: Markdown and To-do toolbars are shown by default ("show toolbar" on in the tool order screen), in the expected order
 - [ ] Editor toolbar color matches the top and bottom bars (flat and colored bars, light and dark), and the icons can be read
 - [ ] Editor menu "Toolbar" (wrench): the list has Toolbar off, Own toolbar of the file type, and the presets. Off hides the toolbar in every file type and is kept after reopening a file
-- [ ] Settings > ReMarkor > Toolbar presets: "Edit presets" opens with one preset ("My toolbar"). Toggle and drag tools, go back, reopen: it is kept
+- [ ] Settings > ReMarkor > Toolbar presets: "Edit presets" opens on the Default preset. Toggle and drag tools, go back, reopen: it is kept
 - [ ] Presets: new (empty, or a copy of the open one with the checkbox), rename, delete (the last one cannot be deleted), choose
 - [ ] Choosing "Own toolbar of the file type" shows that file type's own toolbar, a preset shows the preset. The toolbar appears even for a file type with "show toolbar" off
 - [ ] The preset editor lists every tool once (Bold, Italic, Headings ... appear one time, not once per file type)
@@ -99,6 +100,8 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Menu > Manage presets: drag to reorder, switch a preset off. Off presets disappear from the editor's Toolbar picker; on again brings them back. A selected preset that is switched off acts as "Off"
 - [ ] Menu > Take order from file types: the tool order and switches match your file types' own toolbar settings; leaving and returning keeps it
 - [ ] A fresh install has four presets (Default, Formatting and Links, Editing and Shortcuts, Power User) with the shared tool order. Menu > Add the default presets re-adds deleted ones
+- [ ] Fresh install, preset editor never opened: the editor menu "Toolbar" list already has the four presets
+- [ ] The default preset names follow the app language, also after changing it; renamed presets keep their name
 - [ ] Settings > ReMarkor > Features > "Termux in the folder menu": Copy path (default) shows "Copy path" in the folder menu (it also works without Termux installed), Open in Termux shows that, Off hides the entry. Someone who had the old switch off still has it off until they pick something. The setting is named "Use folder path to". Widget is its own submenu with the add button and limits
 - [ ] Dragging tools in a preset and reopening it keeps the order, in the editor toolbar too
 - [ ] Color preset: saving current colors under a name adds it to the list; holding any palette offers delete, except the last one left. "Restore default palettes" brings the built-in ones back
