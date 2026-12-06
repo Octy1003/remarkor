@@ -95,21 +95,21 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Tapping a line opens the file at that line
 - [ ] After a file is moved or deleted, the widget asks to choose a file again
 
-## Toolbar presets: list, order, palettes, Termux, window names
+## Toolbar presets: list, order, palettes, folder path, window names
 
 - [ ] Menu > Manage presets: drag to reorder, switch a preset off. Off presets disappear from the editor's Toolbar picker; on again brings them back. A selected preset that is switched off acts as "Off"
 - [ ] Menu > Take order from file types: the tool order and switches match your file types' own toolbar settings; leaving and returning keeps it
 - [ ] A fresh install has four presets (Default, Formatting and Links, Editing and Shortcuts, Power User) with the shared tool order. Menu > Add the default presets re-adds deleted ones
 - [ ] Fresh install, preset editor never opened: the editor menu "Toolbar" list already has the four presets
 - [ ] The default preset names follow the app language, also after changing it; renamed presets keep their name
-- [ ] Settings > ReMarkor > Features > "Termux in the folder menu": Copy path (default) shows "Copy path" in the folder menu (it also works without Termux installed), Open in Termux shows that, Off hides the entry. Someone who had the old switch off still has it off until they pick something. The setting is named "Use folder path to". Widget is its own submenu with the add button and limits
+- [ ] Settings > ReMarkor > Features > "Copy folder path": on by default, shows "Copy path" in the folder menu. Off hides the entry. Widget is its own submenu with the add button and limits
 - [ ] Dragging tools in a preset and reopening it keeps the order, in the editor toolbar too
 - [ ] Color preset: saving current colors under a name adds it to the list; holding any palette offers delete, except the last one left. "Restore default palettes" brings the built-in ones back
 - [ ] Blueprint: accent 64f0e2, secondary 2c4a5c, syntax 06ac7c (check light mode readability too)
+- [ ] Fresh install (or clear data): a test build starts in Blueprint with its syntax color, a release build in Pastel green with no separate syntax color. An install that already has colors keeps them
 - [ ] "Separate syntax color" on without ever picking one: highlighting uses the accent, not orange, also after opening the settings screen again. Switching from the Markor palette to another leaves no orange
 - [ ] After unlocking hidden icons the Cutesy palette appears (main ff1493, secondary 390769)
 - [ ] Settings > ReMarkor > Visuals contains the AMOLED switch and the App icon selector
-- [ ] Folder menu (or nothing selected) > Open in Termux: first time asks for permission, then opens a Termux session in that folder (needs allow-external-apps=true)
 - [ ] Folder menu (or nothing selected) > Copy path (the default): the path of that folder is in the clipboard, a toast says so. For a folder with spaces or brackets in its name, `cd ` plus a paste works in Termux
 - [ ] Fresh install (or Quick access settings never changed): recently opened files shows 3
 - [ ] Separate windows on: the recents entry of an open file shows its file name, the main window still says ReMarkor
@@ -124,6 +124,7 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 
 - [ ] "Open each file in a new window" on: open a file, go back to the file browser (or split screen) and open the same file again. The existing window comes forward, no second one appears. Opening it with a line number (search result, bookmark) jumps to that line
 - [ ] Close that window with Back and open the file again: a new window opens. After rotating the phone the file is still found, not opened twice
+- [ ] Rotate the phone in a read-only window showing the raw syntax view (and in one showing the rendered page): it stays in the same view
 - [ ] Different files still get their own windows. With the setting off nothing changed
 - [ ] Editor menu > Tools > Open read-only window: a new window opens (next to the current one in split screen) in view mode, the title says "(read-only)" and the recents entry has that name too. A hint shows once
 - [ ] In the read-only window the Edit button is greyed out and does nothing. Swiping to change mode, search, undo and Save are not available. Ticking a Markdown checkbox in view mode does nothing
@@ -135,7 +136,7 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Read-only window, raw syntax view: Search works (find, next/previous, result count), but there is no replace toggle, replace field or replace buttons, also not after picking something from the search history
 - [ ] Normal and read-only window of a file are both open (no matter where they are on screen). Open that file from the main screen or another window: nothing opens or moves, a toast says it is already open in two windows. The "Open read-only window" entry inside the normal window still brings its read-only window to the front
 - [ ] Only one window of a file is open and it is visible in split screen: opening the file again gives a toast, nothing moves. If it is not visible it comes to the front
-- [ ] Settings > ReMarkor > Features > "Window icons in the header": Off = no icons. "Read-only window only" = the read-only window has a text-cursor icon before the title. "Both windows" (default) = the read-only window has the text-cursor icon, the normal window a pencil-in-circle icon, but only while that file has a read-only window open: it appears when the read-only window opens and goes away when it is closed. Other files' windows are not affected. The icons are in the accent color (or the header text color if the accent can not be read on the header), vertically centered with the title. The file name stays the same size and style in both windows, before and after the window opening animation, in the top and in the bottom half of split screen. Recent apps show "rw" / "r-" before the name
+- [ ] Settings > ReMarkor > Features > "Write/Read-Only marker visibility": Off = no icons. "Read-only window only" = the read-only window has a text-cursor icon before the title. "Both windows" (default) = the read-only window has the text-cursor icon, the normal window a pencil-in-circle icon, but only while that file has a read-only window open: it appears when the read-only window opens and goes away when it is closed. Other files' windows are not affected. The icons are in the accent color (or the header text color if the accent can not be read on the header), vertically centered with the title. The file name stays the same size and style in both windows, before and after the window opening animation, in the top and in the bottom half of split screen. Recent apps show "rw" / "r-" before the name
 - [ ] Same setting, "Text marker: rw / r-": no icons; the title starts with a smaller, accent-colored "r-" in the read-only window, and "rw" in the normal window only while that file has a read-only window open. It goes away when the read-only window closes
 - [ ] Read-only window header order: refresh comes before the eye / code button
 - [ ] View-mode search (also in normal windows): matches look like in the editor's search (the same colors and square corners, the text keeps its color, the active match stronger) in dark and light mode. Next/previous/Enter go through them and scroll to them, the counter (e.g. 2/7) is right. Clearing the text or closing the search removes the marks. Matches over formatting (half bold word) are found too. Checkboxes and links on the page still work after a search
@@ -165,9 +166,9 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Search: "2026, .md, .txt" only finds files matching one of them, no folders; empty finds everything
 - [ ] Search: files over the size limit are not searched inside (still found by name); the default is 1 MB; the fields keep their values
 - [ ] Theme button (off by default): turned on, it is in the file browser and editor menus and goes Light, Dark, AMOLED, System (with a toast), Light. Screens behind follow
-- [ ] Zen setting Off / Zen / Ultra Zen: Off hides the menu entry; Ultra Zen hides both system bars, also after closing a dialog; leaving brings them back. An earlier Zen choice is kept after updating
+- [ ] "Zen mode option in the editor menu" Off / Zen / Ultra Zen: Off hides the menu entry; Ultra Zen hides both system bars, also after closing a dialog; leaving brings them back. An earlier Zen choice is kept after updating
 - [ ] The search progress message has the menu background and is readable in light, dark and AMOLED
-- [ ] With the Zen setting on Ultra Zen, the menu entry says "Ultra Zen"
+- [ ] With "Zen mode option in the editor menu" on Ultra Zen, the menu entry says "Ultra Zen"
 - [ ] With files selected, Back ends the selection and does not leave the app or folder
 - [ ] Crash report dialog is wide; Cancel, Share, Copy are on the right in that order, Share and Copy highlighted
 - [ ] Search shows files checked / all files and matches so far, with a bar that fills up; the Cancel button is readable and works

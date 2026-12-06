@@ -21,7 +21,7 @@ Everything added here lives in its own **ReMarkor** settings menu. The original 
 - **Zen mode:** hides the header in any editor. Press back to bring it back. The menu option can be turned off.
 - **Quick access:** a bookmark button above the + button opens your bookmarked files and folders (drag to reorder, hold to remove) and your recently opened files. Bookmark from a file or folder's menu, or from the editor menu. Holding the button opens the file you opened last. A switch hides the whole thing and keeps your bookmarks.
 - **Toolbar presets:** save several editor toolbar layouts and pick one from the editor's Toolbar menu, with a choice to turn the toolbar off or keep each file type's own. Four presets come ready to use (Default, Formatting and Links, Editing and Shortcuts, Power User). Presets keep the order of the tools too, can be reordered and switched off in the list of presets, and can take their order from your file types' toolbar settings. Presets can be used for some file types and not others, or remembered per file type. A main switch turns the whole thing off and restores the original toolbar behavior. The settings of each file type are never changed.
-- **Open in Termux:** a folder's menu (or the open folder's) opens a Termux session there. It needs Termux's permission and allow-external-apps=true in Termux, and can be switched off in the settings.
+- **Copy folder path:** a folder's menu (or the open folder's) copies its path, ready to paste after `cd` in a terminal. It can be switched off in the settings.
 - **Window names:** with separate windows on, each open file is named after the file in the recent apps.
 - **Fully offline:** a switch that stops the preview from loading anything from the internet.
 - **Bottom bar animation:** the circle behind the selected icon can slide, fade in, open or just appear. It can also be a pill.
@@ -33,11 +33,9 @@ Everything added here lives in its own **ReMarkor** settings menu. The original 
 - **Default config:** The project aims to give Markor a modern look and additional useful features. This is complemented by a default config of the original Markor settings.
 - **No bar shadows** by default (they can be turned back on).
 - **To-Do:** the date added to new lines can be turned off, and it is off by default.
-- **New file dialog:** the buttons read Cancel, Folder and File together on the right, so a folder is harder to create as a file by accident. The old layout is one switch away.
 - **Editor toolbar** uses the color of the top and bottom bars and can be hidden from the editor menu.
 - **Backups** are named after ReMarkor, and the original Markor tour follows the theme.
 - **H1 and H2 underlines** in View mode can be switched on or off (off by default), in the ReMarkor menu.
-- **Calmer More tab:** entries no longer pop in, and it follows the divider setting.
 
 ## About the original
 Markor is a TextEditor for Android.
