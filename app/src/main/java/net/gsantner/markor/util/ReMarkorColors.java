@@ -31,8 +31,6 @@ public final class ReMarkorColors {
     public static final int BLUEPRINT_ACCENT = 0xFF64F0E2;
     public static final int BLUEPRINT_SECONDARY = 0xFF2C4A5C;
     public static final int BLUEPRINT_SYNTAX = 0xFF06AC7C;
-    public static final int DEFAULT_ACCENT = BuildConfig.IS_TEST_BUILD ? BLUEPRINT_ACCENT : GREEN_ACCENT;
-    public static final int DEFAULT_SECONDARY = BuildConfig.IS_TEST_BUILD ? BLUEPRINT_SECONDARY : GREEN_SECONDARY;
     public static final int DEFAULT_SYNTAX = 0xFFEF6D01;
 
     /**
@@ -89,6 +87,8 @@ public final class ReMarkorColors {
     /** Secret palette, listed once the hidden looks are unlocked. */
     private static final Preset CUTESY = new Preset("cutesy", R.string.color_preset_cutesy, 0xFFFF1493, 0xFF390769, 0);
     private static final Preset MARKOR = new Preset("markor", R.string.color_preset_markor, 0xFFF04B4B, 0xFF1F1F36, DEFAULT_SYNTAX);
+    /** The palette a fresh install starts with. */
+    private static final Preset DEFAULT_PRESET = BuildConfig.IS_TEST_BUILD ? BLUEPRINT : GREEN;
 
     /** The presets to offer. The default of this build comes first. */
     public static List<Preset> presets(final AppSettings settings) {
@@ -210,11 +210,11 @@ public final class ReMarkorColors {
     }
 
     public static int chosenAccent(final AppSettings settings) {
-        return chosen(settings, R.string.pref_key__accent_color_v2, DEFAULT_ACCENT);
+        return chosen(settings, R.string.pref_key__accent_color_v2, DEFAULT_PRESET.accent);
     }
 
     public static int chosenSecondary(final AppSettings settings) {
-        return chosen(settings, R.string.pref_key__secondary_accent_color_v2, DEFAULT_SECONDARY);
+        return chosen(settings, R.string.pref_key__secondary_accent_color_v2, DEFAULT_PRESET.secondary);
     }
 
     public static int chosenSyntax(final AppSettings settings) {
@@ -227,43 +227,16 @@ public final class ReMarkorColors {
                 && settings.getInt(R.string.pref_key__syntax_color, 0) != 0;
     }
 
-    private static final String COLORS_UPDATED = "remarkor_colors_updated_1";
+    private static final String DEFAULTS_APPLIED = "remarkor_default_colors_applied";
 
-    /**
-     * Runs once. Moves Blueprint users to its new colors, and forgets the orange syntax color which
-     * the settings screen used to store on its own.
-     */
-    public static void updateStoredColors(final AppSettings settings) {
-        updateOldColors(settings);
-        // Blueprint got a darker syntax color, which can be read in light mode too
-        if (!settings.getBool("remarkor_colors_updated_2", false)) {
-            settings.setBool("remarkor_colors_updated_2", true);
-            if ((0xFF000000 | settings.getInt(R.string.pref_key__syntax_color, 0)) == 0xFF6CEFAC) {
-                settings.setInt(R.string.pref_key__syntax_color, BLUEPRINT_SYNTAX);
-            }
-        }
-    }
-
-    private static void updateOldColors(final AppSettings settings) {
-        if (settings.getBool(COLORS_UPDATED, false)) {
+    /** Runs on every start. The first time, if no colors have been chosen yet, it saves the default palette. */
+    public static void applyDefaultsOnFirstRun(final AppSettings settings) {
+        if (settings.getBool(DEFAULTS_APPLIED, false)) {
             return;
         }
-        settings.setBool(COLORS_UPDATED, true);
-        final int accent = chosenAccent(settings);
-        final int secondary = chosenSecondary(settings);
-        final int stored = settings.getInt(R.string.pref_key__syntax_color, 0);
-        final boolean ownSyntax = hasOwnSyntaxColor(settings) && (0xFF000000 | stored) != DEFAULT_SYNTAX;
-        final boolean blueprint = (accent == 0xFFBDE6FA && secondary == 0xFF0A3A55)
-                || (accent == BLUEPRINT_ACCENT && secondary == BLUEPRINT_SECONDARY);
-        if (blueprint) {
-            if (ownSyntax) { // Keep a hand picked syntax color
-                settings.setInt(R.string.pref_key__accent_color_v2, BLUEPRINT_ACCENT);
-                settings.setInt(R.string.pref_key__secondary_accent_color_v2, BLUEPRINT_SECONDARY);
-            } else {
-                BLUEPRINT.applyTo(settings);
-            }
-        } else if (stored != 0 && (0xFF000000 | stored) == DEFAULT_SYNTAX && accent != MARKOR.accent) {
-            settings.remove(R.string.pref_key__syntax_color);
+        settings.setBool(DEFAULTS_APPLIED, true);
+        if (settings.getInt(R.string.pref_key__accent_color_v2, 0) == 0) {
+            DEFAULT_PRESET.applyTo(settings);
         }
     }
 

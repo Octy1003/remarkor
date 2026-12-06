@@ -109,7 +109,7 @@ Most changes are marked with a `// ReMarkor` comment.
   signed with a permanent key through the `REMARKOR_KEYSTORE_*` environment variables.
 - `app/proguard-rules.pro`: keeps `ReMarkorUnlockPreference`, which is created by name from the settings XML.
 - `.github/workflows/build-android-project.yml`: build and cache setup.
-- `ReMarkorColors`: built-in palettes, the secret Cutesy palette (shown once hidden looks are unlocked) and palettes saved by the user (a settings string, one per line). Any palette can be removed except the last one; built-in ones can be restored. `updateStoredColors` runs once (from `ApplicationObject`).
+- `ReMarkorColors`: built-in palettes, the secret Cutesy palette (shown once hidden looks are unlocked) and palettes saved by the user (a settings string, one per line). Any palette can be removed except the last one; built-in ones can be restored. On the first start, `applyDefaultsOnFirstRun` (called from `ApplicationObject`) saves the build's default palette, unless colors are already chosen.
 - `TextConverterBase`: View mode `::selection` uses the editor's text highlight color.
 - `DocumentActivity`: the window name in recents is the file name when separate windows are on.
 - `README.md`, `res/raw/licenses_3rd_party.md`: ReMarkor texts.
