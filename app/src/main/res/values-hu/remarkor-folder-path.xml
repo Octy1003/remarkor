@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor: copy the path of a folder -->
+<resources>
+    <string name="copy_folder_path">Mappa útvonalának másolása</string>
+    <string name="copy_folder_path_summary">A mappa menüjében megjelenik az Útvonal másolása, amit a terminálban a cd után be lehet illeszteni</string>
+    <string name="remarkor_copy_path">Útvonal másolása</string>
+    <string name="remarkor_path_copied">Útvonal kimásolva</string>
+</resources>

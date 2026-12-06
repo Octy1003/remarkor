@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor: copy the path of a folder -->
+<resources>
+    <string name="remarkor_copy_path">Copiază calea</string>
+    <string name="remarkor_path_copied">Cale copiată</string>
+</resources>

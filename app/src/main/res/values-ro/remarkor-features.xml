@@ -9,4 +9,6 @@
     <string name="remarkor_theme_button_summary">O intrare de meniu care trece prin Luminos, Întunecat, negru AMOLED și Sistem</string>
     <string name="remarkor_search_progress">%1$d / %2$d fișiere · %3$d potriviri</string>
     <string name="remarkor_theme_system">Temă: urmează sistemul</string>
+    <string name="widget_settings">Widget</string>
+    <string name="widget_settings_summary">Adaugă un widget de fișier și setează limitele</string>
 </resources>

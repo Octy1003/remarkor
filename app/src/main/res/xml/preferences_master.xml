@@ -127,16 +127,13 @@
         </PreferenceCategory>
 
         <PreferenceCategory android:title="@string/features">
-            <!-- ReMarkor: what the Termux entry in the folder menu does (the old on/off switch is read once, see ReMarkorTermux.mode) -->
-            <ListPreference
-                android:defaultValue="copy"
-                android:dialogTitle="@string/termux_action"
-                android:entries="@array/pref_arrdisp__termux_action"
-                android:entryValues="@array/pref_arrkeys__termux_action"
+            <!-- ReMarkor: Copy path in the folder menu -->
+            <CheckBoxPreference
+                android:defaultValue="true"
                 android:icon="@drawable/ic_baseline_terminal_24"
-                android:key="@string/pref_key__termux_action"
-                android:summary="%1$s"
-                android:title="@string/termux_action" />
+                android:key="@string/pref_key__copy_folder_path"
+                android:summary="@string/copy_folder_path_summary"
+                android:title="@string/copy_folder_path" />
 
             <!-- ReMarkor: no default value here, AppSettings.getZenMode takes it from the old switches -->
             <ListPreference

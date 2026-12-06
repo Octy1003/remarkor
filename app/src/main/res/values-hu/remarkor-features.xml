@@ -9,4 +9,6 @@
     <string name="remarkor_theme_button_summary">Menüpont, amely a Világos, Sötét, AMOLED fekete és Rendszer között vált</string>
     <string name="remarkor_search_progress">%1$d / %2$d fájl · %3$d találat</string>
     <string name="remarkor_theme_system">Téma: a rendszert követi</string>
+    <string name="widget_settings">Widget</string>
+    <string name="widget_settings_summary">Fájl widget hozzáadása és korlátainak beállítása</string>
 </resources>

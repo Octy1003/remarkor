@@ -26,4 +26,6 @@
         <item>Zen</item>
         <item>@string/remarkor_ultra_zen</item>
     </string-array>
+    <string name="widget_settings">Widget</string>
+    <string name="widget_settings_summary">Add a file widget and set its limits</string>
 </resources>

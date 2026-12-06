@@ -85,11 +85,11 @@
         android:title="@string/remove_bookmark"
         android:visible="false"
         app:showAsAction="never" />
-    <!-- ReMarkor: a folder, or the open folder when nothing is selected, in Termux -->
+    <!-- ReMarkor: copies the path of a folder, or of the open folder when nothing is selected -->
     <item
-        android:id="@+id/action_open_termux"
+        android:id="@+id/action_copy_folder_path"
         android:icon="@drawable/ic_baseline_terminal_24"
-        android:title="@string/open_in_termux"
+        android:title="@string/remarkor_copy_path"
         android:visible="false"
         app:showAsAction="never" />
 
