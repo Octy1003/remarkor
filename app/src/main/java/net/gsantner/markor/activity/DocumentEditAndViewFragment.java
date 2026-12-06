@@ -45,7 +45,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SearchView;
 import androidx.fragment.app.FragmentActivity;
 
-
 import net.gsantner.markor.util.ReMarkorBookmarks;
 import net.gsantner.markor.util.ReMarkorMenus;
 import net.gsantner.markor.ApplicationObject;
@@ -90,6 +89,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
     public static float VIEW_FONT_SCALE = 100f / 15.7f;
 
     public static final String READ_ONLY = "REMARKOR_READ_ONLY"; // ReMarkor
+    private static final String SAVESTATE_RAW_MODE = "REMARKOR_RAW_MODE"; // ReMarkor
 
     public static DocumentEditAndViewFragment newInstance(final @NonNull Document document, final Integer lineNumber, final Boolean preview) {
         return newInstance(document, lineNumber, preview, false);
@@ -184,6 +184,9 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         final Bundle args = getArguments();
         _readOnly = args != null && args.getBoolean(READ_ONLY, false); // ReMarkor
         _rawMode = _readOnly; // ReMarkor: a read-only window starts with the raw text
+        if (_readOnly && savedInstanceState != null) { // ReMarkor: and keeps its view when the phone is rotated
+            _rawMode = savedInstanceState.getBoolean(SAVESTATE_RAW_MODE, true);
+        }
         if (savedInstanceState != null && savedInstanceState.containsKey(SAVESTATE_DOCUMENT)) {
             _document = (Document) savedInstanceState.getSerializable(SAVESTATE_DOCUMENT);
         } else if (args != null && args.containsKey(Document.EXTRA_DOCUMENT)) {
@@ -414,6 +417,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
     @Override
     public void onSaveInstanceState(@NonNull Bundle outState) {
         outState.putSerializable(SAVESTATE_DOCUMENT, _document);
+        outState.putBoolean(SAVESTATE_RAW_MODE, _rawMode); // ReMarkor
         super.onSaveInstanceState(outState);
     }
 

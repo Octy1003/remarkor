@@ -161,8 +161,15 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
     }
 
     private void registerWindow(final File file) {
+        final String oldKey = _windowKey;
         _windowKey = windowKey(file, _readOnly);
         synchronized (OPEN_WINDOWS) {
+            if (oldKey != null && !oldKey.equals(_windowKey)) { // This window now shows another file
+                final WeakReference<DocumentActivity> ref = OPEN_WINDOWS.get(oldKey);
+                if (ref != null && ref.get() == this) {
+                    OPEN_WINDOWS.remove(oldKey);
+                }
+            }
             OPEN_WINDOWS.put(_windowKey, new WeakReference<>(this));
         }
         _windowFile = file;

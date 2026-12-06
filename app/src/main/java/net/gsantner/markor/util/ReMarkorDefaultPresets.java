@@ -8,7 +8,6 @@ import net.gsantner.markor.R;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
-import java.util.List;
 
 /**
  * The toolbar presets every install starts with. All of them share one tool order (the tools are

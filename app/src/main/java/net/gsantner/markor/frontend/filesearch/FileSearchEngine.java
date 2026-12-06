@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.os.AsyncTask;
 import android.os.Build;
+import android.os.SystemClock;
 import android.util.Pair;
 import android.view.Gravity;
 import android.view.View;
@@ -134,6 +135,7 @@ public class FileSearchEngine {
         private final net.gsantner.markor.util.ReMarkorSearchFilter _nameFilter; // ReMarkor
         private Snackbar _snackBar;
         private Integer _countCheckedFiles = 0;
+        private long _lastProgressMs = 0; // ReMarkor
         private int _countAllFiles = 0; // ReMarkor: 0 while still counting
         private ProgressBar _progressBar; // ReMarkor
         private final List<FitFile> _result = new ArrayList<>();
@@ -316,8 +318,13 @@ public class FileSearchEngine {
                         }
                     }
 
-                    if (!isDir) { // ReMarkor
-                        publishProgress(++_countCheckedFiles, _countAllFiles, _result.size());
+                    if (!isDir) { // ReMarkor: at most about ten updates a second, a big folder would flood the screen otherwise
+                        _countCheckedFiles++;
+                        final long now = SystemClock.uptimeMillis();
+                        if (now - _lastProgressMs >= 100) {
+                            _lastProgressMs = now;
+                            publishProgress(_countCheckedFiles, _countAllFiles, _result.size());
+                        }
                     }
 
                     // Only check for symbolic link directories
