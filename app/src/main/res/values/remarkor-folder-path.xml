@@ -3,7 +3,7 @@
 <resources>
     <string name="pref_key__copy_folder_path" translatable="false">pref_key__copy_folder_path</string>
     <string name="copy_folder_path">Copy folder path</string>
-    <string name="copy_folder_path_summary">Adds Copy path to a folder's menu, ready to paste after cd in a terminal</string>
+    <string name="copy_folder_path_summary">Adds Copy path to the folder menu, ready to paste after cd in a terminal</string>
     <string name="remarkor_copy_path">Copy path</string>
     <string name="remarkor_path_copied">Path copied</string>
 </resources>

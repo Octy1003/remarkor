@@ -6,8 +6,7 @@
     <string name="view_raw_syntax">View raw syntax</string>
     <string name="file_is_open_in_split_screen">The file is open in split screen.</string>
     <string name="pref_key__window_markers" translatable="false">pref_key__window_markers</string>
-    <string name="window_markers">Window icons in the header</string>
-    <string name="window_markers_summary">Shows which window can be edited and which is read-only</string>
+    <string name="window_markers">Write/Read-Only marker visibility</string>
     <string-array name="pref_arrkeys__window_markers" translatable="false">
         <item>off</item>
         <item>readonly</item>

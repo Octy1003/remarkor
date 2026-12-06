@@ -143,7 +143,7 @@
                 android:icon="@drawable/ic_fullscreen_black_24dp"
                 android:key="@string/pref_key__zen_mode_type"
                 android:summary="%1$s"
-                android:title="@string/zen_mode" />
+                android:title="@string/zen_mode_menu_option" />
 
             <CheckBoxPreference
                 android:defaultValue="false"

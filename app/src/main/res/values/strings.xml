@@ -545,7 +545,6 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="onboarding_new">• Your own accent colors, or Material You\n• Syntax highlighting in those colors\n• A widget for any file\n• Zen mode\n• Toolbar presets\n• A fully offline switch</string>
     <string name="onboarding_qol_title">QoL changes</string>
     <string name="onboarding_qol">• AMOLED black as its own switch\n• Optional H1 and H2 underlines\n• A calmer More tab\n• A pill-shaped bottom bar indicator\n• Clearer new file buttons</string>
-    <string name="show_zen_mode_summary">Show Zen mode in the editor menu</string>
     <string name="hide_toolbar">Hide toolbar</string>
     <string name="show_toolbar">Show toolbar</string>
     <string name="toolbar_presets">Toolbar presets</string>

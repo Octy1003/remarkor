@@ -526,7 +526,6 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="onboarding_new">• Saját kiemelőszínek vagy Material You\n• Szintaxiskiemelés ezekkel a színekkel\n• Widget bármelyik fájlhoz\n• Zen mód\n• Eszköztár-előbeállítások\n• Teljesen offline kapcsoló</string>
     <string name="onboarding_qol_title">Kényelmi újítások</string>
     <string name="onboarding_qol">• Külön kapcsoló az AMOLED feketéhez\n• Ki- és bekapcsolható H1 és H2 aláhúzás\n• Nyugodtabb „Egyebek” fül\n• Pirula alakú alsó sávi jelölő\n• Érthetőbb új fájl gombok</string>
-    <string name="show_zen_mode_summary">Zen mód megjelenítése a szerkesztő menüjében</string>
     <string name="onboarding_import_title">Beállítások importálása</string>
     <string name="onboarding_import_text">Van biztonsági mentésed a beállításokról? Válaszd ki itt. A beállítási folyamat végén lép érvénybe.</string>
     <string name="onboarding_choose_file">Beállításfájl kiválasztása</string>

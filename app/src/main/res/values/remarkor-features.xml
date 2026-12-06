@@ -28,4 +28,5 @@
     </string-array>
     <string name="widget_settings">Widget</string>
     <string name="widget_settings_summary">Add a file widget and set its limits</string>
+    <string name="zen_mode_menu_option">Zen mode option in the editor menu</string>
 </resources>
