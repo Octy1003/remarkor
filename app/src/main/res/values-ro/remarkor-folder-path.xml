@@ -3,4 +3,7 @@
 <resources>
     <string name="remarkor_copy_path">Copiază calea</string>
     <string name="remarkor_path_copied">Cale copiată</string>
+    <!-- Added for ReMarkor: Romanian texts of the folder path setting -->
+    <string name="copy_folder_path">Copiază calea dosarului</string>
+    <string name="copy_folder_path_summary">Adaugă Copiază calea în meniul dosarului, gata de lipit după cd într-un terminal</string>
 </resources>

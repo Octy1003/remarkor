@@ -15,27 +15,36 @@ Everything added here lives in its own **ReMarkor** settings menu. The original 
 
 ### New Features
 - **Setup screens:** import your settings and choose your notes folder before any files are created.
-- **Color selector:** a soft green look by default, with color pickers for your own accent and secondary colors, presets (pastel green, grayscale, Markor, and secret ones to find), your own saved palettes, or Material You. An optional separate syntax color is available too. Syntax highlighting follows them in the editor, in View mode and in the file widget (it can be turned off for the last two). Custom colors across the app need Android 11 or newer.
-- **App icon selector:** Dark by default, Light and other options are available.
-- **Custom file widget:** shows any text file you pick, and every widget remembers its own. The file name is optional, and to-do lists get separated rows. It reads only the start of a file, up to a line limit or a character limit (500 lines or 10000 characters by default, both can be changed), so a huge file cannot break it.
-- **Zen mode:** hides the header in any editor. Press back to bring it back. The menu option can be turned off.
-- **Quick access:** a bookmark button above the + button opens your bookmarked files and folders (drag to reorder, hold to remove) and your recently opened files. Bookmark from a file or folder's menu, or from the editor menu. Holding the button opens the file you opened last. A switch hides the whole thing and keeps your bookmarks.
-- **Toolbar presets:** save several editor toolbar layouts and pick one from the editor's Toolbar menu, with a choice to turn the toolbar off or keep each file type's own. Four presets come ready to use (Default, Formatting and Links, Editing and Shortcuts, Power User). Presets keep the order of the tools too, can be reordered and switched off in the list of presets, and can take their order from your file types' toolbar settings. Presets can be used for some file types and not others, or remembered per file type. A main switch turns the whole thing off and restores the original toolbar behavior. The settings of each file type are never changed.
-- **Copy folder path:** a folder's menu (or the open folder's) copies its path, ready to paste after `cd` in a terminal. It can be switched off in the settings.
-- **Window names:** with separate windows on, each open file is named after the file in the recent apps.
-- **Fully offline:** a switch that stops the preview from loading anything from the internet.
+- **Color selector:** use the Material You, or choose your own accent, secondary and syntax colors. You can pick pre-made palettes or save your own. (Custom colors across the app need Android 11 or newer.)
+- **Syntax highlighting in View mode:** optional setting, on by default.
+- **Additional visibility:** adds a background to certain UI elements, can be turned off.
 - **Bottom bar animation:** the circle behind the selected icon can slide, fade in, open or just appear. It can also be a pill.
+- **App icon selector:** Dark by default, Light and other options are available.
+- **Custom file widget:** shows any text file you pick, and every widget remembers its own. The file name is optional, and to-do lists get separated rows. It reads only the start of a file, up to a changeable line limit or a character limit, so a huge file cannot break it.
+- **Zen mode:** hides the header in any editor. Press back to bring it back. Ultra Zen hides the system bars and fills the whole screen with the editor. The menu option can be turned off.
+- **Quick access:** a bookmark button above the + button opens your bookmarked files and folders (drag to reorder, hold to remove) and your recently opened files. Bookmark from a file or folder's menu, or from the editor menu. Holding the button opens the file you opened last. A switch hides the whole thing and keeps your bookmarks.
+- **Improved search:** search only in files under a certain size or that have a given extension or regex in their name. A progress bar is shown at the bottom of the screen during search.
+- **Toolbar presets:** save several editor toolbar layouts and pick one from the editor's Toolbar menu, with a choice to turn the toolbar off or keep each file type's own. Four presets come ready to use (Default, Formatting and Links, Editing and Shortcuts, Power User). Presets keep the order of the tools too, can be reordered and switched off in the list of presets, and can take their order from your file types' toolbar settings. Presets can be used for some file types and not others, or remembered per file type. A main switch turns the whole thing off and restores the original toolbar behavior. The settings of each file type are never changed.
+- **Read-only windows:** open a new read-only window next to a read-write window to copy parts of the file to another place, or to preview changes easily. Switch between the syntax and the View mode in the read-only window. Different header markers can be chosen for the windows to differentiate them: icon only on the read-only window, icons on both, `rw` and `r-`.
+- **Copy folder path:** a folder's menu (or the open folder's) copies its path, ready to use in a terminal. It can be switched off in the settings.
+- **Easter eggs:** there *could* be some...
+- **Fully offline:** a switch that stops the preview from loading anything from the internet. (This option is for edge case use. If you want to prevent the app from using the internet you should change the apps permission in the Android settings!)
 - **Hungarian and Romanian translations** of the newer additions.
 
-### QoL Changes
-- **AMOLED black** is a switch in the ReMarkor menu that applies whenever dark mode is active, in View mode too. The Black theme still works and always does the same.
-- **Readable bars in light mode:** the text and icons in the top and bottom bars follow the bar color, and light mode swaps the highlight and additional visibility colors.
+### QoL Improvements
+- **Small visual improvements:** small changes that improve the overall looks of the app.
 - **Default config:** The project aims to give Markor a modern look and additional useful features. This is complemented by a default config of the original Markor settings.
+- **AMOLED black:** a switch separate from the Markor theme selector, so the app can follow the system theme and have its dark theme AMOLED black.
+- **Theme switcher in the overflow menu:** optional entry in the file browser and editor menu that cycles between light, dark, black and system.
+- **Improved multi-windows:** if a file is already open in the editor instead of opening another read-write window the existing one will be put in the foreground.
 - **No bar shadows** by default (they can be turned back on).
 - **To-Do:** the date added to new lines can be turned off, and it is off by default.
-- **Editor toolbar** uses the color of the top and bottom bars and can be hidden from the editor menu.
-- **Backups** are named after ReMarkor, and the original Markor tour follows the theme.
 - **H1 and H2 underlines** in View mode can be switched on or off (off by default), in the ReMarkor menu.
+- **New file/folder creation dialog:** the buttons read Cancel, Folder and File together on the right, so a folder is harder to create as a file by accident. The old layout is one switch away.
+- **Improved More tab:** entries are organized into submenus (Licenses, About Markor, About ReMarkor). The last crash report can be copied from the app.
+
+### Markor Fixes
+- **Readable bars in light mode:** fixed text and icon visibility in light mode with "flat headers" turned on.
 
 ## About the original
 Markor is a TextEditor for Android.

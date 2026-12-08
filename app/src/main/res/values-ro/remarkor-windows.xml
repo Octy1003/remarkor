@@ -12,4 +12,6 @@
         <item>Marcaj text: rw / r-</item>
     </string-array>
     <string name="file_is_open_in_pair">Fișierul este deja deschis în două ferestre (rw și r-).</string>
+    <!-- Added for ReMarkor: Romanian title of the window marker setting -->
+    <string name="window_markers">Vizibilitatea marcajelor Scriere/Doar citire</string>
 </resources>

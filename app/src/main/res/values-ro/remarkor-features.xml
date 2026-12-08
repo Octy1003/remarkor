@@ -11,4 +11,6 @@
     <string name="remarkor_theme_system">Temă: urmează sistemul</string>
     <string name="widget_settings">Widget</string>
     <string name="widget_settings_summary">Adaugă un widget de fișier și setează limitele</string>
+    <!-- Added for ReMarkor: Romanian text of the Zen menu option -->
+    <string name="zen_mode_menu_option">Opțiunea mod Zen în meniul editorului</string>
 </resources>
