@@ -23,11 +23,11 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Fresh install: the selected tab has a pill, with the "Open" animation
 - [ ] Bottom bar: the selected tab has a circle, switching tabs slides or fades it as set in settings
 - [ ] With tab titles on there is no circle. Without titles the bar is tall enough that the circle and the pill do not touch its edges
-- [ ] "Pill instead of circle" on: the indicator is a wide pill, in all four animation modes (off, fade, open, slide)
-- [ ] "+" button: dialog shows Cancel, Folder, File together on the right. Switch off "Intuitive file/folder creation buttons": Folder is on the left and File says OK again
+- [ ] "Use a circle instead of a pill" off (default): the indicator is a wide pill, in all four animation modes (off, fade, open, slide). On: it is a circle
+- [ ] "+" button: dialog shows Cancel, Folder, File together on the right. Switch off "Intuitive file/folder creation buttons" (Small quality of life options): Folder is on the left and File says OK again
 - [ ] Share something into ReMarkor, create a new file: there is no Folder button
 - [ ] Flat bars on/off: both look right and the text and icons can be read
-- [ ] Header shadow off: no shadow under the top bar, the bottom bar and the editor toolbar
+- [ ] Header shadow off (Small quality of life options): no shadow under the top bar, the bottom bar and the editor toolbar
 - [ ] Popup menus (three dots) have visible icons
 - [ ] Quick access: a bookmark button in the highlight color sits above "+", only on the Notebook tab. With the switch off in settings it is gone and the Bookmark menu entries too, and the bookmarks are back when it is turned on again
 - [ ] Bookmark a file and a folder from the file browser menu (select, three dots) and a file from the editor menu. The list shows them in that order, drag the handle to reorder (the order stays after closing), hold a row to remove
@@ -47,7 +47,7 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Hand-picked accent and secondary colors apply
 - [ ] Material You on: presets, color pickers and both syntax color entries are greyed out
 - [ ] Material You off, "separate syntax color" off: its color picker is greyed out
-- [ ] ReMarkor settings: the Color list holds only color choices, and the Visuals list (additional visibility, bottom bar animation and pill, syntax in View mode, header shadow, heading underlines) comes right after it. Turning "additional visibility" off still greys out the animation and pill entries
+- [ ] ReMarkor settings: the Color list holds only color choices, and the Visuals list (AMOLED, app icon, additional visibility, bottom bar animation and circle, syntax in View mode) comes right after it, and "Small quality of life options" (header shadow, heading underlines, intuitive new file buttons, no automatic date) is the last list on the ReMarkor screen. Turning "additional visibility" off still greys out the animation and circle entries
 - [ ] AMOLED black: pure black in dark mode, also in View mode
 - [ ] App icon dialog before unlocking: all three icons are visible without scrolling
 - [ ] App icon dialog: pick Light, then Dark. The launcher shows the new icon (can take a few seconds)

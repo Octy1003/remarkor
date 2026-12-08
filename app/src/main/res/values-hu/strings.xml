@@ -553,8 +553,8 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="features">Funkciók</string>
     <string name="add_widget">Egyéni fájl widget hozzáadása</string>
     <string name="add_widget_summary">Fájl widget elhelyezése a kezdőképernyőn</string>
-    <string name="auto_date_new_tasks">Dátum az új feladatokhoz</string>
-    <string name="auto_date_new_tasks_summary">Az Enter megnyomásakor az új teendősor a mai dátummal kezdődik</string>
+    <string name="no_auto_date_new_tasks">Ne adjon dátumot automatikusan az új feladatokhoz</string>
+    <string name="no_auto_date_new_tasks_summary">Az Enter megnyomásakor az új teendősor dátum nélkül kezdődik</string>
     <string name="header_shadow_off">Sávok árnyékának kikapcsolása</string>
     <string name="header_shadow_off_summary">Eltávolítja a felső és alsó sávok árnyékát</string>
     <string name="app_icon">Alkalmazásikon</string>
@@ -594,8 +594,8 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="toolbar_preset_choose">Előbeállítás választása</string>
     <string name="toolbar_preset_name">Név</string>
     <string name="toolbar_preset_keep_one">Legalább egy előbeállítás megmarad</string>
-    <string name="bottom_bar_pill">Pirula kör helyett</string>
-    <string name="bottom_bar_pill_summary">A kijelölt alsó sávi ikon széles, lekerekített hátteret kap</string>
+    <string name="bottom_bar_circle">Kör használata pirula helyett</string>
+    <string name="bottom_bar_circle_summary">A kiválasztott alsó sávi ikon kerek hátteret kap széles, lekerekített helyett</string>
     <string name="intuitive_new_file_buttons">Intuitív fájl-/mappalétrehozó gombok</string>
     <string name="intuitive_new_file_buttons_summary">A Mégse, Mappa és Fájl gomb együtt jobb oldalt az új fájl ablakban</string>
     <string name="fully_offline">Teljesen offline</string>
@@ -603,4 +603,5 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="widget_max_chars">Widget karakterkorlátja</string>
     <string name="widget_limits_warning">A widget a fájl elejét mutatja, amíg el nem éri valamelyik korlátot. A magasabb korlátok lassabbá teszik a widgetet, a nagyon nagy fájlok pedig leállíthatják a működését.</string>
     <string name="fully_offline_summary">Az előnézet soha nem tölt be semmit az internetről, például online képeket. A módosítás után nyisd meg újra a jegyzetet. A korábban letöltött képek a gyorsítótárban maradnak.</string>
+    <string name="small_qol_options">Apró kényelmi beállítások</string>
 </resources>

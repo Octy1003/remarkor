@@ -18,7 +18,7 @@ Everything added here lives in its own **ReMarkor** settings menu. The original 
 - **Color selector:** use the Material You, or choose your own accent, secondary and syntax colors. You can pick pre-made palettes or save your own. (Custom colors across the app need Android 11 or newer.)
 - **Syntax highlighting in View mode:** optional setting, on by default.
 - **Additional visibility:** adds a background to certain UI elements, can be turned off.
-- **Bottom bar animation:** the circle behind the selected icon can slide, fade in, open or just appear. It can also be a pill.
+- **Bottom bar animation:** the circle behind the selected icon can slide, fade in, open or just appear. The default is a pill, and a switch turns it into a circle.
 - **App icon selector:** Dark by default, Light and other options are available.
 - **Custom file widget:** shows any text file you pick, and every widget remembers its own. The file name is optional, and to-do lists get separated rows. It reads only the start of a file, up to a changeable line limit or a character limit, so a huge file cannot break it.
 - **Zen mode:** hides the header in any editor. Press back to bring it back. Ultra Zen hides the system bars and fills the whole screen with the editor. The menu option can be turned off.

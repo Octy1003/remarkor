@@ -756,7 +756,7 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
 
     // ReMarkor
     public boolean isTodoAutoDateNewTasks() {
-        return getBool(R.string.pref_key__todotxt__auto_date_new_tasks, false); // ReMarkor: off by default
+        return !getBool(R.string.pref_key__todotxt__no_auto_date_new_tasks, true); // ReMarkor: no automatic date by default
     }
 
     // ReMarkor: the file widget shows the first lines of a file, up to these limits (whichever is reached first)
@@ -790,9 +790,9 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
         setBool(R.string.pref_key__toolbar_hidden, hidden);
     }
 
-    // ReMarkor: pill instead of circle behind the selected bottom bar icon
+    // ReMarkor: pill (default) or circle behind the selected bottom bar icon
     public boolean isBottomBarPill() {
-        return getBool(R.string.pref_key__bottom_bar_pill, true);
+        return !getBool(R.string.pref_key__bottom_bar_circle, false);
     }
 
     // ReMarkor: new file dialog shows CANCEL, FOLDER, FILE together on the right

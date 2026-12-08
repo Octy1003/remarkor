@@ -97,12 +97,12 @@
                 android:title="@string/bottom_bar_animation" />
 
             <CheckBoxPreference
-                android:defaultValue="true"
+                android:defaultValue="false"
                 android:dependency="@string/pref_key__accent_backdrop"
                 android:icon="@drawable/ic_palette_black_24dp"
-                android:key="@string/pref_key__bottom_bar_pill"
-                android:summary="@string/bottom_bar_pill_summary"
-                android:title="@string/bottom_bar_pill" />
+                android:key="@string/pref_key__bottom_bar_circle"
+                android:summary="@string/bottom_bar_circle_summary"
+                android:title="@string/bottom_bar_circle" />
 
             <CheckBoxPreference
                 android:defaultValue="true"
@@ -111,19 +111,6 @@
                 android:summary="@string/syntax_in_view_summary"
                 android:title="@string/syntax_in_view" />
 
-            <CheckBoxPreference
-                android:defaultValue="true"
-                android:icon="@drawable/ic_border_outer_black_24dp"
-                android:key="@string/pref_key__header_shadow_off"
-                android:summary="@string/header_shadow_off_summary"
-                android:title="@string/header_shadow_off" />
-
-            <CheckBoxPreference
-                android:defaultValue="false"
-                android:icon="@drawable/ic_list_black_24dp"
-                android:key="@string/pref_key__markdown_heading_underline"
-                android:summary="@string/heading_underlines_summary"
-                android:title="@string/heading_underlines" />
         </PreferenceCategory>
 
         <PreferenceCategory android:title="@string/features">
@@ -169,20 +156,6 @@
                 android:key="@string/pref_key__window_markers"
                 android:summary="%1$s"
                 android:title="@string/window_markers" />
-
-            <CheckBoxPreference
-                android:defaultValue="true"
-                android:icon="@drawable/baseline_create_new_folder_24"
-                android:key="@string/pref_key__intuitive_new_file_buttons"
-                android:summary="@string/intuitive_new_file_buttons_summary"
-                android:title="@string/intuitive_new_file_buttons" />
-
-            <CheckBoxPreference
-                android:defaultValue="false"
-                android:icon="@drawable/ic_date_range_black_24dp"
-                android:key="@string/pref_key__todotxt__auto_date_new_tasks"
-                android:summary="@string/auto_date_new_tasks_summary"
-                android:title="@string/auto_date_new_tasks" />
 
         </PreferenceCategory>
 
@@ -321,6 +294,37 @@
             </PreferenceCategory>
         </PreferenceScreen>
 
+
+        <!-- ReMarkor: small options, each one a switch -->
+        <PreferenceCategory android:title="@string/small_qol_options">
+            <CheckBoxPreference
+                android:defaultValue="true"
+                android:icon="@drawable/ic_border_outer_black_24dp"
+                android:key="@string/pref_key__header_shadow_off"
+                android:summary="@string/header_shadow_off_summary"
+                android:title="@string/header_shadow_off" />
+
+            <CheckBoxPreference
+                android:defaultValue="false"
+                android:icon="@drawable/ic_list_black_24dp"
+                android:key="@string/pref_key__markdown_heading_underline"
+                android:summary="@string/heading_underlines_summary"
+                android:title="@string/heading_underlines" />
+
+            <CheckBoxPreference
+                android:defaultValue="true"
+                android:icon="@drawable/baseline_create_new_folder_24"
+                android:key="@string/pref_key__intuitive_new_file_buttons"
+                android:summary="@string/intuitive_new_file_buttons_summary"
+                android:title="@string/intuitive_new_file_buttons" />
+
+            <CheckBoxPreference
+                android:defaultValue="true"
+                android:icon="@drawable/ic_date_range_black_24dp"
+                android:key="@string/pref_key__todotxt__no_auto_date_new_tasks"
+                android:summary="@string/no_auto_date_new_tasks_summary"
+                android:title="@string/no_auto_date_new_tasks" />
+        </PreferenceCategory>
     </PreferenceScreen>
 
     <!-- General screen -->

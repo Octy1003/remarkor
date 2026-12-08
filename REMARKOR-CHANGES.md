@@ -49,7 +49,7 @@ These are changed most heavily, or hold build settings. Look at them first after
 | Feature | Files |
 | --- | --- |
 | **Colors and themes** (accent colors, AMOLED black, Material You, readable bar text) | `AppSettings`, `MarkorBaseActivity`, `TextConverterBase`, `MarkdownTextConverter`, `MarkdownSyntaxHighlighter`, `SyntaxHighlighterBase`, `TodoTxtBasicSyntaxHighlighter`, `Match`, `TextSearchHandler`, `TextSearchViewHolder` |
-| **Top and bottom bars** (flat bars, shadow off, tinted icons, circle or pill behind the selected tab) | `MainActivity`, `MarkorBaseActivity`, `ActionButtonSettingsActivity`, `DocumentEditAndViewFragment`, `GsFileBrowserFragment`, `GsFileBrowserDialog` |
+| **Top and bottom bars** (flat bars, shadow off, tinted icons, pill or circle behind the selected tab, a pill by default) | `MainActivity`, `MarkorBaseActivity`, `ActionButtonSettingsActivity`, `DocumentEditAndViewFragment`, `GsFileBrowserFragment`, `GsFileBrowserDialog` |
 | **File browser** (favourites with a circle, header colors) | `GsFileBrowserListAdapter`, `GsFileBrowserFragment`, `GsFileBrowserDialog`, `MoreInfoFragment` |
 | **Settings screens** (presets, app icon, remember the open screen) | `SettingsActivity`, `GsPreferenceFragmentBase`, `MoreInfoFragment` |
 | **First start** (onboarding replaces the intro; the original Markor tour is kept for now and opened from the onboarding) | `MainActivity`, `IntroActivity`, `GsBackupUtils` (a settings import that does not close the app), `BackupUtils` (backup file name) |
@@ -63,7 +63,7 @@ These are changed most heavily, or hold build settings. Look at them first after
 | **Back ends the file selection** | `GsFileBrowserFragment` |
 | **Zen mode** (hide the header while writing) | `MainActivity`, `DocumentActivity`, `DocumentEditAndViewFragment` |
 | **Editor toolbar** (bar colors, one Toolbar entry in the editor menu for off and presets, toolbar presets) | `ActionButtonBase`, `DocumentEditAndViewFragment`, `AppSettings`, `document__edit__menu.xml`, `document__fragment__edit.xml` |
-| **To-do.txt** (auto date can be turned off, and is off by default) | `TodoTxtAutoTextFormatter`, `FormatRegistry`, `AppSettings` |
+| **To-do.txt** (no automatic date: the "Don't add today's date automatically" switch is on by default; its key `pref_key__todotxt__no_auto_date_new_tasks` replaces upstream's `..._auto_date_new_tasks`) | `TodoTxtAutoTextFormatter`, `FormatRegistry`, `AppSettings` |
 | **Windows** (a file already open in a window comes forward instead of opening again (or, if it is visible in split screen, only a toast), read-only window with a raw syntax view, refresh button and search without replace; also touches `TextSearchViewHolder`) | `DocumentActivity`, `DocumentEditAndViewFragment`, `document__edit__menu.xml`, `preferences_master.xml` (marker setting) |
 | **New file dialog** (own dialog style, FILE button, Cancel/Folder/File together on the right, can be switched back) | `NewFileDialog` |
 | **Others tab** (short menu with sub pages) | `MoreFragment` (one line), `AndroidManifest.xml`. The rest is new |

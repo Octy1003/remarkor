@@ -599,16 +599,16 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="add_widget_summary">Place a file widget on your home screen</string>
     <string name="add_widget_unsupported">Your launcher cannot add widgets from here. Long-press the home screen instead.</string>
     <string name="bottom_bar_animation">Bottom bar icon background</string>
-    <string name="bottom_bar_pill">Pill instead of circle</string>
-    <string name="bottom_bar_pill_summary">The selected bottom bar icon gets a wide, rounded background</string>
+    <string name="bottom_bar_circle">Use a circle instead of a pill</string>
+    <string name="bottom_bar_circle_summary">The selected bottom bar icon gets a round background instead of a wide, rounded one</string>
     <string name="intuitive_new_file_buttons">Intuitive file/folder creation buttons</string>
     <string name="intuitive_new_file_buttons_summary">Show Cancel, Folder and File together on the right in the new file dialog</string>
     <string name="bottom_bar_animation_off">Off</string>
     <string name="bottom_bar_animation_fade">Fade in</string>
     <string name="bottom_bar_animation_open">Open</string>
     <string name="bottom_bar_animation_slide">Slide</string>
-    <string name="auto_date_new_tasks">Add date to new tasks</string>
-    <string name="auto_date_new_tasks_summary">Start a new to-do line with today\'s date when you press Enter</string>
+    <string name="no_auto_date_new_tasks">Don\'t add today\'s date automatically</string>
+    <string name="no_auto_date_new_tasks_summary">A new to-do line starts without a date when you press Enter</string>
     <string name="header_shadow_off">Turn off bar shadows</string>
     <string name="header_shadow_off_summary">Removes the shadows of the top and bottom bars</string>
     <string name="app_icon">App icon</string>
@@ -622,4 +622,5 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="app_icon_parrot">Parrot</string>
     <string name="hidden_icons_unlocked">Hidden icons unlocked ✨</string>
     <string name="onboarding_vibe_notice">This fork is vibe-coded with the help of AI. Expect rough edges, and keep backups of your notes.</string>
+    <string name="small_qol_options">Small quality of life options</string>
 </resources>
