@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor: texts of the tour -->
+<resources>
+    <string name="pref_key__remarkor_tour" translatable="false">pref_key__remarkor_tour</string>
+    <string name="remarkor_tour">ReMarkor tour</string>
+    <string name="remarkor_tour_summary">A short look at the main features</string>
+    <string name="remarkor_tour_browser_title">File browser</string>
+    <string name="remarkor_tour_browser">The notebook folder ReMarkor opens at the start. Find your files, create and search for files and folders, and open Quick access.</string>
+    <string name="remarkor_tour_quick_title">Quick access</string>
+    <string name="remarkor_tour_quick">Shows your bookmarked files and folders and, if you like, the files you opened last.</string>
+    <string name="remarkor_tour_search_title">Search</string>
+    <string name="remarkor_tour_search">Search for file names, or for text inside files (regex works too). Filter by extension or by a regex on the name, and set a maximum file size.</string>
+    <string name="remarkor_tour_zen_title">Zen and View mode</string>
+    <string name="remarkor_tour_zen">Zen mode hides the header, and Ultra Zen hides the status bar too. Find it in the editor\'s three-dot menu. View mode has syntax highlighting as well, which you can turn off if you don\'t like it.</string>
+    <string name="remarkor_tour_colors_title">Color selector</string>
+    <string name="remarkor_tour_colors">Customize the look and feel of the app: set your own colors and a separate syntax color, pick a ready-made palette or use Material You.</string>
+    <string name="remarkor_tour_toolbar_title">Toolbar presets</string>
+    <string name="remarkor_tour_toolbar">Make your own toolbar presets and switch between them from the Toolbar entry in the editor\'s three-dot menu.</string>
+    <string name="remarkor_tour_readonly_title">Read-only window</string>
+    <string name="remarkor_tour_readonly">Open a read-only window of a file next to the editor to preview changes, or to copy parts of it somewhere else. Find it in the three-dot menu under Tools.</string>
+    <string name="remarkor_tour_widget_title">File widget</string>
+    <string name="remarkor_tour_widget">Make a widget from any file to keep your to-dos or other notes on your home screen. Set a line limit and a character limit in the settings. Add one from Settings > ReMarkor > Widget.</string>
+    <string name="remarkor_tour_more_title">Everything else</string>
+    <string name="remarkor_tour_more">The rest is in Settings > ReMarkor, including the small quality of life options.</string>
+</resources>

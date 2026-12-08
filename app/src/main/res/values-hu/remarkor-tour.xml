@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor: texts of the tour -->
+<resources>
+    <string name="remarkor_tour">ReMarkor bemutató</string>
+    <string name="remarkor_tour_summary">Rövid körkép a legfontosabb funkciókról</string>
+    <string name="remarkor_tour_browser_title">Fájlkezelő</string>
+    <string name="remarkor_tour_browser">A jegyzetmappa, amelyet a ReMarkor induláskor megnyit. Itt találod a fájljaidat, itt hozhatsz létre és kereshetsz fájlokat és mappákat, és innen nyithatod meg a Gyors elérést.</string>
+    <string name="remarkor_tour_quick_title">Gyors elérés</string>
+    <string name="remarkor_tour_quick">A könyvjelzőzött fájljaidat és mappáidat mutatja, és ha szeretnéd, a legutóbb megnyitott fájlokat is.</string>
+    <string name="remarkor_tour_search_title">Keresés</string>
+    <string name="remarkor_tour_search">Keress fájlnevekre vagy a fájlokban lévő szövegre (regex is használható). Szűrhetsz kiterjesztésre vagy a név regexére, és megadhatsz maximális fájlméretet.</string>
+    <string name="remarkor_tour_zen_title">Zen és Olvasó nézet</string>
+    <string name="remarkor_tour_zen">A Zen mód elrejti a fejlécet, az Ultra Zen az állapotsort is. A szerkesztő hárompontos menüjében találod. Az Olvasó nézetben is van szintaxiskiemelés, amit kikapcsolhatsz, ha nem tetszik.</string>
+    <string name="remarkor_tour_colors_title">Színválasztó</string>
+    <string name="remarkor_tour_colors">Szabd személyre az app kinézetét: állíts be saját színeket és külön szintaxisszínt, válassz kész palettát, vagy használd a Material You-t.</string>
+    <string name="remarkor_tour_toolbar_title">Eszköztár-előbeállítások</string>
+    <string name="remarkor_tour_toolbar">Készíts saját eszköztár-előbeállításokat, és válts köztük a szerkesztő hárompontos menüjének Eszköztár pontjában.</string>
+    <string name="remarkor_tour_readonly_title">Csak olvasható ablak</string>
+    <string name="remarkor_tour_readonly">Nyiss egy fájlból csak olvasható ablakot a szerkesztő mellett, hogy előnézetet láss a módosításokról, vagy hogy részeket másolj ki belőle máshová. A hárompontos menüben az Eszközök alatt találod.</string>
+    <string name="remarkor_tour_widget_title">Fájl widget</string>
+    <string name="remarkor_tour_widget">Készíts widgetet bármelyik fájlból, hogy a teendőid vagy más jegyzeteid a kezdőképernyődön legyenek. A sor- és karakterkorlátot a beállításokban adhatod meg. Újat a Beállítások > ReMarkor > Widget alatt adhatsz hozzá.</string>
+    <string name="remarkor_tour_more_title">Minden más</string>
+    <string name="remarkor_tour_more">A többi a Beállítások > ReMarkor alatt van, az Apró kényelmi beállításokkal együtt.</string>
+</resources>

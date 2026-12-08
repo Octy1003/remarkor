@@ -72,7 +72,7 @@ public class OnboardingActivity extends MarkorBaseActivity {
             } else if (_step == STEP_FOLDER) {
                 chooseFolder();
             } else if (_step == STEP_DONE) {
-                startActivity(new Intent(this, IntroActivity.class));
+                startActivity(new Intent(this, ReMarkorTourActivity.class));
             }
         });
 

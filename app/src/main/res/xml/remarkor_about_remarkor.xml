@@ -10,6 +10,12 @@
         android:selectable="false" />
 
     <Preference
+        android:icon="@drawable/ic_info_black_24dp"
+        android:key="@string/pref_key__remarkor_tour"
+        android:summary="@string/remarkor_tour_summary"
+        android:title="@string/remarkor_tour" />
+
+    <Preference
         android:icon="@drawable/ic_code_black_24dp"
         android:summary="@string/remarkor_github_summary"
         android:title="@string/remarkor_github">

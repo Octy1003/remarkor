@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor: texts of the tour -->
+<resources>
+    <string name="remarkor_tour">Turul ReMarkor</string>
+    <string name="remarkor_tour_summary">O privire scurtă asupra funcțiilor principale</string>
+    <string name="remarkor_tour_browser_title">Navigatorul de fișiere</string>
+    <string name="remarkor_tour_browser">Dosarul de notițe pe care ReMarkor îl deschide la pornire. Aici îți găsești fișierele, creezi și cauți fișiere și dosare și deschizi Accesul rapid.</string>
+    <string name="remarkor_tour_quick_title">Acces rapid</string>
+    <string name="remarkor_tour_quick">Arată fișierele și dosarele tale cu semn de carte și, dacă vrei, ultimele fișiere deschise.</string>
+    <string name="remarkor_tour_search_title">Căutare</string>
+    <string name="remarkor_tour_search">Caută nume de fișiere sau text din fișiere (merge și cu regex). Filtrează după extensie sau după un regex pe nume și setează o dimensiune maximă a fișierului.</string>
+    <string name="remarkor_tour_zen_title">Zen și modul de vizualizare</string>
+    <string name="remarkor_tour_zen">Modul Zen ascunde antetul, iar Ultra Zen ascunde și bara de stare. Îl găsești în meniul cu trei puncte al editorului. Modul de vizualizare are și el evidențierea sintaxei, pe care o poți opri dacă nu-ți place.</string>
+    <string name="remarkor_tour_colors_title">Selector de culori</string>
+    <string name="remarkor_tour_colors">Personalizează aspectul aplicației: alege propriile culori și o culoare separată pentru sintaxă, o paletă gata făcută sau Material You.</string>
+    <string name="remarkor_tour_toolbar_title">Presetări pentru bara de instrumente</string>
+    <string name="remarkor_tour_toolbar">Creează propriile presetări pentru bara de instrumente și comută între ele din intrarea Bară de instrumente a meniului cu trei puncte al editorului.</string>
+    <string name="remarkor_tour_readonly_title">Fereastră doar pentru citire</string>
+    <string name="remarkor_tour_readonly">Deschide o fereastră doar pentru citire a unui fișier lângă editor, ca să previzualizezi modificările sau să copiezi părți din el în altă parte. O găsești în meniul cu trei puncte, la Instrumente.</string>
+    <string name="remarkor_tour_widget_title">Widget pentru fișier</string>
+    <string name="remarkor_tour_widget">Fă un widget din orice fișier, ca să ai sarcinile sau alte notițe pe ecranul principal. Setează o limită de linii și una de caractere în setări. Adaugă unul din Setări > ReMarkor > Widget.</string>
+    <string name="remarkor_tour_more_title">Tot restul</string>
+    <string name="remarkor_tour_more">Restul se află în Setări > ReMarkor, inclusiv Mici opțiuni de confort.</string>
+</resources>

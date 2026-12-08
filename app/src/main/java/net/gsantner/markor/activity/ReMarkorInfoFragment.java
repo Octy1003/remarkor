@@ -71,6 +71,8 @@ public class ReMarkorInfoFragment extends MoreInfoFragment {
             open(Page.ABOUT_REMARKOR);
         } else if (eq(key, R.string.pref_key__remarkor_base_build)) {
             open(Page.BASE_BUILD);
+        } else if (eq(key, R.string.pref_key__remarkor_tour)) {
+            startActivity(new Intent(context, ReMarkorTourActivity.class));
         } else if (eq(key, R.string.pref_key__remarkor_markor_github)) {
             _cu.openWebpageInExternalBrowser(context, getString(R.string.app_source_code_url));
         } else if (eq(key, R.string.pref_key__remarkor_license)) {

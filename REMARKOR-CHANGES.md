@@ -52,7 +52,7 @@ These are changed most heavily, or hold build settings. Look at them first after
 | **Top and bottom bars** (flat bars, shadow off, tinted icons, pill or circle behind the selected tab, a pill by default) | `MainActivity`, `MarkorBaseActivity`, `ActionButtonSettingsActivity`, `DocumentEditAndViewFragment`, `GsFileBrowserFragment`, `GsFileBrowserDialog` |
 | **File browser** (favourites with a circle, header colors) | `GsFileBrowserListAdapter`, `GsFileBrowserFragment`, `GsFileBrowserDialog`, `MoreInfoFragment` |
 | **Settings screens** (presets, app icon, remember the open screen) | `SettingsActivity`, `GsPreferenceFragmentBase`, `MoreInfoFragment` |
-| **First start** (onboarding replaces the intro; the original Markor tour is kept for now and opened from the onboarding) | `MainActivity`, `IntroActivity`, `GsBackupUtils` (a settings import that does not close the app), `BackupUtils` (backup file name) |
+| **First start** (onboarding replaces the intro; the ReMarkor tour is opened from its last step; `IntroActivity` only keeps the "first start done" flag, its old Markor slides are no longer used) | `MainActivity`, `IntroActivity`, `GsBackupUtils` (a settings import that does not close the app), `BackupUtils` (backup file name) |
 | **Quick access** (bookmark button above +, bookmark entries in the file and editor menus) | `MainActivity`, `GsFileBrowserFragment`, `DocumentEditAndViewFragment`, `main__activity.xml`, `filesystem__menu.xml`, `document__edit__menu.xml`, `preferences_master.xml`. The rest is new: `ReMarkorBookmarks`, `QuickAccessDialog`, `remarkor-quick-access.xml` (+ hu, ro) |
 | **File widget limits** (lines and characters, only the start of a file is read) | `AppSettings` |
 | **Fully offline** (the preview blocks all network loads) | `DocumentEditAndViewFragment`, `AppSettings` |
@@ -83,6 +83,7 @@ Most changes are marked with a `// ReMarkor` comment.
 | `com/google/android/material/color/ReMarkorColorLoader` | Replaces color resources while the app runs, which is how the chosen colors reach the whole app. Lives in a Google package on purpose, to use a package-private part of the Material library |
 | `frontend/BottomBarIndicator` | The circle behind the selected bottom bar tab |
 | `activity/OnboardingActivity` | First start: features, settings import, notes folder |
+| `activity/ReMarkorTourActivity`, `res/layout/remarkor_tour_*.xml`, `res/drawable-nodpi/remarkor_tour_*.webp`, `res/values*/remarkor-tour.xml` | The scrolling tour: a part with text and a screenshot for each feature. Opened from the onboarding and from About ReMarkor |
 | `util/ReMarkorDefaultPresets` | The four toolbar presets every install starts with (one shared tool order, different tools on). Missing ones can be added again from the presets menu |
 | `util/ReMarkorFileFinder` | Finds likely new places of a renamed or moved bookmark (Quick access "Not found" rows) |
 | `util/ReMarkorFolderPath` | The "Copy path" entry of the folder menu: a switch in the settings (on by default), and the path escaped for a shell, ready to paste after `cd`. It used to be "Open in Termux" too; that and its permission are gone |
