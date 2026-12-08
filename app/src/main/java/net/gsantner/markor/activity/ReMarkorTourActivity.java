@@ -21,7 +21,7 @@ public class ReMarkorTourActivity extends MarkorBaseActivity {
     private static final int[][] PARTS = {
             {R.string.remarkor_tour_browser_title, R.string.remarkor_tour_browser, R.drawable.remarkor_tour_folder},
             {R.string.remarkor_tour_quick_title, R.string.remarkor_tour_quick, R.drawable.remarkor_tour_quick},
-            {R.string.remarkor_tour_search_title, R.string.remarkor_tour_search, 0},
+            {R.string.remarkor_tour_search_title, R.string.remarkor_tour_search, R.drawable.remarkor_tour_search},
             {R.string.remarkor_tour_zen_title, R.string.remarkor_tour_zen, R.drawable.remarkor_tour_zen},
             {R.string.remarkor_tour_colors_title, R.string.remarkor_tour_colors, R.drawable.remarkor_tour_colors},
             {R.string.remarkor_tour_toolbar_title, R.string.remarkor_tour_toolbar, R.drawable.remarkor_tour_toolbar},
