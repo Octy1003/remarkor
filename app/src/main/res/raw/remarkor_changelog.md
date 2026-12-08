@@ -20,7 +20,9 @@
 • Added Hungarian and Romanian translation for the new options<br/>
 <br/>
 <b>QoL improvements</b><br/>
-• Changed certain menus' color<br/>
+• Popup menus are dark gray, bars and the toolbar use the chosen colors<br/>
+• Long-pressing a link in View mode opens a small dialog<br/>
+• Back ends a file selection<br/>
 • New default config for Markor settings<br/>
 • AMOLED black is its own switch, separate from the Light/Dark theme picker<br/>
 • Optional theme button in the menus<br/>
@@ -34,4 +36,8 @@
 <br/>
 <b>Bug fixes</b><br/>
 • Readable bars in light mode<br/>
+<br/>
+<b>Fork specifics</b><br/>
+• Own app ID, installs next to Markor<br/>
+• No rating popup or entry<br/>
 <br/>

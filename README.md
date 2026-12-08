@@ -32,7 +32,11 @@ Everything added here lives in its own **ReMarkor** settings menu. The original 
 - **Hungarian and Romanian translations** of the newer additions.
 
 ### QoL Improvements
-- **Small visual improvements:** small changes that improve the overall looks of the app.
+- **Small changes:**
+  - Popup menus (three-dot, long-press and sort menus) are dark gray in dark mode, even with AMOLED black on.
+  - The toolbar and the bars use the chosen colors, and text and icons on them stay readable.
+  - Long-pressing a link in View mode opens a small dialog.
+  - Back ends a file selection.
 - **Default config:** The project aims to give Markor a modern look and additional useful features. This is complemented by a default config of the original Markor settings.
 - **AMOLED black:** a switch separate from the Markor theme selector, so the app can follow the system theme and have its dark theme AMOLED black.
 - **Theme switcher in the overflow menu:** optional entry in the file browser and editor menu that cycles between light, dark, black and system.
@@ -45,6 +49,13 @@ Everything added here lives in its own **ReMarkor** settings menu. The original 
 
 ### Markor Fixes
 - **Readable bars in light mode:** fixed text and icon visibility in light mode with "flat headers" turned on.
+
+### Fork Specifics
+Changes that exist because ReMarkor is a separate app.
+- **Own app ID:** ReMarkor installs next to Markor, with its own settings and data. Nothing is shared or changed in Markor.
+- **No rating popup or rating entry:** ReMarkor is not on the Play Store.
+- **Own version name:** `[Markor version]-R[ReMarkor version]`.
+- **Own about page:** an About ReMarkor entry with the tour, the changelog and the credits.
 
 ## About the original
 Markor is a TextEditor for Android.
