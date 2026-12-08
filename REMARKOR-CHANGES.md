@@ -52,7 +52,7 @@ These are changed most heavily, or hold build settings. Look at them first after
 | **Top and bottom bars** (flat bars, shadow off, tinted icons, circle or pill behind the selected tab) | `MainActivity`, `MarkorBaseActivity`, `ActionButtonSettingsActivity`, `DocumentEditAndViewFragment`, `GsFileBrowserFragment`, `GsFileBrowserDialog` |
 | **File browser** (favourites with a circle, header colors) | `GsFileBrowserListAdapter`, `GsFileBrowserFragment`, `GsFileBrowserDialog`, `MoreInfoFragment` |
 | **Settings screens** (presets, app icon, remember the open screen) | `SettingsActivity`, `GsPreferenceFragmentBase`, `MoreInfoFragment` |
-| **First start** (onboarding replaces the intro, the tour follows the theme) | `MainActivity`, `IntroActivity`, `GsBackupUtils` (a settings import that does not close the app), `BackupUtils` (backup file name) |
+| **First start** (onboarding replaces the intro; the original Markor tour is kept for now and opened from the onboarding) | `MainActivity`, `IntroActivity`, `GsBackupUtils` (a settings import that does not close the app), `BackupUtils` (backup file name) |
 | **Quick access** (bookmark button above +, bookmark entries in the file and editor menus) | `MainActivity`, `GsFileBrowserFragment`, `DocumentEditAndViewFragment`, `main__activity.xml`, `filesystem__menu.xml`, `document__edit__menu.xml`, `preferences_master.xml`. The rest is new: `ReMarkorBookmarks`, `QuickAccessDialog`, `remarkor-quick-access.xml` (+ hu, ro) |
 | **File widget limits** (lines and characters, only the start of a file is read) | `AppSettings` |
 | **Fully offline** (the preview blocks all network loads) | `DocumentEditAndViewFragment`, `AppSettings` |
@@ -62,7 +62,7 @@ These are changed most heavily, or hold build settings. Look at them first after
 | **Link long press in view mode** opens a small dialog | `DocumentEditAndViewFragment` |
 | **Back ends the file selection** | `GsFileBrowserFragment` |
 | **Zen mode** (hide the header while writing) | `MainActivity`, `DocumentActivity`, `DocumentEditAndViewFragment` |
-| **Editor toolbar** (default order, bar colors, one Toolbar entry in the editor menu for off and presets, toolbar presets) | `ActionButtonBase`, `DocumentEditAndViewFragment`, `AppSettings`, `document__edit__menu.xml`, `document__fragment__edit.xml` |
+| **Editor toolbar** (bar colors, one Toolbar entry in the editor menu for off and presets, toolbar presets) | `ActionButtonBase`, `DocumentEditAndViewFragment`, `AppSettings`, `document__edit__menu.xml`, `document__fragment__edit.xml` |
 | **To-do.txt** (auto date can be turned off, and is off by default) | `TodoTxtAutoTextFormatter`, `FormatRegistry`, `AppSettings` |
 | **Windows** (a file already open in a window comes forward instead of opening again (or, if it is visible in split screen, only a toast), read-only window with a raw syntax view, refresh button and search without replace; also touches `TextSearchViewHolder`) | `DocumentActivity`, `DocumentEditAndViewFragment`, `document__edit__menu.xml`, `preferences_master.xml` (marker setting) |
 | **New file dialog** (own dialog style, FILE button, Cancel/Folder/File together on the right, can be switched back) | `NewFileDialog` |
@@ -84,7 +84,6 @@ Most changes are marked with a `// ReMarkor` comment.
 | `frontend/BottomBarIndicator` | The circle behind the selected bottom bar tab |
 | `activity/OnboardingActivity` | First start: features, settings import, notes folder |
 | `util/ReMarkorDefaultPresets` | The four toolbar presets every install starts with (one shared tool order, different tools on). Missing ones can be added again from the presets menu |
-| `util/ReMarkorDefaultToolbars` | The tool order Markdown and To-do.txt start with, until someone changes it. Called from one small method in `ActionButtonBase` |
 | `util/ReMarkorFileFinder` | Finds likely new places of a renamed or moved bookmark (Quick access "Not found" rows) |
 | `util/ReMarkorFolderPath` | The "Copy path" entry of the folder menu: a switch in the settings (on by default), and the path escaped for a shell, ready to paste after `cd`. It used to be "Open in Termux" too; that and its permission are gone |
 | `util/ReMarkorToolbarPresets`, `util/ToolbarPreset`, `activity/ToolbarPresetsActivity` | Toolbar presets: saved toolbar layouts shared by file types. Stored in the app settings. The toolbar settings of each file type are never changed. Presets can be reordered and switched off (hidden from the picker, not deleted); the toolbar settings of the file types can be imported as a preset's order. Main switch "Toolbar presets" off = original behavior. `ToolbarPreset` has unit tests |

@@ -12,7 +12,7 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] The vibe-code notice is white in dark mode and dark in light mode
 - [ ] Choose a settings file (.json): it shows up on the page and the notes folder from the file is suggested
 - [ ] Choose a notes folder: the page shows the chosen path
-- [ ] "Tour" opens the intro slides and returns. The slides follow light and dark mode (pure black with AMOLED black) and the text and arrows can be read
+- [ ] "Tour" opens the original Markor intro slides and returns. Finishing or skipping the tour does not end the setup
 - [ ] Start: the app opens on the main screen, with no changelog popup
 - [ ] Updating an existing install: the ReMarkor changelog pops up once, readable in light and dark, and not again after the next test build
 - [ ] Notes folder, quick note and to-do files exist in the chosen folder
@@ -64,7 +64,7 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Zen mode, then rotate the phone: it stays on
 - [ ] Zen mode in the main screen, then switch tab: it ends
 - [ ] To-do.txt: a new line has no date by default, and gets today's date when the setting is on
-- [ ] Editor toolbar: Markdown and To-do toolbars are shown by default ("show toolbar" on in the tool order screen), in the expected order
+- [ ] Editor toolbar: Markdown and To-do toolbars are shown by default ("show toolbar" on in the tool order screen), in Markor's own order
 - [ ] Editor toolbar color matches the top and bottom bars (flat and colored bars, light and dark), and the icons can be read
 - [ ] Editor menu "Toolbar" (wrench): the list has Toolbar off, Own toolbar of the file type, and the presets. Off hides the toolbar in every file type and is kept after reopening a file
 - [ ] Settings > ReMarkor > Toolbar presets: "Edit presets" opens on the Default preset. Toggle and drag tools, go back, reopen: it is kept

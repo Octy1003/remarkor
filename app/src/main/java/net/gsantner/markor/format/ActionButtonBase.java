@@ -277,15 +277,7 @@ public abstract class ActionButtonBase {
         String formatKey = getResString(getFormatActionsKey()) + suffix;
         SharedPreferences settings = getContext().getSharedPreferences(ACTION_ORDER_PREF_NAME, Context.MODE_PRIVATE);
         String combinedKeys = settings.getString(formatKey, null);
-        if (combinedKeys == null && ORDER_SUFFIX.equals(suffix)) {
-            combinedKeys = getReMarkorDefaultOrder();
-        }
         return combinedKeys != null ? Arrays.asList(combinedKeys.split(",")) : Collections.emptyList();
-    }
-
-    // ReMarkor: default toolbar order, see ReMarkorDefaultToolbars
-    private String getReMarkorDefaultOrder() {
-        return net.gsantner.markor.util.ReMarkorDefaultToolbars.orderFor(getFormatActionsKey());
     }
 
     public void saveActionBarVisible(final boolean visible) {
