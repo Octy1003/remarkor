@@ -560,6 +560,8 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="app_icon">Alkalmazásikon</string>
     <string name="app_icon_dark_paper">Sötét</string>
     <string name="app_icon_light_paper">Világos</string>
+    <string name="app_icon_mono_dark">Egyszínű sötét</string>
+    <string name="app_icon_mono_light">Egyszínű világos</string>
     <string name="app_icon_blueprint">Tervrajz</string>
     <string name="app_icon_chipmunk">Mókus</string>
     <string name="app_icon_octopus">Polip</string>

@@ -534,6 +534,8 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="app_icon">Pictograma aplicației</string>
     <string name="app_icon_dark_paper">Întunecat</string>
     <string name="app_icon_light_paper">Luminos</string>
+    <string name="app_icon_mono_dark">Monocrom întunecat</string>
+    <string name="app_icon_mono_light">Monocrom luminos</string>
     <string name="app_icon_blueprint">Plan tehnic</string>
     <string name="app_icon_chipmunk">Veveriță</string>
     <string name="app_icon_octopus">Caracatiță</string>

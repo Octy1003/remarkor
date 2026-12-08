@@ -50,7 +50,8 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 - [ ] Material You off, "separate syntax color" off: its color picker is greyed out
 - [ ] ReMarkor settings: the Color list holds only color choices, and the Visuals list (AMOLED, app icon, additional visibility, bottom bar animation and circle, syntax in View mode) comes right after it, and "Small quality of life options" (header shadow, heading underlines, intuitive new file buttons, no automatic date) is the last list on the ReMarkor screen. Turning "additional visibility" off still greys out the animation and circle entries
 - [ ] AMOLED black: pure black in dark mode, also in View mode
-- [ ] App icon dialog before unlocking: all three icons are visible without scrolling
+- [ ] App icon dialog before unlocking: Dark, Light, Monochrome dark and Monochrome light are listed (Blueprint too on a test build), without scrolling. The monochrome ones need no unlocking and look right in a round and a square launcher
+- [ ] Android 13 or newer, themed icons on: the icon shows the Re and the pencil in the wallpaper colors, whichever app icon is chosen
 - [ ] App icon dialog: pick Light, then Dark. The launcher shows the new icon (can take a few seconds)
 - [ ] Hold the App icon entry for 1.5 seconds: hidden icons and looks appear
 - [ ] "Add custom file widget" opens the pin dialog (or explains how to add it by hand)

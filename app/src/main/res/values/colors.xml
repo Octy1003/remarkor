@@ -43,6 +43,7 @@
     <color name="ic_remarkor_bg_crocodile">#0A0F0A</color>
     <color name="ic_remarkor_bg_ribbon">#1F0C0E</color>
     <color name="ic_remarkor_bg_parrot">#171B10</color>
+    <color name="ic_remarkor_bg_mono_light">#EBEBEB</color>
 
     <color name="accent_light">#FF9800</color>
     <color name="default_link_color">#388E3C</color>

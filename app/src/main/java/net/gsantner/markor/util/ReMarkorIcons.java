@@ -42,6 +42,8 @@ public final class ReMarkorIcons {
 
     private static final Icon DARK = new Icon("dark", R.drawable.ic_launcher, R.string.app_icon_dark_paper, false);
     private static final Icon LIGHT = new Icon("light", R.drawable.ic_launcher_light, R.string.app_icon_light_paper, false);
+    private static final Icon MONO_DARK = new Icon("monoDark", R.drawable.ic_launcher_mono_dark, R.string.app_icon_mono_dark, false);
+    private static final Icon MONO_LIGHT = new Icon("monoLight", R.drawable.ic_launcher_mono_light, R.string.app_icon_mono_light, false);
     // Dev builds show Blueprint right away
     private static final Icon BLUEPRINT = new Icon("blueprint", R.drawable.ic_launcher_blueprint, R.string.app_icon_blueprint, !BuildConfig.IS_TEST_BUILD);
 
@@ -54,14 +56,18 @@ public final class ReMarkorIcons {
     private static Icon[] createAll() {
         final List<Icon> icons = new ArrayList<>();
         if (BuildConfig.IS_TEST_BUILD) {
-            // Dev builds: Blueprint, Light, Dark
+            // Dev builds: Blueprint, Light, Dark, the monochrome ones
             icons.add(BLUEPRINT);
             icons.add(LIGHT);
             icons.add(DARK);
+            icons.add(MONO_DARK);
+            icons.add(MONO_LIGHT);
         } else {
-            // Normal builds: Dark, Light, and Blueprint once it is unlocked
+            // Normal builds: Dark, Light, the monochrome ones, and Blueprint once it is unlocked
             icons.add(DARK);
             icons.add(LIGHT);
+            icons.add(MONO_DARK);
+            icons.add(MONO_LIGHT);
             icons.add(BLUEPRINT);
         }
         // The animals are always hidden until unlocked
