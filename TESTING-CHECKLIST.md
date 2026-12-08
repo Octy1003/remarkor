@@ -181,6 +181,16 @@ Test on at least: **dark mode and light mode**, and once with **Material You on*
 
 - [ ] Switching the theme repeatedly and quickly in a large folder does not crash
 
+## Release APK (signed, minified, Default flavor)
+Run the whole list above on the release APK, because minifying can break things that work in the test build. Extra points:
+- [ ] The APK installs next to the test build (different app ID) and as an update over an earlier release (same key)
+- [ ] Opens without a crash, default colors are the Green preset, Blueprint icon is not listed
+- [ ] Hold the App icon entry for 1.5 seconds: hidden icons and looks unlock (this is created by name, so minify could break it)
+- [ ] Color presets, palettes, toolbar presets, tour, Quick access, widget and the read-only window all work
+- [ ] Crash report screen, Others tab and the changelog popup open
+- [ ] Preview shows (Markdown, syntax highlighting, math), todo.txt and the file search work
+- [ ] The version name reads 2026.10.0-R1.0
+
 ## After syncing with upstream
 
 - [ ] The app builds and starts

@@ -36,7 +36,7 @@ These are changed most heavily, or hold build settings. Look at them first after
 
 | File | Why |
 | --- | --- |
-| `app/build.gradle` | App ID `io.github.octy1003.remarkor`, signing for test builds |
+| `app/build.gradle` | App ID `io.github.octy1003.remarkor`, signing for test builds and for the release build (same permanent key) |
 | `app/src/main/AndroidManifest.xml` | One launcher entry per app icon, new activities and widget |
 | `activity/SettingsActivity.java` | Color presets, app icon dialog, widget button, screen restore |
 | `activity/MainActivity.java` | Onboarding start, bottom bar circle, Zen mode |
@@ -76,6 +76,7 @@ Most changes are marked with a `// ReMarkor` comment.
 
 | Files | Purpose |
 | --- | --- |
+| `.github/workflows/release.yml` | The Release job: started by hand, builds the signed and minified Default flavor, makes a DRAFT GitHub release with the APK, the mapping file and the changelog text |
 | `util/ReMarkorColors` | All color rules: accent colors, presets, readable text on a color |
 | `util/ReMarkorIcons` | The app icons and switching between them |
 | `util/ReMarkorMenus` | Tints the icons in popup menus |

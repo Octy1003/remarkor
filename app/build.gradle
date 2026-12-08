@@ -77,6 +77,10 @@ android {
 
     buildTypes {
         release {
+            // ReMarkor: the release is signed with the same permanent key as the test builds
+            if (System.getenv("REMARKOR_KEYSTORE_FILE")) {
+                signingConfig signingConfigs.debug
+            }
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
