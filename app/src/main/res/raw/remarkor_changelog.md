@@ -30,7 +30,7 @@
 • Option to remove the bar shadow<br/>
 • To-do.txt: the automatic date is optional and off by default<br/>
 • Optional H1 and H2 underlines, off by default<br/>
-• Optional links in the syntax color in View mode<br/>
+• Links in View mode use the syntax color (can be switched off)<br/>
 • More intuitive file/folder creation buttons<br/>
 • Organized the Others tab (Licenses, About Markor, About ReMarkor)<br/>
 • Crash reports you can view and share<br/>

@@ -326,7 +326,7 @@
                 android:title="@string/no_auto_date_new_tasks" />
 
             <CheckBoxPreference
-                android:defaultValue="false"
+                android:defaultValue="true"
                 android:icon="@drawable/ic_link_black_24dp"
                 android:key="@string/pref_key__links_syntax_color"
                 android:summary="@string/links_syntax_color_summary"

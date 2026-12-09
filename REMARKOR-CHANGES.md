@@ -48,7 +48,7 @@ These are changed most heavily, or hold build settings. Look at them first after
 
 | Feature | Files |
 | --- | --- |
-| **Links in the syntax color** (small option, View mode, dark mode only, off by default: `pref_key__links_syntax_color`) | `MarkdownTextConverter`, `AppSettings`, `preferences_master.xml` |
+| **Links in the syntax color** (small option, View mode, dark mode only, on by default: `pref_key__links_syntax_color`) | `MarkdownTextConverter`, `AppSettings`, `preferences_master.xml` |
 | **Colors and themes** (accent colors, AMOLED black, Material You, readable bar text) | `AppSettings`, `MarkorBaseActivity`, `TextConverterBase`, `MarkdownTextConverter`, `MarkdownSyntaxHighlighter`, `SyntaxHighlighterBase`, `TodoTxtBasicSyntaxHighlighter`, `Match`, `TextSearchHandler`, `TextSearchViewHolder` |
 | **Top and bottom bars** (flat bars, shadow off, tinted icons, pill or circle behind the selected tab, a pill by default) | `MainActivity`, `MarkorBaseActivity`, `ActionButtonSettingsActivity`, `DocumentEditAndViewFragment`, `GsFileBrowserFragment`, `GsFileBrowserDialog` |
 | **File browser** (favourites with a circle, header colors) | `GsFileBrowserListAdapter`, `GsFileBrowserFragment`, `GsFileBrowserDialog`, `MoreInfoFragment` |

@@ -9,9 +9,9 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.appcompat.widget.AppCompatButton;
 import androidx.appcompat.widget.Toolbar;
 
-import com.google.android.material.button.MaterialButton;
 
 import net.gsantner.markor.R;
 import net.gsantner.markor.util.ReMarkorColors;
@@ -64,7 +64,7 @@ public class ReMarkorTourActivity extends MarkorBaseActivity {
 
         // A Continue button at the end: back to where the tour was opened from
         final int accent = ReMarkorColors.chosenAccent(_appSettings);
-        final MaterialButton next = new MaterialButton(this);
+        final AppCompatButton next = new AppCompatButton(this); // not MaterialButton: the app theme is not a Material Components theme
         next.setText(R.string.remarkor_tour_continue);
         next.setAllCaps(false);
         next.setBackgroundTintList(ColorStateList.valueOf(accent));
