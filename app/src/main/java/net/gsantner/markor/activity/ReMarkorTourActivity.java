@@ -1,7 +1,7 @@
 // Added for ReMarkor
 package net.gsantner.markor.activity;
 
-import android.content.res.ColorStateList;
+import android.graphics.drawable.GradientDrawable;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
@@ -67,12 +67,18 @@ public class ReMarkorTourActivity extends MarkorBaseActivity {
         final AppCompatButton next = new AppCompatButton(this); // not MaterialButton: the app theme is not a Material Components theme
         next.setText(R.string.remarkor_tour_continue);
         next.setAllCaps(false);
-        next.setBackgroundTintList(ColorStateList.valueOf(accent));
+        final float density = getResources().getDisplayMetrics().density;
+        final GradientDrawable pill = new GradientDrawable(); // a pill, like the other buttons
+        pill.setColor(accent);
+        pill.setCornerRadius(100 * density);
+        next.setBackground(pill);
+        next.setPadding((int) (28 * density), 0, (int) (28 * density), 0);
         next.setTextColor(ReMarkorColors.readableOn(accent, Color.WHITE, Color.BLACK));
         next.setOnClickListener(view -> finish());
         final LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        params.topMargin = (int) (32 * getResources().getDisplayMetrics().density);
+                LinearLayout.LayoutParams.WRAP_CONTENT, (int) (44 * density));
+        params.gravity = android.view.Gravity.END; // on the right, like the dialog buttons
+        params.topMargin = (int) (32 * density);
         content.addView(next, params);
     }
 }

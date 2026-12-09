@@ -545,6 +545,6 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="hidden_icons_unlocked">Pictograme ascunse deblocate ✨</string>
     <string name="onboarding_vibe_notice">Acest fork este creat prin „vibe coding” cu ajutorul AI. Pot apărea mici defecte, așa că păstrează copii de siguranță ale notițelor.</string>
     <string name="links_syntax_color">Linkurile folosesc culoarea sintaxei</string>
-    <string name="links_syntax_color_summary">În modul Vizualizare linkurile au culoarea de evidențiere a sintaxei (modul întunecat), ca titlurile</string>
+    <string name="links_syntax_color_summary">În modul Vizualizare linkurile au culoarea de evidențiere a sintaxei, ca titlurile</string>
     <string name="small_qol_options">Mici opțiuni de confort</string>
 </resources>

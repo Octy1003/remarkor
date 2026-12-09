@@ -239,7 +239,7 @@ public class MarkdownTextConverter extends TextConverterBase {
                 + CSS_LINK_SOFT_WRAP
                 + CSS_PARAGRAPH_SOFT_WRAP
                 + (!lightMode && as.isSyntaxInViewEnabled() ? cssSyntaxColors(as) : "") // ReMarkor
-                + (!lightMode && as.isLinksSyntaxColor() ? cssLinkColor(as) : ""); // ReMarkor
+                + (as.isLinksSyntaxColor() ? cssLinkColor(as) : ""); // ReMarkor
 
         // Presentations
         final boolean enablePresentationBeamer = markup.contains("\nclass:beamer") || markup.contains("\nclass: beamer");

@@ -44,7 +44,7 @@ Everything added here lives in its own **ReMarkor** settings menu. The original 
 - **No bar shadows** by default (they can be turned back on).
 - **To-Do:** the date added to new lines can be turned off, and it is off by default.
 - **H1 and H2 underlines** in View mode can be switched on or off (off by default), in the ReMarkor menu.
-- **Links in the syntax color:** an option to show links in View mode in the syntax highlight color (dark mode, on by default).
+- **Links in the syntax color:** an option to show links in View mode in the syntax highlight color (on by default).
 - **New file/folder creation dialog:** the buttons read Cancel, Folder and File together on the right, so a folder is harder to create as a file by accident. The old layout is one switch away.
 - **Improved More tab:** entries are organized into submenus (Licenses, About Markor, About ReMarkor). The last crash report can be copied from the app.
 
