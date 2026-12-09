@@ -12,4 +12,5 @@
     <string name="remarkor_preset_formatting">Formatting and Links</string>
     <string name="remarkor_preset_editing">Editing and Shortcuts</string>
     <string name="remarkor_preset_power">Power User</string>
+    <string name="toolbar_preset_now_editing">Now editing: %1$s</string>
 </resources>

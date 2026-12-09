@@ -89,6 +89,12 @@ public final class QuickAccessDialog {
                 .setNegativeButton(R.string.cancel, null)
                 .create();
         _dialog.show();
+        // Always wide, not as wide as the longest file name
+        if (_dialog.getWindow() != null) {
+            final android.util.DisplayMetrics metrics = _activity.getResources().getDisplayMetrics();
+            final int width = Math.min((int) (metrics.widthPixels * 0.92f), (int) (480 * metrics.density));
+            _dialog.getWindow().setLayout(width, android.view.WindowManager.LayoutParams.WRAP_CONTENT);
+        }
     }
 
     private void rebuildRows() {

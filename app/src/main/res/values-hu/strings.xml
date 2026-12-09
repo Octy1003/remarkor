@@ -605,5 +605,7 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="widget_max_chars">Widget karakterkorlátja</string>
     <string name="widget_limits_warning">A widget a fájl elejét mutatja, amíg el nem éri valamelyik korlátot. A magasabb korlátok lassabbá teszik a widgetet, a nagyon nagy fájlok pedig leállíthatják a működését.</string>
     <string name="fully_offline_summary">Az előnézet soha nem tölt be semmit az internetről, például online képeket. A módosítás után nyisd meg újra a jegyzetet. A korábban letöltött képek a gyorsítótárban maradnak.</string>
+    <string name="links_syntax_color">A hivatkozások a szintaxiskiemelés színét használják</string>
+    <string name="links_syntax_color_summary">A Nézet módban a hivatkozások a szintaxiskiemelés színében jelennek meg (sötét módban), mint a címsorok</string>
     <string name="small_qol_options">Apró kényelmi beállítások</string>
 </resources>

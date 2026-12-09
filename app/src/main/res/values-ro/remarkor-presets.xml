@@ -12,4 +12,5 @@
     <string name="remarkor_preset_formatting">Formatare și linkuri</string>
     <string name="remarkor_preset_editing">Editare și scurtături</string>
     <string name="remarkor_preset_power">Utilizator avansat</string>
+    <string name="toolbar_preset_now_editing">Acum editezi: %1$s</string>
 </resources>

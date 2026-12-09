@@ -172,6 +172,12 @@ public class MarkdownTextConverter extends TextConverterBase {
                 + " li::marker { color: " + muted + "; } blockquote { border-color: " + muted + "; }" + CSS_E;
     }
 
+    // ReMarkor: links in the color of the syntax highlighting (the small option "Links use the syntax color")
+    private static String cssLinkColor(final AppSettings as) {
+        final String highlight = String.format("#%06X", ReMarkorColors.highlightColor(as) & 0xFFFFFF);
+        return CSS_S + "a, a:link, a:visited, a:hover, a:active { color: " + highlight + "; }" + CSS_E;
+    }
+
     @Override
     public String convertMarkup(String markup, Context context, boolean lightMode, boolean enableLineNumbers, File file) {
         final AppSettings as = AppSettings.get(context);
@@ -232,7 +238,8 @@ public class MarkdownTextConverter extends TextConverterBase {
                 + CSS_LIST_TASK_NO_BULLET
                 + CSS_LINK_SOFT_WRAP
                 + CSS_PARAGRAPH_SOFT_WRAP
-                + (!lightMode && as.isSyntaxInViewEnabled() ? cssSyntaxColors(as) : ""); // ReMarkor
+                + (!lightMode && as.isSyntaxInViewEnabled() ? cssSyntaxColors(as) : "") // ReMarkor
+                + (!lightMode && as.isLinksSyntaxColor() ? cssLinkColor(as) : ""); // ReMarkor
 
         // Presentations
         final boolean enablePresentationBeamer = markup.contains("\nclass:beamer") || markup.contains("\nclass: beamer");

@@ -624,5 +624,7 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="app_icon_parrot">Parrot</string>
     <string name="hidden_icons_unlocked">Hidden icons unlocked ✨</string>
     <string name="onboarding_vibe_notice">This fork is vibe-coded with the help of AI. Expect rough edges, and keep backups of your notes.</string>
+    <string name="links_syntax_color">Links use the syntax color</string>
+    <string name="links_syntax_color_summary">Links in View mode use the syntax highlight color (dark mode), like the headings</string>
     <string name="small_qol_options">Small quality of life options</string>
 </resources>

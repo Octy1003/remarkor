@@ -420,8 +420,10 @@ public class ToolbarPresetsActivity extends MarkorBaseActivity {
                     if (copy.isChecked()) {
                         loadPreset(_presets.create(name, _preset.order, _preset.disabled));
                     } else {
-                        loadPreset(_presets.create(name, _tools.keySet(), new HashSet<String>()));
+                        loadPreset(_presets.create(name, ReMarkorDefaultPresets.order(), new HashSet<String>()));
                     }
+                    // The editor now shows the new preset, say so, so the old one is not edited by accident
+                    Toast.makeText(this, getString(R.string.toolbar_preset_now_editing, name), Toast.LENGTH_SHORT).show();
                 })
                 .setNegativeButton(R.string.cancel, null)
                 .show();

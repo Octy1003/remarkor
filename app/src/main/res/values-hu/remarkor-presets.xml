@@ -12,4 +12,5 @@
     <string name="remarkor_preset_formatting">Formázás és linkek</string>
     <string name="remarkor_preset_editing">Szerkesztés és gyorsműveletek</string>
     <string name="remarkor_preset_power">Haladó</string>
+    <string name="toolbar_preset_now_editing">Szerkesztés: %1$s</string>
 </resources>

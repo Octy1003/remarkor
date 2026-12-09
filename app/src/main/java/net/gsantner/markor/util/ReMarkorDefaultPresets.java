@@ -71,6 +71,11 @@ public final class ReMarkorDefaultPresets {
             "ic_arrow_drop_down_black_24dp|accordion"
     };
 
+    /** ReMarkor's own tool order, the start of every new preset. (The file types' order is one menu entry away.) */
+    public static java.util.List<String> order() {
+        return new ArrayList<>(Arrays.asList(ORDER));
+    }
+
     private static final String[] OFF_FORMATTING = {
             "ic_keyboard_black_24dp|special_key",
             "ic_open_in_browser_black_24dp|open_link",

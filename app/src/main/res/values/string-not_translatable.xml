@@ -176,6 +176,7 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="pref_key__toolbar_presets_use_asciidoc" translatable="false">toolbar_presets_use_pref_key__asciidoc__action_keys</string>
     <string name="pref_key__toolbar_presets_use_wikitext" translatable="false">toolbar_presets_use_pref_key__wikitext_action_keys</string>
     <string name="pref_key__todotxt__auto_date_new_tasks" translatable="false">pref_key__todotxt__auto_date_new_tasks</string>
+    <string name="pref_key__links_syntax_color" translatable="false">pref_key__links_syntax_color</string> <!-- ReMarkor -->
     <string name="pref_key__todotxt__no_auto_date_new_tasks" translatable="false">pref_key__todotxt__no_auto_date_new_tasks</string> <!-- ReMarkor: replaces the one above, on by default -->
     <string name="pref_key__app_icon" translatable="false">pref_key__app_icon</string>
     <string name="pref_key__icons_unlocked" translatable="false">pref_key__icons_unlocked</string>

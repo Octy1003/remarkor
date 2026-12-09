@@ -21,4 +21,5 @@
     <string name="remarkor_tour_widget">Fă un widget din orice fișier, ca să ai sarcinile sau alte notițe pe ecranul principal. Setează o limită de linii și una de caractere în setări. Adaugă unul din Setări > ReMarkor > Widget.</string>
     <string name="remarkor_tour_more_title">Tot restul</string>
     <string name="remarkor_tour_more">Restul se află în Setări > ReMarkor, inclusiv Mici opțiuni de confort.</string>
+    <string name="remarkor_tour_continue">Continuă</string>
 </resources>

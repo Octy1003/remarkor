@@ -22,4 +22,5 @@
     <string name="remarkor_tour_widget">Make a widget from any file to keep your to-dos or other notes on your home screen. Set a line limit and a character limit in the settings. Add one from Settings > ReMarkor > Widget.</string>
     <string name="remarkor_tour_more_title">Everything else</string>
     <string name="remarkor_tour_more">The rest is in Settings > ReMarkor, including the small quality of life options.</string>
+    <string name="remarkor_tour_continue">Continue</string>
 </resources>

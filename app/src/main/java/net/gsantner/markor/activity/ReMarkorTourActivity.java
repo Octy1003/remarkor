@@ -1,6 +1,8 @@
 // Added for ReMarkor
 package net.gsantner.markor.activity;
 
+import android.content.res.ColorStateList;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
@@ -8,6 +10,8 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.appcompat.widget.Toolbar;
+
+import com.google.android.material.button.MaterialButton;
 
 import net.gsantner.markor.R;
 import net.gsantner.markor.util.ReMarkorColors;
@@ -57,5 +61,18 @@ public class ReMarkorTourActivity extends MarkorBaseActivity {
             }
             content.addView(view);
         }
+
+        // A Continue button at the end: back to where the tour was opened from
+        final int accent = ReMarkorColors.chosenAccent(_appSettings);
+        final MaterialButton next = new MaterialButton(this);
+        next.setText(R.string.remarkor_tour_continue);
+        next.setAllCaps(false);
+        next.setBackgroundTintList(ColorStateList.valueOf(accent));
+        next.setTextColor(ReMarkorColors.readableOn(accent, Color.WHITE, Color.BLACK));
+        next.setOnClickListener(view -> finish());
+        final LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        params.topMargin = (int) (32 * getResources().getDisplayMetrics().density);
+        content.addView(next, params);
     }
 }
