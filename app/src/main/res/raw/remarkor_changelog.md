@@ -2,11 +2,12 @@
 <br/>
 <b>New features</b><br/>
 • New first start screen with settings import and notes folder selection<br/>
+• ReMarkor tour: a scrolling tour of the new features<br/>
 • Colors and themes: accent colors, color presets and saved palettes, Material You<br/>
 • Optional syntax highlighting in View mode<br/>
 • Additional visibility for certain UI elements<br/>
 • Circle or pill behind the selected tab with animations<br/>
-• App icon selector<br/>
+• App icon selector with Monochrome dark and light icons and a themed icon<br/>
 • Custom file widget with adjustable limits<br/>
 • Zen mode and Ultra Zen mode<br/>
 • Quick access: bookmarks and recently opened files, with help finding moved or renamed ones<br/>

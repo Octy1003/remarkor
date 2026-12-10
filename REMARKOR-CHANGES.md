@@ -86,7 +86,7 @@ Most changes are marked with a `// ReMarkor` comment.
 | `com/google/android/material/color/ReMarkorColorLoader` | Replaces color resources while the app runs, which is how the chosen colors reach the whole app. Lives in a Google package on purpose, to use a package-private part of the Material library |
 | `frontend/BottomBarIndicator` | The circle behind the selected bottom bar tab |
 | `activity/OnboardingActivity` | First start: features, settings import, notes folder |
-| `activity/ReMarkorTourActivity`, `res/layout/remarkor_tour_*.xml`, `res/drawable-nodpi/remarkor_tour_*.webp`, `res/values*/remarkor-tour.xml` | The scrolling tour: a part with text and a screenshot for each feature, always on a dark (#171717) background, with a Continue button at the end. Opened from the onboarding and from About ReMarkor |
+| `activity/ReMarkorTourActivity`, `res/layout/remarkor_tour_*.xml`, `res/drawable-nodpi/remarkor_tour_*.webp`, `res/values*/remarkor-tour.xml` | The scrolling tour: a part with text and a screenshot for each feature, with a pill-shaped Continue button at the end. Opened from the onboarding and from About ReMarkor |
 | `util/ReMarkorDefaultPresets` | The four toolbar presets every install starts with (one shared tool order, different tools on). Missing ones can be added again from the presets menu |
 | `util/ReMarkorFileFinder` | Finds likely new places of a renamed or moved bookmark (Quick access "Not found" rows) |
 | `util/ReMarkorFolderPath` | The "Copy path" entry of the folder menu: a switch in the settings (on by default), and the path escaped for a shell, ready to paste after `cd`. It used to be "Open in Termux" too; that and its permission are gone |
@@ -114,7 +114,7 @@ Most changes are marked with a `// ReMarkor` comment.
 - `.github/workflows/build-android-project.yml`: build and cache setup.
 - `ReMarkorColors`: built-in palettes, the secret Cutesy palette (shown once hidden looks are unlocked) and palettes saved by the user (a settings string, one per line). Any palette can be removed except the last one; built-in ones can be restored. On the first start, `applyDefaultsOnFirstRun` (called from `ApplicationObject`) saves the build's default palette, unless colors are already chosen.
 - `TextConverterBase`: View mode `::selection` uses the editor's text highlight color.
-- `DocumentActivity`: the window name in recents is the file name when separate windows are on.
+- `DocumentActivity`: the file name is set as the task label (the name in recents) when separate windows are on. Whether it shows depends on the launcher. It was not visible in Lawnchair or Trebuchet (LineageOS, Android 16), so it is not promised in the README. To test on other phones.
 - `README.md`, `res/raw/licenses_3rd_party.md`: ReMarkor texts.
 - Changed resources: `preferences_master.xml`, `strings.xml` (+ Hungarian and Romanian, new ReMarkor texts need adding to both), `styles.xml`, `colors.xml`, `arrays.xml`,
   `dimens.xml`, a few layouts, and the main launcher icon.
