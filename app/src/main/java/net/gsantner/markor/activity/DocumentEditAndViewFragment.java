@@ -92,6 +92,15 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
     private static final String SAVESTATE_RAW_MODE = "REMARKOR_RAW_MODE"; // ReMarkor
     private static final String SAVESTATE_VIEW_FRACTION = "REMARKOR_VIEW_FRACTION"; // ReMarkor
     private float _restoreViewFraction = -1f; // ReMarkor: where View mode was before the phone was rotated
+    private float _lastViewFraction = -1f; // ReMarkor: where View mode was when it was last on screen
+
+    // ReMarkor: remember the place in View mode as a fraction of the page. Only while it is on screen, because a hidden page has no height
+    private void rememberViewFraction() {
+        if (_webView != null && _webView.getHeight() > 0) {
+            final int range = MarkorWebViewClient.scrollRange(_webView);
+            _lastViewFraction = range > 0 ? Math.min(1f, _webView.getScrollY() / (float) range) : 0f;
+        }
+    }
 
     public static DocumentEditAndViewFragment newInstance(final @NonNull Document document, final Integer lineNumber, final Boolean preview) {
         return newInstance(document, lineNumber, preview, false);
@@ -423,9 +432,11 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
     public void onSaveInstanceState(@NonNull Bundle outState) {
         outState.putSerializable(SAVESTATE_DOCUMENT, _document);
         outState.putBoolean(SAVESTATE_RAW_MODE, _rawMode); // ReMarkor
-        if (_webView != null && _isPreviewVisible && _appSettings.isViewKeepPositionOnRotate()) {
-            final int range = MarkorWebViewClient.scrollRange(_webView);
-            outState.putFloat(SAVESTATE_VIEW_FRACTION, range > 0 ? Math.min(1f, _webView.getScrollY() / (float) range) : 0f);
+        if (_isPreviewVisible) {
+            rememberViewFraction();
+        }
+        if (_lastViewFraction >= 0 && _appSettings.isViewKeepPositionOnRotate()) { // also when the phone is rotated in edit mode
+            outState.putFloat(SAVESTATE_VIEW_FRACTION, _lastViewFraction);
         }
         super.onSaveInstanceState(outState);
     }
@@ -1488,6 +1499,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
             GsContextUtils.fadeInOut(_webView, _verticalScrollView, animate);
         } else {
             if (_webView != null) {
+                rememberViewFraction(); // ReMarkor
                 _webViewClient.setRestoreScrollY(_webView.getScrollY());
             }
             GsContextUtils.fadeInOut(_verticalScrollView, _webView, animate);
