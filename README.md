@@ -40,10 +40,11 @@ Everything added here lives in its own **ReMarkor** settings menu. The original 
 - **Default config:** The project aims to give Markor a modern look and additional useful features. This is complemented by a default config of the original Markor settings.
 - **AMOLED black:** a switch separate from the Markor theme selector, so the app can follow the system theme and have its dark theme AMOLED black.
 - **Theme switcher in the overflow menu:** optional entry in the file browser and editor menu that cycles between light, dark, black and system.
-- **Improved multi-windows:** if a file is already open in the editor instead of opening another read-write window the existing one will be put in the foreground.
+- **Improved multi-windows:** if a file is already open in the editor instead of opening another read-write window the existing one will be put in the foreground. A window that is in split screen is left where it is and a message says so.
 - **No bar shadows** by default (they can be turned back on).
 - **To-Do:** the date added to new lines can be turned off, and it is off by default.
 - **H1 and H2 underlines** in View mode can be switched on or off (off by default), in the ReMarkor menu.
+- **Keep the place when rotating:** View mode stays at the same place in the page when the phone is rotated (on by default).
 - **Links in the syntax color:** an option to show links in View mode in the syntax highlight color (on by default).
 - **New file/folder creation dialog:** the buttons read Cancel, Folder and File together on the right, so a folder is harder to create as a file by accident. The old layout is one switch away.
 - **Improved More tab:** entries are organized into submenus (Licenses, About Markor, About ReMarkor). The last crash report can be copied from the app.

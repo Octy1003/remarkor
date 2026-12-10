@@ -90,6 +90,8 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
 
     public static final String READ_ONLY = "REMARKOR_READ_ONLY"; // ReMarkor
     private static final String SAVESTATE_RAW_MODE = "REMARKOR_RAW_MODE"; // ReMarkor
+    private static final String SAVESTATE_VIEW_FRACTION = "REMARKOR_VIEW_FRACTION"; // ReMarkor
+    private float _restoreViewFraction = -1f; // ReMarkor: where View mode was before the phone was rotated
 
     public static DocumentEditAndViewFragment newInstance(final @NonNull Document document, final Integer lineNumber, final Boolean preview) {
         return newInstance(document, lineNumber, preview, false);
@@ -184,6 +186,9 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         final Bundle args = getArguments();
         _readOnly = args != null && args.getBoolean(READ_ONLY, false); // ReMarkor
         _rawMode = _readOnly; // ReMarkor: a read-only window starts with the raw text
+        if (savedInstanceState != null) { // ReMarkor
+            _restoreViewFraction = savedInstanceState.getFloat(SAVESTATE_VIEW_FRACTION, -1f);
+        }
         if (_readOnly && savedInstanceState != null) { // ReMarkor: and keeps its view when the phone is rotated
             _rawMode = savedInstanceState.getBoolean(SAVESTATE_RAW_MODE, true);
         }
@@ -418,6 +423,10 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
     public void onSaveInstanceState(@NonNull Bundle outState) {
         outState.putSerializable(SAVESTATE_DOCUMENT, _document);
         outState.putBoolean(SAVESTATE_RAW_MODE, _rawMode); // ReMarkor
+        if (_webView != null && _isPreviewVisible && _appSettings.isViewKeepPositionOnRotate()) {
+            final int range = MarkorWebViewClient.scrollRange(_webView);
+            outState.putFloat(SAVESTATE_VIEW_FRACTION, range > 0 ? Math.min(1f, _webView.getScrollY() / (float) range) : 0f);
+        }
         super.onSaveInstanceState(outState);
     }
 
@@ -1414,6 +1423,10 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
 
             _webViewClient = new MarkorWebViewClient(_webView, activity);
             _webView.setWebViewClient(_webViewClient);
+            if (_restoreViewFraction >= 0) { // ReMarkor
+                _webViewClient.setRestoreFraction(_restoreViewFraction);
+                _restoreViewFraction = -1f;
+            }
 
             if (_webView instanceof DraggableScrollbarWebView) {
                 ((DraggableScrollbarWebView) _webView).setOnDispatchKeyListener(this::onWebViewKeyDown);

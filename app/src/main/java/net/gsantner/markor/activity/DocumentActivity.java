@@ -80,8 +80,8 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
             existing.showLine(lineNumber);
             return true;
         }
-        if (existing.isShownNextToThisOne()) {
-            // Already visible in split screen
+        if (existing.isInSplitScreen()) {
+            // In split screen: say so, do not move it
             Toast.makeText(from, R.string.file_is_open_in_split_screen, Toast.LENGTH_SHORT).show();
             existing.showLine(lineNumber);
             return true;
@@ -134,23 +134,10 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
         return false;
     }
 
-    private boolean _started;
-
-    @Override
-    protected void onStart() {
-        super.onStart();
-        _started = true;
-    }
-
-    @Override
-    protected void onStop() {
-        super.onStop();
-        _started = false;
-    }
-
-    // ReMarkor: this window is on screen in split screen (or another multi-window mode), so it can already be seen
-    private boolean isShownNextToThisOne() {
-        return _started && Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && isInMultiWindowMode();
+    // ReMarkor: this window is in split screen (or another multi-window mode). It is not moved then, because Android
+    // could break up the split screen. Whether it is visible at the moment does not matter
+    private boolean isInSplitScreen() {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && isInMultiWindowMode();
     }
 
     private void showLine(final Integer lineNumber) {

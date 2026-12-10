@@ -26,11 +26,12 @@
 • New default config for Markor settings<br/>
 • AMOLED black is its own switch, separate from the Light/Dark theme picker<br/>
 • Optional theme button in the menus<br/>
-• Opening a file that is already open in a window brings that window forward<br/>
+• Opening a file that is already open in a window brings that window forward (a window in split screen stays, with a message)<br/>
 • Option to remove the bar shadow<br/>
 • To-do.txt: the automatic date is optional and off by default<br/>
 • Optional H1 and H2 underlines, off by default<br/>
 • Links in View mode use the syntax color (can be switched off)<br/>
+• View mode keeps its place in the page when the phone is rotated (can be switched off)<br/>
 • More intuitive file/folder creation buttons<br/>
 • Organized the Others tab (Licenses, About Markor, About ReMarkor)<br/>
 • Crash reports you can view and share<br/>

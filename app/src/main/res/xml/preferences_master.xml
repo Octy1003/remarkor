@@ -331,6 +331,13 @@
                 android:key="@string/pref_key__links_syntax_color"
                 android:summary="@string/links_syntax_color_summary"
                 android:title="@string/links_syntax_color" />
+
+            <CheckBoxPreference
+                android:defaultValue="true"
+                android:icon="@drawable/ic_rotate_left_black_24dp"
+                android:key="@string/pref_key__view_keep_position_rotate"
+                android:summary="@string/view_keep_position_rotate_summary"
+                android:title="@string/view_keep_position_rotate" />
         </PreferenceCategory>
     </PreferenceScreen>
 

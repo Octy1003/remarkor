@@ -48,6 +48,7 @@ These are changed most heavily, or hold build settings. Look at them first after
 
 | Feature | Files |
 | --- | --- |
+| **View mode keeps its place when rotated** (small option, on by default: `pref_key__view_keep_position_rotate`; the scroll position is saved as a fraction of the page and restored when the page has loaded) | `DocumentEditAndViewFragment`, `MarkorWebViewClient`, `AppSettings`, `preferences_master.xml` |
 | **Links in the syntax color** (small option, View mode, every theme, on by default: `pref_key__links_syntax_color`) | `MarkdownTextConverter`, `AppSettings`, `preferences_master.xml` |
 | **Colors and themes** (accent colors, AMOLED black, Material You, readable bar text) | `AppSettings`, `MarkorBaseActivity`, `TextConverterBase`, `MarkdownTextConverter`, `MarkdownSyntaxHighlighter`, `SyntaxHighlighterBase`, `TodoTxtBasicSyntaxHighlighter`, `Match`, `TextSearchHandler`, `TextSearchViewHolder` |
 | **Top and bottom bars** (flat bars, shadow off, tinted icons, pill or circle behind the selected tab, a pill by default) | `MainActivity`, `MarkorBaseActivity`, `ActionButtonSettingsActivity`, `DocumentEditAndViewFragment`, `GsFileBrowserFragment`, `GsFileBrowserDialog` |
@@ -65,7 +66,7 @@ These are changed most heavily, or hold build settings. Look at them first after
 | **Zen mode** (hide the header while writing) | `MainActivity`, `DocumentActivity`, `DocumentEditAndViewFragment` |
 | **Editor toolbar** (bar colors, one Toolbar entry in the editor menu for off and presets, toolbar presets) | `ActionButtonBase`, `DocumentEditAndViewFragment`, `AppSettings`, `document__edit__menu.xml`, `document__fragment__edit.xml` |
 | **To-do.txt** (no automatic date: the "Don't add today's date automatically" switch is on by default; its key `pref_key__todotxt__no_auto_date_new_tasks` replaces upstream's `..._auto_date_new_tasks`) | `TodoTxtAutoTextFormatter`, `FormatRegistry`, `AppSettings` |
-| **Windows** (a file already open in a window comes forward instead of opening again (or, if it is visible in split screen, only a toast), read-only window with a raw syntax view, refresh button and search without replace; also touches `TextSearchViewHolder`) | `DocumentActivity`, `DocumentEditAndViewFragment`, `document__edit__menu.xml`, `preferences_master.xml` (marker setting) |
+| **Windows** (a file already open in a window comes forward instead of opening again (or, if that window is in split screen, only a toast and nothing moves), read-only window with a raw syntax view, refresh button and search without replace; also touches `TextSearchViewHolder`) | `DocumentActivity`, `DocumentEditAndViewFragment`, `document__edit__menu.xml`, `preferences_master.xml` (marker setting) |
 | **New file dialog** (own dialog style, FILE button, Cancel/Folder/File together on the right, can be switched back) | `NewFileDialog` |
 | **Others tab** (short menu with sub pages) | `MoreFragment` (one line), `AndroidManifest.xml`. The rest is new |
 | **No rating popup or rating entry** (ReMarkor is not on the Play Store) | `MainActivity` |

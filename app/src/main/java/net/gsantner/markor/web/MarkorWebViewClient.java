@@ -25,6 +25,29 @@ public class MarkorWebViewClient extends GsWebViewClient {
         _activity = activity;
     }
 
+    // ReMarkor: scroll to the same part of the page after the phone is rotated. A fraction, because the page gets another height
+    private float _restoreFraction = -1f;
+
+    public void setRestoreFraction(final float fraction) {
+        _restoreFraction = fraction;
+    }
+
+    @Override
+    public void onPageFinished(final WebView webView, final String url) {
+        super.onPageFinished(webView, url);
+        if (_restoreFraction >= 0) {
+            final float fraction = _restoreFraction;
+            _restoreFraction = -1f;
+            for (final int delay : new int[]{100, 200, 300, 500, 800}) {
+                webView.postDelayed(() -> webView.setScrollY((int) (fraction * scrollRange(webView))), delay);
+            }
+        }
+    }
+
+    public static int scrollRange(final WebView webView) {
+        return Math.max(0, (int) (webView.getContentHeight() * webView.getResources().getDisplayMetrics().density) - webView.getHeight());
+    }
+
     @Override
     public boolean shouldOverrideUrlLoading(WebView view, String url) {
         try {

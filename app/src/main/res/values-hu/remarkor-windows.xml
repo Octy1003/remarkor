@@ -4,7 +4,7 @@
     <string name="open_read_only_window">Csak olvasható ablak megnyitása</string>
     <string name="read_only_window_hint">Csak olvasható ablak: a szerkesztés ki van kapcsolva</string>
     <string name="view_raw_syntax">Nyers szintaxis megjelenítése</string>
-    <string name="file_is_open_in_split_screen">A fájl meg van nyitva osztott képernyőn.</string>
+    <string name="file_is_open_in_split_screen">A fájl meg van nyitva osztott képernyőn. Válts rá a legutóbbi alkalmazások közül.</string>
     <string name="window_markers">Írható/csak olvasható jelölő láthatósága</string>
     <string-array name="pref_arrdisp__window_markers">
         <item>Ki</item>

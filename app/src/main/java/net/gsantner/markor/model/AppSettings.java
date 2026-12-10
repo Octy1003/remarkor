@@ -221,6 +221,11 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
     }
 
     // ReMarkor
+    // ReMarkor: View mode keeps its place in the page when the phone is rotated (on by default)
+    public boolean isViewKeepPositionOnRotate() {
+        return getBool(R.string.pref_key__view_keep_position_rotate, true);
+    }
+
     // ReMarkor: links in View mode use the syntax highlight color (on by default)
     public boolean isLinksSyntaxColor() {
         return getBool(R.string.pref_key__links_syntax_color, true);
