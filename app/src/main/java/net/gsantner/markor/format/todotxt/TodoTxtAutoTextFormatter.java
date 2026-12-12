@@ -10,9 +10,8 @@ package net.gsantner.markor.format.todotxt;
 import android.text.InputFilter;
 import android.text.Spanned;
 
+import net.gsantner.markor.model.AppSettings; // ReMarkor
 import net.gsantner.opoc.format.GsTextUtils;
-
-import net.gsantner.markor.model.AppSettings;
 
 import java.util.Date;
 

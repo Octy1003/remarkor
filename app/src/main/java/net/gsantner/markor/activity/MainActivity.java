@@ -38,7 +38,6 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.navigation.NavigationBarView;
 
-import net.gsantner.markor.util.ReMarkorMenus;
 import net.gsantner.markor.BuildConfig;
 import net.gsantner.markor.R;
 import net.gsantner.markor.format.FormatRegistry;
@@ -50,6 +49,7 @@ import net.gsantner.markor.model.Document;
 import net.gsantner.markor.util.MarkorContextUtils;
 import net.gsantner.markor.util.ReMarkorBookmarks;
 import net.gsantner.markor.util.ReMarkorIcons;
+import net.gsantner.markor.util.ReMarkorMenus; // ReMarkor
 import net.gsantner.markor.widget.FileWidgetProvider;
 import net.gsantner.markor.widget.TodoWidgetProvider;
 import net.gsantner.opoc.format.GsSimpleMarkdownParser;
@@ -85,8 +85,8 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
     private File _quickSwitchPrevFolder = null;
     private File _startFolder = null, _showFile = null;
 
-    private static final String SAVESTATE_ZEN_TAB = "SAVESTATE_ZEN_TAB";
-    private int _zenTab = -1; // The tab in zen mode, or -1
+    private static final String SAVESTATE_ZEN_TAB = "SAVESTATE_ZEN_TAB"; // ReMarkor
+    private int _zenTab = -1; // ReMarkor: the tab in zen mode, or -1
 
     @SuppressLint("SdCardPath")
     @Override
@@ -197,7 +197,7 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
     @Override
     public void onSaveInstanceState(@NonNull final Bundle outState) {
         super.onSaveInstanceState(outState);
-        outState.putInt(SAVESTATE_ZEN_TAB, _zenTab);
+        outState.putInt(SAVESTATE_ZEN_TAB, _zenTab); // ReMarkor
 
         // Save references to fragments
         try {
@@ -220,8 +220,8 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
             return;
         }
 
-        _zenTab = savedInstanceState.getInt(SAVESTATE_ZEN_TAB, -1);
-        findViewById(R.id.appbar).setVisibility(_zenTab >= 0 ? View.GONE : View.VISIBLE);
+        _zenTab = savedInstanceState.getInt(SAVESTATE_ZEN_TAB, -1); // ReMarkor
+        findViewById(R.id.appbar).setVisibility(_zenTab >= 0 ? View.GONE : View.VISIBLE); // ReMarkor
 
         // Get back references to fragments
         try {
@@ -474,7 +474,7 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
 
     @Override
     public void onBackPressed() {
-        if (_zenTab >= 0) {
+        if (_zenTab >= 0) { // ReMarkor
             setZenMode(false);
             return;
         }
@@ -548,7 +548,7 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
     }
 
     @Override
-    public void setZenMode(final boolean enabled) {
+    public void setZenMode(final boolean enabled) { // ReMarkor
         if (enabled) {
             Toast.makeText(this, R.string.zen_mode_hint, Toast.LENGTH_SHORT).show();
         }
@@ -567,7 +567,7 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
 
     public void onViewPagerPageSelected(final int pos) {
         // Leaving the tab ends zen mode
-        if (_zenTab >= 0 && _zenTab != pos) {
+        if (_zenTab >= 0 && _zenTab != pos) { // ReMarkor
             setZenMode(false);
         }
         _bottomNav.getMenu().getItem(pos).setChecked(true);

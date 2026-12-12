@@ -20,6 +20,7 @@ import androidx.core.content.ContextCompat;
 import com.google.android.material.snackbar.Snackbar;
 
 import net.gsantner.markor.R;
+import net.gsantner.markor.util.ReMarkorSearchFilter; // ReMarkor
 import net.gsantner.opoc.util.GsCollectionUtils;
 import net.gsantner.opoc.util.GsFileUtils;
 import net.gsantner.opoc.wrapper.GsCallback;
@@ -132,7 +133,7 @@ public class FileSearchEngine {
         // _matcher.reset() is _not_ thread safe. Will need alternate approach when we make search parallel
         private final Matcher _matcher;
 
-        private final net.gsantner.markor.util.ReMarkorSearchFilter _nameFilter; // ReMarkor
+        private final ReMarkorSearchFilter _nameFilter; // ReMarkor
         private Snackbar _snackBar;
         private Integer _countCheckedFiles = 0;
         private long _lastProgressMs = 0; // ReMarkor
@@ -145,7 +146,7 @@ public class FileSearchEngine {
         public QueueSearchFilesTask(final SearchOptions config, final GsCallback.a1<List<FitFile>> callback) {
             _config = config;
             _callback = callback;
-            _nameFilter = new net.gsantner.markor.util.ReMarkorSearchFilter(config.nameFilter); // ReMarkor
+            _nameFilter = new ReMarkorSearchFilter(config.nameFilter); // ReMarkor
 
             _config.query = _config.isCaseSensitiveQuery ? _config.query : _config.query.toLowerCase();
             splitRegexExactFiles(config.ignoredDirectories, _ignoredExactDirs, _ignoredRegexDirs);

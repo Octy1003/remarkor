@@ -45,8 +45,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SearchView;
 import androidx.fragment.app.FragmentActivity;
 
-import net.gsantner.markor.util.ReMarkorBookmarks;
-import net.gsantner.markor.util.ReMarkorMenus;
 import net.gsantner.markor.ApplicationObject;
 import net.gsantner.markor.BuildConfig;
 import net.gsantner.markor.R;
@@ -63,6 +61,8 @@ import net.gsantner.markor.frontend.textview.TextViewUtils;
 import net.gsantner.markor.model.AppSettings;
 import net.gsantner.markor.model.Document;
 import net.gsantner.markor.util.MarkorContextUtils;
+import net.gsantner.markor.util.ReMarkorBookmarks; // ReMarkor
+import net.gsantner.markor.util.ReMarkorMenus; // ReMarkor
 import net.gsantner.markor.web.DraggableScrollbarWebView;
 import net.gsantner.markor.web.MarkorWebViewClient;
 import net.gsantner.markor.widget.FileWidgetProvider;
@@ -197,6 +197,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         _rawMode = _readOnly; // ReMarkor: a read-only window starts with the raw text
         if (savedInstanceState != null) { // ReMarkor
             _restoreViewFraction = savedInstanceState.getFloat(SAVESTATE_VIEW_FRACTION, -1f);
+            _lastViewFraction = _restoreViewFraction; // Still the place to keep if the phone is rotated again before View mode is opened
         }
         if (_readOnly && savedInstanceState != null) { // ReMarkor: and keeps its view when the phone is rotated
             _rawMode = savedInstanceState.getBoolean(SAVESTATE_RAW_MODE, true);
@@ -411,10 +412,12 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         saveDocument(false);
         if (_webView != null) {
             _webView.onPause();
-            _appSettings.setLastViewScrollY(_document.path, _webView.getScrollY());
-            _appSettings.setLastViewHeight(_document.path, _webView.getHeight());
         }
         if (!_readOnly) { // ReMarkor: a read-only window must not change what the normal window remembers
+            if (_webView != null) {
+                _appSettings.setLastViewScrollY(_document.path, _webView.getScrollY());
+                _appSettings.setLastViewHeight(_document.path, _webView.getHeight());
+            }
             _appSettings.addRecentFile(_document.file);
             _appSettings.setDocumentPreviewState(_document.path, _isPreviewVisible);
             _appSettings.setLastEditPosition(_document.path, TextViewUtils.getSelection(_hlEditor)[0]);
@@ -630,6 +633,12 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
 
     public void reload() {
         if (_document != null) {
+            if (_readOnly && _isPreviewVisible && _webViewClient != null) { // ReMarkor: refreshing a read-only window keeps its place in the page
+                rememberViewFraction();
+                if (_lastViewFraction >= 0) {
+                    _webViewClient.setRestoreFraction(_lastViewFraction);
+                }
+            }
             _document.resetChangeTracking(); // Force next load
             if (loadDocument()) {
                 Toast.makeText(getActivity(), "✔", Toast.LENGTH_SHORT).show();
@@ -770,6 +779,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
             case R.id.action_share_pdf: {
                 _appSettings.getSetWebViewFulldrawing(true);
                 if (saveDocument(false)) {
+                    _rawMode = false; // ReMarkor: a read-only window needs the rendered page for this (the raw text button brings the raw view back)
                     _nextConvertToPrintMode = true;
                     setViewModeVisibility(true);
                     Toast.makeText(activity, R.string.please_wait, Toast.LENGTH_LONG).show();

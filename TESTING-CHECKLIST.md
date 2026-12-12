@@ -132,7 +132,7 @@ Tick the boxes on a copy of this file, or just walk through it. Every feature ha
 ## 6. Settings screen
 
 **Structure**
-- [ ] The ReMarkor settings are organized in this order: the Color list holds only color choices. The Visuals list (AMOLED, app icon, additional visibility, bottom bar animation and circle, syntax in View mode) comes right after it. Then the Features list (Quick access, toolbar presets, copy folder path, window markers, zen mode, theme button, fully offline, widget and the other ReMarkor features). "Small quality of life options" (header shadow, heading underlines, intuitive new file buttons, no automatic date, links use the syntax color) is the last list
+- [ ] The ReMarkor settings are organized in this order: the Color list holds only color choices. The Visuals list (AMOLED, app icon, additional visibility, bottom bar animation and circle, syntax in View mode) comes right after it. Then the Features list (Quick access, toolbar presets, copy folder path, window markers, zen mode, theme button, fully offline, widget and the other ReMarkor features). "Small quality of life options" (header shadow, heading underlines, intuitive new file buttons, no automatic date, links use the syntax color, keep place when rotating) is the last list
 - [ ] The original Markor settings are untouched
 
 **Behavior**
@@ -172,7 +172,7 @@ Tick the boxes on a copy of this file, or just walk through it. Every feature ha
 - [ ] The Quick access dialog is wide by default, also with only short file names (not as wide as the longest name). Long names are cut in the middle, and it fits on a small phone and in landscape
 
 **Missing files**
-- [ ] A bookmarked file that was deleted or moved is dimmed and says "Not found". Tapping it does not crash
+- [ ] A bookmarked file that was deleted or moved is dimmed and says "Not found". Tapping it does not crash, also when the phone is rotated during the search
 - [ ] Rename a bookmarked file outside the app: its row says "Not found, tap to find it". Tapping lists similar files (best match first, searchable). Picking one swaps the bookmark in place, same position. Holding the row still removes it
 - [ ] The same on a missing recent file opens the picked file. A missing folder lists folders
 
@@ -225,6 +225,7 @@ Tick the boxes on a copy of this file, or just walk through it. Every feature ha
 - [ ] Turning a tool off in a preset turns it off in every file type
 - [ ] Dragging tools and reopening keeps the order, in the editor toolbar too
 - [ ] New preset (every tool on in ReMarkor's own order, or a copy of the open one with the checkbox), rename, delete (the last one cannot be deleted), choose
+- [ ] Rotating the phone in the preset editor keeps the same preset open (not Default), and the next switch changes that preset
 - [ ] Creating a new preset switches the editor to it right away: the title shows its name and a "Now editing" message appears. Changes after that go to the new preset, and the one that was open before keeps its tools
 - [ ] A new empty preset has ReMarkor's own tool order, the same as the Default preset. The "Take order from file types" menu entry still gives the file types' (Markor's) order
 
@@ -251,6 +252,7 @@ Tick the boxes on a copy of this file, or just walk through it. Every feature ha
 **Rotating**
 - [ ] View mode of a long note: scroll to the middle, rotate the phone (both ways): the same part of the page is shown, not the top. With the setting off (Small quality of life options) it starts at the top again
 - [ ] Scroll View mode to the middle, switch to the editor, rotate the phone, switch back to View mode: the same part of the page is shown
+- [ ] The same, but rotate the phone twice (there and back) in the editor before switching to View mode: still the same part of the page
 - [ ] The editor still keeps its place when rotated
 
 **Selection and search**
@@ -290,10 +292,12 @@ Tick the boxes on a copy of this file, or just walk through it. Every feature ha
 - [ ] A refresh button, always visible in the header and before the eye / code button, loads the file again
 - [ ] Search works in the raw view (find, next/previous, result count), but there is no replace toggle, field or buttons, also not after picking something from the search history
 - [ ] Rotate the phone in a read-only window showing the raw view (and one showing the rendered page): it stays in the same view
+- [ ] Scroll the rendered page of a read-only window to the middle and press refresh: the same part of the page is shown, not the top
+- [ ] Open a new read-only window (raw view) and use Share > PDF or Image right away: it works, and the window shows the rendered page afterwards. A normal window shares as before
 
 **Staying in sync with the normal window**
 - [ ] Type something in the normal window: the read-only window shows the change after Reload or when it comes back to the front
-- [ ] Leaving the read-only window never changes the file, nor the remembered view mode or cursor position of the normal window
+- [ ] Leaving the read-only window never changes the file, nor the remembered view mode, View mode position or cursor position of the normal window (scroll the read-only window's rendered page, close it, open the normal window in View mode: it is not moved)
 
 **Window markers**
 - [ ] Settings > ReMarkor > Features > "Write/Read-Only marker visibility" Off: no icons
@@ -325,7 +329,7 @@ Tick the boxes on a copy of this file, or just walk through it. Every feature ha
 
 **Content**
 - [ ] Markdown: headings, bold, italic, links, lists with checkboxes, code blocks and rules look right
-- [ ] Checked and unchecked checkboxes use the accent color (not red) in dark, AMOLED and light themes, with different accent colors
+- [ ] Checked and unchecked checkboxes use the muted syntax color (the widget shows them in color only when "Syntax in View mode" is on) in dark, AMOLED and light themes, with different accent colors
 - [ ] To-do.txt: dates are hidden, done tasks are struck through, projects and contexts are colored, and the tasks are separated rows
 - [ ] Tapping a line opens the file at that line
 

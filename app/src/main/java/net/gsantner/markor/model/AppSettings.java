@@ -78,7 +78,7 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
         _isDeviceGoodHardware = _cu.isDeviceGoodHardware(context);
 
         if (getInt(R.string.pref_key__basic_color_scheme__bg_light, -999) == -999) {
-            setEditorBasicColor(true, R.color.white, R.color.dark__background);
+            setEditorBasicColor(true, R.color.white, R.color.dark__background); // ReMarkor
             setEditorBasicColor(false, R.color.dark_grey, R.color.light__background);
         }
     }
@@ -220,7 +220,6 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
         return getBool(R.string.pref_key__is_render_rtl, false);
     }
 
-    // ReMarkor
     // ReMarkor: View mode keeps its place in the page when the phone is rotated (on by default)
     public boolean isViewKeepPositionOnRotate() {
         return getBool(R.string.pref_key__view_keep_position_rotate, true);
@@ -231,6 +230,7 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
         return getBool(R.string.pref_key__links_syntax_color, true);
     }
 
+    // ReMarkor
     public boolean isSyntaxInViewEnabled() {
         return getBool(R.string.pref_key__syntax_in_view, true);
     }
@@ -241,7 +241,7 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
     }
 
     public boolean isMarkdownMathEnabled() {
-        return getBool(R.string.pref_key__markdown_render_math, true);
+        return getBool(R.string.pref_key__markdown_render_math, true); // ReMarkor
     }
 
     public List<String> getMarkdownShownYamlFrontMatterKeys() {
@@ -357,7 +357,7 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
     }
 
     public boolean isHighlightingHexColorEnabled() {
-        return getBool(R.string.pref_key__is_highlighting_for_hexcolor_activated, true);
+        return getBool(R.string.pref_key__is_highlighting_for_hexcolor_activated, true); // ReMarkor
     }
 
     public boolean isTodoAppendProConOnEndEnabled() {
@@ -397,7 +397,7 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
     }
 
     public int getEditorActionButtonItemPadding() {
-        return getInt(R.string.pref_key__editor_textaction_bar_item_padding, 8);
+        return getInt(R.string.pref_key__editor_textaction_bar_item_padding, 8); // ReMarkor
     }
 
     public boolean isDisableSpellingRedUnderline() {
@@ -747,7 +747,7 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
     public @ColorInt int getEditorBackgroundColor() {
         final boolean night = GsContextUtils.instance.isDarkModeEnabled(_context);
         int c = getInt(night ? R.string.pref_key__basic_color_scheme__bg_dark : R.string.pref_key__basic_color_scheme__bg_light, rcolor(R.color.background));
-        if (isAmoledActive()) {
+        if (isAmoledActive()) { // ReMarkor
             c = Color.BLACK;
         }
         return c;
@@ -819,11 +819,11 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
     }
 
     public boolean isFlatTopBottomBarColorEnabled() {
-        return getBool(R.string.pref_key__ui_flat_top_bottom_bars, true);
+        return getBool(R.string.pref_key__ui_flat_top_bottom_bars, true); // ReMarkor
     }
 
     public boolean isMainBottomBarTabTitlesShown() {
-        return getBool(R.string.pref_key__main_bottom_bar_show_tab_titles, false);
+        return getBool(R.string.pref_key__main_bottom_bar_show_tab_titles, false); // ReMarkor
     }
 
     public boolean isZenModeOptionShown() {
@@ -842,11 +842,11 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
     }
 
     public boolean isFileBrowserDividerEnabled() {
-        return getBool(R.string.pref_key__file_browser_show_dividers, false);
+        return getBool(R.string.pref_key__file_browser_show_dividers, false); // ReMarkor
     }
 
     public @ColorInt int getUiBackgroundColor() {
-        if (isAmoledActive()) {
+        if (isAmoledActive()) { // ReMarkor
             return Color.BLACK;
         }
         return rcolor(R.color.background);
@@ -876,7 +876,7 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
 
     public boolean isMultiWindowEnabled() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            return getBool(R.string.pref_key__is_multi_window_enabled, true);
+            return getBool(R.string.pref_key__is_multi_window_enabled, true); // ReMarkor
         } else {
             return false;
         }
@@ -1064,7 +1064,7 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
     }
 
     public boolean isIndentWithTabKey() {
-        return getBool(R.string.pref_key__editor_tab_to_indent, true);
+        return getBool(R.string.pref_key__editor_tab_to_indent, true); // ReMarkor
     }
 
     public boolean isStaticCursorEnabled() {
@@ -1076,7 +1076,7 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
     }
 
     public boolean isHighlightBiggerHeadings() {
-        return getBool(R.string.pref_key__editor_markdown_bigger_headings_3, true);
+        return getBool(R.string.pref_key__editor_markdown_bigger_headings_3, true); // ReMarkor
     }
 
     public String getViewModeLinkColor() {

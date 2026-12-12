@@ -62,6 +62,7 @@ public final class QuickAccessDialog {
     private RowAdapter _adapter;
     private ItemTouchHelper _touchHelper;
     private AlertDialog _dialog;
+    private boolean _searching; // A search for a missing entry is running, more taps are ignored until it is done
 
     private QuickAccessDialog(final Activity activity, final OnOpen onOpen) {
         _activity = activity;
@@ -133,23 +134,28 @@ public final class QuickAccessDialog {
      * A bookmark is swapped in place, so it keeps its position. A recent file is just opened.
      */
     private void findReplacement(final File missing, final boolean isBookmark) {
+        if (_searching) {
+            return;
+        }
+        _searching = true;
         final Toast searching = Toast.makeText(_activity, R.string.quick_access_searching, Toast.LENGTH_SHORT);
         searching.show();
         new Thread(() -> {
             final List<File> candidates = ReMarkorFileFinder.similarTo(missing, _appSettings.getNotebookDirectory());
             _activity.runOnUiThread(() -> {
                 searching.cancel();
-                if (_activity.isFinishing()) {
+                _searching = false;
+                if (_activity.isFinishing() || _activity.isDestroyed()) { // Destroyed: the phone was rotated during the search
                     return;
                 }
                 if (candidates.isEmpty()) {
                     Toast.makeText(_activity, R.string.quick_access_nothing_found, Toast.LENGTH_LONG).show();
                     return;
                 }
-                final String root = _appSettings.getNotebookDirectory().getAbsolutePath();
+                final String root = _appSettings.getNotebookDirectory().getAbsolutePath() + File.separator;
                 MarkorDialogFactory.selectItemDialog(_activity, R.string.quick_access_find, candidates, f -> {
                     final String path = f.getAbsolutePath();
-                    return path.startsWith(root) ? path.substring(root.length()).replaceFirst("^/", "") : path;
+                    return path.startsWith(root) ? path.substring(root.length()) : path; // Whole folder name only, so /Notes2 is not shortened by /Notes
                 }, found -> {
                     if (isBookmark) {
                         _bookmarks.replace(missing, found);

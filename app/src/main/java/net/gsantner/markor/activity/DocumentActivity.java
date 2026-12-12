@@ -50,14 +50,14 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
     private FragmentManager _fragManager;
 
     // ReMarkor: one window per file, and read-only windows
-    public static final String EXTRA_READ_ONLY = "REMARKOR_READ_ONLY";
+    public static final String EXTRA_READ_ONLY = "REMARKOR_READ_ONLY"; // ReMarkor
     private static final Map<String, WeakReference<DocumentActivity>> OPEN_WINDOWS = new HashMap<>();
     private String _windowKey;
     private File _windowFile;
     private boolean _readOnly;
 
     private static String windowKey(final File file, final boolean readOnly) {
-        return file.getAbsolutePath() + (readOnly ? "|ro" : "|rw");
+        return GsFileUtils.getPath(file) + (readOnly ? "|ro" : "|rw"); // ReMarkor: the same path as Document.path, also for /sdcard/... and other aliases
     }
 
     /**
@@ -185,8 +185,8 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
         activity.startActivity(intent);
     }
 
-    private static final String SAVESTATE_ZEN_MODE = "SAVESTATE_ZEN_MODE";
-    private boolean _isZenMode;
+    private static final String SAVESTATE_ZEN_MODE = "SAVESTATE_ZEN_MODE"; // ReMarkor
+    private boolean _isZenMode; // ReMarkor
 
     public static void launch(final Activity activity, final Intent rawIntent) {
         if (activity == null || rawIntent == null) {
@@ -305,20 +305,20 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
 
         setSupportActionBar(findViewById(R.id.toolbar));
         _fragManager = getSupportFragmentManager();
-        _isZenMode = savedInstanceState != null && savedInstanceState.getBoolean(SAVESTATE_ZEN_MODE, false);
-        setZenMode(_isZenMode);
+        _isZenMode = savedInstanceState != null && savedInstanceState.getBoolean(SAVESTATE_ZEN_MODE, false); // ReMarkor
+        setZenMode(_isZenMode); // ReMarkor
 
         handleLaunchingIntent(getIntent());
     }
 
     @Override
     protected void onSaveInstanceState(Bundle outState) {
-        outState.putBoolean(SAVESTATE_ZEN_MODE, _isZenMode);
+        outState.putBoolean(SAVESTATE_ZEN_MODE, _isZenMode); // ReMarkor
         super.onSaveInstanceState(outState);
     }
 
     @Override
-    public void setZenMode(final boolean enabled) {
+    public void setZenMode(final boolean enabled) { // ReMarkor
         if (enabled && !_isZenMode) {
             Toast.makeText(this, R.string.zen_mode_hint, Toast.LENGTH_SHORT).show();
         }
@@ -479,7 +479,7 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
                 Rect activityVisibleSize = new Rect();
                 getWindow().getDecorView().getWindowVisibleDisplayFrame(activityVisibleSize);
 
-                final int headerBottom = _isZenMode ? 0 : _toolbar.getBottom();
+                final int headerBottom = _isZenMode ? 0 : _toolbar.getBottom(); // ReMarkor
                 if (event.getAction() == MotionEvent.ACTION_DOWN && event.getY() > (headerBottom + _cu.convertDpToPx(this, 8)) & event.getY() < (activityVisibleSize.bottom - _cu.convertDpToPx(this, 52))) {
                     point.set(event.getX(), event.getY(), 0, 0);
                 } else if (event.getAction() == MotionEvent.ACTION_UP) {
@@ -592,7 +592,7 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
     @Override
     @SuppressWarnings("StatementWithEmptyBody")
     public void onBackPressed() {
-        if (_isZenMode) {
+        if (_isZenMode) { // ReMarkor
             setZenMode(false);
             return;
         }

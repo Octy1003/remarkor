@@ -55,6 +55,7 @@ public class ToolbarPresetsActivity extends MarkorBaseActivity {
 
     private ReMarkorToolbarPresets _presets;
     private Map<String, ActionButtonBase.ActionItem> _tools;
+    private static final String SAVESTATE_PRESET_ID = "SAVESTATE_PRESET_ID";
     private ToolbarPreset _preset;
     private final List<String> _order = new ArrayList<>();
     private final Set<String> _disabled = new HashSet<>();
@@ -79,7 +80,9 @@ public class ToolbarPresetsActivity extends MarkorBaseActivity {
             ReMarkorDefaultPresets.addMissing(this, _presets);
             all = _presets.all();
         }
-        loadPreset(all.get(0));
+        // ReMarkor: after a rotation the same preset is still the one being edited
+        final ToolbarPreset restored = savedInstanceState != null ? _presets.byId(savedInstanceState.getString(SAVESTATE_PRESET_ID)) : null;
+        loadPreset(restored != null ? restored : all.get(0));
 
         final RecyclerView recycler = findViewById(R.id.action_order_activity_recycler);
         recycler.setLayoutManager(new LinearLayoutManager(this));
@@ -189,6 +192,14 @@ public class ToolbarPresetsActivity extends MarkorBaseActivity {
     protected void onPause() {
         super.onPause();
         saveCurrent();
+    }
+
+    @Override
+    protected void onSaveInstanceState(final Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if (_preset != null) {
+            outState.putString(SAVESTATE_PRESET_ID, _preset.id);
+        }
     }
 
     @Override

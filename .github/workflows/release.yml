@@ -55,7 +55,9 @@ jobs:
         APK=$(find app/build/outputs/apk/flavorDefault/release -name '*.apk' -not -name '*unsigned*' | head -n1)
         if [ -z "$APK" ]; then echo "::error::No signed APK was built"; exit 1; fi
         cp "$APK" out/
-        cp app/build/outputs/mapping/flavorDefaultRelease/mapping.txt out/ || true
+        # The mapping file only exists when minify is on. Without it the release is made without that file
+        MAPPING=app/build/outputs/mapping/flavorDefaultRelease/mapping.txt
+        if [ -f "$MAPPING" ]; then cp "$MAPPING" out/; else echo "No mapping file (minify is off), the release gets only the APK"; fi
         VERSION=$(grep -m1 'versionName "' app/build.gradle | sed -E 's/.*versionName "([^"]*)" \+ "([^"]*)".*/\1\2/')
         echo "VERSION=$VERSION" >> "$GITHUB_ENV"
         # The in-app changelog (HTML-like) becomes the release text
@@ -73,7 +75,9 @@ jobs:
         GH_TOKEN: ${{ github.token }}
       run: |
         APK=$(ls out/*.apk | head -n1)
-        gh release create "v$VERSION" "$APK" out/mapping.txt \
+        FILES=("$APK")
+        if [ -f out/mapping.txt ]; then FILES+=(out/mapping.txt); fi
+        gh release create "v$VERSION" "${FILES[@]}" \
           --draft --title "ReMarkor $VERSION" --notes-file out/notes.md --target "$GITHUB_SHA"
 
     - name: "Artifacts: Release files"

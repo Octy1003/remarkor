@@ -30,12 +30,14 @@
         android:title="@string/save"
         app:showAsAction="always" />
 
+    <!-- ReMarkor -->
     <item
         android:id="@+id/action_zen_mode"
         android:icon="@drawable/ic_fullscreen_black_24dp"
         android:title="@string/zen_mode"
         app:showAsAction="never" />
 
+    <!-- ReMarkor -->
     <item
         android:id="@+id/action_toggle_toolbar"
         android:icon="@drawable/ic_build_black_24dp"

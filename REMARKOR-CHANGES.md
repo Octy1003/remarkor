@@ -28,6 +28,8 @@ If git reports conflicts:
 6. See if upstream changed `res/xml/prefactions__more_information.xml`. ReMarkor does not use that file,
    so new entries have to be copied into `res/xml/remarkor_about_markor.xml` (or another `remarkor_*` page).
 
+New editor tools added by upstream show up at the end of every toolbar preset, switched on, so they are not missed. Reorder or switch them off in the preset editor. If new installs should get them in the default presets, add them to `ReMarkorDefaultPresets` (`ORDER`, and the `OFF_*` lists where they should start switched off). After a sync, compare the tools in `format/*ActionButtons.java` with `ORDER`.
+
 Small, frequent syncs are much easier than one big one.
 
 ### Files that will conflict first
@@ -66,7 +68,7 @@ These are changed most heavily, or hold build settings. Look at them first after
 | **Zen mode** (hide the header while writing) | `MainActivity`, `DocumentActivity`, `DocumentEditAndViewFragment` |
 | **Editor toolbar** (bar colors, one Toolbar entry in the editor menu for off and presets, toolbar presets) | `ActionButtonBase`, `DocumentEditAndViewFragment`, `AppSettings`, `document__edit__menu.xml`, `document__fragment__edit.xml` |
 | **To-do.txt** (no automatic date: the "Don't add today's date automatically" switch is on by default; its key `pref_key__todotxt__no_auto_date_new_tasks` replaces upstream's `..._auto_date_new_tasks`) | `TodoTxtAutoTextFormatter`, `FormatRegistry`, `AppSettings` |
-| **Windows** (a file already open in a window comes forward instead of opening again (or, if that window is in split screen, only a toast and nothing moves), read-only window with a raw syntax view, refresh button and search without replace; also touches `TextSearchViewHolder`) | `DocumentActivity`, `DocumentEditAndViewFragment`, `document__edit__menu.xml`, `preferences_master.xml` (marker setting) |
+| **Windows** (a file already open in a window comes forward instead of opening again (or, if that window is in split screen, or both its normal and its read-only window are open, only a toast and nothing moves), read-only window with a raw syntax view, refresh button and search without replace; also touches `TextSearchViewHolder`) | `DocumentActivity`, `DocumentEditAndViewFragment`, `document__edit__menu.xml`, `preferences_master.xml` (marker setting) |
 | **New file dialog** (own dialog style, FILE button, Cancel/Folder/File together on the right, can be switched back) | `NewFileDialog` |
 | **Others tab** (short menu with sub pages) | `MoreFragment` (one line), `AndroidManifest.xml`. The rest is new |
 | **No rating popup or rating entry** (ReMarkor is not on the Play Store) | `MainActivity` |

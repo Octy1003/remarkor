@@ -41,7 +41,6 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
-import net.gsantner.markor.util.ReMarkorMenus;
 import net.gsantner.markor.R;
 import net.gsantner.markor.format.FormatRegistry;
 import net.gsantner.markor.frontend.FileInfoDialog;
@@ -52,6 +51,8 @@ import net.gsantner.markor.model.AppSettings;
 import net.gsantner.markor.util.MarkorContextUtils;
 import net.gsantner.markor.util.ReMarkorBookmarks;
 import net.gsantner.markor.util.ReMarkorFolderPath;
+import net.gsantner.markor.util.ReMarkorMenus; // ReMarkor
+import net.gsantner.markor.util.ReMarkorThemeButton; // ReMarkor
 import net.gsantner.opoc.frontend.GsSearchOrCustomTextDialog;
 import net.gsantner.opoc.frontend.base.GsFragmentBase;
 import net.gsantner.opoc.model.GsSharedPreferencesPropertyBackend;
@@ -300,7 +301,7 @@ public class GsFileBrowserFragment extends GsFragmentBase<GsSharedPreferencesPro
             _fragmentMenu.findItem(R.id.action_fs_copy_to_clipboard).setVisible(selMulti1 && selTextFilesOnly);
             _fragmentMenu.findItem(R.id.action_create_shortcut).setVisible(selMulti1 && (selFilesOnly || selDirectoriesOnly));
             _fragmentMenu.findItem(R.id.action_remarkor_theme).setVisible(!_filesystemViewerAdapter.areItemsSelected()
-                    && net.gsantner.markor.util.ReMarkorThemeButton.isShown(_appSettings)); // ReMarkor
+                    && ReMarkorThemeButton.isShown(_appSettings)); // ReMarkor
             _fragmentMenu.findItem(R.id.action_check_all).setVisible(_filesystemViewerAdapter.areItemsSelected() && selCount < totalCount);
             _fragmentMenu.findItem(R.id.action_clear_selection).setVisible(_filesystemViewerAdapter.areItemsSelected());
 
@@ -423,7 +424,7 @@ public class GsFileBrowserFragment extends GsFragmentBase<GsSharedPreferencesPro
                 return true;
             }
             case R.id.action_remarkor_theme: { // ReMarkor
-                net.gsantner.markor.util.ReMarkorThemeButton.next(requireActivity());
+                ReMarkorThemeButton.next(requireActivity());
                 return true;
             }
             case R.id.action_search: {
