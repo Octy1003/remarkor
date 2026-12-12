@@ -41,6 +41,7 @@
 • Readable bars in light mode<br/>
 <br/>
 <b>Fork specifics</b><br/>
+• Based on Markor 2026.10.0 (version code 164)<br/>
 • Own app ID, installs next to Markor<br/>
 • No rating popup or entry<br/>
 <br/>

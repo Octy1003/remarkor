@@ -35,7 +35,7 @@ public class IntroActivity extends AppIntro {
         return !getPrefs.getBoolean(PREF_KEY_WAS_SHOWN, false);
     }
 
-    // ReMarkor: the onboarding marks the tour as seen when the setup is finished
+    // ReMarkor: the onboarding marks the first start as done when the setup is finished
     public static void markShown(final Context context) {
         PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext()).edit().putBoolean(PREF_KEY_WAS_SHOWN, true).apply();
     }
@@ -74,7 +74,7 @@ public class IntroActivity extends AppIntro {
     @Override
     protected void onDonePressed(@Nullable Fragment currentFragment) {
         super.onDonePressed(currentFragment);
-        // ReMarkor: finishing the tour does not count as finishing the setup, the onboarding does that
+        PreferenceManager.getDefaultSharedPreferences(getBaseContext()).edit().putBoolean(PREF_KEY_WAS_SHOWN, true).apply();
         finish();
     }
 

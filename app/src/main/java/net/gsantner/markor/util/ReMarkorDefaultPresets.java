@@ -204,30 +204,24 @@ public final class ReMarkorDefaultPresets {
 
     /**
      * Adds the default presets that are missing, by name. Presets the user made or changed are left alone.
-     * Returns the id of the preset called Default.
      */
-    public static String addMissing(final Context context, final ReMarkorToolbarPresets presets) {
+    public static void addMissing(final Context context, final ReMarkorToolbarPresets presets) {
         final String[] names = new String[LABELS.length];
         for (int i = 0; i < names.length; i++) {
             names[i] = context.getString(LABELS[i]);
         }
         final String[][] off = {new String[0], OFF_FORMATTING, OFF_EDITING, OFF_POWER};
-        String defaultId = null;
         for (int i = 0; i < names.length; i++) {
-            String id = null;
+            boolean exists = false;
             for (final ToolbarPreset existing : presets.all()) {
                 if (existing.name.equalsIgnoreCase(names[i])) {
-                    id = existing.id;
+                    exists = true;
                     break;
                 }
             }
-            if (id == null) {
-                id = presets.create(names[i], new ArrayList<>(Arrays.asList(ORDER)), new HashSet<>(Arrays.asList(off[i]))).id;
-            }
-            if (i == 0) {
-                defaultId = id;
+            if (!exists) {
+                presets.create(names[i], new ArrayList<>(Arrays.asList(ORDER)), new HashSet<>(Arrays.asList(off[i])));
             }
         }
-        return defaultId;
     }
 }

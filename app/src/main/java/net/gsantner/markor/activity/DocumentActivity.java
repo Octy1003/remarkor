@@ -163,7 +163,7 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
         refreshPartnerTitle(file);
     }
 
-    /** ReMarkor: opens the file in a separate window that shows it in view mode and cannot be edited. */
+    /** ReMarkor: opens the file in a separate window that starts in the raw text view and cannot be edited. */
     public static void launchReadOnly(final Activity activity, final File file, final Integer lineNumber) {
         if (activity == null || file == null || !file.isFile()) {
             return;
@@ -178,7 +178,6 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
         }
         intent.putExtra(Document.EXTRA_FILE, file);
         intent.putExtra(EXTRA_READ_ONLY, true);
-        intent.putExtra(Document.EXTRA_DO_PREVIEW, true);
         if (lineNumber != null) {
             intent.putExtra(Document.EXTRA_FILE_LINE_NUMBER, lineNumber);
         }
@@ -412,7 +411,7 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
             } else {
                 // No fragment open - open the document
                 registerWindow(file); // ReMarkor
-                showFragment(DocumentEditAndViewFragment.newInstance(doc, startLine, _readOnly ? Boolean.TRUE : startInPreview, _readOnly));
+                showFragment(DocumentEditAndViewFragment.newInstance(doc, startLine, startInPreview, _readOnly));
             }
         }
     }

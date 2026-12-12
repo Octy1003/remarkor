@@ -24,7 +24,7 @@ If git reports conflicts:
    Usually both parts are wanted. Lines marked `// ReMarkor` are ours and must stay.
 3. When all are resolved: `git add -A && git commit` and `git push`.
 4. Update the commit hash at the top of this file, then go through `TESTING-CHECKLIST.md`.
-5. Update the `remarkor_base_*` values in `res/values/remarkor-info.xml` (shown in About Markor).
+5. Update the `remarkor_base_*` values in `res/values/remarkor-info.xml` (shown in About Markor), the "Based on Markor" line under Fork Specifics in `README.md`, and, in the next ReMarkor version's entry, the same line in `res/raw/remarkor_changelog.md`.
 6. See if upstream changed `res/xml/prefactions__more_information.xml`. ReMarkor does not use that file,
    so new entries have to be copied into `res/xml/remarkor_about_markor.xml` (or another `remarkor_*` page).
 
@@ -133,6 +133,15 @@ Accepted on purpose, not planned to be fixed.
   keep the launcher entry that is switched on.
 - Not tested, but may do the same for the same reason: picking another icon in the settings, and importing
   settings with a different icon during setup.
+
+## Making a release
+
+1. Raise the `R` number in `versionName` (`app/build.gradle`, the `[Markor version]` + `-R[ReMarkor version]` line) and add the entry on top of `res/raw/remarkor_changelog.md`. The changelog text is also the text of the GitHub release.
+2. Raise `versionCode` (same file) for every release. Android only installs an update over an existing install if the number is higher. After a sync with upstream the code can follow upstream's if it is higher.
+3. Run the checklist on a test build, then push.
+4. On GitHub: Actions > Release > Run workflow. It builds the signed, minified Default flavor and makes a **draft** release with the APK, the mapping file (only if minify is on) and the changelog text. It needs two repository secrets: `KEYSTORE_BASE64` (the permanent key, base64) and `KEYSTORE_PASSWORD`. Without them the job stops before building.
+5. Install the draft's APK on a phone and go through `TESTING-CHECKLIST.md` (first start defaults, hidden icons, settings, the app icon dialog). Then press Publish.
+6. Keep the mapping file of every release. It is needed to read crash reports from the minified build.
 
 ## When changing things later
 

@@ -55,6 +55,7 @@ Everything added here lives in its own **ReMarkor** settings menu. The original 
 
 ### Fork Specifics
 Changes that exist because ReMarkor is a separate app.
+- **Based on Markor 2026.10.0** (version code 164).
 - **Own app ID:** ReMarkor installs next to Markor, with its own settings and data. Nothing is shared or changed in Markor.
 - **No rating popup or rating entry:** ReMarkor is not on the Play Store.
 - **Own version name:** `[Markor version]-R[ReMarkor version]`.

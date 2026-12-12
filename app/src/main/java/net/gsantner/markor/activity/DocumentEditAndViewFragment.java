@@ -106,7 +106,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         return newInstance(document, lineNumber, preview, false);
     }
 
-    // ReMarkor: icon before the title of a window (normal / read-only), chosen in the settings (off / only read-only / both).
+    // ReMarkor: icon before the title of a window (normal / read-only), chosen in the settings (off / only read-only / both / text, which adds a small "rw" or "r-" after the title instead).
     // The normal window only gets its icon while this file also has a read-only window open.
     public void updateWindowTitle() {
         final Activity activity = getActivity();
@@ -148,7 +148,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         return _readOnly;
     }
 
-    // ReMarkor: a read-only fragment is always in view mode and never writes the file
+    // ReMarkor: a read-only fragment starts in the raw text view (_rawMode) and never writes the file
     public static DocumentEditAndViewFragment newInstance(final @NonNull Document document, final Integer lineNumber, final Boolean preview, final boolean readOnly) {
         DocumentEditAndViewFragment f = new DocumentEditAndViewFragment();
         Bundle args = new Bundle();
@@ -1167,7 +1167,6 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
                 viewSearchNext(true);
             }
         });
-        bindWebViewSearchListener();
     }
 
     // ReMarkor: view-mode search, matches painted like in the editor (the WebView's own find paints them orange and yellow)
@@ -1189,20 +1188,8 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         }
     }
 
-    private void bindWebViewSearchListener() {
-        if (_webView == null || _searchResultTextView == null) {
-            return;
-        }
-        _webView.setFindListener((activeMatchOrdinal, numberOfMatches, isDoneCounting) -> {
-            if (isDoneCounting) {
-                String searchResult = "";
-                if (numberOfMatches > 0) {
-                    searchResult = (activeMatchOrdinal + 1) + "/" + numberOfMatches;
-                }
-                _searchResultTextView.setText(searchResult);
-            }
-        });
-    }
+    // ReMarkor: upstream's bindWebViewSearchListener() is gone. It showed the count of the WebView's own find,
+    // which is not used any more: ReMarkorViewSearch paints the matches and showViewSearchResult shows the count
 
     /**
      * Show/close SearchView for view-mode.
@@ -1478,7 +1465,6 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         if (_format != null) {
             _format.getActions().setUiReferences(activity, _hlEditor, _webView);
         }
-        bindWebViewSearchListener();
     }
 
     @SuppressLint({"AddJavascriptInterface", "SetJavaScriptEnabled"})
