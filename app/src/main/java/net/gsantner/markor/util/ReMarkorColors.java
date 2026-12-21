@@ -84,6 +84,8 @@ public final class ReMarkorColors {
     private static final Preset GREEN = new Preset("green", R.string.color_preset_pastel_green, GREEN_ACCENT, GREEN_SECONDARY, 0);
     private static final Preset BLUEPRINT = new Preset("blueprint", R.string.app_icon_blueprint, BLUEPRINT_ACCENT, BLUEPRINT_SECONDARY, BLUEPRINT_SYNTAX);
     private static final Preset GRAYSCALE = new Preset("grayscale", R.string.color_preset_grayscale, 0xFFE0E0E0, 0xFF474747, 0);
+    private static final Preset VIVID_BLUE = new Preset("vivid_blue", R.string.color_preset_vivid_blue, 0xFF09A0E0, 0xFF133F57, 0xFF286DE0);
+    private static final Preset CHERRY = new Preset("cherry", R.string.color_preset_cherry, 0xFFE00060, 0xFF421A1A, 0xFF249938);
     /** Secret palette, listed once the hidden looks are unlocked. */
     private static final Preset CUTESY = new Preset("cutesy", R.string.color_preset_cutesy, 0xFFFF1493, 0xFF390769, 0);
     private static final Preset MARKOR = new Preset("markor", R.string.color_preset_markor, 0xFFF04B4B, 0xFF1F1F36, DEFAULT_SYNTAX);
@@ -101,6 +103,8 @@ public final class ReMarkorColors {
             presets.add(GREEN);
         }
         presets.add(GRAYSCALE);
+        presets.add(VIVID_BLUE);
+        presets.add(CHERRY);
         presets.add(MARKOR);
         // Normal builds get Blueprint once hidden looks are unlocked
         if (!BuildConfig.IS_TEST_BUILD && ReMarkorIcons.isUnlocked(settings)) {

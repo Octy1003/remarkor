@@ -544,6 +544,8 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="color_preset_summary">Egyszerre beállítja az alábbi színeket. Egyéni színekhez Android 11 vagy újabb szükséges.</string>
     <string name="color_preset_pastel_green">Pasztellzöld</string>
     <string name="color_preset_grayscale">Szürkeárnyalatos</string>
+    <string name="color_preset_vivid_blue">Élénk kék</string>
+    <string name="color_preset_cherry">Cseresznye</string>
     <string name="color_preset_markor">Markor</string>
     <string name="separate_syntax_color">Külön szintaxisszín</string>
     <string name="separate_syntax_color_summary">A szintaxiskiemeléshez a kiemelőszín helyett másik színt használ</string>

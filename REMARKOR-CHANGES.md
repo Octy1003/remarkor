@@ -41,7 +41,7 @@ These are changed most heavily, or hold build settings. Look at them first after
 | `app/build.gradle` | App ID `io.github.octy1003.remarkor`, signing for test builds and for the release build (same permanent key) |
 | `app/src/main/AndroidManifest.xml` | One launcher entry per app icon, new activities and widget |
 | `activity/SettingsActivity.java` | Color presets, app icon dialog, widget button, screen restore |
-| `activity/MainActivity.java` | Onboarding start, bottom bar circle, Zen mode |
+| `activity/MainActivity.java` | Onboarding start, bottom bar circle, Zen mode. Its manifest entry has `configChanges` (orientation, screen size and layout, keyboard), so rotating the phone does not remake the screen and open dialogs (file search and its results, Quick access) stay. Other changes, such as the theme or the language, still remake it |
 | `model/AppSettings.java` | New defaults and new settings |
 | `opoc/frontend/base/GsPreferenceFragmentBase.java` | Remembering the open settings screen |
 | `res/xml/preferences_master.xml` | New settings entries |
@@ -114,7 +114,7 @@ Most changes are marked with a `// ReMarkor` comment.
   signed with a permanent key through the `REMARKOR_KEYSTORE_*` environment variables.
 - `app/proguard-rules.pro`: keeps `ReMarkorUnlockPreference`, which is created by name from the settings XML.
 - `.github/workflows/build-android-project.yml`: build and cache setup.
-- `ReMarkorColors`: built-in palettes, the secret Cutesy palette (shown once hidden looks are unlocked) and palettes saved by the user (a settings string, one per line). Any palette can be removed except the last one; built-in ones can be restored. On the first start, `applyDefaultsOnFirstRun` (called from `ApplicationObject`) saves the build's default palette, unless colors are already chosen.
+- `ReMarkorColors`: built-in palettes (Pastel green, Grayscale, Vivid blue, Cherry, Markor, and Blueprint in test builds), the secret Cutesy palette (shown once hidden looks are unlocked) and palettes saved by the user (a settings string, one per line). Any palette can be removed except the last one; built-in ones can be restored. On the first start, `applyDefaultsOnFirstRun` (called from `ApplicationObject`) saves the build's default palette, unless colors are already chosen.
 - `TextConverterBase`: View mode `::selection` uses the editor's text highlight color.
 - `DocumentActivity`: the file name is set as the task label (the name in recents) when separate windows are on. Whether it shows depends on the launcher. It was not visible in Lawnchair or Trebuchet (LineageOS, Android 16), so it is not promised in the README. To test on other phones.
 - `README.md`, `res/raw/licenses_3rd_party.md`: ReMarkor texts.

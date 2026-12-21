@@ -61,6 +61,7 @@ Tick the boxes on a copy of this file, or just walk through it. Every feature ha
 **Presets and palettes**
 - [ ] Color preset: each entry changes the colors, then the settings screen stays open on the same page, scrolled to the same place
 - [ ] Saving the current colors under a name adds it to the list. Holding any palette offers delete, except the last one left. "Restore default palettes" brings the built-in ones back
+- [ ] Vivid blue: accent 09a0e0, secondary 133f57, syntax 286de0. Cherry: accent e00060, secondary 421a1a, syntax 249938. Both are listed after Grayscale, in the Hungarian and Romanian names too, and can be removed and restored like the others
 - [ ] Blueprint: accent 64f0e2, secondary 2c4a5c, syntax 06ac7c. Check light mode readability too (the Blueprint palette is listed in test builds, or after unlocking)
 - [ ] After unlocking hidden icons and looks (see section 5) the Cutesy palette appears (main ff1493, secondary 390769)
 - [ ] Switching from the Markor palette to another leaves no orange anywhere
@@ -151,7 +152,7 @@ Tick the boxes on a copy of this file, or just walk through it. Every feature ha
 
 **Main screen**
 - [ ] The Quick note and To-do tabs work as before (type, save, reopen)
-- [ ] The tabs and the bottom bar look right after rotating the phone
+- [ ] The tabs and the bottom bar look right after rotating the phone. The screen is not remade on rotation, so also check each tab (Files, To-Do, More) in landscape and back, the file list, the Quick access button and the keyboard
 
 ---
 
@@ -316,6 +317,8 @@ Tick the boxes on a copy of this file, or just walk through it. Every feature ha
 - [ ] Files over the size limit are not searched inside (still found by name). The default is 1 MB. The fields keep their values
 - [ ] The progress message shows files checked / all files and matches so far, with a bar that fills up. It has the menu background and is readable in light, dark and AMOLED
 - [ ] The Cancel button in the progress message is readable and works
+- [ ] Rotate the phone with the search dialog open (the typed text and options stay), during a search (it keeps running, the progress message stays) and with the results open (the list, the filter text and the scroll position stay). Tapping a result still opens the file
+- [ ] Rotate the phone with the Quick access dialog open: it stays open
 
 ---
 

@@ -512,6 +512,8 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="color_preset_summary">Setează dintr-o dată culorile de mai jos. Culorile personalizate necesită Android 11 sau mai nou.</string>
     <string name="color_preset_pastel_green">Verde pastel</string>
     <string name="color_preset_grayscale">Tonuri de gri</string>
+    <string name="color_preset_vivid_blue">Albastru intens</string>
+    <string name="color_preset_cherry">Cireașă</string>
     <string name="color_preset_markor">Markor</string>
     <string name="separate_syntax_color">Culoare separată pentru sintaxă</string>
     <string name="separate_syntax_color_summary">Folosește o altă culoare pentru evidențierea sintaxei, în locul culorii de accent</string>

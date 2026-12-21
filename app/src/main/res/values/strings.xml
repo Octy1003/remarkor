@@ -588,6 +588,8 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="color_preset_summary">Sets the colors below at once. Custom colors need Android 11 or newer.</string>
     <string name="color_preset_pastel_green">Pastel green</string>
     <string name="color_preset_grayscale">Grayscale</string>
+    <string name="color_preset_vivid_blue">Vivid blue</string>
+    <string name="color_preset_cherry">Cherry</string>
     <string name="color_preset_markor">Markor</string>
     <string name="separate_syntax_color">Separate syntax color</string>
     <string name="separate_syntax_color_summary">Use another color for syntax highlighting instead of the accent color</string>
