@@ -23,7 +23,7 @@ If git reports conflicts:
 2. Open each one and search for `<<<<<<<`. Above `=======` is ReMarkor, below is upstream.
    Usually both parts are wanted. Lines marked `// ReMarkor` are ours and must stay.
 3. When all are resolved: `git add -A && git commit` and `git push`.
-4. Update the commit hash at the top of this file, then go through `TESTING-CHECKLIST.md`.
+4. Update the commit hash at the top of this file, then go through `SPECS.md`.
 5. Update the `remarkor_base_*` values in `res/values/remarkor-info.xml` (shown in About Markor), the "Based on Markor" line under Fork Specifics in `README.md`, and, in the next ReMarkor version's entry, the same line in `res/raw/remarkor_changelog.md`.
 6. See if upstream changed `res/xml/prefactions__more_information.xml`. ReMarkor does not use that file,
    so new entries have to be copied into `res/xml/remarkor_about_markor.xml` (or another `remarkor_*` page).
@@ -138,15 +138,16 @@ Accepted on purpose, not planned to be fixed.
 
 1. Raise the `R` number in `versionName` (`app/build.gradle`, the `[Markor version]` + `-R[ReMarkor version]` line) and add the entry on top of `res/raw/remarkor_changelog.md`. The changelog text is also the text of the GitHub release.
 2. Raise `versionCode` (same file) for every release. Android only installs an update over an existing install if the number is higher. After a sync with upstream the code can follow upstream's if it is higher.
-3. Run the checklist on a test build, then push.
+3. Go through the parts of `SPECS.md` that were touched on a test build, then push.
 4. On GitHub: Actions > Release > Run workflow. It builds the signed, minified Default flavor and makes a **draft** release with the APK, the mapping file (only if minify is on) and the changelog text. It needs two repository secrets: `KEYSTORE_BASE64` (the permanent key, base64) and `KEYSTORE_PASSWORD`. Without them the job stops before building.
-5. Install the draft's APK on a phone and go through `TESTING-CHECKLIST.md` (first start defaults, hidden icons, settings, the app icon dialog). Then press Publish.
+5. Install the draft's APK on a phone and go through `SPECS.md` (first start defaults, hidden icons, settings, the app icon dialog). Then press Publish.
 6. Keep the mapping file of every release. It is needed to read crash reports from the minified build.
 
 ## When changing things later
 
 - For a new ReMarkor version, raise the `R` number in `app/build.gradle` and add an entry on top of
   `res/raw/remarkor_changelog.md`.
+- `SPECS.md` says how ReMarkor should behave. A change that alters behavior changes the matching statements in the same commit, and it is also the list to test from (only the touched parts, plus everything after an upstream sync). It is one file for all versions: the git tag of a release keeps that release's copy.
 - Prefer a new file over editing an upstream one. A new file never conflicts.
 - When an upstream file has to change, keep the change small and mark it `// ReMarkor`.
 - Do not reformat or reorder imports in upstream files, it only creates conflicts.
