@@ -1,0 +1,68 @@
+name: Bug report
+description: Something in ReMarkor does not work as it should
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting! Please fill in what you can. Anything you are not sure about can be left empty.
+        ReMarkor is a hobby project, so replies can take a while.
+  - type: input
+    id: version
+    attributes:
+      label: ReMarkor version
+      description: "Others tab > ReMarkor, for example 2026.10.0-R1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: build
+    attributes:
+      label: Which app
+      options:
+        - Release from GitHub
+        - Test build (the one with the _dev app ID)
+        - Built myself
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Phone and Android version
+      description: "For example: Pixel 7, Android 15"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What did you see, and what did you expect to see instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to make it happen
+      description: Step by step, as exactly as you can. If it only happens sometimes, say so.
+      placeholder: |
+        1. Open ...
+        2. Tap ...
+        3. ...
+  - type: dropdown
+    id: markor
+    attributes:
+      label: Does it also happen in the original Markor?
+      options:
+        - I did not check
+        - No, only in ReMarkor
+        - Yes, also in Markor
+  - type: textarea
+    id: crash
+    attributes:
+      label: Crash report
+      description: "If the app crashed: Others tab > ReMarkor > Last crash report > Copy, then paste it here."
+      render: text
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or anything else
+      description: You can drag pictures into this box.

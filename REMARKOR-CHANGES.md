@@ -118,6 +118,8 @@ Most changes are marked with a `// ReMarkor` comment.
 - `TextConverterBase`: View mode `::selection` uses the editor's text highlight color.
 - `DocumentActivity`: the file name is set as the task label (the name in recents) when separate windows are on. Whether it shows depends on the launcher. It was not visible in Lawnchair or Trebuchet (LineageOS, Android 16), so it is not promised in the README. To test on other phones.
 - `README.md`, `res/raw/licenses_3rd_party.md`: ReMarkor texts.
+- `.github/ISSUE_TEMPLATE/`: Markor's issue forms are removed and replaced by `remarkor_bug_report.yml` and its `config.yml` (problems that also happen in Markor are pointed to Markor). After a sync, git may say these files were "deleted by us" or changed: keep our version (`git rm` the upstream forms again). Issue forms only show on the default branch.
+- `README.md`: download link, screenshots (`screenshots/`, plus the tour images from `res/drawable-nodpi`) and the issue link.
 - Changed resources: `preferences_master.xml`, `strings.xml` (+ Hungarian and Romanian, new ReMarkor texts need adding to both), `styles.xml`, `colors.xml`, `arrays.xml`,
   `dimens.xml`, a few layouts, and the main launcher icon.
 

@@ -9,6 +9,31 @@
 
 **For the Markor developers:** I've been using Markor for more than a year and I absolutely love it!! I spend a lot of time in it and have features I've wanted for a long time. I didn't want to submit code I don't fully understand to the main project, but if you see something here you'd like to implement, I'd love that!
 
+**[Download the latest release](https://github.com/Octy1003/remarkor/releases/latest)** (an APK for Android). Found a bug? [Report it here](https://github.com/Octy1003/remarkor/issues/new/choose).
+
+## Screenshots
+
+<p align="center">
+  <img src="screenshots/onboarding.webp" width="200" alt="First start">
+  <img src="screenshots/settings-features.webp" width="200" alt="ReMarkor settings">
+  <img src="screenshots/app-icon.webp" width="200" alt="App icon picker">
+</p>
+
+The tour inside the app (Others tab > About ReMarkor):
+
+<p align="center">
+  <img src="app/src/main/res/drawable-nodpi/remarkor_tour_colors.webp" width="150" alt="Colors">
+  <img src="app/src/main/res/drawable-nodpi/remarkor_tour_folder.webp" width="150" alt="Copy folder path">
+  <img src="app/src/main/res/drawable-nodpi/remarkor_tour_quick.webp" width="150" alt="Quick access">
+  <img src="app/src/main/res/drawable-nodpi/remarkor_tour_readonly.webp" width="150" alt="Read-only window">
+</p>
+<p align="center">
+  <img src="app/src/main/res/drawable-nodpi/remarkor_tour_search.webp" width="150" alt="Search">
+  <img src="app/src/main/res/drawable-nodpi/remarkor_tour_toolbar.webp" width="150" alt="Toolbar presets">
+  <img src="app/src/main/res/drawable-nodpi/remarkor_tour_widget.webp" width="150" alt="File widget">
+  <img src="app/src/main/res/drawable-nodpi/remarkor_tour_zen.webp" width="150" alt="Zen mode">
+</p>
+
 ## ReMarkor Features
 
 Everything added here lives in its own **ReMarkor** settings menu. The original Markor settings are left as they were.
@@ -136,7 +161,7 @@ The features, FAQ and other information below come from Markor's README.
 
 
 ## Contribute
-To contribute to the original project, visit [Markor on GitHub](https://github.com/gsantner/markor). Please don't report ReMarkor problems to the Markor developers.
+To contribute to the original project, visit [Markor on GitHub](https://github.com/gsantner/markor). Please don't report ReMarkor problems to the Markor developers. Report them in the [ReMarkor issues](https://github.com/Octy1003/remarkor/issues/new/choose) instead.
 
 ## Develop
 Clone the project using git. Then open the project in [Android Studio](https://developer.android.com/studio) (recommended), install required Android SDK dependencies where required.
