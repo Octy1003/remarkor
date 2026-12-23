@@ -1,7 +1,7 @@
 # ReMarkor
 <img src="/app/src/main/ic_launcher-web.png" align="left" width="128" hspace="10" vspace="10">
 <b>A personal project based on <a href="https://github.com/gsantner/markor">Markor</a>, not affiliated with the original.</b>
-<br/>It's ReMarkor as in reply and remark. Get it? (idk)<br/><br/>
+<br/>It's ReMarkor as in reply and remark.<br/><br/>
 <br clear="left"/>
 
 > [!CAUTION]
@@ -15,16 +15,15 @@
 
 <p align="center">
   <img src="screenshots/onboarding.webp" width="150" alt="First start">
-  <img src="screenshots/settings-features.webp" width="150" alt="ReMarkor settings">
-  <img src="screenshots/app-icon.webp" width="150" alt="App icon picker">
-  <img src="app/src/main/res/drawable-nodpi/remarkor_tour_colors.webp" width="150" alt="Colors">
-  <img src="app/src/main/res/drawable-nodpi/remarkor_tour_folder.webp" width="150" alt="Copy folder path">
+  <img src="screenshots/settings-features.webp" width="150" alt="ReMarkor features settings">
+  <img src="app/src/main/res/drawable-nodpi/remarkor_tour_folder.webp" width="150" alt="Files tab">
   <img src="app/src/main/res/drawable-nodpi/remarkor_tour_quick.webp" width="150" alt="Quick access">
-  <img src="app/src/main/res/drawable-nodpi/remarkor_tour_readonly.webp" width="150" alt="Read-only window">
   <img src="app/src/main/res/drawable-nodpi/remarkor_tour_search.webp" width="150" alt="Search">
-  <img src="app/src/main/res/drawable-nodpi/remarkor_tour_toolbar.webp" width="150" alt="Toolbar presets">
-  <img src="app/src/main/res/drawable-nodpi/remarkor_tour_widget.webp" width="150" alt="File widget">
   <img src="app/src/main/res/drawable-nodpi/remarkor_tour_zen.webp" width="150" alt="Zen mode">
+  <img src="app/src/main/res/drawable-nodpi/remarkor_tour_colors.webp" width="150" alt="Colors">
+  <img src="app/src/main/res/drawable-nodpi/remarkor_tour_toolbar.webp" width="150" alt="Toolbar presets">
+  <img src="app/src/main/res/drawable-nodpi/remarkor_tour_readonly.webp" width="150" alt="Read-only window">
+  <img src="app/src/main/res/drawable-nodpi/remarkor_tour_widget.webp" width="150" alt="File widget">
 </p>
 
 ## ReMarkor Features
