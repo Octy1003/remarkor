@@ -4,9 +4,9 @@
 
 ## 0. About this document
 
-This document says how ReMarkor should behave, so that every manual test can be written from it. Anything not listed here behaves like Markor..
+This document says how ReMarkor should behave, so that every manual test can be written from it. Anything not listed here behaves like Markor.
 
-- **Numbering:** each statement has a short code (for example COL-3). The checklist will point at these codes, so a failed test says which promise was broken.
+- **Numbering:** each statement has a short code (for example COL-3). Test results point at these codes, so a failed test says which promise was broken.
 - **Wording:** “should” statements are what a tester checks. “Accepted” statements are things that look odd but were decided on purpose (see the last section).
 - **Build types:** the **release build** (Default flavor: signed, minified, app ID `io.github.octy1003.remarkor`) is what people get. The **test build** (Atest flavor, app ID `io.github.octy1003.remarkor_dev`) starts in the Blueprint palette with the Blueprint icon and a date-based version. Both can be installed next to each other and next to Markor.
 - **Looks:** every look statement holds in light mode, dark mode and AMOLED black, and with Material You on (Android 12 or newer).
@@ -251,6 +251,7 @@ The file browser is Markor’s, with a few ReMarkor additions.
 - **FB-4** The copied path is escaped for a shell, so ` cd  ` plus a paste works in Termux even with spaces or brackets in the name.
 - **FB-5** “Copy folder path” off in Settings > ReMarkor > Features hides the entry.
 - **FB-6** The file menu has bookmark entries (see Quick access) and, when turned on, the theme button entry.
+- **FB-7** Opening a folder (also going back, and in the file and folder pickers) shows the rows in their places right away, also with names that take two lines or more. Nothing slides. Rows may still move when something changes inside the open folder (delete, sort).
 
 ## 10. Editor
 
@@ -403,6 +404,9 @@ Search in the file browser can be limited by file name and size, shows its progr
 - **FS-6** Rotating during a search keeps it running, and the progress message stays.
 - **FS-7** Rotating with the results open keeps the list, the filter text and the scroll place. Tapping a result still opens the file.
 - **FS-8** Accepted: the file picker inside the editor (hosted by the editor window, not the main screen) still closes on rotation.
+- **FS-9** With files or folders selected, the search button stays, and the dialog says it searches the selected items. Only those are searched, selected folders with everything inside (and their own names can be results).
+- **FS-10** A selected item is searched even if search normally skips it (such as a .git folder). Skipped folders inside a selected folder stay skipped.
+- **FS-11** The selection is still there after closing the results. There is no search in Favourites and Recent.
 
 ## 15. File widget
 
@@ -473,7 +477,7 @@ A short smoke test that the original app is untouched.
 
 ## 20. Syncing with upstream and releasing
 
-After a merge from Markor or before a release, the app must build, start and pass the checklist.
+After a merge from Markor or before a release, the app must build, start and behave as this document says.
 
 - **REL-1** After a sync the app builds and starts, `REMARKOR-CHANGES.md` shows the new upstream commit at the top (now `8bb06aa`, 2026-11-18), and the base version appears in the `remarkor_base_*` values, the README and the changelog.
 - **REL-2** New upstream editor tools appear at the end of every preset, switched on. `ReMarkorDefaultPresets.ORDER` is compared with the tools in `format/*ActionButtons.java`.

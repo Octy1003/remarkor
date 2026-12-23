@@ -71,6 +71,7 @@ public class FileSearchEngine {
 
     public static class SearchOptions {
         public File rootSearchDir;
+        public File[] onlyFiles; // ReMarkor: items of rootSearchDir to search, null for all of them
         public String query;
 
         public boolean isRegexQuery;
@@ -229,6 +230,11 @@ public class FileSearchEngine {
             }
         }
 
+        // ReMarkor: the first level of a search limited to the selected items
+        private boolean isPickedLevel(final int depth) {
+            return depth == 0 && _config.onlyFiles != null;
+        }
+
         // ReMarkor: how many files the search will go through, with the same ignore and depth rules
         private int countFiles() {
             final ArrayDeque<Pair<File, Integer>> stack = new ArrayDeque<>();
@@ -237,17 +243,18 @@ public class FileSearchEngine {
             Pair<File, Integer> pair;
             while ((pair = stack.pollLast()) != null && !isCancelled()) {
                 final int depth = pair.second;
-                final File[] files = depth < _config.maxSearchDepth && pair.first.canRead() ? pair.first.listFiles() : null;
+                final boolean picked = isPickedLevel(depth);
+                final File[] files = depth < _config.maxSearchDepth && pair.first.canRead() ? (picked ? _config.onlyFiles : pair.first.listFiles()) : null;
                 if (files == null) {
                     continue;
                 }
                 for (final File file : files) {
-                    if (isIgnored(_config.isCaseSensitiveQuery ? file.getName() : file.getName().toLowerCase())) {
+                    if (!picked && isIgnored(_config.isCaseSensitiveQuery ? file.getName() : file.getName().toLowerCase())) {
                         continue;
                     }
                     if (!file.isDirectory()) {
                         count++;
-                    } else if (depth < _config.maxSearchDepth && !GsFileUtils.isSymbolicLink(file)) {
+                    } else if (depth < _config.maxSearchDepth && (picked || !GsFileUtils.isSymbolicLink(file))) {
                         stack.addLast(Pair.create(file, depth + 1));
                     }
                 }
@@ -285,7 +292,8 @@ public class FileSearchEngine {
                 final GsCallback.a1<Pair<File, Integer>> pushToStack
         ) {
 
-            final File[] files = dir.listFiles();
+            final boolean picked = isPickedLevel(depth); // ReMarkor
+            final File[] files = picked ? _config.onlyFiles : dir.listFiles();
 
             if (files == null) {
                 return;
@@ -299,7 +307,7 @@ public class FileSearchEngine {
 
                 final String name = _config.isCaseSensitiveQuery ? file.getName() : file.getName().toLowerCase();
 
-                if (!isIgnored(name)) {
+                if (picked || !isIgnored(name)) { // ReMarkor: what was selected is always searched
 
                     final boolean isDir = file.isDirectory();
                     final String relPath = file.getAbsolutePath().substring(trimSize);
@@ -329,7 +337,7 @@ public class FileSearchEngine {
                     }
 
                     // Only check for symbolic link directories
-                    if (isDir && depth < _config.maxSearchDepth && !GsFileUtils.isSymbolicLink(file)) {
+                    if (isDir && depth < _config.maxSearchDepth && (picked || !GsFileUtils.isSymbolicLink(file))) { // ReMarkor
                         pushToStack.callback(Pair.create(file, depth + 1));
                     }
                 }

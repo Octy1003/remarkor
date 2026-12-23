@@ -65,6 +65,8 @@ These are changed most heavily, or hold build settings. Look at them first after
 | **Changelog popup** shows the ReMarkor changelog, once per version name | `MainActivity`, `AppSettings` |
 | **Link long press in view mode** opens a small dialog | `DocumentEditAndViewFragment` |
 | **Back ends the file selection** | `GsFileBrowserFragment` |
+| **Search in the selected items** | `GsFileBrowserFragment`, `MarkorDialogFactory`, `FileSearchEngine`, `remarkor-features.xml` (+ hu, ro) |
+| **No sliding rows when opening a folder** | `GsFileBrowserListAdapter` |
 | **Zen mode** (hide the header while writing) | `MainActivity`, `DocumentActivity`, `DocumentEditAndViewFragment` |
 | **Editor toolbar** (bar colors, one Toolbar entry in the editor menu for off and presets, toolbar presets) | `ActionButtonBase`, `DocumentEditAndViewFragment`, `AppSettings`, `document__edit__menu.xml`, `document__fragment__edit.xml` |
 | **To-do.txt** (no automatic date: the "Don't add today's date automatically" switch is on by default; its key `pref_key__todotxt__no_auto_date_new_tasks` replaces upstream's `..._auto_date_new_tasks`) | `TodoTxtAutoTextFormatter`, `FormatRegistry`, `AppSettings` |

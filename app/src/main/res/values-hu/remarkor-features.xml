@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Added for ReMarkor: search filters, theme button, Ultra Zen -->
 <resources>
+    <string name="remarkor_selected_items">kijelölt elemek</string>
     <string name="remarkor_search_name_filter">A fájlnév tartalmazza valamelyiket:</string>
     <string name="remarkor_search_name_filter_hint">regex vagy kiterjesztés</string>
     <string name="remarkor_search_max_size">Keresés a fájlokban eddig a méretig (MB), üresen nincs korlát</string>

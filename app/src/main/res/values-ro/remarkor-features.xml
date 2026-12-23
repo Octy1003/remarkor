@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Added for ReMarkor: search filters, theme button, Ultra Zen -->
 <resources>
+    <string name="remarkor_selected_items">elementele selectate</string>
     <string name="remarkor_search_name_filter">Numele fișierului trebuie să conțină una dintre:</string>
     <string name="remarkor_search_name_filter_hint">regex sau extensii</string>
     <string name="remarkor_search_max_size">Caută în fișiere de cel mult (MB), gol pentru fără limită</string>

@@ -272,7 +272,7 @@ public class GsFileBrowserFragment extends GsFragmentBase<GsSharedPreferencesPro
         }
 
         if (_fragmentMenu != null && _fragmentMenu.findItem(R.id.action_delete_selected_items) != null) {
-            _fragmentMenu.findItem(R.id.action_search).setVisible(selFiles.isEmpty() && !_filesystemViewerAdapter.isCurrentFolderVirtual());
+            _fragmentMenu.findItem(R.id.action_search).setVisible(!_filesystemViewerAdapter.isCurrentFolderVirtual()); // ReMarkor: also with a selection
             _fragmentMenu.findItem(R.id.action_delete_selected_items).setVisible((selMulti1 || selMultiMore) && selWritable);
             _fragmentMenu.findItem(R.id.action_rename_selected_item).setVisible(selMulti1 && selWritable & !selInVirtualDirectory);
             _fragmentMenu.findItem(R.id.action_info_selected_item).setVisible(selMulti1);
@@ -618,7 +618,10 @@ public class GsFileBrowserFragment extends GsFragmentBase<GsSharedPreferencesPro
     }
 
     private void executeSearchAction() {
-        MarkorDialogFactory.showSearchFilesDialog(getActivity(), getCurrentFolder(), this::searchCallback);
+        // ReMarkor: with a selection, only the selected files and folders are searched
+        final Set<File> selected = _filesystemViewerAdapter.getCurrentSelection();
+        MarkorDialogFactory.showSearchFilesDialog(getActivity(), getCurrentFolder(),
+                selected.isEmpty() ? null : selected.toArray(new File[0]), this::searchCallback);
     }
 
     final GsSearchOrCustomTextDialog.DialogState _filterDialogState = new GsSearchOrCustomTextDialog.DialogState();

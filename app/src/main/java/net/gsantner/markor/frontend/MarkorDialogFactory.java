@@ -149,6 +149,7 @@ public class MarkorDialogFactory {
     public static void showSearchFilesDialog(
             final Activity activity,
             final File searchDir,
+            final @Nullable File[] onlyFiles, // ReMarkor: the selected items, null to search the whole folder
             final GsCallback.a3<File, Integer, Boolean> callback
     ) {
         if (activity == null || searchDir == null || !searchDir.canRead()) {
@@ -156,8 +157,14 @@ public class MarkorDialogFactory {
         }
 
         if (!FileSearchEngine.isSearchExecuting.get()) {
-            FileSearchDialog.showDialog(activity, searchOptions -> {
+            // ReMarkor: say what will be searched
+            final FileSearchDialog.Options options = new FileSearchDialog.Options();
+            if (onlyFiles != null) {
+                options.searchLocation = R.string.remarkor_selected_items;
+            }
+            FileSearchDialog.showDialog(activity, options, searchOptions -> {
                 searchOptions.rootSearchDir = searchDir;
+                searchOptions.onlyFiles = onlyFiles; // ReMarkor
                 FileSearchEngine.queueFileSearch(activity, searchOptions, searchResults ->
                         FileSearchResultSelectorDialog.showDialog(activity, searchResults, callback));
             });

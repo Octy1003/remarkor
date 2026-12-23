@@ -93,6 +93,7 @@ public class GsFileBrowserListAdapter extends RecyclerView.Adapter<GsFileBrowser
     private final Context _context;
     private final StringFilter _filter;
     private RecyclerView _recyclerView;
+    private RecyclerView.ItemAnimator _itemAnimator; // ReMarkor: switched off while a folder is opened
     private LinearLayoutManager _layoutManager;
     private final Map<File, File> _virtualMapping = new LinkedHashMap<>();
     private final Map<File, Integer> _fileIdMap = new HashMap<>();
@@ -282,6 +283,7 @@ public class GsFileBrowserListAdapter extends RecyclerView.Adapter<GsFileBrowser
     public void onAttachedToRecyclerView(@NonNull final RecyclerView view) {
         super.onAttachedToRecyclerView(view);
         _recyclerView = view;
+        _itemAnimator = view.getItemAnimator(); // ReMarkor
         _layoutManager = (LinearLayoutManager) view.getLayoutManager();
         reloadCurrentFolder();
     }
@@ -804,11 +806,18 @@ public class GsFileBrowserListAdapter extends RecyclerView.Adapter<GsFileBrowser
                     _fileIdMap.clear();
                 }
 
+                // ReMarkor: no row animation when opening a folder. The row ids start from zero again,
+                // so the rows of the old folder would slide into the places of the new ones
+                if (folderChanged) {
+                    _recyclerView.setItemAnimator(null);
+                }
+
                 // TODO - add logic to notify the changed bits
                 notifyDataSetChanged();
 
                 if (folderChanged) {
                     _recyclerView.post(() -> {
+                        _recyclerView.setItemAnimator(_itemAnimator); // ReMarkor: the rows are laid out by now
                         if (_layoutManager != null) {
                             _layoutManager.onRestoreInstanceState(_folderScrollMap.remove(_currentFolder));
                         }
