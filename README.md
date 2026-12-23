@@ -9,7 +9,7 @@
 
 **For the Markor developers:** I've been using Markor for more than a year and I absolutely love it!! I spend a lot of time in it and have features I've wanted for a long time. I didn't want to submit code I don't fully understand to the main project, but if you see something here you'd like to implement, I'd love that!
 
-**[Download the latest release](https://github.com/Octy1003/remarkor/releases/latest)** (an APK for Android). Found a bug? [Report it here](https://github.com/Octy1003/remarkor/issues/new/choose).
+**[DOWNLOAD the latest release](https://github.com/Octy1003/remarkor/releases/latest)** (an APK for Android). Found a bug? [Report it here](https://github.com/Octy1003/remarkor/issues/new/choose).
 
 ## Screenshots
 
