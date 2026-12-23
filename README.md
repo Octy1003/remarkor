@@ -14,20 +14,13 @@
 ## Screenshots
 
 <p align="center">
-  <img src="screenshots/onboarding.webp" width="200" alt="First start">
-  <img src="screenshots/settings-features.webp" width="200" alt="ReMarkor settings">
-  <img src="screenshots/app-icon.webp" width="200" alt="App icon picker">
-</p>
-
-The tour inside the app (Others tab > About ReMarkor):
-
-<p align="center">
+  <img src="screenshots/onboarding.webp" width="150" alt="First start">
+  <img src="screenshots/settings-features.webp" width="150" alt="ReMarkor settings">
+  <img src="screenshots/app-icon.webp" width="150" alt="App icon picker">
   <img src="app/src/main/res/drawable-nodpi/remarkor_tour_colors.webp" width="150" alt="Colors">
   <img src="app/src/main/res/drawable-nodpi/remarkor_tour_folder.webp" width="150" alt="Copy folder path">
   <img src="app/src/main/res/drawable-nodpi/remarkor_tour_quick.webp" width="150" alt="Quick access">
   <img src="app/src/main/res/drawable-nodpi/remarkor_tour_readonly.webp" width="150" alt="Read-only window">
-</p>
-<p align="center">
   <img src="app/src/main/res/drawable-nodpi/remarkor_tour_search.webp" width="150" alt="Search">
   <img src="app/src/main/res/drawable-nodpi/remarkor_tour_toolbar.webp" width="150" alt="Toolbar presets">
   <img src="app/src/main/res/drawable-nodpi/remarkor_tour_widget.webp" width="150" alt="File widget">
