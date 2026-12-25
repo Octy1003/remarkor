@@ -163,6 +163,15 @@
                 android:summary="%1$s"
                 android:title="@string/window_markers" />
 
+            <!-- ReMarkor: how a marker is written in the text -->
+            <androidx.preference.EditTextPreference
+                android:defaultValue="@string/remarkor_default_marker_format"
+                android:dialogMessage="@string/remarkor_marker_format_help"
+                android:icon="@drawable/ic_text_fields_black_24dp"
+                android:key="@string/pref_key__remarkor_marker_format"
+                android:summary="%1$s"
+                android:title="@string/remarkor_marker_format" />
+
         </PreferenceCategory>
 
         <!-- Widget: the file widget and its limits -->

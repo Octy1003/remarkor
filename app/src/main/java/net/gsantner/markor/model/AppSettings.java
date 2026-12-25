@@ -26,6 +26,7 @@ import androidx.annotation.StringRes;
 import net.gsantner.markor.ApplicationObject;
 import net.gsantner.markor.BuildConfig;
 import net.gsantner.markor.R;
+import net.gsantner.markor.util.ReMarkorMarkers; // ReMarkor
 import net.gsantner.markor.activity.MarkorBaseActivity;
 import net.gsantner.markor.format.FormatRegistry;
 import net.gsantner.markor.util.MarkorContextUtils;
@@ -226,6 +227,10 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
     }
 
     // ReMarkor: links in View mode use the syntax highlight color (on by default)
+    public String getMarkerFormat() { // ReMarkor
+        return getString(R.string.pref_key__remarkor_marker_format, ReMarkorMarkers.DEFAULT_FORMAT);
+    }
+
     public boolean isLinksSyntaxColor() {
         return getBool(R.string.pref_key__links_syntax_color, true);
     }

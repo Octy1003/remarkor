@@ -44,6 +44,7 @@ import net.gsantner.markor.model.AppSettings;
 import net.gsantner.markor.util.BackupUtils;
 import net.gsantner.markor.util.MarkorContextUtils;
 import net.gsantner.markor.util.ReMarkorColors;
+import net.gsantner.markor.util.ReMarkorMarkers;
 import net.gsantner.markor.util.ReMarkorIcons;
 import net.gsantner.markor.util.ReMarkorUnlockPreference;
 import net.gsantner.markor.widget.FileWidgetProvider;
@@ -225,6 +226,19 @@ public class SettingsActivity extends MarkorBaseActivity {
             final Preference appIcon = findPreference(R.string.pref_key__app_icon); // ReMarkor
             if (appIcon instanceof ReMarkorUnlockPreference) {
                 ((ReMarkorUnlockPreference) appIcon).setOnHold(this::unlockHiddenLooks);
+            }
+
+            // ReMarkor: a marker format that cannot work is not saved
+            final Preference markerFormat = findPreference(R.string.pref_key__remarkor_marker_format);
+            if (markerFormat != null) {
+                updateSummary(R.string.pref_key__remarkor_marker_format, _appSettings.getMarkerFormat());
+                markerFormat.setOnPreferenceChangeListener((preference, value) -> {
+                    final boolean valid = ReMarkorMarkers.isValidFormat(String.valueOf(value));
+                    if (!valid) {
+                        Toast.makeText(getContext(), R.string.remarkor_marker_format_invalid, Toast.LENGTH_LONG).show();
+                    }
+                    return valid;
+                });
             }
 
             refreshEditorColorPreferences();

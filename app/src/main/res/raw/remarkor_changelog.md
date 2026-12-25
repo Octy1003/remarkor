@@ -1,9 +1,10 @@
-<big><b>R1.1</b></big><br/>
+<big><b>R2.0</b></big><br/>
 <br/>
 • Search in only the selected files and folders<br/>
 • Folders open without the rows sliding into place<br/>
 • Toolbar preset names are no longer written like titles<br/>
 • A secondary syntax color for the light theme<br/>
+• Markers: mark places in a long text, then copy, save, search, select or delete what is between two of them, or paste a file after one (Tools menu)<br/>
 <br/>
 <big><b>R1.0</b></big><br/>
 <br/>

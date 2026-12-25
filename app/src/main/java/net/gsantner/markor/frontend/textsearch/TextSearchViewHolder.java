@@ -343,6 +343,23 @@ public class TextSearchViewHolder {
         }
     }
 
+    // ReMarkor: open (or keep open) the search, limited to what is selected right now
+    public void showInSelection() {
+        if (!initialized) {
+            inflate(parentFragment, containerViewId);
+        }
+        if (!initialized) {
+            return;
+        }
+        setFindInSelection(true);
+        if (isShow()) {
+            textSearchHandler.handleSearchSelection(editText, null);
+            find();
+        } else {
+            show();
+        }
+    }
+
     public boolean isShow() {
         return textSearchView != null && textSearchView.getVisibility() == View.VISIBLE;
     }

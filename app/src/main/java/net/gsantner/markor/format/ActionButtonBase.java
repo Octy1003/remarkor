@@ -138,6 +138,12 @@ public abstract class ActionButtonBase {
         return false;
     }
 
+    public void searchInSelection() { // ReMarkor
+        if (_textSearchViewHolder != null) {
+            _textSearchViewHolder.showInSelection();
+        }
+    }
+
     public boolean isSearchActive() {
         return _textSearchViewHolder != null && _textSearchViewHolder.isShow();
     }

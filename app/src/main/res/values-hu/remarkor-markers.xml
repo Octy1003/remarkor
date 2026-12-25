@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor: markers -->
+<resources>
+    <string name="remarkor_markers">Jelölők</string>
+    <string name="remarkor_add_marker">Jelölő hozzáadása</string>
+    <string name="remarkor_marker_name">Jelölő neve</string>
+    <string name="remarkor_marker_format">Jelölő formátuma</string>
+    <string name="remarkor_marker_format_help">A {name} a név helye. A fájlokban már meglévő jelölők nem íródnak át.</string>
+    <string name="remarkor_marker_format_invalid">A {name} egyszer szerepeljen, előtte és utána is legyen valami</string>
+    <string name="remarkor_marker_bad_name">Ez a név nem működik ezzel a jelölőformátummal</string>
+    <string name="remarkor_marker_row">%1$s (%2$d. sor)</string>
+    <string name="remarkor_marker_repeated">%1$s (%2$d. sor), többször szerepel: koppints az ugráshoz</string>
+    <string name="remarkor_marker_document_start">A fájl eleje</string>
+    <string name="remarkor_marker_document_end">A fájl vége</string>
+    <string name="remarkor_marker_hint">Válassz kettőt a köztük lévő szöveghez, vagy egyet a beillesztéshez</string>
+    <string name="remarkor_marker_paste_from_file">Beillesztés fájlból</string>
+    <string name="remarkor_marker_copy">Másolás</string>
+    <string name="remarkor_marker_copy_to_file">Másolás új fájlba</string>
+    <string name="remarkor_marker_search_in">Keresés benne</string>
+    <string name="remarkor_marker_delete_count">Törlöd a kettő közötti %1$d karaktert?</string>
+    <string name="remarkor_marker_too_long">Túl hosszú a másoláshoz. Használd a „Másolás új fájlba” gombot.</string>
+    <string name="remarkor_marker_copy_failed">Ez nem sikerült</string>
+    <string name="remarkor_marker_bad_file_name">Válassz másik fájlnevet</string>
+    <string name="remarkor_marker_saved_as">Mentve: %1$s</string>
+    <string name="remarkor_marker_nothing">Ott nincs szöveg</string>
+</resources>

@@ -54,6 +54,7 @@ import net.gsantner.markor.format.TextConverterBase;
 import net.gsantner.markor.frontend.DraggableScrollbarScrollView;
 import net.gsantner.markor.frontend.FileInfoDialog;
 import net.gsantner.markor.frontend.MarkorDialogFactory;
+import net.gsantner.markor.frontend.ReMarkorMarkerDialog; // ReMarkor
 import net.gsantner.markor.frontend.filebrowser.MarkorFileBrowserFactory;
 import net.gsantner.markor.frontend.textview.HighlightingEditor;
 import net.gsantner.markor.frontend.textview.LineNumbersView;
@@ -491,6 +492,9 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         menu.findItem(R.id.submenu_share).setVisible(isText);
         menu.findItem(R.id.submenu_tools).setVisible(isText);
         menu.findItem(R.id.submenu_per_file_settings).setVisible(isText);
+        // ReMarkor: markers work on the text, so only where it can be edited
+        menu.findItem(R.id.action_remarkor_markers).setVisible(isText && !_isPreviewVisible && !_readOnly);
+        menu.findItem(R.id.action_remarkor_add_marker).setVisible(isText && !_isPreviewVisible && !_readOnly);
 
         menu.findItem(R.id.action_share_pdf).setVisible(true);
         menu.findItem(R.id.action_share_image).setVisible(true);
@@ -842,6 +846,14 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
             }
             case R.id.action_speed_read: {
                 GsCoolExperimentalStuff.showSpeedReadDialog(activity, getTextString());
+                return true;
+            }
+            case R.id.action_remarkor_markers: { // ReMarkor
+                markerDialog(activity).showList();
+                return true;
+            }
+            case R.id.action_remarkor_add_marker: { // ReMarkor
+                markerDialog(activity).showAdd();
                 return true;
             }
             case R.id.action_open_read_only_window: { // ReMarkor
@@ -1331,6 +1343,11 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
                 _hlEditor == null ||
                 _appSettings == null ||
                 !_cu.canWriteFile(getContext(), _document.file, false, true));
+    }
+
+    private ReMarkorMarkerDialog markerDialog(final Activity activity) { // ReMarkor
+        return new ReMarkorMarkerDialog(activity, getParentFragmentManager(), _hlEditor, _document.file,
+                () -> _format.getActions().searchInSelection());
     }
 
     // Save the file

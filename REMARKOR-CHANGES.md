@@ -67,6 +67,7 @@ These are changed most heavily, or hold build settings. Look at them first after
 | **Back ends the file selection** | `GsFileBrowserFragment` |
 | **Search in the selected items** | `GsFileBrowserFragment`, `MarkorDialogFactory`, `FileSearchEngine`, `remarkor-features.xml` (+ hu, ro) |
 | **No sliding rows when opening a folder** | `GsFileBrowserListAdapter` |
+| **Markers** (Tools menu, format in settings) | `ReMarkorMarkers` (text rules), `ReMarkorMarkerDialog`, `ReMarkorDocumentReader`, `remarkor-markers.xml` (+ hu, ro); small edits in `DocumentEditAndViewFragment`, `ActionButtonBase`, `TextSearchViewHolder`, `AppSettings`, `SettingsActivity`, `document__edit__menu.xml`, `preferences_master.xml` |
 | **Zen mode** (hide the header while writing) | `MainActivity`, `DocumentActivity`, `DocumentEditAndViewFragment` |
 | **Editor toolbar** (bar colors, one Toolbar entry in the editor menu for off and presets, toolbar presets) | `ActionButtonBase`, `DocumentEditAndViewFragment`, `AppSettings`, `document__edit__menu.xml`, `document__fragment__edit.xml` |
 | **To-do.txt** (no automatic date: the "Don't add today's date automatically" switch is on by default; its key `pref_key__todotxt__no_auto_date_new_tasks` replaces upstream's `..._auto_date_new_tasks`) | `TodoTxtAutoTextFormatter`, `FormatRegistry`, `AppSettings` |
@@ -141,7 +142,7 @@ Accepted on purpose, not planned to be fixed.
 ## Making a release
 
 1. Raise the `R` number in `versionName` (`app/build.gradle`, the `[Markor version]` + `-R[ReMarkor version]` line) and add the entry on top of `res/raw/remarkor_changelog.md`. The changelog text is also the text of the GitHub release.
-2. Raise `versionCode` (same file) for every release. Android only installs an update over an existing install if the number is higher. After a sync with upstream the code can follow upstream's if it is higher.
+2. Pick the `R` number as REL-8 in `SPECS.md` says. Raise `versionCode` (same file) for every release. Android only installs an update over an existing install if the number is higher. After a sync with upstream the code can follow upstream's if it is higher.
 3. Go through the parts of `SPECS.md` that were touched on a test build, then push.
 4. On GitHub: Actions > Release > Run workflow. It builds the signed, minified Default flavor and makes a **draft** release with the APK, the mapping file (only if minify is on) and the changelog text. It needs two repository secrets: `KEYSTORE_BASE64` (the permanent key, base64) and `KEYSTORE_PASSWORD`. Without them the job stops before building.
 5. Install the draft's APK on a phone and go through `SPECS.md` (first start defaults, hidden icons, settings, the app icon dialog). Then press Publish.
