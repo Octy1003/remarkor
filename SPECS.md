@@ -14,7 +14,7 @@ This document says how ReMarkor should behave, so that every manual test can be 
 
 | Word | Meaning |
 | --- | --- |
-| Palette | A saved set of three colors: accent, secondary, syntax |
+| Palette | A saved set of colors: accent, secondary, syntax, secondary syntax |
 | Accent color | The main highlight color (bars, buttons, selected items) |
 | Secondary color | The color of the bars and menus |
 | Syntax color | The color used to highlight text in the editor and View mode |
@@ -73,15 +73,15 @@ The chosen colors reach the whole app, and no screen keeps Markor’s red/orange
 
 **Palettes**
 
-| Palette | Accent | Secondary | Syntax | Where listed |
-| --- | --- | --- | --- | --- |
-| Pastel green | c1f7c1 | 263126 | none (uses accent) | always, first in the release build |
-| Grayscale | e0e0e0 | 474747 | none (uses accent) | always |
-| Vivid blue | 09a0e0 | 133f57 | 286de0 | always, after Grayscale |
-| Cherry | e00060 | 421a1a | 249938 | always, after Vivid blue |
-| Markor | f04b4b | 1f1f36 | ef6d01 | always, last of the built-in ones |
-| Blueprint | 64f0e2 | 2c4a5c | 06ac7c | first in the test build, after unlocking in the release build |
-| Cutesy | ff1493 | 390769 | none (uses accent) | only after unlocking hidden looks |
+| Palette | Accent | Secondary | Syntax | Secondary syntax | Where listed |
+| --- | --- | --- | --- | --- | --- |
+| Pastel green | c1f7c1 | 263126 | none (uses accent) | none (uses accent) | always, first in the release build |
+| Grayscale | e0e0e0 | 474747 | none (uses accent) | none (uses accent) | always |
+| Vivid blue | 09a0e0 | 133f57 | 286de0 | 286de0 | always, after Grayscale |
+| Cherry | e00060 | 421a1a | 249938 | 249938 | always, after Vivid blue |
+| Markor | f04b4b | 1f1f36 | ef6d01 | ef6d01 | always, last of the built-in ones |
+| Blueprint | 64f0e2 | 2c4a5c | 06ac7c | 06ac7c | first in the test build, after unlocking in the release build |
+| Cutesy | ff1493 | 390769 | none (uses accent) | none (uses accent) | only after unlocking hidden looks |
 
 - **COL-1** Picking a palette changes the colors, and the settings screen stays open on the same page at the same scroll place.
 - **COL-2** The current colors can be saved under a name and appear in the list. Holding any palette offers delete, except the last one left. “Restore default palettes” brings the built-in ones back.
@@ -101,6 +101,9 @@ The chosen colors reach the whole app, and no screen keeps Markor’s red/orange
 - **SYN-1** “Separate syntax color” on, without ever picking one: highlighting uses the accent, also after opening the settings again.
 - **SYN-2** “Separate syntax color” off: its color picker is greyed out.
 - **SYN-3** Syntax highlighting in View mode is on by default and can be turned off. View mode selected text uses the editor’s selection color.
+- **SYN-4** With the separate syntax color on there are two pickers. “Syntax color” is used in the dark theme, “Secondary syntax color” in the light theme (editor, View mode, widget).
+- **SYN-5** Until a secondary syntax color is picked, the light theme uses the syntax color. This includes colors chosen and palettes saved in R1.0.
+- **SYN-6** Picking a palette sets both, and saving the current colors keeps both.
 
 **Material You**
 
@@ -159,7 +162,7 @@ The chosen colors are not always used as picked. In light mode the two chosen co
 - **RC-3** The add (+) button: with the backdrop on it is filled with the backdrop color and its icon has the highlight color. With it off it is filled with the highlight color and its icon is black or white, whichever can be read.
 - **RC-4** The main button of a dialog: with the backdrop on it is filled with the highlight color and its text has the backdrop color. With it off it has no fill and its text has the highlight color.
 - **RC-5** Colored (not flat) top and bottom bars use the backdrop color. Text and icons on them are black or white, whichever has more contrast. Flat bars use the screen background.
-- **RC-6** Syntax highlighting uses the separate syntax color when it is on, a color is set and Material You is off. Otherwise it uses the highlight color if that is readable on the editor background (contrast at least 2.5, or better than the backdrop color), and the backdrop color if not.
+- **RC-6** Syntax highlighting uses the separate syntax color (in light mode the secondary one, see SYN-4) when it is on, a color is set and Material You is off. Otherwise it uses the highlight color if that is readable on the editor background (contrast at least 2.5, or better than the backdrop color), and the backdrop color if not.
 - **RC-7** List markers, quotes and the widget’s checkboxes use a quieter version of the highlight color (65 percent highlight, 35 percent editor background).
 - **RC-8** Search matches in the editor and in View mode: in dark mode the highlight color at about 25 percent (other matches) and 50 percent (active match). In light mode the backdrop color, solid, with the active match 20 percent darker.
 - **RC-9** Menu background: small menus use the app background color, with 4 dp rounded corners. In dark mode without AMOLED they are darker than the screen (about #090909 against #171717). With AMOLED the screen is pure black and the menus are dark gray (#171717), never black.

@@ -594,6 +594,7 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="separate_syntax_color">Separate syntax color</string>
     <string name="separate_syntax_color_summary">Use another color for syntax highlighting instead of the accent color</string>
     <string name="syntax_color">Syntax color</string>
+    <string name="secondary_syntax_color">Secondary syntax color</string>
     <string name="syntax_in_view">Syntax highlighting in View mode and widgets</string>
     <string name="syntax_in_view_summary">Color headings, list markers and quotes like the editor does</string>
     <string name="features">Features</string>

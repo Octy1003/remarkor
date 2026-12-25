@@ -3,6 +3,7 @@
 • Search in only the selected files and folders<br/>
 • Folders open without the rows sliding into place<br/>
 • Toolbar preset names are no longer written like titles<br/>
+• A secondary syntax color for the light theme<br/>
 <br/>
 <big><b>R1.0</b></big><br/>
 <br/>

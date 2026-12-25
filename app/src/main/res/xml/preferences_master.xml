@@ -62,6 +62,12 @@
                 android:key="@string/pref_key__syntax_color"
                 android:dependency="@string/pref_key__syntax_color_custom"
                 android:title="@string/syntax_color" />
+
+            <com.rarepebble.colorpicker.ColorPreference
+                android:icon="@drawable/ic_palette_black_24dp"
+                android:key="@string/pref_key__syntax_color_light"
+                android:dependency="@string/pref_key__syntax_color_custom"
+                android:title="@string/secondary_syntax_color" />
         </PreferenceCategory>
 
         <!-- ReMarkor: how things look (colors are above) -->

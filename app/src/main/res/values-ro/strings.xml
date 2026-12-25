@@ -518,6 +518,7 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="separate_syntax_color">Culoare separată pentru sintaxă</string>
     <string name="separate_syntax_color_summary">Folosește o altă culoare pentru evidențierea sintaxei, în locul culorii de accent</string>
     <string name="syntax_color">Culoarea sintaxei</string>
+    <string name="secondary_syntax_color">Culoarea secundară a sintaxei</string>
     <string name="syntax_in_view">Evidențierea sintaxei în modul de vizualizare și în widgeturi</string>
     <string name="syntax_in_view_summary">Colorează titlurile, marcatorii de listă și citatele ca în editor</string>
     <string name="features">Funcții</string>

@@ -171,7 +171,11 @@ public class SettingsActivity extends MarkorBaseActivity {
             // as the color preference would store it right away.
             final Preference syntaxColor = findPreference(R.string.pref_key__syntax_color);
             if (syntaxColor != null && getContext() != null) {
-                syntaxColor.setDefaultValue(ReMarkorColors.highlightColor(_appSettings));
+                syntaxColor.setDefaultValue(ReMarkorColors.shownSyntaxColor(_appSettings, false));
+            }
+            final Preference syntaxColorLight = findPreference(R.string.pref_key__syntax_color_light);
+            if (syntaxColorLight != null && getContext() != null) {
+                syntaxColorLight.setDefaultValue(ReMarkorColors.shownSyntaxColor(_appSettings, true));
             }
             String remove = "/storage/emulated/0/";
             updateSummary(R.string.pref_key__notebook_directory,
@@ -244,13 +248,13 @@ public class SettingsActivity extends MarkorBaseActivity {
                 recreateKeepingScreen();
             } else if (eq(key, R.string.pref_key__amoled_dark, R.string.pref_key__material_you, // ReMarkor
                     R.string.pref_key__accent_color_v2, R.string.pref_key__secondary_accent_color_v2,
-                    R.string.pref_key__syntax_color_custom, R.string.pref_key__syntax_color,
+                    R.string.pref_key__syntax_color_custom, R.string.pref_key__syntax_color, R.string.pref_key__syntax_color_light,
                     R.string.pref_key__syntax_in_view, R.string.pref_key__accent_backdrop,
                     R.string.pref_key__bottom_bar_animation, R.string.pref_key__bottom_bar_circle,
                     R.string.pref_key__header_shadow_off)) {
                 FileWidgetProvider.updateFileWidgets();
                 _appSettings.setRecreateMainRequired(true);
-                if (getView() != null && eq(key, R.string.pref_key__accent_color_v2, R.string.pref_key__secondary_accent_color_v2, R.string.pref_key__syntax_color)) {
+                if (getView() != null && eq(key, R.string.pref_key__accent_color_v2, R.string.pref_key__secondary_accent_color_v2, R.string.pref_key__syntax_color, R.string.pref_key__syntax_color_light)) {
                     // A color picked in the color dialog: give the dialog time to close and the value time to be stored
                     getView().postDelayed(this::recreateKeepingScreen, 350);
                 } else {

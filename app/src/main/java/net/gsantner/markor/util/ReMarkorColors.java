@@ -34,8 +34,8 @@ public final class ReMarkorColors {
     public static final int DEFAULT_SYNTAX = 0xFFEF6D01;
 
     /**
-     * A set of colors that can be picked in one go. A syntax color of 0 means the separate
-     * syntax color is switched off.
+     * A set of colors that can be picked in one go. The first syntax color is for the dark theme,
+     * the secondary one for the light theme. 0 for both means the separate syntax color is switched off.
      */
     public static final class Preset {
         private final @StringRes int nameRes; // 0 for a palette the user saved
@@ -43,19 +43,21 @@ public final class ReMarkorColors {
         private final int accent;
         private final int secondary;
         private final int syntax;
+        private final int syntaxLight;
         private String key; // Names a built-in palette, to remember that it was removed
 
-        private Preset(final String key, final @StringRes int name, final int accent, final int secondary, final int syntax) {
-            this(name, null, accent, secondary, syntax);
+        private Preset(final String key, final @StringRes int name, final int accent, final int secondary, final int syntax, final int syntaxLight) {
+            this(name, null, accent, secondary, syntax, syntaxLight);
             this.key = key;
         }
 
-        private Preset(final @StringRes int nameRes, final String customName, final int accent, final int secondary, final int syntax) {
+        private Preset(final @StringRes int nameRes, final String customName, final int accent, final int secondary, final int syntax, final int syntaxLight) {
             this.nameRes = nameRes;
             this.customName = customName;
             this.accent = accent;
             this.secondary = secondary;
             this.syntax = syntax;
+            this.syntaxLight = syntaxLight;
         }
 
         public String label(final Context context) {
@@ -71,24 +73,30 @@ public final class ReMarkorColors {
         public void applyTo(final AppSettings settings) {
             settings.setInt(R.string.pref_key__accent_color_v2, accent);
             settings.setInt(R.string.pref_key__secondary_accent_color_v2, secondary);
-            settings.setBool(R.string.pref_key__syntax_color_custom, syntax != 0);
-            if (syntax != 0) {
-                settings.setInt(R.string.pref_key__syntax_color, syntax);
-            } else {
-                // Do not keep the syntax color of the previous palette around
-                settings.remove(R.string.pref_key__syntax_color);
-            }
+            settings.setBool(R.string.pref_key__syntax_color_custom, syntax != 0 || syntaxLight != 0);
+            // A missing color must not keep the one of the previous palette around
+            setOrRemove(settings, R.string.pref_key__syntax_color, syntax);
+            setOrRemove(settings, R.string.pref_key__syntax_color_light, syntaxLight);
         }
     }
 
-    private static final Preset GREEN = new Preset("green", R.string.color_preset_pastel_green, GREEN_ACCENT, GREEN_SECONDARY, 0);
-    private static final Preset BLUEPRINT = new Preset("blueprint", R.string.app_icon_blueprint, BLUEPRINT_ACCENT, BLUEPRINT_SECONDARY, BLUEPRINT_SYNTAX);
-    private static final Preset GRAYSCALE = new Preset("grayscale", R.string.color_preset_grayscale, 0xFFE0E0E0, 0xFF474747, 0);
-    private static final Preset VIVID_BLUE = new Preset("vivid_blue", R.string.color_preset_vivid_blue, 0xFF09A0E0, 0xFF133F57, 0xFF286DE0);
-    private static final Preset CHERRY = new Preset("cherry", R.string.color_preset_cherry, 0xFFE00060, 0xFF421A1A, 0xFF249938);
+    private static void setOrRemove(final AppSettings settings, final int key, final int color) {
+        if (color != 0) {
+            settings.setInt(key, color);
+        } else {
+            settings.remove(key);
+        }
+    }
+
+    // Built-in palettes: accent, secondary, syntax (dark theme), secondary syntax (light theme)
+    private static final Preset GREEN = new Preset("green", R.string.color_preset_pastel_green, GREEN_ACCENT, GREEN_SECONDARY, 0, 0);
+    private static final Preset BLUEPRINT = new Preset("blueprint", R.string.app_icon_blueprint, BLUEPRINT_ACCENT, BLUEPRINT_SECONDARY, BLUEPRINT_SYNTAX, BLUEPRINT_SYNTAX);
+    private static final Preset GRAYSCALE = new Preset("grayscale", R.string.color_preset_grayscale, 0xFFE0E0E0, 0xFF474747, 0, 0);
+    private static final Preset VIVID_BLUE = new Preset("vivid_blue", R.string.color_preset_vivid_blue, 0xFF09A0E0, 0xFF133F57, 0xFF286DE0, 0xFF286DE0);
+    private static final Preset CHERRY = new Preset("cherry", R.string.color_preset_cherry, 0xFFE00060, 0xFF421A1A, 0xFF249938, 0xFF249938);
     /** Secret palette, listed once the hidden looks are unlocked. */
-    private static final Preset CUTESY = new Preset("cutesy", R.string.color_preset_cutesy, 0xFFFF1493, 0xFF390769, 0);
-    private static final Preset MARKOR = new Preset("markor", R.string.color_preset_markor, 0xFFF04B4B, 0xFF1F1F36, DEFAULT_SYNTAX);
+    private static final Preset CUTESY = new Preset("cutesy", R.string.color_preset_cutesy, 0xFFFF1493, 0xFF390769, 0, 0);
+    private static final Preset MARKOR = new Preset("markor", R.string.color_preset_markor, 0xFFF04B4B, 0xFF1F1F36, DEFAULT_SYNTAX, DEFAULT_SYNTAX);
     /** The palette a fresh install starts with. */
     private static final Preset DEFAULT_PRESET = BuildConfig.IS_TEST_BUILD ? BLUEPRINT : GREEN;
 
@@ -151,18 +159,21 @@ public final class ReMarkorColors {
         settings.setString(REMOVED_PALETTES, TextUtils.join(",", removed));
     }
 
-    // Palettes the user saved: one per line, "name<TAB>accent<TAB>secondary<TAB>syntax" with the colors as numbers
+    // Palettes the user saved: one per line, "name<TAB>accent<TAB>secondary<TAB>syntax<TAB>secondary syntax" with the colors as
+    // numbers. Palettes saved by R1.0 have no secondary syntax color and get a copy of the first one
     private static final String CUSTOM_PALETTES = "custom_color_palettes";
 
     private static List<Preset> customPresets(final AppSettings settings) {
         final List<Preset> presets = new ArrayList<>();
         for (final String line : settings.getString(CUSTOM_PALETTES, "").split("\n")) {
             final String[] parts = line.split("\t");
-            if (parts.length != 4) {
+            if (parts.length != 4 && parts.length != 5) {
                 continue;
             }
             try {
-                presets.add(new Preset(0, parts[0], Integer.parseInt(parts[1]), Integer.parseInt(parts[2]), Integer.parseInt(parts[3])));
+                final int syntax = Integer.parseInt(parts[3]);
+                presets.add(new Preset(0, parts[0], Integer.parseInt(parts[1]), Integer.parseInt(parts[2]), syntax,
+                        parts.length == 5 ? Integer.parseInt(parts[4]) : syntax));
             } catch (NumberFormatException ignored) {
             }
         }
@@ -174,7 +185,8 @@ public final class ReMarkorColors {
         for (final Preset preset : presets) {
             if (preset.isCustom()) {
                 out.append(preset.customName).append('\t').append(preset.accent).append('\t')
-                        .append(preset.secondary).append('\t').append(preset.syntax).append('\n');
+                        .append(preset.secondary).append('\t').append(preset.syntax).append('\t')
+                        .append(preset.syntaxLight).append('\n');
             }
         }
         settings.setString(CUSTOM_PALETTES, out.toString());
@@ -189,8 +201,9 @@ public final class ReMarkorColors {
                 custom.remove(i);
             }
         }
+        final boolean own = settings.getBool(R.string.pref_key__syntax_color_custom, false);
         custom.add(new Preset(0, clean, chosenAccent(settings), chosenSecondary(settings),
-                hasOwnSyntaxColor(settings) ? chosenSyntax(settings) : 0));
+                own ? syntaxFor(settings, false) : 0, own ? syntaxFor(settings, true) : 0));
         saveCustomPresets(settings, custom);
     }
 
@@ -221,14 +234,27 @@ public final class ReMarkorColors {
         return chosen(settings, R.string.pref_key__secondary_accent_color_v2, DEFAULT_PRESET.secondary);
     }
 
-    public static int chosenSyntax(final AppSettings settings) {
-        return chosen(settings, R.string.pref_key__syntax_color, DEFAULT_SYNTAX);
+    /**
+     * The separate syntax color picked for the dark or the light theme, 0 if none. The light theme
+     * uses the first one as long as no secondary syntax color has been picked.
+     */
+    private static int syntaxFor(final AppSettings settings, final boolean light) {
+        final int first = chosen(settings, R.string.pref_key__syntax_color, 0);
+        return light ? chosen(settings, R.string.pref_key__syntax_color_light, first) : first;
     }
 
-    /** The separate syntax color is switched on, and a color has actually been set for it. */
-    private static boolean hasOwnSyntaxColor(final AppSettings settings) {
-        return settings.getBool(R.string.pref_key__syntax_color_custom, false)
-                && settings.getInt(R.string.pref_key__syntax_color, 0) != 0;
+    /** The separate syntax color to use right now, 0 if it is off or none has been picked. */
+    private static int ownSyntaxColor(final AppSettings settings) {
+        if (!settings.getBool(R.string.pref_key__syntax_color_custom, false)) {
+            return 0;
+        }
+        return syntaxFor(settings, !GsContextUtils.instance.isDarkModeEnabled(settings.getContext()));
+    }
+
+    /** What a syntax color picker shows before a color has been picked in it. */
+    public static int shownSyntaxColor(final AppSettings settings, final boolean light) {
+        final int picked = syntaxFor(settings, light);
+        return picked != 0 ? picked : highlightColor(settings);
     }
 
     private static final String DEFAULTS_APPLIED = "remarkor_default_colors_applied";
@@ -297,8 +323,9 @@ public final class ReMarkorColors {
      * if it is readable on the editor background, or whichever of the two colors stands out more.
      */
     public static int highlightColor(final AppSettings settings) {
-        if (!isMaterialYou(settings) && hasOwnSyntaxColor(settings)) {
-            return chosenSyntax(settings);
+        final int own = isMaterialYou(settings) ? 0 : ownSyntaxColor(settings);
+        if (own != 0) {
+            return own;
         }
         final InUse colors = resolve(settings.getContext(), settings);
         final int background = 0xFF000000 | settings.getEditorBackgroundColor();

@@ -550,6 +550,7 @@ work. If not, see <https://creativecommons.org/publicdomain/zero/1.0/>.
     <string name="separate_syntax_color">Külön szintaxisszín</string>
     <string name="separate_syntax_color_summary">A szintaxiskiemeléshez a kiemelőszín helyett másik színt használ</string>
     <string name="syntax_color">Szintaxisszín</string>
+    <string name="secondary_syntax_color">Másodlagos szintaxisszín</string>
     <string name="syntax_in_view">Szintaxiskiemelés Olvasó nézetben és widgetekben</string>
     <string name="syntax_in_view_summary">A címeket, listajeleket és idézeteket a szerkesztőhöz hasonlóan színezi</string>
     <string name="features">Funkciók</string>
