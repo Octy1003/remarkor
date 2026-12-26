@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor: Trash -->
+<resources>
+    <string name="remarkor_trash">Kuka</string>
+    <string name="remarkor_trash_setting">Kuka</string>
+    <string name="remarkor_trash_setting_summary">A törölt fájlok a Kukába kerülnek, és ott maradnak, amíg onnan nem törli őket</string>
+    <string name="remarkor_trash_find">Kidobott elemek keresése</string>
+    <string name="remarkor_trash_empty">A Kuka üres</string>
+    <string name="remarkor_trash_restore">Visszaállítás</string>
+    <string name="remarkor_trash_delete_forever">Végleges törlés</string>
+    <string name="remarkor_trash_delete_message">Ez nem vonható vissza. A mappák teljes tartalmukkal törlődnek, a belőlük korábban kidobott elemekkel együtt.</string>
+    <string name="remarkor_trash_nothing_ticked">Először jelöljön ki valamit</string>
+    <string name="remarkor_trash_failed">Néhány elemet nem sikerült áthelyezni, ezek változatlanok maradtak.</string>
+    <string name="remarkor_trash_confirm">Áthelyezi a Kukába?</string>
+    <string name="remarkor_trash_confirm_mixed">Áthelyezi a Kukába? A már ott lévő elemek véglegesen törlődnek.</string>
+</resources>

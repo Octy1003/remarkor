@@ -20,6 +20,7 @@ import androidx.core.content.ContextCompat;
 import com.google.android.material.snackbar.Snackbar;
 
 import net.gsantner.markor.R;
+import net.gsantner.markor.util.ReMarkorTrashNames;
 import net.gsantner.markor.util.ReMarkorSearchFilter; // ReMarkor
 import net.gsantner.opoc.util.GsCollectionUtils;
 import net.gsantner.opoc.util.GsFileUtils;
@@ -249,7 +250,8 @@ public class FileSearchEngine {
                     continue;
                 }
                 for (final File file : files) {
-                    if (!picked && isIgnored(_config.isCaseSensitiveQuery ? file.getName() : file.getName().toLowerCase())) {
+                    if (!picked && (ReMarkorTrashNames.isTrashed(file.getName()) // ReMarkor
+                            || isIgnored(_config.isCaseSensitiveQuery ? file.getName() : file.getName().toLowerCase()))) {
                         continue;
                     }
                     if (!file.isDirectory()) {
@@ -307,7 +309,7 @@ public class FileSearchEngine {
 
                 final String name = _config.isCaseSensitiveQuery ? file.getName() : file.getName().toLowerCase();
 
-                if (picked || !isIgnored(name)) { // ReMarkor: what was selected is always searched
+                if (picked || (!ReMarkorTrashNames.isTrashed(file.getName()) && !isIgnored(name))) { // ReMarkor: what was selected is always searched
 
                     final boolean isDir = file.isDirectory();
                     final String relPath = file.getAbsolutePath().substring(trimSize);

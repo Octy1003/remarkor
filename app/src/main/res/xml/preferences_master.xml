@@ -120,6 +120,14 @@
         </PreferenceCategory>
 
         <PreferenceCategory android:title="@string/features">
+            <!-- ReMarkor: Trash -->
+            <CheckBoxPreference
+                android:defaultValue="true"
+                android:icon="@drawable/ic_delete_black_24dp"
+                android:key="@string/pref_key__remarkor_trash"
+                android:summary="@string/remarkor_trash_setting_summary"
+                android:title="@string/remarkor_trash_setting" />
+
             <!-- ReMarkor: Copy path in the folder menu -->
             <CheckBoxPreference
                 android:defaultValue="true"

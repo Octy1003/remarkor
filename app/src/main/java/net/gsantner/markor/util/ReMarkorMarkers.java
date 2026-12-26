@@ -12,7 +12,7 @@ import java.util.regex.Pattern;
 public final class ReMarkorMarkers {
     public static final String NAME = "{name}";
     public static final String DEFAULT_FORMAT = "@@@" + NAME + "@@@";
-    public static final String[] BUILT_IN_FORMATS = {DEFAULT_FORMAT, "[[[marker:" + NAME + "]]]"};
+    public static final String[] BUILT_IN_FORMATS = {DEFAULT_FORMAT};
     /** Above this a copy may not arrive, as the clipboard cannot take very long texts. */
     public static final int COPY_LIMIT = 100_000;
 

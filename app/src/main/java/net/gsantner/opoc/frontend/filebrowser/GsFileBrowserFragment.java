@@ -45,6 +45,9 @@ import net.gsantner.markor.R;
 import net.gsantner.markor.format.FormatRegistry;
 import net.gsantner.markor.frontend.FileInfoDialog;
 import net.gsantner.markor.frontend.MarkorDialogFactory;
+import net.gsantner.markor.frontend.ReMarkorTrashDialog;
+import net.gsantner.markor.util.ReMarkorTrash;
+import net.gsantner.markor.util.ReMarkorTrashNames;
 import net.gsantner.markor.frontend.filebrowser.MarkorFileBrowserFactory;
 import net.gsantner.markor.frontend.filesearch.FileSearchEngine;
 import net.gsantner.markor.model.AppSettings;
@@ -280,6 +283,9 @@ public class GsFileBrowserFragment extends GsFragmentBase<GsSharedPreferencesPro
             _fragmentMenu.findItem(R.id.action_copy_selected_items).setVisible((selMulti1 || selMultiMore) && selWritable && !_cu.isUnderStorageAccessFolder(getContext(), getCurrentFolder(), true));
             _fragmentMenu.findItem(R.id.action_share_files).setVisible(selFilesOnly && (selMulti1 || selMultiMore) && !_cu.isUnderStorageAccessFolder(getContext(), getCurrentFolder(), true));
             _fragmentMenu.findItem(R.id.action_go_to).setVisible(!_filesystemViewerAdapter.areItemsSelected());
+            // ReMarkor: stays while there is something in it, also with the Trash switched off
+            _fragmentMenu.findItem(R.id.action_remarkor_trash).setVisible(!_filesystemViewerAdapter.areItemsSelected()
+                    && (_appSettings.isTrashEnabled() || !ReMarkorTrash.list(requireContext()).isEmpty()));
             _fragmentMenu.findItem(R.id.action_sort).setVisible(_filesystemViewerAdapter.isCurrentFolderSortable() && !_filesystemViewerAdapter.areItemsSelected());
             _fragmentMenu.findItem(R.id.action_import).setVisible(!_filesystemViewerAdapter.areItemsSelected() && !_filesystemViewerAdapter.isCurrentFolderVirtual());
             _fragmentMenu.findItem(R.id.action_settings).setVisible(!_filesystemViewerAdapter.areItemsSelected());
@@ -476,16 +482,36 @@ public class GsFileBrowserFragment extends GsFragmentBase<GsSharedPreferencesPro
                 return true;
             }
             case R.id.action_delete_selected_items: {
+                // ReMarkor: with the Trash on this moves things there
+                int toTrash = 0;
+                for (final File file : currentSelection) {
+                    toTrash += _appSettings.isTrashEnabled() && !ReMarkorTrashNames.isInTrash(file) ? 1 : 0;
+                }
+                final Context context = requireContext().getApplicationContext();
+                // A copy: the list's own selection changes while files are being renamed
+                final List<File> toDelete = new ArrayList<>(currentSelection);
                 MarkorDialogFactory.showConfirmDialog(
                         getActivity(),
-                        R.string.confirm_delete,
+                        toTrash == 0 ? R.string.confirm_delete
+                                : toTrash == currentSelection.size() ? R.string.remarkor_trash_confirm : R.string.remarkor_trash_confirm_mixed,
                         null,
                         GsCollectionUtils.map(_filesystemViewerAdapter.getCurrentSelection(), File::getName),
                         () -> new Thread(() -> {
-                            WrMarkorSingleton.getInstance().deleteSelectedItems(currentSelection, getContext());
-                            _recyclerList.post(() -> _filesystemViewerAdapter.reloadCurrentFolder());
+                            final int failed = ReMarkorTrash.delete(context, toDelete);
+                            _recyclerList.post(() -> {
+                                if (failed > 0) {
+                                    Toast.makeText(context, R.string.remarkor_trash_failed, Toast.LENGTH_LONG).show();
+                                }
+                                _filesystemViewerAdapter.reloadCurrentFolder();
+                            });
                         }).start()
                 );
+                return true;
+            }
+            case R.id.action_remarkor_trash: { // ReMarkor
+                ReMarkorTrashDialog.show(requireActivity(),
+                        _filesystemViewerAdapter.isCurrentFolderVirtual() ? null : getCurrentFolder(),
+                        this::reloadCurrentFolder);
                 return true;
             }
             case R.id.action_move_selected_items:

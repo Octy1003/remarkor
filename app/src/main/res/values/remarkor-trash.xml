@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor: Trash -->
+<resources>
+    <string name="remarkor_trash">Trash</string>
+    <string name="remarkor_trash_setting">Trash</string>
+    <string name="remarkor_trash_setting_summary">Deleting moves files to the Trash, where they stay until you delete them there</string>
+    <string name="remarkor_trash_find">Find trashed items</string>
+    <string name="remarkor_trash_empty">The Trash is empty</string>
+    <string name="remarkor_trash_restore">Restore</string>
+    <string name="remarkor_trash_delete_forever">Delete forever</string>
+    <string name="remarkor_trash_delete_message">This cannot be undone. Folders go with everything in them, also what was trashed inside.</string>
+    <string name="remarkor_trash_nothing_ticked">Tick something first</string>
+    <string name="remarkor_trash_failed">Some items could not be moved. They were left as they are.</string>
+    <string name="remarkor_trash_confirm">Move to Trash?</string>
+    <string name="remarkor_trash_confirm_mixed">Move to Trash? Items already in the Trash are deleted for good.</string>
+    <string name="pref_key__remarkor_trash" translatable="false">pref_key__remarkor_trash</string>
+    <string name="pref_key__remarkor_trashed_paths" translatable="false">pref_key__remarkor_trashed_paths</string>
+</resources>

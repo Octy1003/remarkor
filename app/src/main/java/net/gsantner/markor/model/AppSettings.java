@@ -23,6 +23,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.annotation.StringRes;
 
+import net.gsantner.markor.util.ReMarkorTrashNames;
 import net.gsantner.markor.ApplicationObject;
 import net.gsantner.markor.BuildConfig;
 import android.text.TextUtils;
@@ -229,7 +230,28 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
 
     // ReMarkor: links in View mode use the syntax highlight color (on by default)
     public String getMarkerFormat() { // ReMarkor
-        return getString(R.string.pref_key__remarkor_marker_format_chosen, ReMarkorMarkers.DEFAULT_FORMAT);
+        final String format = getString(R.string.pref_key__remarkor_marker_format_chosen, ReMarkorMarkers.DEFAULT_FORMAT);
+        // A format that is no longer offered falls back to the default
+        final boolean offered = Arrays.asList(ReMarkorMarkers.BUILT_IN_FORMATS).contains(format) || getOwnMarkerFormats().contains(format);
+        return offered ? format : ReMarkorMarkers.DEFAULT_FORMAT;
+    }
+
+    public boolean isTrashEnabled() { // ReMarkor
+        return getBool(R.string.pref_key__remarkor_trash, true);
+    }
+
+    public List<String> getTrashedPaths() { // ReMarkor: one per line
+        final List<String> paths = new ArrayList<>();
+        for (final String path : getString(R.string.pref_key__remarkor_trashed_paths, "").split("\n")) {
+            if (!path.isEmpty()) {
+                paths.add(path);
+            }
+        }
+        return paths;
+    }
+
+    public void setTrashedPaths(final Collection<String> paths) { // ReMarkor
+        setString(R.string.pref_key__remarkor_trashed_paths, TextUtils.join("\n", paths));
     }
 
     public void setMarkerFormat(final String format) { // ReMarkor
@@ -1244,7 +1266,7 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
     public List<File> getSnippetFiles() {
         final File dir = getSnippetsDirectory();
         if (dir != null && dir.isDirectory()) {
-            final File[] files = dir.listFiles(f -> f.isFile()
+            final File[] files = dir.listFiles(f -> f.isFile() && !ReMarkorTrashNames.isTrashed(f.getName()) // ReMarkor
                     && (GsFileUtils.isContentsPlainText(f) || GsFileUtils.isTextFile(f)));
             if (files != null) {
                 Arrays.sort(files, (f1, f2) -> f1.getName().compareToIgnoreCase(f2.getName()));

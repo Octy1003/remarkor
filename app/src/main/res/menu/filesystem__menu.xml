@@ -112,6 +112,13 @@
         android:icon="@drawable/ic_search_black_24dp"
         android:title="@string/search"
         app:showAsAction="always" />
+    <!-- ReMarkor: Trash -->
+    <item
+        android:id="@+id/action_remarkor_trash"
+        android:icon="@drawable/ic_delete_black_24dp"
+        android:title="@string/remarkor_trash"
+        android:visible="false"
+        app:showAsAction="never" />
     <item
         android:id="@+id/action_import"
         android:icon="@drawable/ic_file_white_24dp"
