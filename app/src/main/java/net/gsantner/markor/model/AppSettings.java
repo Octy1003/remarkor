@@ -231,6 +231,14 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
         return getString(R.string.pref_key__remarkor_marker_format, ReMarkorMarkers.DEFAULT_FORMAT);
     }
 
+    public boolean[] getMarkerHeaderLevels() { // ReMarkor: which headers Marker actions lists (H1, H2, H3)
+        return new boolean[]{
+                getBool(R.string.pref_key__remarkor_marker_h1, false),
+                getBool(R.string.pref_key__remarkor_marker_h2, false),
+                getBool(R.string.pref_key__remarkor_marker_h3, false)
+        };
+    }
+
     public boolean isLinksSyntaxColor() {
         return getBool(R.string.pref_key__links_syntax_color, true);
     }

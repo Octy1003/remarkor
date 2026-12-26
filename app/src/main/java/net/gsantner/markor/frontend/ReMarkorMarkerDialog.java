@@ -7,6 +7,7 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.os.Build;
 import android.text.Editable;
+import android.util.DisplayMetrics;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
@@ -35,6 +36,7 @@ import net.gsantner.opoc.util.GsFileUtils;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -43,15 +45,19 @@ import java.util.Map;
 public final class ReMarkorMarkerDialog {
     private static final int DIALOG_STYLE = R.style.Theme_AppCompat_DayNight_Dialog_Rounded;
 
+    private static final int BUTTON_HEIGHT = 44;
+
     private final Activity _activity;
     private final FragmentManager _fragments;
     private final HighlightingEditor _editor;
     private final File _file;
     private final Runnable _searchInSelection;
     private final String _format;
+    private final boolean _markdown;
 
     public ReMarkorMarkerDialog(final Activity activity, final FragmentManager fragments, final HighlightingEditor editor,
-                                final File file, final Runnable searchInSelection) {
+                                final File file, final boolean markdown, final Runnable searchInSelection) {
+        _markdown = markdown;
         _activity = activity;
         _fragments = fragments;
         _editor = editor;
@@ -81,7 +87,7 @@ public final class ReMarkorMarkerDialog {
         });
     }
 
-    // ------------------------------------------------------------------ Markers
+    // ------------------------------------------------------------------ Marker actions
 
     public void showList() {
         final CharSequence text = _editor.getText();
@@ -91,23 +97,27 @@ public final class ReMarkorMarkerDialog {
             uses.put(marker.name, (uses.containsKey(marker.name) ? uses.get(marker.name) : 0) + 1);
         }
         final List<ReMarkorMarkers.Point> points = new ArrayList<>(markers);
+        if (_markdown) {
+            points.addAll(ReMarkorMarkers.headers(text, AppSettings.get(_activity).getMarkerHeaderLevels()));
+        }
+        Collections.sort(points, (a, b) -> Integer.compare(a.start, b.start));
         points.add(0, new ReMarkorMarkers.Point(null, 0, 0));
         points.add(new ReMarkorMarkers.Point(null, text.length(), text.length()));
 
         final LinearLayout list = column();
-        final LinearLayout buttons = column();
-        buttons.setGravity(Gravity.END);
         final ScrollView scroll = new ScrollView(_activity);
         scroll.addView(list);
+        final LinearLayout buttons = column();
+        buttons.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
         final LinearLayout root = column();
-        final int pad = (int) (16 * _activity.getResources().getDisplayMetrics().density);
+        final int pad = dp(16);
         root.setPadding(pad, pad / 2, pad, 0);
-        // The list takes the room that is left over, the buttons always stay visible
+        // The window and the button area have a fixed size, so nothing moves when something is ticked
         root.addView(scroll, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
-        root.addView(buttons);
+        root.addView(buttons, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 3 * dp(BUTTON_HEIGHT)));
 
         final AlertDialog dialog = new AlertDialog.Builder(_activity, DIALOG_STYLE)
-                .setTitle(R.string.remarkor_markers)
+                .setTitle(R.string.remarkor_marker_actions)
                 .setView(root)
                 .setNegativeButton(android.R.string.cancel, null)
                 .create();
@@ -136,10 +146,14 @@ public final class ReMarkorMarkerDialog {
                 continue;
             }
             final CheckBox box = new CheckBox(_activity);
-            if (point.isMarker()) {
+            if (point.level > 0) {
+                box.setText(_activity.getString(R.string.remarkor_marker_header_row, point.level, point.name, line));
+            } else if (point.isMarker()) {
                 box.setText(_activity.getString(R.string.remarkor_marker_row, point.name, line));
+            } else if (i == 0) {
+                box.setText(R.string.remarkor_marker_document_start);
             } else {
-                box.setText(i == 0 ? R.string.remarkor_marker_document_start : R.string.remarkor_marker_document_end);
+                box.setText(_activity.getString(R.string.remarkor_marker_document_end, ReMarkorMarkers.lineCount(text)));
             }
             box.setOnCheckedChangeListener((view, checked) -> {
                 if (checked) {
@@ -157,6 +171,11 @@ public final class ReMarkorMarkerDialog {
         }
         showButtons(dialog, buttons, picked);
         dialog.show();
+        if (dialog.getWindow() != null) {
+            final DisplayMetrics metrics = _activity.getResources().getDisplayMetrics();
+            // Same width as Quick access
+            dialog.getWindow().setLayout(Math.min((int) (metrics.widthPixels * 0.92f), dp(480)), (int) (metrics.heightPixels * 0.85f));
+        }
     }
 
     private void showButtons(final AlertDialog dialog, final LinearLayout buttons, final List<ReMarkorMarkers.Point> picked) {
@@ -167,18 +186,22 @@ public final class ReMarkorMarkerDialog {
             buttons.addView(hint);
         } else if (picked.size() == 1) {
             final ReMarkorMarkers.Point point = picked.get(0);
-            button(dialog, buttons, R.string.remarkor_marker_paste_from_file, () -> pasteFromFile(point));
+            button(dialog, row(buttons), R.string.remarkor_marker_paste_from_file, () -> pasteFromFile(point));
         } else {
-            final boolean ordered = picked.get(0).start <= picked.get(1).start;
-            final ReMarkorMarkers.Point first = picked.get(ordered ? 0 : 1);
-            final ReMarkorMarkers.Point second = picked.get(ordered ? 1 : 0);
+            // Start and end of the document can sit at the same place as a header or marker
+            final ReMarkorMarkers.Point a = picked.get(0), b = picked.get(1);
+            final boolean ordered = a.start != b.start ? a.start < b.start : (a.name == null ? a.start == 0 : b.name == null && b.start != 0);
+            final ReMarkorMarkers.Point first = ordered ? a : b;
+            final ReMarkorMarkers.Point second = ordered ? b : a;
             final int[] range = ReMarkorMarkers.between(_editor.getText(), first, second);
-            final ReMarkorMarkers.Point named = first.isMarker() ? first : second;
-            button(dialog, buttons, R.string.delete, () -> delete(range));
-            button(dialog, buttons, R.string.remarkor_marker_copy, () -> copy(range));
-            button(dialog, buttons, R.string.remarkor_marker_copy_to_file, () -> copyToNewFile(range, named.name));
-            button(dialog, buttons, R.string.remarkor_marker_search_in, () -> searchIn(range));
-            button(dialog, buttons, R.string.select, () -> backToEditor(range[0], range[1]));
+            final String name = first.name != null ? first.name : second.name;
+            final LinearLayout top = row(buttons);
+            button(dialog, top, R.string.delete, () -> delete(range));
+            button(dialog, top, R.string.remarkor_marker_copy, () -> copy(range));
+            button(dialog, row(buttons), R.string.remarkor_marker_copy_to_file, () -> copyToNewFile(range, name));
+            final LinearLayout bottom = row(buttons);
+            button(dialog, bottom, R.string.remarkor_marker_search_in, () -> searchIn(range));
+            button(dialog, bottom, R.string.select, () -> backToEditor(range[0], range[1]));
         }
     }
 
@@ -203,15 +226,15 @@ public final class ReMarkorMarkerDialog {
         if (isEmpty(range)) {
             return;
         }
-        if (range[1] - range[0] > ReMarkorMarkers.COPY_LIMIT) {
-            toast(R.string.remarkor_marker_too_long);
-            return;
-        }
+        // Always tried. A very long text may not arrive, so say so
+        final boolean large = range[1] - range[0] > ReMarkorMarkers.COPY_LIMIT;
         try {
             final ClipboardManager clipboard = (ClipboardManager) _activity.getSystemService(Context.CLIPBOARD_SERVICE);
             clipboard.setPrimaryClip(ClipData.newPlainText(_file.getName(), _editor.getText().subSequence(range[0], range[1]).toString()));
             // Newer Android shows its own note after copying
-            if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.S_V2) {
+            if (large) {
+                Toast.makeText(_activity, _activity.getString(R.string.remarkor_marker_large_copy, ReMarkorMarkers.COPY_LIMIT), Toast.LENGTH_LONG).show();
+            } else if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.S_V2) {
                 toast(R.string.clipboard);
             }
         } catch (RuntimeException e) {
@@ -232,7 +255,10 @@ public final class ReMarkorMarkerDialog {
         final String plainExtension = GsFileUtils.getFilenameExtension(plain);
         final String extension = plainExtension + (encrypted ? ".jenc" : "");
         final String base = markerName != null ? markerName : plain.substring(0, plain.length() - plainExtension.length());
-        final String suggestion = base.replaceAll("[\\\\/:*?\"<>|]", "_").trim();
+        String suggestion = base.replaceAll("[\\\\/:*?\"<>|]", "_").trim();
+        if (suggestion.length() > 60) { // Header titles can be long
+            suggestion = suggestion.substring(0, 60).trim();
+        }
         final File folder = _file.getParentFile();
         String free = suggestion + extension;
         for (int i = 2; new File(folder, free).exists(); i++) {
@@ -264,7 +290,8 @@ public final class ReMarkorMarkerDialog {
         _editor.postDelayed(() -> {
             _editor.requestFocus();
             TextViewUtils.setSelectionAndShow(_editor, range[0], range[1]);
-            _searchInSelection.run();
+            // The selection above is only set in the next step, the search has to come after it
+            _editor.post(_searchInSelection);
         }, 250); // The dialog has to be gone first
     }
 
@@ -339,7 +366,15 @@ public final class ReMarkorMarkerDialog {
         return layout;
     }
 
-    private void button(final AlertDialog dialog, final LinearLayout buttons, final @StringRes int text, final Runnable action) {
+    // A row of buttons, pushed to the right
+    private LinearLayout row(final LinearLayout buttons) {
+        final LinearLayout row = new LinearLayout(_activity);
+        row.setGravity(Gravity.END);
+        buttons.addView(row, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(BUTTON_HEIGHT)));
+        return row;
+    }
+
+    private void button(final AlertDialog dialog, final LinearLayout row, final @StringRes int text, final Runnable action) {
         final Button button = new Button(_activity, null, android.R.attr.borderlessButtonStyle);
         button.setText(text);
         button.setAllCaps(false);
@@ -347,7 +382,11 @@ public final class ReMarkorMarkerDialog {
             dialog.dismiss();
             action.run();
         });
-        buttons.addView(button, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        row.addView(button, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.MATCH_PARENT));
+    }
+
+    private int dp(final int value) {
+        return (int) (value * _activity.getResources().getDisplayMetrics().density);
     }
 
     private void toast(final @StringRes int text) {

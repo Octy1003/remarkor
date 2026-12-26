@@ -11,18 +11,27 @@
     <string name="remarkor_marker_row">%1$s (line %2$d)</string>
     <string name="remarkor_marker_repeated">%1$s (line %2$d), used more than once: tap to jump</string>
     <string name="remarkor_marker_document_start">Start of file</string>
-    <string name="remarkor_marker_document_end">End of file</string>
+    <string name="remarkor_marker_document_end">End of file (%1$d lines)</string>
     <string name="remarkor_marker_hint">Pick two to act on the text between them, or one to paste after it</string>
     <string name="remarkor_marker_paste_from_file">Paste from file</string>
     <string name="remarkor_marker_copy">Copy</string>
-    <string name="remarkor_marker_copy_to_file">Copy to new file</string>
+    <string name="remarkor_marker_copy_to_file">Copy to file</string>
     <string name="remarkor_marker_search_in">Search in</string>
     <string name="remarkor_marker_delete_count">Delete the %1$d characters between the two?</string>
-    <string name="remarkor_marker_too_long">Too long to copy. Use “Copy to new file”.</string>
     <string name="remarkor_marker_copy_failed">That did not work</string>
     <string name="remarkor_marker_bad_file_name">Choose another file name</string>
     <string name="remarkor_marker_saved_as">Saved as %1$s</string>
     <string name="remarkor_marker_nothing">There is no text there</string>
     <string name="pref_key__remarkor_marker_format" translatable="false">pref_key__remarkor_marker_format</string>
     <string name="remarkor_default_marker_format" translatable="false">[[[marker:{name}]]]</string>
+    <string name="remarkor_marker_actions">Marker actions</string>
+    <string name="remarkor_marker_header_row">H%1$d %2$s (line %3$d)</string>
+    <string name="remarkor_marker_large_copy">Over %1$d characters. If pasting fails, use “Copy to file”.</string>
+    <string name="remarkor_marker_show_h1">List H1 headers (#)</string>
+    <string name="remarkor_marker_show_h2">List H2 headers (##)</string>
+    <string name="remarkor_marker_show_h3">List H3 headers (###)</string>
+    <string name="pref_key__remarkor_marker_screen" translatable="false">pref_key__remarkor_marker_screen</string>
+    <string name="pref_key__remarkor_marker_h1" translatable="false">pref_key__remarkor_marker_h1</string>
+    <string name="pref_key__remarkor_marker_h2" translatable="false">pref_key__remarkor_marker_h2</string>
+    <string name="pref_key__remarkor_marker_h3" translatable="false">pref_key__remarkor_marker_h3</string>
 </resources>

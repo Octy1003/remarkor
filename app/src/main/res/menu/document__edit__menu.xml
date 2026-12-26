@@ -254,9 +254,11 @@
             <!-- ReMarkor: markers -->
             <item
                 android:id="@+id/action_remarkor_markers"
-                android:title="@string/remarkor_markers" />
+                android:icon="@drawable/ic_remarkor_pinboard_black_24dp"
+                android:title="@string/remarkor_marker_actions" />
             <item
                 android:id="@+id/action_remarkor_add_marker"
+                android:icon="@drawable/ic_remarkor_pin_black_24dp"
                 android:title="@string/remarkor_add_marker" />
             <item
                 android:id="@+id/action_send_debug_log"

@@ -11,16 +11,21 @@
     <string name="remarkor_marker_row">%1$s (rândul %2$d)</string>
     <string name="remarkor_marker_repeated">%1$s (rândul %2$d), folosit de mai multe ori: atinge pentru a sări acolo</string>
     <string name="remarkor_marker_document_start">Începutul fișierului</string>
-    <string name="remarkor_marker_document_end">Sfârșitul fișierului</string>
+    <string name="remarkor_marker_document_end">Sfârșitul fișierului (%1$d rânduri)</string>
     <string name="remarkor_marker_hint">Alege două pentru textul dintre ele sau unul pentru a lipi după el</string>
     <string name="remarkor_marker_paste_from_file">Lipește din fișier</string>
     <string name="remarkor_marker_copy">Copiază</string>
-    <string name="remarkor_marker_copy_to_file">Copiază într-un fișier nou</string>
+    <string name="remarkor_marker_copy_to_file">Copiază în fișier</string>
     <string name="remarkor_marker_search_in">Caută în el</string>
     <string name="remarkor_marker_delete_count">Ștergi cele %1$d caractere dintre cele două?</string>
-    <string name="remarkor_marker_too_long">Prea lung pentru copiere. Folosește „Copiază într-un fișier nou”.</string>
     <string name="remarkor_marker_copy_failed">Nu a mers</string>
     <string name="remarkor_marker_bad_file_name">Alege alt nume de fișier</string>
     <string name="remarkor_marker_saved_as">Salvat ca %1$s</string>
     <string name="remarkor_marker_nothing">Acolo nu există text</string>
+    <string name="remarkor_marker_actions">Acțiuni cu marcaje</string>
+    <string name="remarkor_marker_header_row">H%1$d %2$s (rândul %3$d)</string>
+    <string name="remarkor_marker_large_copy">Peste %1$d de caractere. Dacă lipirea nu reușește, folosește „Copiază în fișier”.</string>
+    <string name="remarkor_marker_show_h1">Afișează titlurile H1 (#)</string>
+    <string name="remarkor_marker_show_h2">Afișează titlurile H2 (##)</string>
+    <string name="remarkor_marker_show_h3">Afișează titlurile H3 (###)</string>
 </resources>

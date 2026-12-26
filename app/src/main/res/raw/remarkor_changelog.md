@@ -4,7 +4,7 @@
 • Folders open without the rows sliding into place<br/>
 • Toolbar preset names are no longer written like titles<br/>
 • A secondary syntax color for the light theme<br/>
-• Markers: mark places in a long text, then copy, save, search, select or delete what is between two of them, or paste a file after one (Tools menu)<br/>
+• Markers: mark places in a long text, then copy, save, search, select or delete what is between two of them, or paste a file after one (Tools menu). Markdown headers can be used the same way<br/>
 <br/>
 <big><b>R1.0</b></big><br/>
 <br/>

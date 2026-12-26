@@ -1347,6 +1347,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
 
     private ReMarkorMarkerDialog markerDialog(final Activity activity) { // ReMarkor
         return new ReMarkorMarkerDialog(activity, getParentFragmentManager(), _hlEditor, _document.file,
+                _document.getFormat() == FormatRegistry.FORMAT_MARKDOWN,
                 () -> _format.getActions().searchInSelection());
     }
 

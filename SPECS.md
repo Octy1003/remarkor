@@ -486,7 +486,7 @@ After a merge from Markor or before a release, the app must build, start and beh
 - **REL-2** New upstream editor tools appear at the end of every preset, switched on. `ReMarkorDefaultPresets.ORDER` is compared with the tools in `format/*ActionButtons.java`.
 - **REL-3** Upstream changes to `prefactions__more_information.xml` are copied into the ReMarkor About pages.
 - **REL-4** A release raises the `R` number in `versionName` and the `versionCode`, and adds the changelog entry on top (it is also the release text).
-- **REL-8** The `R` number is `major.minor`. The minor number goes up by one for a release with only bug fixes, a sync with Markor, or a few smaller features. The major number goes up (and the minor one starts at 0) when the release adds several bigger features. The part before `-R` is the Markor version.
+- **REL-8** The `R` number is `major.minor`. The minor number goes up by one for a release with only bug fixes, a sync with Markor, or a few smaller features. The major number goes up (and the minor one starts at 0) when the release adds one or more bigger features. The part before `-R` is the Markor version.
 - **REL-5** The Release workflow (started by hand) builds the signed, minified Default flavor and makes a draft GitHub release with the APK, the mapping file and the changelog text. The draft APK is tested before it is published.
 - **REL-6** The signing key lives in the GitHub secrets `KEYSTORE_BASE64` and `KEYSTORE_PASSWORD`, and a copy is kept outside GitHub.
 - **REL-7** Keeping this document true: a change that alters behavior changes the matching statements here in the same step, and a patch is not finished until it does. A new feature gets its own statements before it is tested. Before a release, a copy of this document is marked up locally (which items were checked, which were not delivered).
@@ -505,12 +505,15 @@ These look odd but were decided on purpose, so a tester should not report them a
 
 ## 22. Markers
 
-- **MRK-1** Tools has “Markers” and “Add marker”, only where the text can be edited (not in View mode or a read-only window).
-- **MRK-2** “Add marker” asks for a name and writes `[[[marker:name]]]` on its own line at the cursor. The format can be changed in settings. It needs `{name}` once with something on both sides, otherwise it is refused. Markers already written are not changed.
-- **MRK-3** “Markers” lists every marker with its line, plus “Start of file” and “End of file”. At most two can be picked. A name used more than once cannot be picked: tapping it jumps there.
-- **MRK-4** With two picked: Delete, Copy, Copy to new file, Search in, Select. They work on the text between the two, and the markers stay.
-- **MRK-5** Delete asks first and can be undone.
-- **MRK-6** Copy takes at most 100,000 characters. Above that it says to use “Copy to new file”.
-- **MRK-7** “Copy to new file” suggests the first marker’s name, saves next to the file with the same extension (an encrypted note stays encrypted), and never overwrites a file.
-- **MRK-8** With one picked: “Paste from file” inserts the chosen text file on its own lines after the marker, or at the very start or end.
-- **MRK-9** After an action that stays in the editor the keyboard comes up, and a selection stays.
+- **PIN-1** Tools has “Marker actions” (pinboard icon) and “Add marker” (pin icon), only where the text can be edited (not in View mode or a read-only window).
+- **PIN-2** “Add marker” asks for a name and writes `[[[marker:name]]]` on its own line at the cursor. The format can be changed in settings. It needs `{name}` once with something on both sides, otherwise it is refused. Markers already written are not changed.
+- **PIN-3** “Marker actions” is a window of a fixed size. It lists “Start of file”, every marker with its line, and “End of file” with the number of lines. At most two can be picked. A marker name used more than once cannot be picked: tapping it jumps there.
+- **PIN-4** With two picked: Delete, Copy / Copy to file / Search in, Select (three rows of buttons). They work on the text between the two, and the markers stay.
+- **PIN-5** Delete asks first and can be undone.
+- **PIN-6** Copy has no limit. Above 100,000 characters a message says to use “Copy to file” if pasting fails.
+- **PIN-7** “Copy to file” suggests the first marker’s name or header title, saves next to the file with the same extension (an encrypted note stays encrypted), and never overwrites a file.
+- **PIN-8** With one picked: “Paste from file” inserts the chosen text file on its own lines after the marker, or at the very start or end.
+- **PIN-9** After an action that stays in the editor the keyboard comes up, and a selection stays.
+- **PIN-10** Settings has a “Markers” page: the marker format, and switches to list H1, H2 and H3 headers (all off at first).
+- **PIN-11** Headers are listed only in Markdown files, `#` style only, not from code blocks or the block between `---` lines at the top. A header can be picked even if its title repeats.
+- **PIN-12** A header picked first belongs to the text (its title is copied or deleted with it). A header picked second stays untouched. “Paste from file” inserts below the header’s line.

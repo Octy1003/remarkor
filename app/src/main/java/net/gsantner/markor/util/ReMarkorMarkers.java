@@ -10,24 +10,80 @@ import java.util.regex.Pattern;
 public final class ReMarkorMarkers {
     public static final String NAME = "{name}";
     public static final String DEFAULT_FORMAT = "[[[marker:" + NAME + "]]]";
-    /** Larger pieces are not copied to the clipboard, which cannot take very long texts. */
+    /** Above this a copy may not arrive, as the clipboard cannot take very long texts. */
     public static final int COPY_LIMIT = 100_000;
 
-    /** A marker in the text, or the start or end of the document (those have no name and no length). */
+    private static final Pattern HEADER = Pattern.compile("^ {0,3}(#{1,3})[ \\t]+(.*\\S)");
+
+    /**
+     * A marker or a header in the text, or the start or end of the document (those have no name).
+     * A header has no length and sits at the start of its line: its title belongs to what follows.
+     */
     public static final class Point {
         public final String name;
         public final int start;
         public final int end;
 
+        /** 1 to 3 for a header, 0 for everything else. */
+        public final int level;
+
         public Point(final String name, final int start, final int end) {
+            this(name, start, end, 0);
+        }
+
+        private Point(final String name, final int start, final int end, final int level) {
+            this.level = level;
             this.name = name;
             this.start = start;
             this.end = end;
         }
 
         public boolean isMarker() {
-            return name != null;
+            return name != null && level == 0;
         }
+    }
+
+    /**
+     * The # headers of the wanted levels (index 0 is H1). Lines in code blocks and in the settings
+     * block at the top of a file (between --- lines) are not headers.
+     */
+    public static List<Point> headers(final CharSequence text, final boolean[] wanted) {
+        final List<Point> headers = new ArrayList<>();
+        final String[] lines = text.toString().split("\n", -1);
+        String fence = null;
+        boolean frontMatter = lines.length > 0 && lines[0].trim().equals("---");
+        int start = 0;
+        for (int i = 0; i < lines.length; start += lines[i].length() + 1, i++) {
+            final String line = lines[i];
+            final String trimmed = line.trim();
+            if (frontMatter) {
+                frontMatter = i == 0 || !(trimmed.equals("---") || trimmed.equals("..."));
+            } else if (fence != null) {
+                if (trimmed.startsWith(fence)) {
+                    fence = null;
+                }
+            } else if (trimmed.startsWith("```") || trimmed.startsWith("~~~")) {
+                fence = trimmed.substring(0, 3);
+            } else {
+                final Matcher matcher = HEADER.matcher(line);
+                if (matcher.find() && wanted[matcher.group(1).length() - 1]) {
+                    final String title = matcher.group(2).replaceAll("[ \\t]+#+$", "").trim();
+                    headers.add(new Point(title, start, start, matcher.group(1).length()));
+                }
+            }
+        }
+        return headers;
+    }
+
+    /** Lines as an editor counts them, without an empty one after the last line break. */
+    public static int lineCount(final CharSequence text) {
+        int lines = text.length() == 0 || text.charAt(text.length() - 1) == '\n' ? 0 : 1;
+        for (int i = 0; i < text.length(); i++) {
+            if (text.charAt(i) == '\n') {
+                lines++;
+            }
+        }
+        return lines;
     }
 
     private ReMarkorMarkers() {
@@ -95,7 +151,12 @@ public final class ReMarkorMarkers {
     /** Where to insert, when pasting after a point (at the start or end of the document for those). */
     public static int pastePosition(final CharSequence text, final Point point) {
         int at = point.end;
-        if (point.isMarker() && at < text.length() && text.charAt(at) == '\n') {
+        if (point.level > 0) { // After the header's line
+            while (at < text.length() && text.charAt(at) != '\n') {
+                at++;
+            }
+        }
+        if (point.name != null && at < text.length() && text.charAt(at) == '\n') {
             at++;
         }
         return at;

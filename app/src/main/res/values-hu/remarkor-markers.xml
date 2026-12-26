@@ -11,16 +11,21 @@
     <string name="remarkor_marker_row">%1$s (%2$d. sor)</string>
     <string name="remarkor_marker_repeated">%1$s (%2$d. sor), többször szerepel: koppints az ugráshoz</string>
     <string name="remarkor_marker_document_start">A fájl eleje</string>
-    <string name="remarkor_marker_document_end">A fájl vége</string>
+    <string name="remarkor_marker_document_end">A fájl vége (%1$d sor)</string>
     <string name="remarkor_marker_hint">Válassz kettőt a köztük lévő szöveghez, vagy egyet a beillesztéshez</string>
     <string name="remarkor_marker_paste_from_file">Beillesztés fájlból</string>
     <string name="remarkor_marker_copy">Másolás</string>
-    <string name="remarkor_marker_copy_to_file">Másolás új fájlba</string>
+    <string name="remarkor_marker_copy_to_file">Másolás fájlba</string>
     <string name="remarkor_marker_search_in">Keresés benne</string>
     <string name="remarkor_marker_delete_count">Törlöd a kettő közötti %1$d karaktert?</string>
-    <string name="remarkor_marker_too_long">Túl hosszú a másoláshoz. Használd a „Másolás új fájlba” gombot.</string>
     <string name="remarkor_marker_copy_failed">Ez nem sikerült</string>
     <string name="remarkor_marker_bad_file_name">Válassz másik fájlnevet</string>
     <string name="remarkor_marker_saved_as">Mentve: %1$s</string>
     <string name="remarkor_marker_nothing">Ott nincs szöveg</string>
+    <string name="remarkor_marker_actions">Jelölőműveletek</string>
+    <string name="remarkor_marker_header_row">H%1$d %2$s (%3$d. sor)</string>
+    <string name="remarkor_marker_large_copy">Több mint %1$d karakter. Ha a beillesztés nem sikerül, használd a „Másolás fájlba” gombot.</string>
+    <string name="remarkor_marker_show_h1">H1 címsorok listázása (#)</string>
+    <string name="remarkor_marker_show_h2">H2 címsorok listázása (##)</string>
+    <string name="remarkor_marker_show_h3">H3 címsorok listázása (###)</string>
 </resources>

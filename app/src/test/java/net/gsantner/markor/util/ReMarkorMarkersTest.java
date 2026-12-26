@@ -52,6 +52,26 @@ public class ReMarkorMarkersTest {
     }
 
     @Test
+    public void headersSkipCodeAndFrontMatter() {
+        final String text = "---\n# yaml\n---\n# One ##\n```\n# code\n```\n## Two C#\n#tag\n";
+        final List<ReMarkorMarkers.Point> found = ReMarkorMarkers.headers(text, new boolean[]{true, true, true});
+        assertEquals(2, found.size());
+        assertEquals("One", found.get(0).name);
+        assertEquals("Two C#", found.get(1).name);
+        assertEquals(1, ReMarkorMarkers.headers(text, new boolean[]{false, true, false}).size());
+    }
+
+    @Test
+    public void firstHeaderGoesAlongSecondStays() {
+        final String text = "# A\none\n# B\ntwo\n";
+        final List<ReMarkorMarkers.Point> h = ReMarkorMarkers.headers(text, new boolean[]{true, false, false});
+        final int[] r = ReMarkorMarkers.between(text, h.get(0), h.get(1));
+        assertEquals("# A\none\n", text.substring(r[0], r[1]));
+        assertEquals(4, ReMarkorMarkers.pastePosition(text, h.get(0)));
+        assertEquals(4, ReMarkorMarkers.lineCount(text));
+    }
+
+    @Test
     public void formatsAndNames() {
         assertTrue(ReMarkorMarkers.isValidFormat("<<{name}>>"));
         assertFalse(ReMarkorMarkers.isValidFormat("{name}>>"));

@@ -163,6 +163,14 @@
                 android:summary="%1$s"
                 android:title="@string/window_markers" />
 
+        </PreferenceCategory>
+
+        <!-- ReMarkor: markers -->
+        <PreferenceScreen
+            android:icon="@drawable/ic_remarkor_pinboard_black_24dp"
+            android:key="@string/pref_key__remarkor_marker_screen"
+            android:title="@string/remarkor_markers">
+
             <!-- ReMarkor: how a marker is written in the text -->
             <androidx.preference.EditTextPreference
                 android:defaultValue="@string/remarkor_default_marker_format"
@@ -172,7 +180,21 @@
                 android:summary="%1$s"
                 android:title="@string/remarkor_marker_format" />
 
-        </PreferenceCategory>
+            <CheckBoxPreference
+                android:defaultValue="false"
+                android:key="@string/pref_key__remarkor_marker_h1"
+                android:title="@string/remarkor_marker_show_h1" />
+
+            <CheckBoxPreference
+                android:defaultValue="false"
+                android:key="@string/pref_key__remarkor_marker_h2"
+                android:title="@string/remarkor_marker_show_h2" />
+
+            <CheckBoxPreference
+                android:defaultValue="false"
+                android:key="@string/pref_key__remarkor_marker_h3"
+                android:title="@string/remarkor_marker_show_h3" />
+        </PreferenceScreen>
 
         <!-- Widget: the file widget and its limits -->
         <PreferenceScreen
