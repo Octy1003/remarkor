@@ -28,4 +28,5 @@
     <string name="remarkor_marker_show_h1">H1 címsorok listázása (#)</string>
     <string name="remarkor_marker_show_h2">H2 címsorok listázása (##)</string>
     <string name="remarkor_marker_show_h3">H3 címsorok listázása (###)</string>
+    <string name="remarkor_marker_format_add">Saját hozzáadása</string>
 </resources>

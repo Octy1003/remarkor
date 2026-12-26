@@ -2,14 +2,17 @@
 package net.gsantner.markor.util;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /** The text rules of markers. Plain Java, so it can be tested without a phone. */
 public final class ReMarkorMarkers {
     public static final String NAME = "{name}";
-    public static final String DEFAULT_FORMAT = "[[[marker:" + NAME + "]]]";
+    public static final String DEFAULT_FORMAT = "@@@" + NAME + "@@@";
+    public static final String[] BUILT_IN_FORMATS = {DEFAULT_FORMAT, "[[[marker:" + NAME + "]]]"};
     /** Above this a copy may not arrive, as the clipboard cannot take very long texts. */
     public static final int COPY_LIMIT = 100_000;
 
@@ -102,6 +105,23 @@ public final class ReMarkorMarkers {
 
     public static String markerText(final String format, final String name) {
         return format.replace(NAME, name);
+    }
+
+    /** The name for a marker added without one: "marker N", counting the ones already there. */
+    public static String nextName(final CharSequence text, final String format) {
+        final Set<String> taken = new HashSet<>();
+        int numbered = 0;
+        for (final Point marker : find(text, format)) {
+            taken.add(marker.name);
+            if (marker.name.matches("marker \\d+")) {
+                numbered++;
+            }
+        }
+        int n = numbered + 1;
+        while (taken.contains("marker " + n)) {
+            n++;
+        }
+        return "marker " + n;
     }
 
     public static List<Point> find(final CharSequence text, final String format) {

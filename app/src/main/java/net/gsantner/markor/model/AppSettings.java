@@ -25,6 +25,7 @@ import androidx.annotation.StringRes;
 
 import net.gsantner.markor.ApplicationObject;
 import net.gsantner.markor.BuildConfig;
+import android.text.TextUtils;
 import net.gsantner.markor.R;
 import net.gsantner.markor.util.ReMarkorMarkers; // ReMarkor
 import net.gsantner.markor.activity.MarkorBaseActivity;
@@ -228,7 +229,25 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
 
     // ReMarkor: links in View mode use the syntax highlight color (on by default)
     public String getMarkerFormat() { // ReMarkor
-        return getString(R.string.pref_key__remarkor_marker_format, ReMarkorMarkers.DEFAULT_FORMAT);
+        return getString(R.string.pref_key__remarkor_marker_format_chosen, ReMarkorMarkers.DEFAULT_FORMAT);
+    }
+
+    public void setMarkerFormat(final String format) { // ReMarkor
+        setString(R.string.pref_key__remarkor_marker_format_chosen, format);
+    }
+
+    public List<String> getOwnMarkerFormats() { // ReMarkor: one per line
+        final List<String> formats = new ArrayList<>();
+        for (final String format : getString(R.string.pref_key__remarkor_marker_formats_own, "").split("\n")) {
+            if (ReMarkorMarkers.isValidFormat(format)) {
+                formats.add(format);
+            }
+        }
+        return formats;
+    }
+
+    public void setOwnMarkerFormats(final List<String> formats) { // ReMarkor
+        setString(R.string.pref_key__remarkor_marker_formats_own, TextUtils.join("\n", formats));
     }
 
     public boolean[] getMarkerHeaderLevels() { // ReMarkor: which headers Marker actions lists (H1, H2, H3)

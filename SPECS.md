@@ -506,14 +506,14 @@ These look odd but were decided on purpose, so a tester should not report them a
 ## 22. Markers
 
 - **PIN-1** Tools has “Marker actions” (pinboard icon) and “Add marker” (pin icon), only where the text can be edited (not in View mode or a read-only window).
-- **PIN-2** “Add marker” asks for a name and writes `[[[marker:name]]]` on its own line at the cursor. The format can be changed in settings. It needs `{name}` once with something on both sides, otherwise it is refused. Markers already written are not changed.
-- **PIN-3** “Marker actions” is a window of a fixed size. It lists “Start of file”, every marker with its line, and “End of file” with the number of lines. At most two can be picked. A marker name used more than once cannot be picked: tapping it jumps there.
-- **PIN-4** With two picked: Delete, Copy / Copy to file / Search in, Select (three rows of buttons). They work on the text between the two, and the markers stay.
+- **PIN-2** “Add marker” asks for a name and writes `@@@name@@@` (the chosen format) on its own line at the cursor. Left empty, the name is `marker N`, shown in the empty field: N counts the `marker N`s already there and never repeats one. Markers already written are not changed when the format changes.
+- **PIN-3** “Marker actions” has the width of Quick access and is as high as its content, a long list scrolls. Ticking does not move or resize anything. It lists “Start of file”, every marker with its line, and “End of file” with the number of lines. At most two can be picked. A marker name used more than once cannot be picked: tapping it jumps there.
+- **PIN-4** With two picked: Delete, Copy, Copy to file / Search in, Select (three rows if the first does not fit). They work on the text between the two, and the markers stay.
 - **PIN-5** Delete asks first and can be undone.
 - **PIN-6** Copy has no limit. Above 100,000 characters a message says to use “Copy to file” if pasting fails.
 - **PIN-7** “Copy to file” suggests the first marker’s name or header title, saves next to the file with the same extension (an encrypted note stays encrypted), and never overwrites a file.
 - **PIN-8** With one picked: “Paste from file” inserts the chosen text file on its own lines after the marker, or at the very start or end.
 - **PIN-9** After an action that stays in the editor the keyboard comes up, and a selection stays.
-- **PIN-10** Settings has a “Markers” page: the marker format, and switches to list H1, H2 and H3 headers (all off at first).
+- **PIN-10** Settings has a “Markers” page: the marker format, and switches to list H1, H2 and H3 headers (all off at first). One format is in use at a time: `@@@{name}@@@` (default), `[[[marker:{name}]]]`, or an own one. Own ones are saved and can be deleted. A format needs `{name}` once with something on both sides, otherwise it is refused.
 - **PIN-11** Headers are listed only in Markdown files, `#` style only, not from code blocks or the block between `---` lines at the top. A header can be picked even if its title repeats.
 - **PIN-12** A header picked first belongs to the text (its title is copied or deleted with it). A header picked second stays untouched. “Paste from file” inserts below the header’s line.

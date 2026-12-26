@@ -28,4 +28,5 @@
     <string name="remarkor_marker_show_h1">Afișează titlurile H1 (#)</string>
     <string name="remarkor_marker_show_h2">Afișează titlurile H2 (##)</string>
     <string name="remarkor_marker_show_h3">Afișează titlurile H3 (###)</string>
+    <string name="remarkor_marker_format_add">Adaugă unul propriu</string>
 </resources>

@@ -10,6 +10,7 @@ import android.text.Editable;
 import android.util.DisplayMetrics;
 import android.view.Gravity;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
@@ -54,6 +55,7 @@ public final class ReMarkorMarkerDialog {
     private final Runnable _searchInSelection;
     private final String _format;
     private final boolean _markdown;
+    private boolean _threeRows;
 
     public ReMarkorMarkerDialog(final Activity activity, final FragmentManager fragments, final HighlightingEditor editor,
                                 final File file, final boolean markdown, final Runnable searchInSelection) {
@@ -72,8 +74,11 @@ public final class ReMarkorMarkerDialog {
     public void showAdd() {
         final EditText input = new EditText(_activity);
         input.setSingleLine(true);
-        input.setHint(R.string.remarkor_marker_name);
-        askForText(R.string.remarkor_add_marker, input, name -> {
+        // Left empty, the marker gets the name shown in the empty field
+        final String unnamed = ReMarkorMarkers.nextName(_editor.getText(), _format);
+        input.setHint(unnamed);
+        askForText(R.string.remarkor_add_marker, input, typed -> {
+            final String name = typed.trim().isEmpty() ? unnamed : typed;
             if (!ReMarkorMarkers.isValidName(_format, name)) {
                 toast(R.string.remarkor_marker_bad_name);
                 return false;
@@ -112,9 +117,14 @@ public final class ReMarkorMarkerDialog {
         final LinearLayout root = column();
         final int pad = dp(16);
         root.setPadding(pad, pad / 2, pad, 0);
-        // The window and the button area have a fixed size, so nothing moves when something is ticked
-        root.addView(scroll, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
-        root.addView(buttons, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 3 * dp(BUTTON_HEIGHT)));
+        // The button area keeps one size, so nothing moves when something is ticked.
+        // The window is as high as its content; a long list scrolls
+        final DisplayMetrics metrics = _activity.getResources().getDisplayMetrics();
+        final int width = Math.min((int) (metrics.widthPixels * 0.92f), dp(480)); // Same as Quick access
+        _threeRows = !fitsInOneRow(width - 2 * pad - dp(32),
+                R.string.delete, R.string.remarkor_marker_copy, R.string.remarkor_marker_copy_to_file);
+        root.addView(scroll, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
+        root.addView(buttons, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, (_threeRows ? 3 : 2) * dp(BUTTON_HEIGHT)));
 
         final AlertDialog dialog = new AlertDialog.Builder(_activity, DIALOG_STYLE)
                 .setTitle(R.string.remarkor_marker_actions)
@@ -172,9 +182,7 @@ public final class ReMarkorMarkerDialog {
         showButtons(dialog, buttons, picked);
         dialog.show();
         if (dialog.getWindow() != null) {
-            final DisplayMetrics metrics = _activity.getResources().getDisplayMetrics();
-            // Same width as Quick access
-            dialog.getWindow().setLayout(Math.min((int) (metrics.widthPixels * 0.92f), dp(480)), (int) (metrics.heightPixels * 0.85f));
+            dialog.getWindow().setLayout(width, WindowManager.LayoutParams.WRAP_CONTENT);
         }
     }
 
@@ -198,7 +206,7 @@ public final class ReMarkorMarkerDialog {
             final LinearLayout top = row(buttons);
             button(dialog, top, R.string.delete, () -> delete(range));
             button(dialog, top, R.string.remarkor_marker_copy, () -> copy(range));
-            button(dialog, row(buttons), R.string.remarkor_marker_copy_to_file, () -> copyToNewFile(range, name));
+            button(dialog, _threeRows ? row(buttons) : top, R.string.remarkor_marker_copy_to_file, () -> copyToNewFile(range, name));
             final LinearLayout bottom = row(buttons);
             button(dialog, bottom, R.string.remarkor_marker_search_in, () -> searchIn(range));
             button(dialog, bottom, R.string.select, () -> backToEditor(range[0], range[1]));
@@ -374,10 +382,29 @@ public final class ReMarkorMarkerDialog {
         return row;
     }
 
-    private void button(final AlertDialog dialog, final LinearLayout row, final @StringRes int text, final Runnable action) {
+    private boolean fitsInOneRow(final int room, final int... texts) {
+        int needed = 0;
+        for (final int text : texts) {
+            final Button button = newButton(text);
+            button.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
+            needed += button.getMeasuredWidth();
+        }
+        return needed <= room;
+    }
+
+    // Only as wide as its text, so that more of them fit side by side
+    private Button newButton(final @StringRes int text) {
         final Button button = new Button(_activity, null, android.R.attr.borderlessButtonStyle);
         button.setText(text);
         button.setAllCaps(false);
+        button.setMinWidth(0);
+        button.setMinimumWidth(0);
+        button.setPadding(dp(10), 0, dp(10), 0);
+        return button;
+    }
+
+    private void button(final AlertDialog dialog, final LinearLayout row, final @StringRes int text, final Runnable action) {
+        final Button button = newButton(text);
         button.setOnClickListener((View v) -> {
             dialog.dismiss();
             action.run();

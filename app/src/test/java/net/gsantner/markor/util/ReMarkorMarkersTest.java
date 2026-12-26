@@ -10,7 +10,7 @@ import org.junit.Test;
 import java.util.List;
 
 public class ReMarkorMarkersTest {
-    private static final String F = ReMarkorMarkers.DEFAULT_FORMAT;
+    private static final String F = "[[[marker:{name}]]]";
 
     private static String between(final String text, final int first, final int second) {
         final List<ReMarkorMarkers.Point> found = ReMarkorMarkers.find(text, F);
@@ -80,5 +80,16 @@ public class ReMarkorMarkersTest {
         assertTrue(ReMarkorMarkers.isValidName(F, "a b"));
         assertFalse(ReMarkorMarkers.isValidName(F, "a]"));
         assertFalse(ReMarkorMarkers.isValidName(F, " "));
+    }
+
+    @Test
+    public void namesForUnnamedMarkers() {
+        final String f = ReMarkorMarkers.DEFAULT_FORMAT;
+        assertEquals("marker 1", ReMarkorMarkers.nextName("text", f));
+        assertEquals("marker 3", ReMarkorMarkers.nextName("@@@marker 1@@@ a @@@marker 2@@@ @@@x@@@", f));
+        assertEquals("marker 3", ReMarkorMarkers.nextName("@@@marker 2@@@", f));
+        assertEquals("marker 2", ReMarkorMarkers.nextName("@@@marker 5@@@", f));
+        assertTrue(ReMarkorMarkers.isValidName(f, "marker 1"));
+        assertFalse(ReMarkorMarkers.isValidName(f, "a@"));
     }
 }

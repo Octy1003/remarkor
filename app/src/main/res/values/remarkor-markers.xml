@@ -22,8 +22,6 @@
     <string name="remarkor_marker_bad_file_name">Choose another file name</string>
     <string name="remarkor_marker_saved_as">Saved as %1$s</string>
     <string name="remarkor_marker_nothing">There is no text there</string>
-    <string name="pref_key__remarkor_marker_format" translatable="false">pref_key__remarkor_marker_format</string>
-    <string name="remarkor_default_marker_format" translatable="false">[[[marker:{name}]]]</string>
     <string name="remarkor_marker_actions">Marker actions</string>
     <string name="remarkor_marker_header_row">H%1$d %2$s (line %3$d)</string>
     <string name="remarkor_marker_large_copy">Over %1$d characters. If pasting fails, use “Copy to file”.</string>
@@ -34,4 +32,7 @@
     <string name="pref_key__remarkor_marker_h1" translatable="false">pref_key__remarkor_marker_h1</string>
     <string name="pref_key__remarkor_marker_h2" translatable="false">pref_key__remarkor_marker_h2</string>
     <string name="pref_key__remarkor_marker_h3" translatable="false">pref_key__remarkor_marker_h3</string>
+    <string name="remarkor_marker_format_add">Add your own</string>
+    <string name="pref_key__remarkor_marker_format_chosen" translatable="false">pref_key__remarkor_marker_format_chosen</string>
+    <string name="pref_key__remarkor_marker_formats_own" translatable="false">pref_key__remarkor_marker_formats_own</string>
 </resources>
