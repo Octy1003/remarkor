@@ -27,5 +27,7 @@
     <string name="remarkor_background_light_landscape">Luminos, peisaj</string>
     <string name="remarkor_background_bars">Afișează în spatele barelor</string>
     <string name="remarkor_background_bars_summary">Imaginea continuă în spatele antetului și al barei de instrumente din fereastra fișierului</string>
-    <string name="remarkor_background_bars_brightness">Antetul și bara de instrumente, când imaginea e în spatele lor</string>
+    <string name="remarkor_background_view">Afișează în modul Vizualizare</string>
+    <string name="remarkor_background_bars_dark">Antet și bară de instrumente, tema întunecată</string>
+    <string name="remarkor_background_bars_light">Antet și bară de instrumente, tema luminoasă</string>
 </resources>

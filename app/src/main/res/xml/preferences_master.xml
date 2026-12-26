@@ -239,6 +239,12 @@
                 android:summary="@string/remarkor_background_bars_summary"
                 android:title="@string/remarkor_background_bars" />
 
+            <CheckBoxPreference
+                android:defaultValue="false"
+                android:dependency="@string/pref_key__remarkor_backgrounds"
+                android:key="@string/pref_key__remarkor_background_view"
+                android:title="@string/remarkor_background_view" />
+
             <Preference
                 android:dependency="@string/pref_key__remarkor_backgrounds"
                 android:key="@string/pref_key__remarkor_background_sets"

@@ -244,6 +244,10 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
         return getBool(R.string.pref_key__remarkor_background_bars, false);
     }
 
+    public boolean isBackgroundInViewMode() { // ReMarkor
+        return getBool(R.string.pref_key__remarkor_background_view, false);
+    }
+
     public String getBackgroundSets() { // ReMarkor: see ReMarkorBackgrounds
         return getString(R.string.pref_key__remarkor_background_sets, "[]");
     }

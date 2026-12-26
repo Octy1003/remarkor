@@ -21,6 +21,7 @@ import androidx.core.content.ContextCompat;
 import net.gsantner.markor.R;
 import net.gsantner.markor.model.AppSettings;
 import net.gsantner.markor.model.Document;
+import net.gsantner.markor.util.ReMarkorBackgrounds; // ReMarkor
 import net.gsantner.opoc.format.GsTextUtils;
 import net.gsantner.opoc.util.GsContextUtils;
 import net.gsantner.opoc.util.GsFileUtils;
@@ -179,6 +180,11 @@ public abstract class TextConverterBase {
         }
 
         html += CSS_S + "::selection{background-color:" + selectionColorCss(context) + ";}" + CSS_E; // ReMarkor
+
+        // ReMarkor: a see-through page, so the file's background picture shows. Never in shared or printed pages
+        if (!isExportInLightMode && file != null && as.isBackgroundInViewMode() && ReMarkorBackgrounds.forFile(as, file.getAbsolutePath()) != null) {
+            html += CSS_S + "html,body{background:transparent !important;}" + CSS_E;
+        }
 
         // Load content
         html += HTML500_BODY;

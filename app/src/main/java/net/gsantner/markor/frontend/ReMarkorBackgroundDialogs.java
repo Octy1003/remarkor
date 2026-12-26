@@ -144,12 +144,8 @@ public final class ReMarkorBackgroundDialogs {
             dims[i] = dimSlider(activity, root, set.dims[i]);
         }
 
-        final TextView barsTitle = new TextView(activity);
-        barsTitle.setText(R.string.remarkor_background_bars_brightness);
-        barsTitle.setPadding(0, pad, 0, 0);
-        barsTitle.setTypeface(barsTitle.getTypeface(), Typeface.BOLD);
-        root.addView(barsTitle);
-        final SeekBar bars = dimSlider(activity, root, set.bars);
+        final SeekBar barsDark = barsSlider(activity, root, R.string.remarkor_background_bars_dark, set.barsDark);
+        final SeekBar barsLight = barsSlider(activity, root, R.string.remarkor_background_bars_light, set.barsLight);
 
         final CheckBox turn = new CheckBox(activity);
         turn.setText(R.string.remarkor_background_turn);
@@ -192,7 +188,8 @@ public final class ReMarkorBackgroundDialogs {
                 set.dims[i] = dims[i].getProgress() - ReMarkorBackgroundRules.MAX_DIM;
             }
             set.turn = turn.isChecked();
-            set.bars = bars.getProgress() - ReMarkorBackgroundRules.MAX_DIM;
+            set.barsDark = barsDark.getProgress() - ReMarkorBackgroundRules.MAX_DIM;
+            set.barsLight = barsLight.getProgress() - ReMarkorBackgroundRules.MAX_DIM;
             final ReMarkorBackgrounds.Set old = ReMarkorBackgrounds.byId(sets, set.id);
             if (old != null) {
                 sets.set(sets.indexOf(old), set);
@@ -247,6 +244,16 @@ public final class ReMarkorBackgroundDialogs {
         });
         buttons.addView(clear);
         root.addView(buttons);
+    }
+
+    private static SeekBar barsSlider(final Activity activity, final LinearLayout root,
+                                      final @StringRes int title, final int current) {
+        final TextView text = new TextView(activity);
+        text.setText(title);
+        text.setPadding(0, root.getPaddingLeft(), 0, 0);
+        text.setTypeface(text.getTypeface(), Typeface.BOLD);
+        root.addView(text);
+        return dimSlider(activity, root, current);
     }
 
     // The brightness of one picture, from darker to lighter

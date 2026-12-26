@@ -13,10 +13,11 @@ import net.gsantner.markor.R;
 import net.gsantner.markor.model.AppSettings;
 import net.gsantner.markor.util.ReMarkorBackgroundRules;
 import net.gsantner.markor.util.ReMarkorBackgrounds;
+import net.gsantner.opoc.util.GsContextUtils;
 
 /**
  * The background behind the whole file window: one picture from the header down to the toolbar,
- * with see-through bars over it. The status bar above keeps its color.
+ * with see-through bars over it, the status bar included.
  */
 public final class ReMarkorBackgroundBars {
     private static final String TAG = "remarkor_window_background";
@@ -43,14 +44,15 @@ public final class ReMarkorBackgroundBars {
         if (appBar == null || fragment == null) {
             return;
         }
-        final ViewGroup content = activity.findViewById(android.R.id.content);
-        Holder view = content.findViewWithTag(TAG);
+        // In the window itself, not in the app's content: that starts below the status bar
+        final ViewGroup window = (ViewGroup) activity.getWindow().getDecorView();
+        Holder view = window.findViewWithTag(TAG);
         if (view == null) {
             view = new Holder(activity);
             view.setTag(TAG);
-            // Drawn first although added last: the app expects its own layout to be the first child
+            // Drawn first although added last: Android expects its own views where they are
             view.setTranslationZ(-1);
-            content.addView(view, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            window.addView(view, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         }
         view.show(set, color);
 
@@ -61,7 +63,9 @@ public final class ReMarkorBackgroundBars {
             bars._appBarElevation = appBar.getElevation();
             bars._appBarAnimator = appBar.getStateListAnimator();
         }
-        final int shade = ReMarkorBackgroundRules.dimColor(set.bars);
+        final boolean dark = GsContextUtils.instance.isDarkModeEnabled(activity);
+        final int shade = ReMarkorBackgroundRules.dimColor(dark ? set.barsDark : set.barsLight);
+        activity.getWindow().setStatusBarColor(shade); // Same as the header below it
         appBar.setBackground(null);
         appBar.setStateListAnimator(null); // A shadow looks wrong under a see-through bar
         appBar.setElevation(0);
@@ -83,8 +87,7 @@ public final class ReMarkorBackgroundBars {
 
     /** Back to plain bars. Does nothing if the picture was not behind them */
     public static void hide(final Activity activity, final View fragment) {
-        final ViewGroup content = activity.findViewById(android.R.id.content);
-        final Holder view = content.findViewWithTag(TAG);
+        final Holder view = activity.getWindow().getDecorView().findViewWithTag(TAG);
         final View appBar = activity.findViewById(R.id.document__appbar);
         if (view == null || !view.bars._shown || appBar == null || fragment == null) {
             return;
@@ -104,6 +107,7 @@ public final class ReMarkorBackgroundBars {
             appBar.setStateListAnimator(null);
             appBar.setElevation(0);
         }
+        activity.getWindow().setStatusBarColor(barColor);
         activity.findViewById(R.id.toolbar).setBackgroundColor(barColor);
         final View toolbar = fragment.findViewById(R.id.document__fragment__edit__text_actions_bar__scrolling_parent);
         toolbar.setBackgroundColor(barColor);

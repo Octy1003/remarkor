@@ -536,6 +536,6 @@ These look odd but were decided on purpose, so a tester should not report them a
 - **BG-3** Images are read from where they are, nothing is copied. A set with a missing file says “image missing”, and the plain color shows instead.
 - **BG-4** The image for the theme and orientation is used; if missing, the same theme in the other orientation, then the other theme. Sideways, a portrait image is turned or cropped as set. Images fill the area and keep their proportions.
 - **BG-5** There is a default background (none until a set exists; the first set becomes it).
-- **BG-6** “Background”, last in the three-dot menu (editor only, not View mode or a read-only window), picks Default, None or a set. The file remembers it by its path; a deleted set falls back to the default.
-- **BG-7** Backgrounds show behind the editor text, not in View mode. Opening the keyboard does not resize the image.
-- **BG-8** “Show behind bars” (off by default): in a file window the image continues behind the header and toolbar, which get each set’s own bar brightness. The status bar keeps its color. View mode, QuickNote and To-Do have normal bars.
+- **BG-6** “Background”, last in the three-dot menu (not in a read-only window; in View mode only with “Show in View mode”), picks Default, None or a set. The file remembers it by its path; a deleted set falls back to the default.
+- **BG-7** Backgrounds show behind the editor text, and in View mode with “Show in View mode” (off by default). Shared and printed pages never have them. Opening the keyboard does not resize the image.
+- **BG-8** “Show behind bars” (off by default): in a file window the image continues behind the status bar, header and toolbar, which get the set’s bar brightness for the dark or light theme. QuickNote and To-Do have normal bars.

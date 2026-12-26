@@ -31,6 +31,9 @@
     <string name="remarkor_background_light_landscape">Light landscape</string>
     <string name="remarkor_background_bars">Show behind bars</string>
     <string name="remarkor_background_bars_summary">The picture continues behind the header and toolbar of a file window</string>
-    <string name="remarkor_background_bars_brightness">Header and toolbar, when shown behind bars</string>
     <string name="pref_key__remarkor_background_bars" translatable="false">pref_key__remarkor_background_bars</string>
+    <string name="remarkor_background_view">Show in View mode</string>
+    <string name="remarkor_background_bars_dark">Header and toolbar, dark theme</string>
+    <string name="remarkor_background_bars_light">Header and toolbar, light theme</string>
+    <string name="pref_key__remarkor_background_view" translatable="false">pref_key__remarkor_background_view</string>
 </resources>

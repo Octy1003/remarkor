@@ -23,7 +23,9 @@ public final class ReMarkorBackgrounds {
         public final String[] images = {"", "", "", ""}; // In the order of ReMarkorBackgroundRules
         public final int[] dims = new int[4];
         public boolean turn = false;
-        public int bars = 0; // Brightness of the header and toolbar over the picture
+        // Brightness of the header and toolbar over the picture, in the dark and light theme
+        public int barsDark = 0;
+        public int barsLight = 0;
 
         public boolean isImageMissing() {
             for (final String image : images) {
@@ -67,7 +69,8 @@ public final class ReMarkorBackgrounds {
                     set.dims[k] = json.optInt(KEYS[k] + "_dim", json.optInt("dim"));
                 }
                 set.turn = json.optBoolean("turn");
-                set.bars = json.optInt("bars");
+                set.barsDark = json.optInt("bars_dark", json.optInt("bars"));
+                set.barsLight = json.optInt("bars_light", json.optInt("bars"));
                 sets.add(set);
             }
         } catch (JSONException ignored) {
@@ -81,7 +84,8 @@ public final class ReMarkorBackgrounds {
         try {
             for (final Set set : sets) {
                 final JSONObject json = new JSONObject()
-                        .put("id", set.id).put("name", set.name).put("turn", set.turn).put("bars", set.bars);
+                        .put("id", set.id).put("name", set.name).put("turn", set.turn)
+                        .put("bars_dark", set.barsDark).put("bars_light", set.barsLight);
                 for (int k = 0; k < KEYS.length; k++) {
                     json.put(KEYS[k], set.images[k]).put(KEYS[k] + "_dim", set.dims[k]);
                 }

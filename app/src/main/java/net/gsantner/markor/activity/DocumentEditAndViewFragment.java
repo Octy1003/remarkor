@@ -502,8 +502,8 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         // ReMarkor: markers work on the text, so only where it can be edited
         menu.findItem(R.id.action_remarkor_markers).setVisible(isText && !_isPreviewVisible && !_readOnly);
         menu.findItem(R.id.action_remarkor_add_marker).setVisible(isText && !_isPreviewVisible && !_readOnly);
-        menu.findItem(R.id.action_remarkor_background).setVisible(isText && !_isPreviewVisible && !_readOnly
-                && _appSettings.isBackgroundsEnabled()); // ReMarkor
+        menu.findItem(R.id.action_remarkor_background).setVisible(isText && !_readOnly && _appSettings.isBackgroundsEnabled()
+                && (!_isPreviewVisible || _appSettings.isBackgroundInViewMode())); // ReMarkor
 
         menu.findItem(R.id.action_share_pdf).setVisible(true);
         menu.findItem(R.id.action_share_image).setVisible(true);
@@ -858,7 +858,12 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
                 return true;
             }
             case R.id.action_remarkor_background: { // ReMarkor
-                ReMarkorBackgroundDialogs.showForFile(activity, _document.path, this::applyBackground);
+                ReMarkorBackgroundDialogs.showForFile(activity, _document.path, () -> {
+                    applyBackground();
+                    if (_isPreviewVisible) {
+                        updateViewModeText(); // The page is see-through or not
+                    }
+                });
                 return true;
             }
             case R.id.action_remarkor_markers: { // ReMarkor
@@ -1363,8 +1368,9 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         if (_verticalScrollView == null || _hlEditor == null || _document == null || getContext() == null) {
             return;
         }
-        // Not in View mode: the light page is see-through and the picture would show behind it
-        final ReMarkorBackgrounds.Set set = _isPreviewVisible ? null : ReMarkorBackgrounds.forFile(_appSettings, _document.path);
+        // In View mode only when asked for
+        final ReMarkorBackgrounds.Set set = _isPreviewVisible && !_appSettings.isBackgroundInViewMode()
+                ? null : ReMarkorBackgrounds.forFile(_appSettings, _document.path);
         final Activity activity = getActivity();
         // Behind the bars it is drawn by the window, else just behind the editor. QuickNote and To-Do: editor only
         final boolean behindBars = set != null && activity instanceof DocumentActivity && _appSettings.isBackgroundBehindBars();

@@ -27,5 +27,7 @@
     <string name="remarkor_background_light_landscape">Világos, fekvő</string>
     <string name="remarkor_background_bars">Megjelenítés a sávok mögött</string>
     <string name="remarkor_background_bars_summary">A kép a fájlablak fejléce és eszköztára mögött is folytatódik</string>
-    <string name="remarkor_background_bars_brightness">Fejléc és eszköztár, ha a kép mögöttük is látszik</string>
+    <string name="remarkor_background_view">Megjelenítés Nézet módban</string>
+    <string name="remarkor_background_bars_dark">Fejléc és eszköztár, sötét téma</string>
+    <string name="remarkor_background_bars_light">Fejléc és eszköztár, világos téma</string>
 </resources>
