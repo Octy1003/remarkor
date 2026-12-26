@@ -2,7 +2,7 @@
 <!-- Added for ReMarkor: Trash -->
 <resources>
     <string name="remarkor_trash">Kuka</string>
-    <string name="remarkor_trash_setting">Kuka</string>
+    <string name="remarkor_trash_setting">Törölt fájlok a Kukába</string>
     <string name="remarkor_trash_setting_summary">A törölt fájlok a Kukába kerülnek, és ott maradnak, amíg onnan nem törli őket</string>
     <string name="remarkor_trash_empty">A Kuka üres</string>
     <string name="remarkor_trash_restore">Visszaállítás</string>

@@ -67,7 +67,7 @@ These are changed most heavily, or hold build settings. Look at them first after
 | **Back ends the file selection** | `GsFileBrowserFragment` |
 | **Search in the selected items** | `GsFileBrowserFragment`, `MarkorDialogFactory`, `FileSearchEngine`, `remarkor-features.xml` (+ hu, ro) |
 | **No sliding rows when opening a folder** | `GsFileBrowserListAdapter` |
-| **Trash** (file list menu, setting in Features) | `ReMarkorTrash`, `ReMarkorTrashNames`, `ReMarkorTrashDialog`, `ReMarkorTrashSearch`, `remarkor-trash.xml` (+ hu, ro); small edits in `GsFileBrowserFragment`, `filesystem__menu.xml`, `FileSearchEngine`, `SettingsActivity`, `AppSettings`, `preferences_master.xml` |
+| **Trash** (file list menu, own settings page) | `ReMarkorTrash`, `ReMarkorTrashNames`, `ReMarkorTrashDialog`, `ReMarkorTrashSearch`, `remarkor-trash.xml` (+ hu, ro); small edits in `GsFileBrowserFragment`, `filesystem__menu.xml`, `FileSearchEngine`, `SettingsActivity`, `AppSettings`, `preferences_master.xml` |
 | **Markers** (Tools menu, format in settings) | `ReMarkorMarkers` (text rules), `ReMarkorMarkerDialog`, `ReMarkorMarkerFormats`, `ReMarkorDocumentReader`, `remarkor-markers.xml` (+ hu, ro), pin and pinboard icons (Material Symbols); small edits in `DocumentEditAndViewFragment`, `ActionButtonBase`, `TextSearchViewHolder`, `AppSettings`, `SettingsActivity`, `document__edit__menu.xml`, `preferences_master.xml` |
 | **Zen mode** (hide the header while writing) | `MainActivity`, `DocumentActivity`, `DocumentEditAndViewFragment` |
 | **Editor toolbar** (bar colors, one Toolbar entry in the editor menu for off and presets, toolbar presets) | `ActionButtonBase`, `DocumentEditAndViewFragment`, `AppSettings`, `document__edit__menu.xml`, `document__fragment__edit.xml` |

@@ -520,11 +520,11 @@ These look odd but were decided on purpose, so a tester should not report them a
 
 ## 23. Trash
 
-- **TRS-1** Settings > ReMarkor > Features has “Trash”, on by default. Off, “Delete” works as in Markor.
+- **TRS-1** Settings > ReMarkor has a “Trash” page with the switch, on by default. Off, “Delete” works as in Markor.
 - **TRS-2** On, “Delete” in the file list asks “Move to Trash?” and renames the item to `.trashbin-name` in the same folder (`.trashbin~2-name` and so on if taken). There is no second button for deleting for good. Trashed items are kept until deleted from the Trash.
-- **TRS-3** The file list menu (nothing selected) has “Trash” below “Settings”, also while the setting is off as long as items are listed. It lists trashed items with their folder, newest first, with Restore and Delete forever.
+- **TRS-3** The file list menu (nothing selected) has “Trash” below “Settings”, also while the setting is off as long as items are listed. It lists trashed items with their folder, newest first, with Select all (again: none), Restore and Delete forever.
 - **TRS-4** Restore gives back the old name, with a number if that name is in use again. Delete forever asks first.
 - **TRS-5** A trashed folder is renamed as a whole. What was trashed inside it stays trashed, is listed again once the folder is restored, and is deleted with the folder.
-- **TRS-6** Under the Trash switch are two buttons that search all of the internal storage, or all of the SD card, for trashed items, for example after a folder was renamed or moved. A message says how many were added.
+- **TRS-6** The “Trash” page has two buttons that search all of the internal storage, or all of the SD card, for trashed items, for example after a folder was renamed or moved. A message says how many were added.
 - **TRS-7** With hidden files shown, deleting something that is in the Trash deletes it for good.
 - **TRS-8** Trashed items are left out of file search and of the snippet list. If renaming fails, nothing is deleted and a message says so.

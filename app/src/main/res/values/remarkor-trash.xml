@@ -2,7 +2,7 @@
 <!-- Added for ReMarkor: Trash -->
 <resources>
     <string name="remarkor_trash">Trash</string>
-    <string name="remarkor_trash_setting">Trash</string>
+    <string name="remarkor_trash_setting">Move deleted files to the Trash</string>
     <string name="remarkor_trash_setting_summary">Deleting moves files to the Trash, where they stay until you delete them there</string>
     <string name="remarkor_trash_empty">The Trash is empty</string>
     <string name="remarkor_trash_restore">Restore</string>
@@ -21,4 +21,5 @@
     <string name="remarkor_trash_no_sd">No SD card found</string>
     <string name="pref_key__remarkor_trash_search_internal" translatable="false">pref_key__remarkor_trash_search_internal</string>
     <string name="pref_key__remarkor_trash_search_sd" translatable="false">pref_key__remarkor_trash_search_sd</string>
+    <string name="pref_key__remarkor_trash_screen" translatable="false">pref_key__remarkor_trash_screen</string>
 </resources>

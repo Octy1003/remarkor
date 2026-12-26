@@ -2,7 +2,7 @@
 <!-- Added for ReMarkor: Trash -->
 <resources>
     <string name="remarkor_trash">Coș de gunoi</string>
-    <string name="remarkor_trash_setting">Coș de gunoi</string>
+    <string name="remarkor_trash_setting">Mută fișierele șterse în coș</string>
     <string name="remarkor_trash_setting_summary">Fișierele șterse ajung în coșul de gunoi și rămân acolo până le ștergeți de acolo</string>
     <string name="remarkor_trash_empty">Coșul de gunoi este gol</string>
     <string name="remarkor_trash_restore">Restaurează</string>

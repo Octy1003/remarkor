@@ -48,10 +48,22 @@ public final class ReMarkorTrashDialog {
         }
         final AlertDialog dialog = builder
                 .setMultiChoiceItems(rows, ticked, (d, which, checked) -> ticked[which] = checked)
+                .setNeutralButton(R.string.select_all, null)
                 .setNegativeButton(R.string.remarkor_trash_delete_forever, null)
                 .setPositiveButton(R.string.remarkor_trash_restore, null)
                 .show();
         // Set afterwards, so that with nothing ticked the dialog stays open
+        // Ticks everything, or nothing when everything is ticked already
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener(v -> {
+            boolean all = true;
+            for (final boolean one : ticked) {
+                all &= one;
+            }
+            for (int i = 0; i < ticked.length; i++) {
+                ticked[i] = !all;
+                dialog.getListView().setItemChecked(i, !all);
+            }
+        });
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             final List<File> picked = picked(activity, files, ticked);
             if (!picked.isEmpty()) {

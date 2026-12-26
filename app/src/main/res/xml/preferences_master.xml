@@ -120,26 +120,6 @@
         </PreferenceCategory>
 
         <PreferenceCategory android:title="@string/features">
-            <!-- ReMarkor: Trash -->
-            <CheckBoxPreference
-                android:defaultValue="true"
-                android:icon="@drawable/ic_delete_black_24dp"
-                android:key="@string/pref_key__remarkor_trash"
-                android:summary="@string/remarkor_trash_setting_summary"
-                android:title="@string/remarkor_trash_setting" />
-
-            <Preference
-                android:icon="@drawable/ic_search_black_24dp"
-                android:key="@string/pref_key__remarkor_trash_search_internal"
-                android:persistent="false"
-                android:title="@string/remarkor_trash_search_internal" />
-
-            <Preference
-                android:icon="@drawable/ic_search_black_24dp"
-                android:key="@string/pref_key__remarkor_trash_search_sd"
-                android:persistent="false"
-                android:title="@string/remarkor_trash_search_sd" />
-
             <!-- ReMarkor: Copy path in the folder menu -->
             <CheckBoxPreference
                 android:defaultValue="true"
@@ -212,6 +192,32 @@
                 android:defaultValue="true"
                 android:key="@string/pref_key__remarkor_marker_h3"
                 android:title="@string/remarkor_marker_show_h3" />
+        </PreferenceScreen>
+
+        <!-- ReMarkor: Trash -->
+        <PreferenceScreen
+            android:icon="@drawable/ic_delete_black_24dp"
+            android:key="@string/pref_key__remarkor_trash_screen"
+            android:title="@string/remarkor_trash">
+
+            <CheckBoxPreference
+                android:defaultValue="true"
+                android:icon="@drawable/ic_delete_black_24dp"
+                android:key="@string/pref_key__remarkor_trash"
+                android:summary="@string/remarkor_trash_setting_summary"
+                android:title="@string/remarkor_trash_setting" />
+
+            <Preference
+                android:icon="@drawable/ic_search_black_24dp"
+                android:key="@string/pref_key__remarkor_trash_search_internal"
+                android:persistent="false"
+                android:title="@string/remarkor_trash_search_internal" />
+
+            <Preference
+                android:icon="@drawable/ic_search_black_24dp"
+                android:key="@string/pref_key__remarkor_trash_search_sd"
+                android:persistent="false"
+                android:title="@string/remarkor_trash_search_sd" />
         </PreferenceScreen>
 
         <!-- Widget: the file widget and its limits -->
