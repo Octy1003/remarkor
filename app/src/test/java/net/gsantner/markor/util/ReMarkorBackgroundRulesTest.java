@@ -11,19 +11,25 @@ public class ReMarkorBackgroundRulesTest {
 
     @Test
     public void choosesThePicture() {
-        assertEquals("a", ReMarkorBackgroundRules.picture("a", "", "", true, true));
-        assertEquals("d", ReMarkorBackgroundRules.picture("a", "d", "", true, false));
-        assertEquals("a", ReMarkorBackgroundRules.picture("a", "d", "", false, false));
-        assertEquals("w", ReMarkorBackgroundRules.picture("a", "d", "w", true, true));
-        assertEquals("d", ReMarkorBackgroundRules.picture("a", "d", "w", true, false));
+        final String[] all = {"dp", "lp", "dl", "ll"};
+        assertEquals(0, ReMarkorBackgroundRules.choose(all, true, false));
+        assertEquals(1, ReMarkorBackgroundRules.choose(all, false, false));
+        assertEquals(2, ReMarkorBackgroundRules.choose(all, true, true));
+        assertEquals(3, ReMarkorBackgroundRules.choose(all, false, true));
+        // Same theme comes before same orientation
+        assertEquals(0, ReMarkorBackgroundRules.choose(new String[]{"dp", "", "", "ll"}, true, true));
+        assertEquals(3, ReMarkorBackgroundRules.choose(new String[]{"", "", "", "ll"}, true, false));
+        assertEquals(1, ReMarkorBackgroundRules.choose(new String[]{"", "lp", "", ""}, true, true));
+        assertEquals(-1, ReMarkorBackgroundRules.choose(new String[]{"", "", "", ""}, true, true));
     }
 
     @Test
-    public void turnsOnlyWhenSidewaysWithoutAHorizontalPicture() {
-        assertTrue(ReMarkorBackgroundRules.turned("", true, true));
-        assertFalse(ReMarkorBackgroundRules.turned("", true, false));
-        assertFalse(ReMarkorBackgroundRules.turned("", false, true));
-        assertFalse(ReMarkorBackgroundRules.turned("w", true, true));
+    public void turnsOnlyPortraitPicturesSideways() {
+        assertTrue(ReMarkorBackgroundRules.turned(0, true, true));
+        assertTrue(ReMarkorBackgroundRules.turned(1, true, true));
+        assertFalse(ReMarkorBackgroundRules.turned(2, true, true));
+        assertFalse(ReMarkorBackgroundRules.turned(0, true, false));
+        assertFalse(ReMarkorBackgroundRules.turned(0, false, true));
     }
 
     @Test

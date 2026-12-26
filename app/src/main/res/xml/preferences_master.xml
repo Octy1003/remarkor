@@ -163,6 +163,31 @@
                 android:summary="%1$s"
                 android:title="@string/window_markers" />
 
+            <!-- ReMarkor: Trash -->
+            <PreferenceScreen
+                android:icon="@drawable/ic_delete_black_24dp"
+                android:key="@string/pref_key__remarkor_trash_screen"
+                android:title="@string/remarkor_trash">
+
+                <CheckBoxPreference
+                    android:defaultValue="true"
+                    android:icon="@drawable/ic_delete_black_24dp"
+                    android:key="@string/pref_key__remarkor_trash"
+                    android:summary="@string/remarkor_trash_setting_summary"
+                    android:title="@string/remarkor_trash_setting" />
+
+                <Preference
+                    android:icon="@drawable/ic_search_black_24dp"
+                    android:key="@string/pref_key__remarkor_trash_search_internal"
+                    android:persistent="false"
+                    android:title="@string/remarkor_trash_search_internal" />
+
+                <Preference
+                    android:icon="@drawable/ic_search_black_24dp"
+                    android:key="@string/pref_key__remarkor_trash_search_sd"
+                    android:persistent="false"
+                    android:title="@string/remarkor_trash_search_sd" />
+            </PreferenceScreen>
         </PreferenceCategory>
 
         <!-- ReMarkor: markers -->
@@ -194,32 +219,6 @@
                 android:title="@string/remarkor_marker_show_h3" />
         </PreferenceScreen>
 
-        <!-- ReMarkor: Trash -->
-        <PreferenceScreen
-            android:icon="@drawable/ic_delete_black_24dp"
-            android:key="@string/pref_key__remarkor_trash_screen"
-            android:title="@string/remarkor_trash">
-
-            <CheckBoxPreference
-                android:defaultValue="true"
-                android:icon="@drawable/ic_delete_black_24dp"
-                android:key="@string/pref_key__remarkor_trash"
-                android:summary="@string/remarkor_trash_setting_summary"
-                android:title="@string/remarkor_trash_setting" />
-
-            <Preference
-                android:icon="@drawable/ic_search_black_24dp"
-                android:key="@string/pref_key__remarkor_trash_search_internal"
-                android:persistent="false"
-                android:title="@string/remarkor_trash_search_internal" />
-
-            <Preference
-                android:icon="@drawable/ic_search_black_24dp"
-                android:key="@string/pref_key__remarkor_trash_search_sd"
-                android:persistent="false"
-                android:title="@string/remarkor_trash_search_sd" />
-        </PreferenceScreen>
-
         <!-- ReMarkor: background pictures behind the editor -->
         <PreferenceScreen
             android:icon="@drawable/ic_image_black_24dp"
@@ -232,6 +231,13 @@
                 android:key="@string/pref_key__remarkor_backgrounds"
                 android:summary="@string/remarkor_backgrounds_summary"
                 android:title="@string/remarkor_backgrounds_switch" />
+
+            <CheckBoxPreference
+                android:defaultValue="false"
+                android:dependency="@string/pref_key__remarkor_backgrounds"
+                android:key="@string/pref_key__remarkor_background_bars"
+                android:summary="@string/remarkor_background_bars_summary"
+                android:title="@string/remarkor_background_bars" />
 
             <Preference
                 android:dependency="@string/pref_key__remarkor_backgrounds"

@@ -40,10 +40,11 @@ public class ReMarkorBackgroundView extends View {
         _set = set;
         final boolean landscape = getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
         final boolean dark = GsContextUtils.instance.isDarkModeEnabled(getContext());
-        final String path = ReMarkorBackgroundRules.picture(set.main, set.dark, set.wide, dark, landscape);
-        final boolean turned = ReMarkorBackgroundRules.turned(set.wide, set.turn, landscape);
+        final int chosen = ReMarkorBackgroundRules.choose(set.images, dark, landscape);
+        final String path = chosen < 0 ? "" : set.images[chosen];
+        final boolean turned = ReMarkorBackgroundRules.turned(chosen, set.turn, landscape);
         _color = color;
-        _dimColor = ReMarkorBackgroundRules.dimColor(set.dim);
+        _dimColor = ReMarkorBackgroundRules.dimColor(chosen < 0 ? 0 : set.dims[chosen]);
         setVisibility(VISIBLE);
         invalidate();
 

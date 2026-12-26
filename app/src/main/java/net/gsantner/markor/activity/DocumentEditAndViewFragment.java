@@ -54,6 +54,7 @@ import net.gsantner.markor.format.TextConverterBase;
 import net.gsantner.markor.frontend.DraggableScrollbarScrollView;
 import net.gsantner.markor.frontend.FileInfoDialog;
 import net.gsantner.markor.frontend.MarkorDialogFactory;
+import net.gsantner.markor.frontend.ReMarkorBackgroundBars; // ReMarkor
 import net.gsantner.markor.frontend.ReMarkorBackgroundDialogs; // ReMarkor
 import net.gsantner.markor.frontend.ReMarkorBackgroundView; // ReMarkor
 import net.gsantner.markor.frontend.ReMarkorMarkerDialog; // ReMarkor
@@ -1364,18 +1365,28 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         }
         // Not in View mode: the light page is see-through and the picture would show behind it
         final ReMarkorBackgrounds.Set set = _isPreviewVisible ? null : ReMarkorBackgrounds.forFile(_appSettings, _document.path);
+        final Activity activity = getActivity();
+        // Behind the bars it is drawn by the window, else just behind the editor. QuickNote and To-Do: editor only
+        final boolean behindBars = set != null && activity instanceof DocumentActivity && _appSettings.isBackgroundBehindBars();
+        final int color = _appSettings.getEditorBackgroundColor();
+        if (behindBars) {
+            ReMarkorBackgroundBars.show(activity, getView(), set, color);
+        } else if (activity != null) {
+            ReMarkorBackgroundBars.hide(activity, getView());
+        }
         if (set == null && _backgroundView == null) {
+            _hlEditor.setBackgroundColor(color);
+            _editorHolder.setBackgroundColor(color);
             return;
         }
-        final int color = _appSettings.getEditorBackgroundColor();
-        if (_backgroundView == null) {
-            _backgroundView = new ReMarkorBackgroundView(getContext());
-            ((ViewGroup) _verticalScrollView.getParent()).addView(_backgroundView, 0,
-                    new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        }
-        if (set != null) {
+        if (set != null && !behindBars) {
+            if (_backgroundView == null) {
+                _backgroundView = new ReMarkorBackgroundView(getContext());
+                ((ViewGroup) _verticalScrollView.getParent()).addView(_backgroundView, 0,
+                        new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            }
             _backgroundView.show(set, color);
-        } else {
+        } else if (_backgroundView != null) {
             _backgroundView.setVisibility(View.GONE);
         }
         _hlEditor.setBackgroundColor(set != null ? Color.TRANSPARENT : color);
@@ -1606,6 +1617,9 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         }
         _webView = null;
         _backgroundView = null; // ReMarkor
+        if (getActivity() != null) {
+            ReMarkorBackgroundBars.hide(getActivity(), getView()); // ReMarkor
+        }
         _webViewClient = null;
         _searchResultTextView = null;
         if (_hlEditor != null) {

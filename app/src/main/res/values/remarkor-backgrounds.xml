@@ -15,17 +15,22 @@
     <string name="remarkor_background_use_default">Default (%1$s)</string>
     <string name="remarkor_background_missing">%1$s (image missing)</string>
     <string name="remarkor_background_name">Set name</string>
-    <string name="remarkor_background_image">Image</string>
-    <string name="remarkor_background_dark_image">Dark theme image (optional)</string>
-    <string name="remarkor_background_wide_image">Horizontal image (optional)</string>
     <string name="remarkor_background_clear">Clear</string>
     <string name="remarkor_background_dim_off">Not dimmed</string>
     <string name="remarkor_background_darker">Darker: %1$d%%</string>
     <string name="remarkor_background_lighter">Lighter: %1$d%%</string>
-    <string name="remarkor_background_turn">Turn the image when the phone is sideways</string>
+    <string name="remarkor_background_turn">Turn portrait images when the phone is sideways</string>
     <string name="remarkor_background_need_image">Select an image first</string>
     <string name="pref_key__remarkor_background_screen" translatable="false">pref_key__remarkor_background_screen</string>
     <string name="pref_key__remarkor_backgrounds" translatable="false">pref_key__remarkor_backgrounds</string>
     <string name="pref_key__remarkor_background_sets" translatable="false">pref_key__remarkor_background_sets</string>
     <string name="pref_key__remarkor_background_default" translatable="false">pref_key__remarkor_background_default</string>
+    <string name="remarkor_background_dark_portrait">Dark portrait</string>
+    <string name="remarkor_background_light_portrait">Light portrait</string>
+    <string name="remarkor_background_dark_landscape">Dark landscape</string>
+    <string name="remarkor_background_light_landscape">Light landscape</string>
+    <string name="remarkor_background_bars">Show behind bars</string>
+    <string name="remarkor_background_bars_summary">The picture continues behind the header and toolbar of a file window</string>
+    <string name="remarkor_background_bars_brightness">Header and toolbar, when shown behind bars</string>
+    <string name="pref_key__remarkor_background_bars" translatable="false">pref_key__remarkor_background_bars</string>
 </resources>

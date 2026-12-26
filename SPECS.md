@@ -520,7 +520,7 @@ These look odd but were decided on purpose, so a tester should not report them a
 
 ## 23. Trash
 
-- **TRS-1** Settings > ReMarkor has a “Trash” page with the switch, on by default. Off, “Delete” works as in Markor.
+- **TRS-1** Settings > ReMarkor has a “Trash” page, last under Features, with the switch, on by default. Off, “Delete” works as in Markor.
 - **TRS-2** On, “Delete” in the file list asks “Move to Trash?” and renames the item to `.trashbin-name` in the same folder (`.trashbin~2-name` and so on if taken). There is no second button for deleting for good. Trashed items are kept until deleted from the Trash.
 - **TRS-3** The file list menu (nothing selected) has “Trash” below “Settings”, also while the setting is off as long as items are listed. It lists trashed items with their folder, newest first, with Select all (again: none), Restore and Delete forever.
 - **TRS-4** Restore gives back the old name, with a number if that name is in use again. Delete forever asks first.
@@ -532,9 +532,10 @@ These look odd but were decided on purpose, so a tester should not report them a
 ## 24. Backgrounds
 
 - **BG-1** Settings > ReMarkor has a “Backgrounds” page. The switch is off by default. Off, there is no menu entry and every file has the plain background; sets and choices are kept.
-- **BG-2** A set has a name and one image (required), optionally a dark theme image and a horizontal image, a dim from 80% darker to 80% lighter, and “Turn the image when the phone is sideways” (off).
+- **BG-2** A set has a name and four images: dark portrait, light portrait, dark landscape, light landscape. At least one is required. Each has its own brightness, from 80% darker to 80% lighter. “Turn portrait images when the phone is sideways” is off by default.
 - **BG-3** Images are read from where they are, nothing is copied. A set with a missing file says “image missing”, and the plain color shows instead.
-- **BG-4** Sideways, the horizontal image is used if there is one, also in the dark theme; otherwise the image for the theme, turned or cropped as set. Images fill the area and keep their proportions.
+- **BG-4** The image for the theme and orientation is used; if missing, the same theme in the other orientation, then the other theme. Sideways, a portrait image is turned or cropped as set. Images fill the area and keep their proportions.
 - **BG-5** There is a default background (none until a set exists; the first set becomes it).
-- **BG-6** File settings > Background (editor only, not View mode or a read-only window) picks Default, None or a set. The file remembers it by its path; a deleted set falls back to the default.
+- **BG-6** “Background”, last in the three-dot menu (editor only, not View mode or a read-only window), picks Default, None or a set. The file remembers it by its path; a deleted set falls back to the default.
 - **BG-7** Backgrounds show behind the editor text, not in View mode. Opening the keyboard does not resize the image.
+- **BG-8** “Show behind bars” (off by default): in a file window the image continues behind the header and toolbar, which get each set’s own bar brightness. The status bar keeps its color. View mode, QuickNote and To-Do have normal bars.

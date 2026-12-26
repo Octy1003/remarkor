@@ -8,18 +8,29 @@ public final class ReMarkorBackgroundRules {
     private ReMarkorBackgroundRules() {
     }
 
-    /** The horizontal picture when sideways, else the dark one in the dark theme, else the main one */
-    public static String picture(final String main, final String dark, final String wide,
-                                 final boolean darkTheme, final boolean landscape) {
-        if (landscape && !wide.isEmpty()) {
-            return wide;
+    // The four pictures of a set, in the order they are listed. Bit 0: light theme, bit 1: sideways
+    public static final int DARK_PORTRAIT = 0;
+    public static final int LIGHT_PORTRAIT = 1;
+    public static final int DARK_LANDSCAPE = 2;
+    public static final int LIGHT_LANDSCAPE = 3;
+
+    /**
+     * Which of the four is shown: the one for this theme and way of holding the phone, else the
+     * same theme the other way, else the other theme. -1 if there is no picture at all
+     */
+    public static int choose(final String[] pictures, final boolean darkTheme, final boolean landscape) {
+        final int wanted = (landscape ? DARK_LANDSCAPE : DARK_PORTRAIT) + (darkTheme ? 0 : 1);
+        for (final int candidate : new int[]{wanted, wanted ^ 2, wanted ^ 1, wanted ^ 3}) {
+            if (!pictures[candidate].isEmpty()) {
+                return candidate;
+            }
         }
-        return darkTheme && !dark.isEmpty() ? dark : main;
+        return -1;
     }
 
-    /** Turned by 90 degrees: only sideways, without a horizontal picture, and when asked for */
-    public static boolean turned(final String wide, final boolean turn, final boolean landscape) {
-        return turn && landscape && wide.isEmpty();
+    /** Turned by 90 degrees: only sideways, when a portrait picture is used there, and when asked for */
+    public static boolean turned(final int chosen, final boolean turn, final boolean landscape) {
+        return turn && landscape && chosen < DARK_LANDSCAPE;
     }
 
     /** Laid over the picture: black below zero, white above, nothing at zero */

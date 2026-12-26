@@ -2,6 +2,7 @@
 package net.gsantner.markor.frontend;
 
 import android.app.Activity;
+import android.graphics.Typeface;
 import android.text.InputType;
 import android.widget.Button;
 import android.widget.CheckBox;
@@ -117,7 +118,7 @@ public final class ReMarkorBackgroundDialogs {
         return set.isImageMissing() ? activity.getString(R.string.remarkor_background_missing, set.name) : set.name;
     }
 
-    // One set: its name, pictures, dimming and turning. Nothing is stored before "OK"
+    // One set: its name, four pictures with their brightness, and turning. Nothing is stored before "OK"
     private static void edit(final Activity activity, final FragmentManager fragments,
                              final ReMarkorBackgrounds.Set existing, final Runnable changed) {
         final AppSettings settings = AppSettings.get(activity);
@@ -134,37 +135,21 @@ public final class ReMarkorBackgroundDialogs {
         name.setText(set.name);
         root.addView(name);
 
-        picture(activity, fragments, root, R.string.remarkor_background_image, false, set.main, path -> set.main = path);
-        picture(activity, fragments, root, R.string.remarkor_background_dark_image, true, set.dark, path -> set.dark = path);
-        picture(activity, fragments, root, R.string.remarkor_background_wide_image, true, set.wide, path -> set.wide = path);
+        final int[] titles = {R.string.remarkor_background_dark_portrait, R.string.remarkor_background_light_portrait,
+                R.string.remarkor_background_dark_landscape, R.string.remarkor_background_light_landscape};
+        final SeekBar[] dims = new SeekBar[titles.length];
+        for (int i = 0; i < titles.length; i++) {
+            final int slot = i;
+            picture(activity, fragments, root, titles[i], set.images[i], path -> set.images[slot] = path);
+            dims[i] = dimSlider(activity, root, set.dims[i]);
+        }
 
-        final TextView dimLabel = new TextView(activity);
-        dimLabel.setPadding(0, pad, 0, 0);
-        final SeekBar dim = new SeekBar(activity);
-        dim.setMax(2 * ReMarkorBackgroundRules.MAX_DIM);
-        dim.setProgress(set.dim + ReMarkorBackgroundRules.MAX_DIM);
-        final Runnable showDim = () -> {
-            final int value = dim.getProgress() - ReMarkorBackgroundRules.MAX_DIM;
-            dimLabel.setText(value == 0 ? activity.getString(R.string.remarkor_background_dim_off)
-                    : activity.getString(value < 0 ? R.string.remarkor_background_darker : R.string.remarkor_background_lighter, Math.abs(value)));
-        };
-        showDim.run();
-        dim.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(final SeekBar bar, final int progress, final boolean fromUser) {
-                showDim.run();
-            }
-
-            @Override
-            public void onStartTrackingTouch(final SeekBar bar) {
-            }
-
-            @Override
-            public void onStopTrackingTouch(final SeekBar bar) {
-            }
-        });
-        root.addView(dimLabel);
-        root.addView(dim);
+        final TextView barsTitle = new TextView(activity);
+        barsTitle.setText(R.string.remarkor_background_bars_brightness);
+        barsTitle.setPadding(0, pad, 0, 0);
+        barsTitle.setTypeface(barsTitle.getTypeface(), Typeface.BOLD);
+        root.addView(barsTitle);
+        final SeekBar bars = dimSlider(activity, root, set.bars);
 
         final CheckBox turn = new CheckBox(activity);
         turn.setText(R.string.remarkor_background_turn);
@@ -194,17 +179,20 @@ public final class ReMarkorBackgroundDialogs {
         final AlertDialog dialog = builder.show();
         // Set afterwards, so the dialog stays open while there is no picture
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
-            if (set.main.isEmpty()) {
+            if (set.firstImage().isEmpty()) {
                 Toast.makeText(activity, R.string.remarkor_background_need_image, Toast.LENGTH_SHORT).show();
                 return;
             }
             final List<ReMarkorBackgrounds.Set> sets = ReMarkorBackgrounds.load(settings);
             set.name = name.getText().toString().trim();
             if (set.name.isEmpty()) {
-                set.name = new File(set.main).getName();
+                set.name = new File(set.firstImage()).getName();
             }
-            set.dim = dim.getProgress() - ReMarkorBackgroundRules.MAX_DIM;
+            for (int i = 0; i < dims.length; i++) {
+                set.dims[i] = dims[i].getProgress() - ReMarkorBackgroundRules.MAX_DIM;
+            }
             set.turn = turn.isChecked();
+            set.bars = bars.getProgress() - ReMarkorBackgroundRules.MAX_DIM;
             final ReMarkorBackgrounds.Set old = ReMarkorBackgrounds.byId(sets, set.id);
             if (old != null) {
                 sets.set(sets.indexOf(old), set);
@@ -225,14 +213,15 @@ public final class ReMarkorBackgroundDialogs {
         void path(String path);
     }
 
-    // A row: what the picture is for, its file name, "Select" and (for the optional ones) "Clear"
+    // What the picture is for, its file name, "Select" and "Clear"
     private static void picture(final Activity activity, final FragmentManager fragments, final LinearLayout root,
-                                final @StringRes int title, final boolean optional, final String current, final Chosen chosen) {
+                                final @StringRes int title, final String current, final Chosen chosen) {
         final TextView text = new TextView(activity);
         final Chosen show = path -> text.setText(activity.getString(title) + ": "
                 + (path.isEmpty() ? "–" : new File(path).getName()));
         show.path(current);
-        text.setPadding(0, root.getPaddingLeft() / 2, 0, 0);
+        text.setPadding(0, root.getPaddingLeft(), 0, 0);
+        text.setTypeface(text.getTypeface(), Typeface.BOLD);
         root.addView(text);
 
         final LinearLayout buttons = new LinearLayout(activity);
@@ -251,15 +240,44 @@ public final class ReMarkorBackgroundDialogs {
                 }, fragments, activity,
                 (context, file) -> file != null && (file.isDirectory() || isPicture(file.getName()))));
         buttons.addView(select);
-        if (optional) {
-            final Button clear = button(activity, R.string.remarkor_background_clear);
-            clear.setOnClickListener(v -> {
-                chosen.path("");
-                show.path("");
-            });
-            buttons.addView(clear);
-        }
+        final Button clear = button(activity, R.string.remarkor_background_clear);
+        clear.setOnClickListener(v -> {
+            chosen.path("");
+            show.path("");
+        });
+        buttons.addView(clear);
         root.addView(buttons);
+    }
+
+    // The brightness of one picture, from darker to lighter
+    private static SeekBar dimSlider(final Activity activity, final LinearLayout root, final int current) {
+        final TextView label = new TextView(activity);
+        final SeekBar dim = new SeekBar(activity);
+        dim.setMax(2 * ReMarkorBackgroundRules.MAX_DIM);
+        dim.setProgress(current + ReMarkorBackgroundRules.MAX_DIM);
+        final Runnable show = () -> {
+            final int value = dim.getProgress() - ReMarkorBackgroundRules.MAX_DIM;
+            label.setText(value == 0 ? activity.getString(R.string.remarkor_background_dim_off)
+                    : activity.getString(value < 0 ? R.string.remarkor_background_darker : R.string.remarkor_background_lighter, Math.abs(value)));
+        };
+        show.run();
+        dim.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(final SeekBar bar, final int progress, final boolean fromUser) {
+                show.run();
+            }
+
+            @Override
+            public void onStartTrackingTouch(final SeekBar bar) {
+            }
+
+            @Override
+            public void onStopTrackingTouch(final SeekBar bar) {
+            }
+        });
+        root.addView(label);
+        root.addView(dim);
+        return dim;
     }
 
     private static Button button(final Activity activity, final @StringRes int text) {

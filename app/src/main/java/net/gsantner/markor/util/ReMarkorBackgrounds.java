@@ -20,18 +20,33 @@ public final class ReMarkorBackgrounds {
     public static final class Set {
         public String id = String.valueOf(System.currentTimeMillis());
         public String name = "";
-        public String main = "";
-        public String dark = "";
-        public String wide = "";
-        public int dim = 0;
+        public final String[] images = {"", "", "", ""}; // In the order of ReMarkorBackgroundRules
+        public final int[] dims = new int[4];
         public boolean turn = false;
+        public int bars = 0; // Brightness of the header and toolbar over the picture
 
         public boolean isImageMissing() {
-            return !new File(main).isFile()
-                    || (!dark.isEmpty() && !new File(dark).isFile())
-                    || (!wide.isEmpty() && !new File(wide).isFile());
+            for (final String image : images) {
+                if (!image.isEmpty() && !new File(image).isFile()) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        /** The first picture there is, "" if none */
+        public String firstImage() {
+            for (final String image : images) {
+                if (!image.isEmpty()) {
+                    return image;
+                }
+            }
+            return "";
         }
     }
+
+    // Saved names of the four pictures; their brightness has "_dim" added
+    private static final String[] KEYS = {"dark_portrait", "light_portrait", "dark_landscape", "light_landscape"};
 
     private ReMarkorBackgrounds() {
     }
@@ -45,11 +60,14 @@ public final class ReMarkorBackgrounds {
                 final Set set = new Set();
                 set.id = json.getString("id");
                 set.name = json.optString("name");
-                set.main = json.optString("main");
-                set.dark = json.optString("dark");
-                set.wide = json.optString("wide");
-                set.dim = json.optInt("dim");
+                // Sets saved by the first test build had one main, dark and horizontal picture and one dim
+                final String[] old = {json.optString("dark"), json.optString("main"), "", json.optString("wide")};
+                for (int k = 0; k < KEYS.length; k++) {
+                    set.images[k] = json.optString(KEYS[k], old[k]);
+                    set.dims[k] = json.optInt(KEYS[k] + "_dim", json.optInt("dim"));
+                }
                 set.turn = json.optBoolean("turn");
+                set.bars = json.optInt("bars");
                 sets.add(set);
             }
         } catch (JSONException ignored) {
@@ -62,10 +80,12 @@ public final class ReMarkorBackgrounds {
         final JSONArray array = new JSONArray();
         try {
             for (final Set set : sets) {
-                array.put(new JSONObject()
-                        .put("id", set.id).put("name", set.name).put("main", set.main)
-                        .put("dark", set.dark).put("wide", set.wide)
-                        .put("dim", set.dim).put("turn", set.turn));
+                final JSONObject json = new JSONObject()
+                        .put("id", set.id).put("name", set.name).put("turn", set.turn).put("bars", set.bars);
+                for (int k = 0; k < KEYS.length; k++) {
+                    json.put(KEYS[k], set.images[k]).put(KEYS[k] + "_dim", set.dims[k]);
+                }
+                array.put(json);
             }
         } catch (JSONException e) {
             return; // Cannot happen with these values; keep what was saved

@@ -15,13 +15,17 @@
     <string name="remarkor_background_use_default">Alapértelmezett (%1$s)</string>
     <string name="remarkor_background_missing">%1$s (hiányzó kép)</string>
     <string name="remarkor_background_name">Készlet neve</string>
-    <string name="remarkor_background_image">Kép</string>
-    <string name="remarkor_background_dark_image">Kép sötét témához (nem kötelező)</string>
-    <string name="remarkor_background_wide_image">Fekvő kép (nem kötelező)</string>
     <string name="remarkor_background_clear">Törlés</string>
     <string name="remarkor_background_dim_off">Nincs halványítás</string>
     <string name="remarkor_background_darker">Sötétebb: %1$d%%</string>
     <string name="remarkor_background_lighter">Világosabb: %1$d%%</string>
-    <string name="remarkor_background_turn">A kép elforgatása fekvő telefonnál</string>
+    <string name="remarkor_background_turn">Az álló képek elforgatása fekvő telefonnál</string>
     <string name="remarkor_background_need_image">Először válasszon képet</string>
+    <string name="remarkor_background_dark_portrait">Sötét, álló</string>
+    <string name="remarkor_background_light_portrait">Világos, álló</string>
+    <string name="remarkor_background_dark_landscape">Sötét, fekvő</string>
+    <string name="remarkor_background_light_landscape">Világos, fekvő</string>
+    <string name="remarkor_background_bars">Megjelenítés a sávok mögött</string>
+    <string name="remarkor_background_bars_summary">A kép a fájlablak fejléce és eszköztára mögött is folytatódik</string>
+    <string name="remarkor_background_bars_brightness">Fejléc és eszköztár, ha a kép mögöttük is látszik</string>
 </resources>
