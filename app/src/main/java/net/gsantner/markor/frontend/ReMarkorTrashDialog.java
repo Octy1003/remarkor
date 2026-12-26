@@ -14,22 +14,17 @@ import net.gsantner.markor.util.ReMarkorTrashNames;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Set;
 
-/** What is in the Trash: restore it, delete it for good, or look for more. */
+/** What is in the Trash: restore it or delete it for good. */
 public final class ReMarkorTrashDialog {
     private static final int DIALOG_STYLE = R.style.Theme_AppCompat_DayNight_Dialog_Rounded;
 
     private ReMarkorTrashDialog() {
     }
 
-    /**
-     * @param currentFolder also searched by "Find", may be null
-     * @param changed       runs on the main thread after files were restored or deleted
-     */
-    public static void show(final Activity activity, final File currentFolder, final Runnable changed) {
+    /** @param changed runs on the main thread after files were restored or deleted */
+    public static void show(final Activity activity, final Runnable changed) {
         final List<File> files = ReMarkorTrash.list(activity);
         Collections.reverse(files); // Newest first
         final String notebook = AppSettings.get(activity).getNotebookDirectory().getAbsolutePath();
@@ -46,8 +41,7 @@ public final class ReMarkorTrashDialog {
 
         final boolean[] ticked = new boolean[rows.length];
         final AlertDialog.Builder builder = new AlertDialog.Builder(activity, DIALOG_STYLE)
-                .setTitle(R.string.remarkor_trash)
-                .setNeutralButton(R.string.remarkor_trash_find, (d, w) -> find(activity, currentFolder, changed));
+                .setTitle(R.string.remarkor_trash);
         if (rows.length == 0) {
             builder.setMessage(R.string.remarkor_trash_empty).setPositiveButton(android.R.string.ok, null).show();
             return;
@@ -110,22 +104,6 @@ public final class ReMarkorTrashDialog {
                     Toast.makeText(activity, R.string.remarkor_trash_failed, Toast.LENGTH_LONG).show();
                 }
                 changed.run();
-            });
-        }).start();
-    }
-
-    private static void find(final Activity activity, final File currentFolder, final Runnable changed) {
-        final Set<File> roots = new LinkedHashSet<>();
-        roots.add(AppSettings.get(activity).getNotebookDirectory());
-        if (currentFolder != null && !ReMarkorTrashNames.isInTrash(currentFolder)) {
-            roots.add(currentFolder);
-        }
-        new Thread(() -> {
-            ReMarkorTrash.find(activity, roots);
-            activity.runOnUiThread(() -> {
-                if (!activity.isFinishing()) {
-                    show(activity, currentFolder, changed);
-                }
             });
         }).start();
     }

@@ -509,9 +509,7 @@ public class GsFileBrowserFragment extends GsFragmentBase<GsSharedPreferencesPro
                 return true;
             }
             case R.id.action_remarkor_trash: { // ReMarkor
-                ReMarkorTrashDialog.show(requireActivity(),
-                        _filesystemViewerAdapter.isCurrentFolderVirtual() ? null : getCurrentFolder(),
-                        this::reloadCurrentFolder);
+                ReMarkorTrashDialog.show(requireActivity(), this::reloadCurrentFolder);
                 return true;
             }
             case R.id.action_move_selected_items:

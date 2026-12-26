@@ -250,7 +250,7 @@ The file browser is Markor’s, with a few ReMarkor additions.
 
 - **FB-1** Favourite folders show the accent circle, only with “additional visibility” on.
 - **FB-2** With files selected, Back ends the selection and does not leave the app or the folder.
-- **FB-3** The folder menu (or the menu with nothing selected) has “Copy path”. The path of that folder goes to the clipboard and a toast says so.
+- **FB-3** The folder menu (or the menu with nothing selected) has “Copy path”, below “Settings” where that is shown. The path of that folder goes to the clipboard and a toast says so.
 - **FB-4** The copied path is escaped for a shell, so ` cd  ` plus a paste works in Termux even with spaces or brackets in the name.
 - **FB-5** “Copy folder path” off in Settings > ReMarkor > Features hides the entry.
 - **FB-6** The file menu has bookmark entries (see Quick access) and, when turned on, the theme button entry.
@@ -514,7 +514,7 @@ These look odd but were decided on purpose, so a tester should not report them a
 - **PIN-7** “Copy to file” suggests the first marker’s name or header title, saves next to the file with the same extension (an encrypted note stays encrypted), and never overwrites a file.
 - **PIN-8** With one picked: “Paste from file” inserts the chosen text file on its own lines after the marker, or at the very start or end.
 - **PIN-9** After an action that stays in the editor the keyboard comes up, and a selection stays.
-- **PIN-10** Settings has a “Markers” page: the marker format, and switches to list H1, H2 and H3 headers (all off at first). One format is in use at a time: `@@@{name}@@@` (default) or an own one. Own ones are saved and can be deleted. A format needs `{name}` once with something on both sides, otherwise it is refused.
+- **PIN-10** Settings has a “Markers” page: the marker format, and switches to list H1, H2 and H3 headers (all on at first). One format is in use at a time: `@@@{name}@@@` (default) or an own one. Own ones are saved and can be deleted. A format needs `{name}` once with something on both sides, otherwise it is refused.
 - **PIN-11** Headers are listed only in Markdown files, `#` style only, not from code blocks or the block between `---` lines at the top. A header can be picked even if its title repeats.
 - **PIN-12** A header picked first belongs to the text (its title is copied or deleted with it). A header picked second stays untouched. “Paste from file” inserts below the header’s line.
 
@@ -522,9 +522,9 @@ These look odd but were decided on purpose, so a tester should not report them a
 
 - **TRS-1** Settings > ReMarkor > Features has “Trash”, on by default. Off, “Delete” works as in Markor.
 - **TRS-2** On, “Delete” in the file list asks “Move to Trash?” and renames the item to `.trashbin-name` in the same folder (`.trashbin~2-name` and so on if taken). There is no second button for deleting for good. Trashed items are kept until deleted from the Trash.
-- **TRS-3** The file list menu (nothing selected) has “Trash”, also while the setting is off as long as items are remembered. It lists trashed items with their folder, newest first, with Restore and Delete forever.
+- **TRS-3** The file list menu (nothing selected) has “Trash” below “Settings”, also while the setting is off as long as items are listed. It lists trashed items with their folder, newest first, with Restore and Delete forever.
 - **TRS-4** Restore gives back the old name, with a number if that name is in use again. Delete forever asks first.
 - **TRS-5** A trashed folder is renamed as a whole. What was trashed inside it stays trashed, is listed again once the folder is restored, and is deleted with the folder.
-- **TRS-6** “Find trashed items” searches the notebook folder and the open folder, for example after a folder was renamed or moved.
+- **TRS-6** Under the Trash switch are two buttons that search all of the internal storage, or all of the SD card, for trashed items, for example after a folder was renamed or moved. A message says how many were added.
 - **TRS-7** With hidden files shown, deleting something that is in the Trash deletes it for good.
 - **TRS-8** Trashed items are left out of file search and of the snippet list. If renaming fails, nothing is deleted and a message says so.

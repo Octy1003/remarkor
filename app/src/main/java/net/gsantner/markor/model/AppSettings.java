@@ -274,9 +274,9 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
 
     public boolean[] getMarkerHeaderLevels() { // ReMarkor: which headers Marker actions lists (H1, H2, H3)
         return new boolean[]{
-                getBool(R.string.pref_key__remarkor_marker_h1, false),
-                getBool(R.string.pref_key__remarkor_marker_h2, false),
-                getBool(R.string.pref_key__remarkor_marker_h3, false)
+                getBool(R.string.pref_key__remarkor_marker_h1, true),
+                getBool(R.string.pref_key__remarkor_marker_h2, true),
+                getBool(R.string.pref_key__remarkor_marker_h3, true)
         };
     }
 

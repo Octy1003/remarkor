@@ -107,13 +107,25 @@ public final class ReMarkorTrash {
         return files;
     }
 
-    /** Looks through folders for trashed files the list does not know, e.g. after a folder was moved */
-    public static synchronized void find(final Context context, final Collection<File> roots) {
-        final Set<String> paths = load(context);
+    /**
+     * Looks through a whole storage for trashed files the list does not know, e.g. after a
+     * folder was moved. Takes a while, so not on the main thread.
+     *
+     * @return how many were added
+     */
+    public static int find(final Context context, final Collection<File> roots) {
+        // The search runs unlocked, the list can be opened meanwhile
+        final Set<String> found = new LinkedHashSet<>();
         for (final File root : roots) {
-            scan(root, 0, paths);
+            scan(root, 0, found);
         }
-        save(context, paths);
+        synchronized (ReMarkorTrash.class) {
+            final Set<String> paths = load(context);
+            final int before = paths.size();
+            paths.addAll(found);
+            save(context, paths);
+            return paths.size() - before;
+        }
     }
 
     private static void scan(final File dir, final int depth, final Set<String> found) {

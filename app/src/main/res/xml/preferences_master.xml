@@ -128,6 +128,18 @@
                 android:summary="@string/remarkor_trash_setting_summary"
                 android:title="@string/remarkor_trash_setting" />
 
+            <Preference
+                android:icon="@drawable/ic_search_black_24dp"
+                android:key="@string/pref_key__remarkor_trash_search_internal"
+                android:persistent="false"
+                android:title="@string/remarkor_trash_search_internal" />
+
+            <Preference
+                android:icon="@drawable/ic_search_black_24dp"
+                android:key="@string/pref_key__remarkor_trash_search_sd"
+                android:persistent="false"
+                android:title="@string/remarkor_trash_search_sd" />
+
             <!-- ReMarkor: Copy path in the folder menu -->
             <CheckBoxPreference
                 android:defaultValue="true"
@@ -187,17 +199,17 @@
                 android:title="@string/remarkor_marker_format" />
 
             <CheckBoxPreference
-                android:defaultValue="false"
+                android:defaultValue="true"
                 android:key="@string/pref_key__remarkor_marker_h1"
                 android:title="@string/remarkor_marker_show_h1" />
 
             <CheckBoxPreference
-                android:defaultValue="false"
+                android:defaultValue="true"
                 android:key="@string/pref_key__remarkor_marker_h2"
                 android:title="@string/remarkor_marker_show_h2" />
 
             <CheckBoxPreference
-                android:defaultValue="false"
+                android:defaultValue="true"
                 android:key="@string/pref_key__remarkor_marker_h3"
                 android:title="@string/remarkor_marker_show_h3" />
         </PreferenceScreen>

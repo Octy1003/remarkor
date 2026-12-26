@@ -4,7 +4,6 @@
     <string name="remarkor_trash">Coș de gunoi</string>
     <string name="remarkor_trash_setting">Coș de gunoi</string>
     <string name="remarkor_trash_setting_summary">Fișierele șterse ajung în coșul de gunoi și rămân acolo până le ștergeți de acolo</string>
-    <string name="remarkor_trash_find">Caută elementele aruncate</string>
     <string name="remarkor_trash_empty">Coșul de gunoi este gol</string>
     <string name="remarkor_trash_restore">Restaurează</string>
     <string name="remarkor_trash_delete_forever">Șterge definitiv</string>
@@ -13,4 +12,9 @@
     <string name="remarkor_trash_failed">Unele elemente nu au putut fi mutate. Au rămas neschimbate.</string>
     <string name="remarkor_trash_confirm">Mutați în coșul de gunoi?</string>
     <string name="remarkor_trash_confirm_mixed">Mutați în coșul de gunoi? Elementele aflate deja acolo se șterg definitiv.</string>
+    <string name="remarkor_trash_search_internal">Caută elemente aruncate în memoria internă</string>
+    <string name="remarkor_trash_search_sd">Caută elemente aruncate pe cardul SD</string>
+    <string name="remarkor_trash_searching">Se caută…</string>
+    <string name="remarkor_trash_found">Adăugate în lista coșului: %1$d</string>
+    <string name="remarkor_trash_no_sd">Nu s-a găsit niciun card SD</string>
 </resources>
