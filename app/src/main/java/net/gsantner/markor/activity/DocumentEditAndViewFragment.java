@@ -54,6 +54,8 @@ import net.gsantner.markor.format.TextConverterBase;
 import net.gsantner.markor.frontend.DraggableScrollbarScrollView;
 import net.gsantner.markor.frontend.FileInfoDialog;
 import net.gsantner.markor.frontend.MarkorDialogFactory;
+import net.gsantner.markor.frontend.ReMarkorBackgroundDialogs; // ReMarkor
+import net.gsantner.markor.frontend.ReMarkorBackgroundView; // ReMarkor
 import net.gsantner.markor.frontend.ReMarkorMarkerDialog; // ReMarkor
 import net.gsantner.markor.frontend.filebrowser.MarkorFileBrowserFactory;
 import net.gsantner.markor.frontend.textview.HighlightingEditor;
@@ -61,6 +63,7 @@ import net.gsantner.markor.frontend.textview.LineNumbersView;
 import net.gsantner.markor.frontend.textview.TextViewUtils;
 import net.gsantner.markor.model.AppSettings;
 import net.gsantner.markor.model.Document;
+import net.gsantner.markor.util.ReMarkorBackgrounds; // ReMarkor
 import net.gsantner.markor.util.MarkorContextUtils;
 import net.gsantner.markor.util.ReMarkorBookmarks; // ReMarkor
 import net.gsantner.markor.util.ReMarkorMenus; // ReMarkor
@@ -170,6 +173,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
     private ViewStub _webViewStub;
     private MarkorWebViewClient _webViewClient;
     private ViewGroup _editorHolder;
+    private ReMarkorBackgroundView _backgroundView; // ReMarkor
     private ViewGroup _textActionsBar;
 
     private DraggableScrollbarScrollView _verticalScrollView;
@@ -285,6 +289,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         final int editorBackgroundColor = _appSettings.getEditorBackgroundColor();
         _hlEditor.setBackgroundColor(editorBackgroundColor);
         _editorHolder.setBackgroundColor(editorBackgroundColor);
+        applyBackground(); // ReMarkor
         _hlEditor.setTextColor(_appSettings.getEditorForegroundColor());
         _hlEditor.setGravity(_appSettings.isEditorStartEditingInCenter() ? Gravity.CENTER : Gravity.NO_GRAVITY);
         _hlEditor.setHighlightingEnabled(_appSettings.getDocumentHighlightState(_document.path, _hlEditor.getText()));
@@ -402,6 +407,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         }
         updateWindowTitle(); // ReMarkor: the marker switch is for all windows
         loadDocument();
+        applyBackground(); // ReMarkor: the sets may have changed in settings
         if (_editTextUndoRedoHelper != null && _editTextUndoRedoHelper.getTextView() != _hlEditor) {
             _editTextUndoRedoHelper.setTextView(_hlEditor);
         }
@@ -495,6 +501,8 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         // ReMarkor: markers work on the text, so only where it can be edited
         menu.findItem(R.id.action_remarkor_markers).setVisible(isText && !_isPreviewVisible && !_readOnly);
         menu.findItem(R.id.action_remarkor_add_marker).setVisible(isText && !_isPreviewVisible && !_readOnly);
+        menu.findItem(R.id.action_remarkor_background).setVisible(isText && !_isPreviewVisible && !_readOnly
+                && _appSettings.isBackgroundsEnabled()); // ReMarkor
 
         menu.findItem(R.id.action_share_pdf).setVisible(true);
         menu.findItem(R.id.action_share_image).setVisible(true);
@@ -846,6 +854,10 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
             }
             case R.id.action_speed_read: {
                 GsCoolExperimentalStuff.showSpeedReadDialog(activity, getTextString());
+                return true;
+            }
+            case R.id.action_remarkor_background: { // ReMarkor
+                ReMarkorBackgroundDialogs.showForFile(activity, _document.path, this::applyBackground);
                 return true;
             }
             case R.id.action_remarkor_markers: { // ReMarkor
@@ -1345,6 +1357,31 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
                 !_cu.canWriteFile(getContext(), _document.file, false, true));
     }
 
+    // ReMarkor: the background picture sits behind the editor, which is see-through while it shows
+    private void applyBackground() {
+        if (_verticalScrollView == null || _hlEditor == null || _document == null || getContext() == null) {
+            return;
+        }
+        // Not in View mode: the light page is see-through and the picture would show behind it
+        final ReMarkorBackgrounds.Set set = _isPreviewVisible ? null : ReMarkorBackgrounds.forFile(_appSettings, _document.path);
+        if (set == null && _backgroundView == null) {
+            return;
+        }
+        final int color = _appSettings.getEditorBackgroundColor();
+        if (_backgroundView == null) {
+            _backgroundView = new ReMarkorBackgroundView(getContext());
+            ((ViewGroup) _verticalScrollView.getParent()).addView(_backgroundView, 0,
+                    new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        }
+        if (set != null) {
+            _backgroundView.show(set, color);
+        } else {
+            _backgroundView.setVisibility(View.GONE);
+        }
+        _hlEditor.setBackgroundColor(set != null ? Color.TRANSPARENT : color);
+        _editorHolder.setBackgroundColor(set != null ? Color.TRANSPARENT : color);
+    }
+
     private ReMarkorMarkerDialog markerDialog(final Activity activity) { // ReMarkor
         return new ReMarkorMarkerDialog(activity, getParentFragmentManager(), _hlEditor, _document.file,
                 _document.getFormat() == FormatRegistry.FORMAT_MARKDOWN,
@@ -1521,6 +1558,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
 
         _nextConvertToPrintMode = false;
         _isPreviewVisible = show;
+        applyBackground(); // ReMarkor
 
         setActionBarVisibility();
         ((AppCompatActivity) activity).supportInvalidateOptionsMenu();
@@ -1567,6 +1605,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
             }
         }
         _webView = null;
+        _backgroundView = null; // ReMarkor
         _webViewClient = null;
         _searchResultTextView = null;
         if (_hlEditor != null) {

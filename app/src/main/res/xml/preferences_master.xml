@@ -220,6 +220,32 @@
                 android:title="@string/remarkor_trash_search_sd" />
         </PreferenceScreen>
 
+        <!-- ReMarkor: background pictures behind the editor -->
+        <PreferenceScreen
+            android:icon="@drawable/ic_image_black_24dp"
+            android:key="@string/pref_key__remarkor_background_screen"
+            android:title="@string/remarkor_backgrounds">
+
+            <CheckBoxPreference
+                android:defaultValue="false"
+                android:icon="@drawable/ic_image_black_24dp"
+                android:key="@string/pref_key__remarkor_backgrounds"
+                android:summary="@string/remarkor_backgrounds_summary"
+                android:title="@string/remarkor_backgrounds_switch" />
+
+            <Preference
+                android:dependency="@string/pref_key__remarkor_backgrounds"
+                android:key="@string/pref_key__remarkor_background_sets"
+                android:persistent="false"
+                android:title="@string/remarkor_background_sets" />
+
+            <Preference
+                android:dependency="@string/pref_key__remarkor_backgrounds"
+                android:key="@string/pref_key__remarkor_background_default"
+                android:persistent="false"
+                android:title="@string/remarkor_background_default" />
+        </PreferenceScreen>
+
         <!-- Widget: the file widget and its limits -->
         <PreferenceScreen
             android:icon="@drawable/ic_widgets_black_24dp"

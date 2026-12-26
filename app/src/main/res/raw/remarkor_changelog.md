@@ -3,6 +3,7 @@
 <b>New features</b><br/>
 • Markers: mark places in a long text, then copy, save, search, select or delete what is between two of them, or paste a file after one (Tools menu). Markdown headers can be used the same way, and the marker format can be changed<br/>
 • Trash: deleted files and folders can be restored (can be switched off)<br/>
+• Background pictures behind the editor, with a choice per file (off by default)<br/>
 • Search in only the selected files and folders<br/>
 • A secondary syntax color for the light theme<br/>
 <br/>

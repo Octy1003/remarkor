@@ -528,3 +528,13 @@ These look odd but were decided on purpose, so a tester should not report them a
 - **TRS-6** The “Trash” page has two buttons that search all of the internal storage, or all of the SD card, for trashed items, for example after a folder was renamed or moved. A message says how many were added.
 - **TRS-7** With hidden files shown, deleting something that is in the Trash deletes it for good.
 - **TRS-8** Trashed items are left out of file search and of the snippet list. If renaming fails, nothing is deleted and a message says so.
+
+## 24. Backgrounds
+
+- **BG-1** Settings > ReMarkor has a “Backgrounds” page. The switch is off by default. Off, there is no menu entry and every file has the plain background; sets and choices are kept.
+- **BG-2** A set has a name and one image (required), optionally a dark theme image and a horizontal image, a dim from 80% darker to 80% lighter, and “Turn the image when the phone is sideways” (off).
+- **BG-3** Images are read from where they are, nothing is copied. A set with a missing file says “image missing”, and the plain color shows instead.
+- **BG-4** Sideways, the horizontal image is used if there is one, also in the dark theme; otherwise the image for the theme, turned or cropped as set. Images fill the area and keep their proportions.
+- **BG-5** There is a default background (none until a set exists; the first set becomes it).
+- **BG-6** File settings > Background (editor only, not View mode or a read-only window) picks Default, None or a set. The file remembers it by its path; a deleted set falls back to the default.
+- **BG-7** Backgrounds show behind the editor text, not in View mode. Opening the keyboard does not resize the image.

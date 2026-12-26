@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor: backgrounds -->
+<resources>
+    <string name="remarkor_background">Background</string>
+    <string name="remarkor_backgrounds">Backgrounds</string>
+    <string name="remarkor_backgrounds_switch">Background pictures</string>
+    <string name="remarkor_backgrounds_summary">A picture behind the text while editing</string>
+    <string name="remarkor_background_sets">Background sets</string>
+    <string name="remarkor_background_default">Default background</string>
+    <string name="remarkor_background_add">Add set</string>
+    <string name="remarkor_background_edit">Edit set</string>
+    <string name="remarkor_background_no_sets">No sets yet</string>
+    <string name="remarkor_background_make_first">Make a set first: Settings, ReMarkor, Backgrounds</string>
+    <string name="remarkor_background_none">None</string>
+    <string name="remarkor_background_use_default">Default (%1$s)</string>
+    <string name="remarkor_background_missing">%1$s (image missing)</string>
+    <string name="remarkor_background_name">Set name</string>
+    <string name="remarkor_background_image">Image</string>
+    <string name="remarkor_background_dark_image">Dark theme image (optional)</string>
+    <string name="remarkor_background_wide_image">Horizontal image (optional)</string>
+    <string name="remarkor_background_clear">Clear</string>
+    <string name="remarkor_background_dim_off">Not dimmed</string>
+    <string name="remarkor_background_darker">Darker: %1$d%%</string>
+    <string name="remarkor_background_lighter">Lighter: %1$d%%</string>
+    <string name="remarkor_background_turn">Turn the image when the phone is sideways</string>
+    <string name="remarkor_background_need_image">Select an image first</string>
+    <string name="pref_key__remarkor_background_screen" translatable="false">pref_key__remarkor_background_screen</string>
+    <string name="pref_key__remarkor_backgrounds" translatable="false">pref_key__remarkor_backgrounds</string>
+    <string name="pref_key__remarkor_background_sets" translatable="false">pref_key__remarkor_background_sets</string>
+    <string name="pref_key__remarkor_background_default" translatable="false">pref_key__remarkor_background_default</string>
+</resources>

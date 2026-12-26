@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor: backgrounds -->
+<resources>
+    <string name="remarkor_background">Háttér</string>
+    <string name="remarkor_backgrounds">Hátterek</string>
+    <string name="remarkor_backgrounds_switch">Háttérképek</string>
+    <string name="remarkor_backgrounds_summary">Kép a szöveg mögött szerkesztés közben</string>
+    <string name="remarkor_background_sets">Háttérkészletek</string>
+    <string name="remarkor_background_default">Alapértelmezett háttér</string>
+    <string name="remarkor_background_add">Készlet hozzáadása</string>
+    <string name="remarkor_background_edit">Készlet szerkesztése</string>
+    <string name="remarkor_background_no_sets">Még nincs készlet</string>
+    <string name="remarkor_background_make_first">Először hozzon létre egy készletet: Beállítások, ReMarkor, Hátterek</string>
+    <string name="remarkor_background_none">Nincs</string>
+    <string name="remarkor_background_use_default">Alapértelmezett (%1$s)</string>
+    <string name="remarkor_background_missing">%1$s (hiányzó kép)</string>
+    <string name="remarkor_background_name">Készlet neve</string>
+    <string name="remarkor_background_image">Kép</string>
+    <string name="remarkor_background_dark_image">Kép sötét témához (nem kötelező)</string>
+    <string name="remarkor_background_wide_image">Fekvő kép (nem kötelező)</string>
+    <string name="remarkor_background_clear">Törlés</string>
+    <string name="remarkor_background_dim_off">Nincs halványítás</string>
+    <string name="remarkor_background_darker">Sötétebb: %1$d%%</string>
+    <string name="remarkor_background_lighter">Világosabb: %1$d%%</string>
+    <string name="remarkor_background_turn">A kép elforgatása fekvő telefonnál</string>
+    <string name="remarkor_background_need_image">Először válasszon képet</string>
+</resources>

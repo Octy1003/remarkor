@@ -43,8 +43,10 @@ import net.gsantner.markor.frontend.filebrowser.MarkorFileBrowserFactory;
 import net.gsantner.markor.model.AppSettings;
 import net.gsantner.markor.util.BackupUtils;
 import net.gsantner.markor.util.MarkorContextUtils;
+import net.gsantner.markor.frontend.ReMarkorBackgroundDialogs;
 import net.gsantner.markor.frontend.ReMarkorMarkerFormats;
 import net.gsantner.markor.frontend.ReMarkorTrashSearch;
+import net.gsantner.markor.util.ReMarkorBackgrounds;
 import net.gsantner.markor.util.ReMarkorColors;
 import net.gsantner.markor.util.ReMarkorIcons;
 import net.gsantner.markor.util.ReMarkorUnlockPreference;
@@ -227,6 +229,26 @@ public class SettingsActivity extends MarkorBaseActivity {
             final Preference appIcon = findPreference(R.string.pref_key__app_icon); // ReMarkor
             if (appIcon instanceof ReMarkorUnlockPreference) {
                 ((ReMarkorUnlockPreference) appIcon).setOnHold(this::unlockHiddenLooks);
+            }
+
+            // ReMarkor: background sets and the default one
+            final Preference backgroundSets = findPreference(R.string.pref_key__remarkor_background_sets);
+            final Preference backgroundDefault = findPreference(R.string.pref_key__remarkor_background_default);
+            if (backgroundSets != null && backgroundDefault != null) {
+                final Runnable showDefaultName = () -> {
+                    final ReMarkorBackgrounds.Set set = ReMarkorBackgrounds.byId(
+                            ReMarkorBackgrounds.load(_appSettings), _appSettings.getDefaultBackground());
+                    backgroundDefault.setSummary(set != null ? set.name : getString(R.string.remarkor_background_none));
+                };
+                showDefaultName.run();
+                backgroundSets.setOnPreferenceClickListener(preference -> {
+                    ReMarkorBackgroundDialogs.showSets(getActivity(), getActivity().getSupportFragmentManager(), showDefaultName);
+                    return true;
+                });
+                backgroundDefault.setOnPreferenceClickListener(preference -> {
+                    ReMarkorBackgroundDialogs.showDefault(getActivity(), showDefaultName);
+                    return true;
+                });
             }
 
             // ReMarkor: looking for trashed files

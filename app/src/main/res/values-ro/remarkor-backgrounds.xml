@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor: backgrounds -->
+<resources>
+    <string name="remarkor_background">Fundal</string>
+    <string name="remarkor_backgrounds">Fundaluri</string>
+    <string name="remarkor_backgrounds_switch">Imagini de fundal</string>
+    <string name="remarkor_backgrounds_summary">O imagine în spatele textului în timpul editării</string>
+    <string name="remarkor_background_sets">Seturi de fundal</string>
+    <string name="remarkor_background_default">Fundal implicit</string>
+    <string name="remarkor_background_add">Adaugă set</string>
+    <string name="remarkor_background_edit">Editează setul</string>
+    <string name="remarkor_background_no_sets">Niciun set încă</string>
+    <string name="remarkor_background_make_first">Creați mai întâi un set: Setări, ReMarkor, Fundaluri</string>
+    <string name="remarkor_background_none">Niciunul</string>
+    <string name="remarkor_background_use_default">Implicit (%1$s)</string>
+    <string name="remarkor_background_missing">%1$s (imagine lipsă)</string>
+    <string name="remarkor_background_name">Numele setului</string>
+    <string name="remarkor_background_image">Imagine</string>
+    <string name="remarkor_background_dark_image">Imagine pentru tema întunecată (opțional)</string>
+    <string name="remarkor_background_wide_image">Imagine orizontală (opțional)</string>
+    <string name="remarkor_background_clear">Golește</string>
+    <string name="remarkor_background_dim_off">Fără estompare</string>
+    <string name="remarkor_background_darker">Mai întunecat: %1$d%%</string>
+    <string name="remarkor_background_lighter">Mai deschis: %1$d%%</string>
+    <string name="remarkor_background_turn">Rotește imaginea când telefonul e pe lat</string>
+    <string name="remarkor_background_need_image">Alegeți mai întâi o imagine</string>
+</resources>

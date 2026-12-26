@@ -96,6 +96,12 @@
         android:title="@string/file_settings"
         app:showAsAction="never">
         <menu>
+            <!-- ReMarkor: background picture, only while the feature is on -->
+            <item
+                android:id="@+id/action_remarkor_background"
+                android:icon="@drawable/ic_image_black_24dp"
+                android:title="@string/remarkor_background"
+                android:visible="false" />
             <item
                 android:id="@+id/action_wrap_words"
                 android:checkable="true"

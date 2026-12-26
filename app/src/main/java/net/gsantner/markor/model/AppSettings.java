@@ -236,6 +236,34 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
         return offered ? format : ReMarkorMarkers.DEFAULT_FORMAT;
     }
 
+    public boolean isBackgroundsEnabled() { // ReMarkor
+        return getBool(R.string.pref_key__remarkor_backgrounds, false);
+    }
+
+    public String getBackgroundSets() { // ReMarkor: see ReMarkorBackgrounds
+        return getString(R.string.pref_key__remarkor_background_sets, "[]");
+    }
+
+    public void setBackgroundSets(final String json) { // ReMarkor
+        setString(R.string.pref_key__remarkor_background_sets, json);
+    }
+
+    public String getDefaultBackground() { // ReMarkor
+        return getString(R.string.pref_key__remarkor_background_default, "none");
+    }
+
+    public void setDefaultBackground(final String id) { // ReMarkor
+        setString(R.string.pref_key__remarkor_background_default, id);
+    }
+
+    public String getDocumentBackground(final String path) { // ReMarkor
+        return getString(PREF_PREFIX_BACKGROUND + path, "");
+    }
+
+    public void setDocumentBackground(final String path, final String id) { // ReMarkor
+        setString(PREF_PREFIX_BACKGROUND + path, id);
+    }
+
     public boolean isTrashEnabled() { // ReMarkor
         return getBool(R.string.pref_key__remarkor_trash, true);
     }
@@ -506,6 +534,7 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
     private static final String PREF_PREFIX_EDIT_SCROLL_Y = "PREF_PREFIX_EDIT_SCROLL_Y";
     private static final String PREF_PREFIX_EDIT_HEIGHT = "PREF_PREFIX_EDIT_HEIGHT";
     private static final String PREF_PREFIX_WRAP_STATE = "PREF_PREFIX_WRAP_STATE";
+    private static final String PREF_PREFIX_BACKGROUND = "PREF_PREFIX_REMARKOR_BACKGROUND"; // ReMarkor
     private static final String PREF_PREFIX_HIGHLIGHT_STATE = "PREF_PREFIX_HIGHLIGHT_STATE";
     private static final String PREF_PREFIX_PREVIEW_STATE = "PREF_PREFIX_PREVIEW_STATE";
     private static final String PREF_PREFIX_INDENT_SIZE = "PREF_PREFIX_INDENT_SIZE";
