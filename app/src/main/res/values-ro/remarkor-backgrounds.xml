@@ -5,7 +5,7 @@
     <string name="remarkor_backgrounds">Fundaluri</string>
     <string name="remarkor_backgrounds_switch">Imagini de fundal</string>
     <string name="remarkor_backgrounds_summary">O imagine în spatele textului în timpul editării</string>
-    <string name="remarkor_background_sets">Seturi de fundal</string>
+    <string name="remarkor_background_sets">Editează seturile de imagini de fundal</string>
     <string name="remarkor_background_default">Fundal implicit</string>
     <string name="remarkor_background_add">Adaugă set</string>
     <string name="remarkor_background_edit">Editează setul</string>

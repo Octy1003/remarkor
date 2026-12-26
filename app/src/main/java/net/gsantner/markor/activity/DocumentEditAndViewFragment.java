@@ -1380,6 +1380,14 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         } else if (activity != null) {
             ReMarkorBackgroundBars.hide(activity, getView());
         }
+        // The View mode box has a solid color of its own in the layout; a see-through page alone is not enough
+        if (_webView != null) {
+            if (set != null) {
+                _webView.setBackground(null);
+            } else {
+                _webView.setBackgroundResource(R.color.background);
+            }
+        }
         if (set == null && _backgroundView == null) {
             _hlEditor.setBackgroundColor(color);
             _editorHolder.setBackgroundColor(color);

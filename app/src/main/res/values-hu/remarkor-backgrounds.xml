@@ -5,7 +5,7 @@
     <string name="remarkor_backgrounds">Hátterek</string>
     <string name="remarkor_backgrounds_switch">Háttérképek</string>
     <string name="remarkor_backgrounds_summary">Kép a szöveg mögött szerkesztés közben</string>
-    <string name="remarkor_background_sets">Háttérkészletek</string>
+    <string name="remarkor_background_sets">Háttérképkészletek szerkesztése</string>
     <string name="remarkor_background_default">Alapértelmezett háttér</string>
     <string name="remarkor_background_add">Készlet hozzáadása</string>
     <string name="remarkor_background_edit">Készlet szerkesztése</string>
