@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor: statistics -->
+<resources>
+    <string name="remarkor_statistics">Statistics</string>
+    <string name="remarkor_statistics_switch">Count statistics</string>
+    <string name="remarkor_statistics_summary">Time and typing per file. Only file names and numbers, kept on this device</string>
+    <string name="remarkor_statistics_idle_edit">Pause when idle while editing</string>
+    <string name="remarkor_statistics_idle_view">Pause when idle in View mode</string>
+    <string name="remarkor_statistics_delete">Delete statistics</string>
+    <string name="remarkor_statistics_delete_message">All counted history is deleted. This cannot be undone.</string>
+    <string name="remarkor_statistics_empty">Nothing counted today yet.</string>
+    <string name="remarkor_statistics_today">Today</string>
+    <string name="remarkor_statistics_times">Edit %1$s · View %2$s</string>
+    <string name="remarkor_statistics_counts">Typed %1$d · Pasted %2$d · Removed %3$d · Removed in bulk %4$d</string>
+    <string-array name="remarkor_statistics_idle_names">
+        <item>30 seconds</item>
+        <item>1 minute</item>
+        <item>2 minutes</item>
+        <item>5 minutes</item>
+        <item>10 minutes</item>
+        <item>15 minutes</item>
+    </string-array>
+    <string-array name="remarkor_statistics_idle_values" translatable="false">
+        <item>30</item>
+        <item>60</item>
+        <item>120</item>
+        <item>300</item>
+        <item>600</item>
+        <item>900</item>
+    </string-array>
+    <string name="pref_key__remarkor_statistics" translatable="false">pref_key__remarkor_statistics</string>
+    <string name="pref_key__remarkor_statistics_screen" translatable="false">pref_key__remarkor_statistics_screen</string>
+    <string name="pref_key__remarkor_statistics_enabled" translatable="false">pref_key__remarkor_statistics_enabled</string>
+    <string name="pref_key__remarkor_statistics_idle_edit" translatable="false">pref_key__remarkor_statistics_idle_edit</string>
+    <string name="pref_key__remarkor_statistics_idle_view" translatable="false">pref_key__remarkor_statistics_idle_view</string>
+    <string name="pref_key__remarkor_statistics_delete" translatable="false">pref_key__remarkor_statistics_delete</string>
+</resources>

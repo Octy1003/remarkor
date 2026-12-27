@@ -393,6 +393,44 @@
                 android:title="@string/remarkor_trash_search_sd" />
         </PreferenceScreen>
 
+        <!-- ReMarkor: statistics -->
+        <PreferenceScreen
+            android:icon="@drawable/ic_remarkor_statistics_black_24dp"
+            android:key="@string/pref_key__remarkor_statistics_screen"
+            android:title="@string/remarkor_statistics">
+
+            <CheckBoxPreference
+                android:defaultValue="true"
+                android:key="@string/pref_key__remarkor_statistics_enabled"
+                android:summary="@string/remarkor_statistics_summary"
+                android:title="@string/remarkor_statistics_switch" />
+
+            <ListPreference
+                android:defaultValue="60"
+                android:dependency="@string/pref_key__remarkor_statistics_enabled"
+                android:dialogTitle="@string/remarkor_statistics_idle_edit"
+                android:entries="@array/remarkor_statistics_idle_names"
+                android:entryValues="@array/remarkor_statistics_idle_values"
+                android:key="@string/pref_key__remarkor_statistics_idle_edit"
+                android:summary="%1$s"
+                android:title="@string/remarkor_statistics_idle_edit" />
+
+            <ListPreference
+                android:defaultValue="300"
+                android:dependency="@string/pref_key__remarkor_statistics_enabled"
+                android:dialogTitle="@string/remarkor_statistics_idle_view"
+                android:entries="@array/remarkor_statistics_idle_names"
+                android:entryValues="@array/remarkor_statistics_idle_values"
+                android:key="@string/pref_key__remarkor_statistics_idle_view"
+                android:summary="%1$s"
+                android:title="@string/remarkor_statistics_idle_view" />
+
+            <Preference
+                android:key="@string/pref_key__remarkor_statistics_delete"
+                android:persistent="false"
+                android:title="@string/remarkor_statistics_delete" />
+        </PreferenceScreen>
+
 
         <!-- ReMarkor: small options, each one a switch -->
         <PreferenceCategory android:title="@string/small_qol_options">

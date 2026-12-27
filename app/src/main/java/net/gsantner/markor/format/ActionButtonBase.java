@@ -1310,7 +1310,7 @@ public abstract class ActionButtonBase {
                     TextViewUtils.selectWord(_hlEditor);
                     return true;
                 } else if (keyCode == KeyEvent.KEYCODE_X) {
-                    cut();
+                    _hlEditor.runAsUser(this::cut); // ReMarkor: counted by the statistics
                     return true;
                 } else if (keyCode == KeyEvent.KEYCODE_Y) {
                     fragment.redo();

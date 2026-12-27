@@ -16,6 +16,7 @@ import androidx.documentfile.provider.DocumentFile;
 
 import net.gsantner.markor.frontend.MarkorDialogFactory;
 import net.gsantner.markor.util.MarkorContextUtils;
+import net.gsantner.markor.util.ReMarkorStats; // ReMarkor
 import net.gsantner.opoc.util.GsFileUtils;
 
 import java.io.File;
@@ -63,7 +64,11 @@ public class WrMarkorSingleton {
             } catch (Exception e) {
                 renameSuccess = false;
             }
-            return (renameSuccess || (copyFile(file, dest) && deleteFile(file, context)));
+            final boolean moved = renameSuccess || (copyFile(file, dest) && deleteFile(file, context));
+            if (moved && context != null) {
+                ReMarkorStats.get(context).moved(file, dest); // ReMarkor: statistics follow the file
+            }
+            return moved;
         }
         return false;
     }

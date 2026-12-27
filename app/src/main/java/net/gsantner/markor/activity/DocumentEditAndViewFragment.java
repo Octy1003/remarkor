@@ -57,7 +57,8 @@ import net.gsantner.markor.frontend.MarkorDialogFactory;
 import net.gsantner.markor.frontend.ReMarkorBackgroundBars; // ReMarkor
 import net.gsantner.markor.frontend.ReMarkorBackgroundDialogs; // ReMarkor
 import net.gsantner.markor.frontend.ReMarkorBackgroundView; // ReMarkor
-import net.gsantner.markor.frontend.ReMarkorMarkerDialog; // ReMarkor
+import net.gsantner.markor.frontend.ReMarkorMarkerDialog;
+import net.gsantner.markor.frontend.ReMarkorStatsTracker; // ReMarkor // ReMarkor
 import net.gsantner.markor.frontend.filebrowser.MarkorFileBrowserFactory;
 import net.gsantner.markor.frontend.textview.HighlightingEditor;
 import net.gsantner.markor.frontend.textview.LineNumbersView;
@@ -175,6 +176,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
     private MarkorWebViewClient _webViewClient;
     private ViewGroup _editorHolder;
     private ReMarkorBackgroundView _backgroundView; // ReMarkor
+    private ReMarkorStatsTracker _statsTracker; // ReMarkor
     private ViewGroup _textActionsBar;
 
     private DraggableScrollbarScrollView _verticalScrollView;
@@ -317,6 +319,24 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         _hlEditor.addTextChangedListener(GsTextWatcherAdapter.after(s -> debounced.run()));
         _hlEditor.setOnDispatchKeyListener(this::onEditorKeyDown);
 
+        // ReMarkor: statistics
+        _statsTracker = new ReMarkorStatsTracker(_hlEditor, new ReMarkorStatsTracker.Screen() {
+            @Override
+            public View view() {
+                return getView();
+            }
+
+            @Override
+            public String path() {
+                return _document.path;
+            }
+
+            @Override
+            public boolean isViewing() {
+                return _isPreviewVisible || _readOnly;
+            }
+        });
+
         // We set the keyboard to be hidden if it was hidden when we lost focus
         // This works well to preserve keyboard state.
         if (activity != null) {
@@ -409,6 +429,9 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         updateWindowTitle(); // ReMarkor: the marker switch is for all windows
         loadDocument();
         applyBackground(); // ReMarkor: the sets may have changed in settings
+        if (_statsTracker != null) {
+            _statsTracker.start(); // ReMarkor
+        }
         if (_editTextUndoRedoHelper != null && _editTextUndoRedoHelper.getTextView() != _hlEditor) {
             _editTextUndoRedoHelper.setTextView(_hlEditor);
         }
@@ -417,6 +440,9 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
 
     @Override
     public void onPause() {
+        if (_statsTracker != null) {
+            _statsTracker.stop(); // ReMarkor
+        }
         saveDocument(false);
         if (_webView != null) {
             _webView.onPause();

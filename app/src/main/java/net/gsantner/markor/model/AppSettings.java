@@ -272,6 +272,20 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
         setString(PREF_PREFIX_BACKGROUND + path, id);
     }
 
+    public boolean isStatisticsEnabled() { // ReMarkor
+        return getBool(R.string.pref_key__remarkor_statistics_enabled, true);
+    }
+
+    public int getStatisticsIdleSeconds(final boolean viewing) { // ReMarkor: saved as text by the list in settings
+        final int standard = viewing ? 300 : 60;
+        try {
+            return Integer.parseInt(getString(viewing ? R.string.pref_key__remarkor_statistics_idle_view
+                    : R.string.pref_key__remarkor_statistics_idle_edit, String.valueOf(standard)));
+        } catch (NumberFormatException e) {
+            return standard;
+        }
+    }
+
     public boolean isTrashEnabled() { // ReMarkor
         return getBool(R.string.pref_key__remarkor_trash, true);
     }

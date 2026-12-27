@@ -12,6 +12,7 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.graphics.drawable.DrawableCompat;
 
+import net.gsantner.markor.util.ReMarkorStats; // ReMarkor
 import net.gsantner.markor.R;
 import net.gsantner.markor.model.AppSettings;
 import net.gsantner.markor.util.MarkorContextUtils;
@@ -125,5 +126,12 @@ public abstract class MarkorBaseActivity extends GsActivityBase<AppSettings, Mar
     @Override
     public Boolean isFlagSecure() {
         return _appSettings.isDisallowScreenshots();
+    }
+
+    // ReMarkor: statistics stop counting time when nothing happens for a while
+    @Override
+    public void onUserInteraction() {
+        super.onUserInteraction();
+        ReMarkorStats.userDidSomething();
     }
 }

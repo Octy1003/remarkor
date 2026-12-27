@@ -48,6 +48,7 @@ import net.gsantner.markor.frontend.ReMarkorMarkerFormats;
 import net.gsantner.markor.frontend.ReMarkorTrashSearch;
 import net.gsantner.markor.util.ReMarkorBackgrounds;
 import net.gsantner.markor.util.ReMarkorColors;
+import net.gsantner.markor.util.ReMarkorStats;
 import net.gsantner.markor.util.ReMarkorIcons;
 import net.gsantner.markor.util.ReMarkorUnlockPreference;
 import net.gsantner.markor.widget.FileWidgetProvider;
@@ -247,6 +248,20 @@ public class SettingsActivity extends MarkorBaseActivity {
                 });
                 backgroundDefault.setOnPreferenceClickListener(preference -> {
                     ReMarkorBackgroundDialogs.showDefault(getActivity(), showDefaultName);
+                    return true;
+                });
+            }
+
+            // ReMarkor: delete the statistics
+            final Preference deleteStatistics = findPreference(R.string.pref_key__remarkor_statistics_delete);
+            if (deleteStatistics != null) {
+                deleteStatistics.setOnPreferenceClickListener(preference -> {
+                    new AlertDialog.Builder(getActivity(), R.style.Theme_AppCompat_DayNight_Dialog_Rounded)
+                            .setTitle(R.string.remarkor_statistics_delete)
+                            .setMessage(R.string.remarkor_statistics_delete_message)
+                            .setNegativeButton(android.R.string.cancel, null)
+                            .setPositiveButton(R.string.delete, (d, w) -> ReMarkorStats.get(getActivity()).deleteAll())
+                            .show();
                     return true;
                 });
             }

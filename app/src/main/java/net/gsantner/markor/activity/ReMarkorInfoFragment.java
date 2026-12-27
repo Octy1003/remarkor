@@ -9,6 +9,7 @@ import android.widget.Toast;
 import androidx.preference.Preference;
 
 import net.gsantner.markor.R;
+import net.gsantner.markor.model.AppSettings;
 import net.gsantner.markor.util.ReMarkorCrashReporter;
 import net.gsantner.opoc.format.GsSimpleMarkdownParser;
 
@@ -71,6 +72,8 @@ public class ReMarkorInfoFragment extends MoreInfoFragment {
             open(Page.ABOUT_REMARKOR);
         } else if (eq(key, R.string.pref_key__remarkor_base_build)) {
             open(Page.BASE_BUILD);
+        } else if (eq(key, R.string.pref_key__remarkor_statistics)) {
+            startActivity(new Intent(context, ReMarkorStatsActivity.class));
         } else if (eq(key, R.string.pref_key__remarkor_tour)) {
             startActivity(new Intent(context, ReMarkorTourActivity.class));
         } else if (eq(key, R.string.pref_key__remarkor_markor_github)) {
@@ -98,6 +101,10 @@ public class ReMarkorInfoFragment extends MoreInfoFragment {
     @Override
     public synchronized void doUpdatePreferences() {
         super.doUpdatePreferences();
+        final Preference statistics = findPreference(R.string.pref_key__remarkor_statistics);
+        if (statistics != null && getContext() != null) {
+            statistics.setVisible(AppSettings.get(getContext()).isStatisticsEnabled());
+        }
         if (getContext() != null && findPreference(R.string.pref_key__remarkor_base_info) != null) {
             updateSummary(R.string.pref_key__remarkor_base_info, String.format("Version: v%s (%s)\nCommit: %s\nCommit date: %s",
                     getString(R.string.remarkor_base_version), getString(R.string.remarkor_base_version_code),

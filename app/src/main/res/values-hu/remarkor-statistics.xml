@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor: statistics -->
+<resources>
+    <string name="remarkor_statistics">Statisztika</string>
+    <string name="remarkor_statistics_switch">Statisztika gyűjtése</string>
+    <string name="remarkor_statistics_summary">Idő és gépelés fájlonként. Csak fájlnevek és számok, ezen az eszközön</string>
+    <string name="remarkor_statistics_idle_edit">Szünet tétlenségnél szerkesztés közben</string>
+    <string name="remarkor_statistics_idle_view">Szünet tétlenségnél Nézet módban</string>
+    <string name="remarkor_statistics_delete">Statisztika törlése</string>
+    <string name="remarkor_statistics_delete_message">Az összes eddig számolt adat törlődik. Ez nem vonható vissza.</string>
+    <string name="remarkor_statistics_empty">Ma még nincs adat.</string>
+    <string name="remarkor_statistics_today">Ma</string>
+    <string name="remarkor_statistics_times">Szerkesztés %1$s · Nézet %2$s</string>
+    <string name="remarkor_statistics_counts">Gépelt %1$d · Beillesztett %2$d · Törölt %3$d · Egyben törölt %4$d</string>
+    <string-array name="remarkor_statistics_idle_names">
+        <item>30 másodperc</item>
+        <item>1 perc</item>
+        <item>2 perc</item>
+        <item>5 perc</item>
+        <item>10 perc</item>
+        <item>15 perc</item>
+    </string-array>
+</resources>

@@ -29,4 +29,9 @@
         android:summary="@string/remarkor_about_remarkor_summary"
         android:title="@string/remarkor_about_remarkor" />
 
+    <Preference
+        android:icon="@drawable/ic_remarkor_statistics_black_24dp"
+        android:key="@string/pref_key__remarkor_statistics"
+        android:title="@string/remarkor_statistics" />
+
 </PreferenceScreen>

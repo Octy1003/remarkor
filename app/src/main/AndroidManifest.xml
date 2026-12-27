@@ -264,6 +264,10 @@
             android:parentActivityName=".activity.MainActivity" />
 
         <activity
+            android:name=".activity.ReMarkorStatsActivity"
+            android:parentActivityName=".activity.MainActivity" />
+
+        <activity
             android:name=".activity.ReMarkorTourActivity"
             android:parentActivityName=".activity.MainActivity" />
 

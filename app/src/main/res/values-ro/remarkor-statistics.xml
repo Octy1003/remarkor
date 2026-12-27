@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor: statistics -->
+<resources>
+    <string name="remarkor_statistics">Statistici</string>
+    <string name="remarkor_statistics_switch">Numără statisticile</string>
+    <string name="remarkor_statistics_summary">Timp și tastare pe fiecare fișier. Doar nume de fișiere și numere, păstrate pe acest dispozitiv</string>
+    <string name="remarkor_statistics_idle_edit">Pauză la inactivitate în timpul editării</string>
+    <string name="remarkor_statistics_idle_view">Pauză la inactivitate în modul Vizualizare</string>
+    <string name="remarkor_statistics_delete">Șterge statisticile</string>
+    <string name="remarkor_statistics_delete_message">Tot istoricul numărat se șterge. Acțiunea nu poate fi anulată.</string>
+    <string name="remarkor_statistics_empty">Încă nimic numărat azi.</string>
+    <string name="remarkor_statistics_today">Azi</string>
+    <string name="remarkor_statistics_times">Editare %1$s · Vizualizare %2$s</string>
+    <string name="remarkor_statistics_counts">Tastate %1$d · Lipite %2$d · Șterse %3$d · Șterse în bloc %4$d</string>
+    <string-array name="remarkor_statistics_idle_names">
+        <item>30 de secunde</item>
+        <item>1 minut</item>
+        <item>2 minute</item>
+        <item>5 minute</item>
+        <item>10 minute</item>
+        <item>15 minute</item>
+    </string-array>
+</resources>

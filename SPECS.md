@@ -539,3 +539,14 @@ These look odd but were decided on purpose, so a tester should not report them a
 - **BG-6** “Background”, last under File settings in the three-dot menu (not in a read-only window; in View mode only with “Show in View mode”), picks Default, None or a set. The file remembers it by its path; a deleted set falls back to the default.
 - **BG-7** Backgrounds show behind the editor text, and in View mode with “Show in View mode” (off by default). Shared and printed pages never have them. Opening the keyboard does not resize the image.
 - **BG-8** “Show behind bars” (off by default): in a file window the image continues behind the status bar, header and toolbar, which get the set’s bar brightness for the dark or light theme. QuickNote and To-Do have normal bars.
+
+## 25. Statistics
+
+- **STA-1** Settings > ReMarkor > Statistics (after Trash). “Count statistics” is on by default. Off, nothing is counted and the entry on the Others page is hidden; what was counted stays.
+- **STA-2** Only file paths and numbers are saved, per day and file, in a private file of the app. No text. “Delete statistics” asks first and removes all of it.
+- **STA-3** Edit and view time are counted separately, only for the window in use (the one with focus), including QuickNote, To-Do and read-only windows (read-only counts as view).
+- **STA-4** Time stops after nothing happened for the limit: 1 minute while editing, 5 in View mode, both can be changed. The quiet time up to the limit counts.
+- **STA-5** Counted as writing: the keyboard, a real keyboard, paste and cut. Not counted: loading, undo and redo, toolbar buttons, inserted snippets and other changes made by the app.
+- **STA-6** Added text is “pasted” if it came from Paste or is 30 characters or more at once, else “typed”. Removed text is “in bulk” from 30 characters. In a replaced word only the part that differs counts.
+- **STA-7** History follows files and folders renamed or moved in ReMarkor. Trashed files keep their old path. Changes made by other apps are not followed.
+- **STA-8** “Statistics” below “About ReMarkor” on the Others page lists today’s numbers per file, longest first.

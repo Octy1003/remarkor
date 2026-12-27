@@ -28,6 +28,11 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewTreeObserver;
 import android.view.accessibility.AccessibilityEvent;
+import android.view.inputmethod.CompletionInfo;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+import android.view.inputmethod.InputConnectionWrapper;
+import android.view.inputmethod.TextAttribute;
 import android.widget.EditText;
 import android.widget.Toast;
 
@@ -429,8 +434,123 @@ public class HighlightingEditor extends AppCompatEditText {
         }
     }
 
+    // ReMarkor: statistics need to tell the user's own changes (keyboard, keys, paste, cut) from the app's
+    private int _userChanging;
+    private int _userPasting;
+
+    public boolean isUserChanging() {
+        return _userChanging > 0;
+    }
+
+    public boolean isUserPasting() {
+        return _userPasting > 0;
+    }
+
+    @Override
+    public InputConnection onCreateInputConnection(final EditorInfo outAttrs) {
+        final InputConnection connection = super.onCreateInputConnection(outAttrs);
+        return connection == null ? null : new InputConnectionWrapper(connection, false) {
+            @Override
+            public boolean commitText(final CharSequence text, final int newCursorPosition) {
+                _userChanging++;
+                try {
+                    return super.commitText(text, newCursorPosition);
+                } finally {
+                    _userChanging--;
+                }
+            }
+
+            @Override
+            public boolean setComposingText(final CharSequence text, final int newCursorPosition) {
+                _userChanging++;
+                try {
+                    return super.setComposingText(text, newCursorPosition);
+                } finally {
+                    _userChanging--;
+                }
+            }
+
+            @Override
+            public boolean commitCompletion(final CompletionInfo text) {
+                _userChanging++;
+                try {
+                    return super.commitCompletion(text);
+                } finally {
+                    _userChanging--;
+                }
+            }
+
+            @Override
+            public boolean deleteSurroundingText(final int beforeLength, final int afterLength) {
+                _userChanging++;
+                try {
+                    return super.deleteSurroundingText(beforeLength, afterLength);
+                } finally {
+                    _userChanging--;
+                }
+            }
+
+            @Override
+            public boolean deleteSurroundingTextInCodePoints(final int beforeLength, final int afterLength) {
+                _userChanging++;
+                try {
+                    return super.deleteSurroundingTextInCodePoints(beforeLength, afterLength);
+                } finally {
+                    _userChanging--;
+                }
+            }
+
+            @Override
+            @RequiresApi(api = 33)
+            public boolean commitText(@NonNull final CharSequence text, final int newCursorPosition, final TextAttribute attribute) {
+                _userChanging++;
+                try {
+                    return super.commitText(text, newCursorPosition, attribute);
+                } finally {
+                    _userChanging--;
+                }
+            }
+
+            @Override
+            @RequiresApi(api = 33)
+            public boolean setComposingText(@NonNull final CharSequence text, final int newCursorPosition, final TextAttribute attribute) {
+                _userChanging++;
+                try {
+                    return super.setComposingText(text, newCursorPosition, attribute);
+                } finally {
+                    _userChanging--;
+                }
+            }
+
+            @Override
+            @RequiresApi(api = 34)
+            public boolean replaceText(final int start, final int end, @NonNull final CharSequence text, final int newCursorPosition, final TextAttribute attribute) {
+                _userChanging++;
+                try {
+                    return super.replaceText(start, end, text, newCursorPosition, attribute);
+                } finally {
+                    _userChanging--;
+                }
+            }
+        };
+    }
+
     @Override
     public boolean onTextContextMenuItem(int id) {
+        // ReMarkor
+        final boolean paste = id == android.R.id.paste || (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && id == android.R.id.pasteAsPlainText);
+        final int user = paste || id == android.R.id.cut ? 1 : 0;
+        _userChanging += user;
+        _userPasting += paste ? 1 : 0;
+        try {
+            return remarkorContextMenuItem(id);
+        } finally {
+            _userChanging -= user;
+            _userPasting -= paste ? 1 : 0;
+        }
+    }
+
+    private boolean remarkorContextMenuItem(int id) {
         // Copy-paste fix by bad rich-text pasting - example text from code at https://plantuml.com/activity-diagram-beta
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && id == android.R.id.paste) {
             id = android.R.id.pasteAsPlainText;
@@ -524,6 +644,17 @@ public class HighlightingEditor extends AppCompatEditText {
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
+        // ReMarkor: typing on a real keyboard; shortcuts such as undo are not typing
+        final int user = event.isCtrlPressed() ? 0 : 1;
+        _userChanging += user;
+        try {
+            return remarkorDispatchKeyEvent(event);
+        } finally {
+            _userChanging -= user;
+        }
+    }
+
+    private boolean remarkorDispatchKeyEvent(KeyEvent event) {
         if (onDispatchKeyListener != null && onDispatchKeyListener.onDispatchKey(event.getKeyCode(), event)) {
             return true;
         } else {
@@ -538,8 +669,48 @@ public class HighlightingEditor extends AppCompatEditText {
         final boolean state = getAutoFormatEnabled();
         setAutoFormatEnabled(false); // Remove any existing modifiers if applied
         _autoFormatFilter = inputFilter;
-        _autoFormatModifier = modifier;
+        _autoFormatModifier = modifier == null ? null : notByUser(modifier); // ReMarkor
         setAutoFormatEnabled(state); // Restore state
+    }
+
+    // ReMarkor: what the list formatting changes by itself is not counted as the user's writing
+    private TextWatcher notByUser(final TextWatcher watcher) {
+        return new TextWatcher() {
+            private void run(final Runnable runnable) {
+                final int changing = _userChanging;
+                _userChanging = 0;
+                try {
+                    runnable.run();
+                } finally {
+                    _userChanging = changing;
+                }
+            }
+
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                run(() -> watcher.beforeTextChanged(s, start, count, after));
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                run(() -> watcher.onTextChanged(s, start, before, count));
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                run(() -> watcher.afterTextChanged(s));
+            }
+        };
+    }
+
+    // ReMarkor: for keyboard shortcuts which the app handles itself
+    public void runAsUser(final Runnable runnable) {
+        _userChanging++;
+        try {
+            runnable.run();
+        } finally {
+            _userChanging--;
+        }
     }
 
     public boolean getAutoFormatEnabled() {
@@ -588,8 +759,9 @@ public class HighlightingEditor extends AppCompatEditText {
     }
 
     public void simulateKeyPress(int keyEvent_KEYCODE_SOMETHING) {
-        dispatchKeyEvent(new KeyEvent(0, 0, KeyEvent.ACTION_DOWN, keyEvent_KEYCODE_SOMETHING, 0));
-        dispatchKeyEvent(new KeyEvent(0, 0, KeyEvent.ACTION_UP, keyEvent_KEYCODE_SOMETHING, 0));
+        // ReMarkor: pressed by a toolbar button, so not counted as typing
+        remarkorDispatchKeyEvent(new KeyEvent(0, 0, KeyEvent.ACTION_DOWN, keyEvent_KEYCODE_SOMETHING, 0));
+        remarkorDispatchKeyEvent(new KeyEvent(0, 0, KeyEvent.ACTION_UP, keyEvent_KEYCODE_SOMETHING, 0));
     }
 
     public void insertOrReplaceTextOnCursor(final String newText) {
