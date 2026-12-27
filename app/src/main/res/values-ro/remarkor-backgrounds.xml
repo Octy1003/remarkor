@@ -30,4 +30,5 @@
     <string name="remarkor_background_view">Afișează în modul Vizualizare</string>
     <string name="remarkor_background_bars_dark">Antet și bară de instrumente, tema întunecată</string>
     <string name="remarkor_background_bars_light">Antet și bară de instrumente, tema luminoasă</string>
+    <string name="remarkor_background_file_missing">%1$s (lipsă)</string>
 </resources>

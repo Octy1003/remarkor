@@ -4,6 +4,9 @@ package net.gsantner.markor.frontend;
 import android.app.Activity;
 import android.graphics.Typeface;
 import android.text.InputType;
+import android.util.DisplayMetrics;
+import android.view.View;
+import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
@@ -138,10 +141,11 @@ public final class ReMarkorBackgroundDialogs {
         final int[] titles = {R.string.remarkor_background_dark_portrait, R.string.remarkor_background_light_portrait,
                 R.string.remarkor_background_dark_landscape, R.string.remarkor_background_light_landscape};
         final SeekBar[] dims = new SeekBar[titles.length];
-        for (int i = 0; i < titles.length; i++) {
-            final int slot = i;
-            picture(activity, fragments, root, titles[i], set.images[i], path -> set.images[slot] = path);
-            dims[i] = dimSlider(activity, root, set.dims[i]);
+        // Listed by theme: both dark ones, then both light ones
+        for (final int slot : new int[]{ReMarkorBackgroundRules.DARK_PORTRAIT, ReMarkorBackgroundRules.DARK_LANDSCAPE,
+                ReMarkorBackgroundRules.LIGHT_PORTRAIT, ReMarkorBackgroundRules.LIGHT_LANDSCAPE}) {
+            final TextView title = picture(activity, fragments, root, titles[slot], set.images[slot], path -> set.images[slot] = path);
+            dims[slot] = dimSlider(activity, root, title, set.dims[slot]);
         }
 
         final SeekBar barsDark = barsSlider(activity, root, R.string.remarkor_background_bars_dark, set.barsDark);
@@ -173,6 +177,11 @@ public final class ReMarkorBackgroundDialogs {
                     .show());
         }
         final AlertDialog dialog = builder.show();
+        if (dialog.getWindow() != null) {
+            final DisplayMetrics metrics = activity.getResources().getDisplayMetrics();
+            dialog.getWindow().setLayout(Math.min((int) (metrics.widthPixels * 0.96f), (int) (600 * metrics.density)),
+                    WindowManager.LayoutParams.WRAP_CONTENT);
+        }
         // Set afterwards, so the dialog stays open while there is no picture
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             if (set.firstImage().isEmpty()) {
@@ -211,11 +220,15 @@ public final class ReMarkorBackgroundDialogs {
     }
 
     // What the picture is for, its file name, "Select" and "Clear"
-    private static void picture(final Activity activity, final FragmentManager fragments, final LinearLayout root,
+    private static TextView picture(final Activity activity, final FragmentManager fragments, final LinearLayout root,
                                 final @StringRes int title, final String current, final Chosen chosen) {
         final TextView text = new TextView(activity);
-        final Chosen show = path -> text.setText(activity.getString(title) + ": "
-                + (path.isEmpty() ? "–" : new File(path).getName()));
+        final Chosen show = path -> {
+            final File file = new File(path);
+            final String shown = path.isEmpty() ? "–" : file.isFile() ? file.getName()
+                    : activity.getString(R.string.remarkor_background_file_missing, file.getName());
+            text.setText(activity.getString(title) + ": " + shown);
+        };
         show.path(current);
         text.setPadding(0, root.getPaddingLeft(), 0, 0);
         text.setTypeface(text.getTypeface(), Typeface.BOLD);
@@ -244,6 +257,7 @@ public final class ReMarkorBackgroundDialogs {
         });
         buttons.addView(clear);
         root.addView(buttons);
+        return text;
     }
 
     private static SeekBar barsSlider(final Activity activity, final LinearLayout root,
@@ -253,11 +267,12 @@ public final class ReMarkorBackgroundDialogs {
         text.setPadding(0, root.getPaddingLeft(), 0, 0);
         text.setTypeface(text.getTypeface(), Typeface.BOLD);
         root.addView(text);
-        return dimSlider(activity, root, current);
+        return dimSlider(activity, root, text, current);
     }
 
     // The brightness of one picture, from darker to lighter
-    private static SeekBar dimSlider(final Activity activity, final LinearLayout root, final int current) {
+    // Holding the title above it, or the value text, puts it back to 0
+    private static SeekBar dimSlider(final Activity activity, final LinearLayout root, final TextView title, final int current) {
         final TextView label = new TextView(activity);
         final SeekBar dim = new SeekBar(activity);
         dim.setMax(2 * ReMarkorBackgroundRules.MAX_DIM);
@@ -268,6 +283,12 @@ public final class ReMarkorBackgroundDialogs {
                     : activity.getString(value < 0 ? R.string.remarkor_background_darker : R.string.remarkor_background_lighter, Math.abs(value)));
         };
         show.run();
+        final View.OnLongClickListener reset = v -> {
+            dim.setProgress(ReMarkorBackgroundRules.MAX_DIM);
+            return true;
+        };
+        title.setOnLongClickListener(reset);
+        label.setOnLongClickListener(reset);
         dim.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(final SeekBar bar, final int progress, final boolean fromUser) {

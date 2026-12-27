@@ -30,4 +30,5 @@
     <string name="remarkor_background_view">Megjelenítés Nézet módban</string>
     <string name="remarkor_background_bars_dark">Fejléc és eszköztár, sötét téma</string>
     <string name="remarkor_background_bars_light">Fejléc és eszköztár, világos téma</string>
+    <string name="remarkor_background_file_missing">%1$s (hiányzik)</string>
 </resources>

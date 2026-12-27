@@ -36,4 +36,5 @@
     <string name="remarkor_background_bars_dark">Header and toolbar, dark theme</string>
     <string name="remarkor_background_bars_light">Header and toolbar, light theme</string>
     <string name="pref_key__remarkor_background_view" translatable="false">pref_key__remarkor_background_view</string>
+    <string name="remarkor_background_file_missing">%1$s (missing)</string>
 </resources>

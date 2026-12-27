@@ -188,7 +188,7 @@ All ReMarkor settings live in their own ReMarkor menu, and Markor’s own settin
 
 **Structure**
 
-- **SET-1** The ReMarkor menu has these lists in this order: Color (only color choices), Visuals (AMOLED, app icon, additional visibility, bottom bar animation and circle, syntax in View mode), Features (Quick access, toolbar presets, copy folder path, window markers, Zen mode, theme button, fully offline, widget and the rest) and, last, Small quality of life options (header shadow, heading underlines, intuitive new file buttons, no automatic date, links use the syntax color, keep place when rotating).
+- **SET-1** The ReMarkor menu has these lists in this order: Color (only color choices), Visuals (AMOLED, app icon, additional visibility, bottom bar animation and circle, syntax in View mode), Features (Quick access, toolbar presets, copy folder path, window markers, Zen mode, theme button, fully offline, widget and the rest; Trash comes right after Toolbar presets) and, last, Small quality of life options (header shadow, heading underlines, intuitive new file buttons, no automatic date, links use the syntax color, keep place when rotating).
 - **SET-2** The original Markor settings are unchanged.
 - **SET-3** Every ReMarkor default exists both in code and in the settings screen, and they agree (a fresh install shows each switch in the state this document says).
 
@@ -520,7 +520,7 @@ These look odd but were decided on purpose, so a tester should not report them a
 
 ## 23. Trash
 
-- **TRS-1** Settings > ReMarkor has a “Trash” page, last under Features, with the switch, on by default. Off, “Delete” works as in Markor.
+- **TRS-1** Settings > ReMarkor has a “Trash” page, after Toolbar presets, with the switch, on by default. Off, “Delete” works as in Markor.
 - **TRS-2** On, “Delete” in the file list asks “Move to Trash?” and renames the item to `.trashbin-name` in the same folder (`.trashbin~2-name` and so on if taken). There is no second button for deleting for good. Trashed items are kept until deleted from the Trash.
 - **TRS-3** The file list menu (nothing selected) has “Trash” below “Settings”, also while the setting is off as long as items are listed. It lists trashed items with their folder, newest first, with Select all (again: none), Restore and Delete forever.
 - **TRS-4** Restore gives back the old name, with a number if that name is in use again. Delete forever asks first.
@@ -532,10 +532,10 @@ These look odd but were decided on purpose, so a tester should not report them a
 ## 24. Backgrounds
 
 - **BG-1** Settings > ReMarkor has a “Backgrounds” page. The switch is off by default. Off, there is no menu entry and every file has the plain background; sets and choices are kept.
-- **BG-2** A set has a name and four images: dark portrait, light portrait, dark landscape, light landscape. At least one is required. Each has its own brightness, from 80% darker to 80% lighter. “Turn portrait images when the phone is sideways” is off by default.
-- **BG-3** Images are read from where they are, nothing is copied. A set with a missing file says “image missing”, and the plain color shows instead.
+- **BG-2** A set has a name and four images: dark portrait, dark landscape, light portrait, light landscape. At least one is required. Each has its own brightness, from 80% darker to 80% lighter. “Turn portrait images when the phone is sideways” is off by default. Holding the text of a brightness slider resets it to 0.
+- **BG-3** Images are read from where they are, nothing is copied. A set with a missing file says “image missing”, and the plain color shows instead. The set’s editor marks which image is missing.
 - **BG-4** The image for the theme and orientation is used; if missing, the same theme in the other orientation, then the other theme. Sideways, a portrait image is turned or cropped as set. Images fill the area and keep their proportions.
 - **BG-5** There is a default background (none until a set exists; the first set becomes it).
-- **BG-6** “Background”, last in the three-dot menu (not in a read-only window; in View mode only with “Show in View mode”), picks Default, None or a set. The file remembers it by its path; a deleted set falls back to the default.
+- **BG-6** “Background”, last under File settings in the three-dot menu (not in a read-only window; in View mode only with “Show in View mode”), picks Default, None or a set. The file remembers it by its path; a deleted set falls back to the default.
 - **BG-7** Backgrounds show behind the editor text, and in View mode with “Show in View mode” (off by default). Shared and printed pages never have them. Opening the keyboard does not resize the image.
 - **BG-8** “Show behind bars” (off by default): in a file window the image continues behind the status bar, header and toolbar, which get the set’s bar brightness for the dark or light theme. QuickNote and To-Do have normal bars.
