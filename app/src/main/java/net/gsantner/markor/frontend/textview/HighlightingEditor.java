@@ -427,14 +427,21 @@ public class HighlightingEditor extends AppCompatEditText {
 
     @Override
     public void setText(final CharSequence text, final BufferType type) {
-        super.setText(text, type);
+        // ReMarkor: loading a file is not writing, so the statistics skip it
+        _notCounted++;
+        try {
+            super.setText(text, type);
+        } finally {
+            _notCounted--;
+        }
         initHighlighter();
         if (_hlDebounced != null) {
             _hlDebounced.run();
         }
     }
 
-    // ReMarkor: statistics need to tell the user's own changes (keyboard, keys, paste, cut) from the app's
+    // ReMarkor: statistics need to tell typing and pasting from tools, and both from changes which are not writing
+    private int _notCounted;
     private int _userChanging;
     private int _userPasting;
 
@@ -444,6 +451,20 @@ public class HighlightingEditor extends AppCompatEditText {
 
     public boolean isUserPasting() {
         return _userPasting > 0;
+    }
+
+    public boolean isNotCounted() {
+        return _notCounted > 0;
+    }
+
+    // ReMarkor: for undo, redo and the like
+    public void runNotCounted(final Runnable runnable) {
+        _notCounted++;
+        try {
+            runnable.run();
+        } finally {
+            _notCounted--;
+        }
     }
 
     @Override
@@ -676,41 +697,21 @@ public class HighlightingEditor extends AppCompatEditText {
     // ReMarkor: what the list formatting changes by itself is not counted as the user's writing
     private TextWatcher notByUser(final TextWatcher watcher) {
         return new TextWatcher() {
-            private void run(final Runnable runnable) {
-                final int changing = _userChanging;
-                _userChanging = 0;
-                try {
-                    runnable.run();
-                } finally {
-                    _userChanging = changing;
-                }
-            }
-
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-                run(() -> watcher.beforeTextChanged(s, start, count, after));
+                runNotCounted(() -> watcher.beforeTextChanged(s, start, count, after));
             }
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                run(() -> watcher.onTextChanged(s, start, before, count));
+                runNotCounted(() -> watcher.onTextChanged(s, start, before, count));
             }
 
             @Override
             public void afterTextChanged(Editable s) {
-                run(() -> watcher.afterTextChanged(s));
+                runNotCounted(() -> watcher.afterTextChanged(s));
             }
         };
-    }
-
-    // ReMarkor: for keyboard shortcuts which the app handles itself
-    public void runAsUser(final Runnable runnable) {
-        _userChanging++;
-        try {
-            runnable.run();
-        } finally {
-            _userChanging--;
-        }
     }
 
     public boolean getAutoFormatEnabled() {
@@ -759,7 +760,7 @@ public class HighlightingEditor extends AppCompatEditText {
     }
 
     public void simulateKeyPress(int keyEvent_KEYCODE_SOMETHING) {
-        // ReMarkor: pressed by a toolbar button, so not counted as typing
+        // ReMarkor: pressed by a toolbar button, so not typing
         remarkorDispatchKeyEvent(new KeyEvent(0, 0, KeyEvent.ACTION_DOWN, keyEvent_KEYCODE_SOMETHING, 0));
         remarkorDispatchKeyEvent(new KeyEvent(0, 0, KeyEvent.ACTION_UP, keyEvent_KEYCODE_SOMETHING, 0));
     }

@@ -49,6 +49,7 @@ import net.gsantner.markor.frontend.ReMarkorTrashSearch;
 import net.gsantner.markor.util.ReMarkorBackgrounds;
 import net.gsantner.markor.util.ReMarkorColors;
 import net.gsantner.markor.util.ReMarkorStats;
+import net.gsantner.markor.frontend.ReMarkorStatsBackup;
 import net.gsantner.markor.util.ReMarkorIcons;
 import net.gsantner.markor.util.ReMarkorUnlockPreference;
 import net.gsantner.markor.widget.FileWidgetProvider;
@@ -248,6 +249,22 @@ public class SettingsActivity extends MarkorBaseActivity {
                 });
                 backgroundDefault.setOnPreferenceClickListener(preference -> {
                     ReMarkorBackgroundDialogs.showDefault(getActivity(), showDefaultName);
+                    return true;
+                });
+            }
+
+            // ReMarkor: the statistics have a backup file of their own
+            final Preference backupStatistics = findPreference(R.string.pref_key__remarkor_statistics_backup);
+            if (backupStatistics != null) {
+                backupStatistics.setOnPreferenceClickListener(preference -> {
+                    ReMarkorStatsBackup.save(getActivity(), getFragmentManager());
+                    return true;
+                });
+            }
+            final Preference restoreStatistics = findPreference(R.string.pref_key__remarkor_statistics_restore);
+            if (restoreStatistics != null) {
+                restoreStatistics.setOnPreferenceClickListener(preference -> {
+                    ReMarkorStatsBackup.restore(getActivity(), getFragmentManager());
                     return true;
                 });
             }

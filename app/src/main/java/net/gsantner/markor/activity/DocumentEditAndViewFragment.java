@@ -658,14 +658,14 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
 
     public void undo() {
         if (_editTextUndoRedoHelper != null && _editTextUndoRedoHelper.getCanUndo()) {
-            _hlEditor.withAutoFormatDisabled(_editTextUndoRedoHelper::undo);
+            _hlEditor.runNotCounted(() -> _hlEditor.withAutoFormatDisabled(_editTextUndoRedoHelper::undo)); // ReMarkor
             updateUndoRedoIconStates();
         }
     }
 
     public void redo() {
         if (_editTextUndoRedoHelper != null && _editTextUndoRedoHelper.getCanRedo()) {
-            _hlEditor.withAutoFormatDisabled(_editTextUndoRedoHelper::redo);
+            _hlEditor.runNotCounted(() -> _hlEditor.withAutoFormatDisabled(_editTextUndoRedoHelper::redo)); // ReMarkor
             updateUndoRedoIconStates();
         }
     }

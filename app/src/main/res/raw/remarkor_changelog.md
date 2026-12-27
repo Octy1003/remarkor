@@ -4,7 +4,7 @@
 • Markers: mark places in a long text, then copy, save, search, select or delete what is between two of them, or paste a file after one (Tools menu). Markdown headers can be used the same way, and the marker format can be changed<br/>
 • Trash: deleted files and folders can be restored (can be switched off)<br/>
 • Background pictures behind the editor and optionally in View mode, optionally also behind the header and toolbar, with a choice per file (off by default)<br/>
-• Statistics: time and typing per file, kept only on your phone (can be switched off)<br/>
+• Statistics: time and typing per file, kept only on your phone, with its own backup file (can be switched off)<br/>
 • Search in only the selected files and folders<br/>
 • A secondary syntax color for the light theme<br/>
 <br/>

@@ -73,6 +73,51 @@ public final class ReMarkorStatsData {
         }
     }
 
+    /**
+     * One change made by a tool, such as a toolbar button. Only what it makes longer or shorter counts,
+     * so moving, sorting or indenting lines adds nothing.
+     */
+    public void toolChange(final String day, final String path, final CharSequence before, final CharSequence after) {
+        final int difference = after.length() - before.length();
+        if (difference == 0 || withoutSpaces(before).equals(withoutSpaces(after))) {
+            return;
+        }
+        if (difference > 0) {
+            add(day, path, PASTED, difference);
+        } else {
+            add(day, path, -difference >= BULK ? REMOVED_BULK : REMOVED, -difference);
+        }
+    }
+
+    private static String withoutSpaces(final CharSequence text) {
+        final StringBuilder result = new StringBuilder();
+        for (int i = 0; i < text.length(); i++) {
+            if (!Character.isWhitespace(text.charAt(i))) {
+                result.append(text.charAt(i));
+            }
+        }
+        return result.toString();
+    }
+
+    /**
+     * Take over the numbers of a saved copy
+     *
+     * @param replace forget what is here first. Otherwise the higher number wins, so nothing is doubled
+     */
+    public void restore(final ReMarkorStatsData copy, final boolean replace) {
+        if (replace) {
+            days.clear();
+        }
+        for (final Map.Entry<String, Map<String, long[]>> day : copy.days.entrySet()) {
+            for (final Map.Entry<String, long[]> file : day.getValue().entrySet()) {
+                final long[] here = numbers(day.getKey(), file.getKey());
+                for (int i = 0; i < here.length; i++) {
+                    here[i] = Math.max(here[i], file.getValue()[i]);
+                }
+            }
+        }
+    }
+
     /** A file or folder was renamed or moved: its history goes with it */
     public boolean move(final String from, final String to) {
         boolean changed = false;

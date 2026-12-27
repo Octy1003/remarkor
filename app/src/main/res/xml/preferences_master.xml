@@ -426,6 +426,17 @@
                 android:title="@string/remarkor_statistics_idle_view" />
 
             <Preference
+                android:key="@string/pref_key__remarkor_statistics_backup"
+                android:persistent="false"
+                android:summary="@string/remarkor_statistics_backup_summary"
+                android:title="@string/remarkor_statistics_backup" />
+
+            <Preference
+                android:key="@string/pref_key__remarkor_statistics_restore"
+                android:persistent="false"
+                android:title="@string/remarkor_statistics_restore" />
+
+            <Preference
                 android:key="@string/pref_key__remarkor_statistics_delete"
                 android:persistent="false"
                 android:title="@string/remarkor_statistics_delete" />

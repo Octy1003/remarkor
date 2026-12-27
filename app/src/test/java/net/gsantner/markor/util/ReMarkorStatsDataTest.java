@@ -42,6 +42,33 @@ public class ReMarkorStatsDataTest {
     }
 
     @Test
+    public void toolsCountOnlyTheDifference() {
+        final ReMarkorStatsData data = new ReMarkorStatsData();
+        data.toolChange("d", "f", "word", "**word**");
+        data.toolChange("d", "f", "**word**", "word");
+        data.toolChange("d", "f", "one\ntwo", "two\none");
+        data.toolChange("d", "f", "a", "\ta");
+        assertEquals(4, get(data, "f", ReMarkorStatsData.PASTED));
+        assertEquals(4, get(data, "f", ReMarkorStatsData.REMOVED));
+        assertEquals(0, get(data, "f", ReMarkorStatsData.TYPED));
+    }
+
+    @Test
+    public void restoreDoesNotDouble() {
+        final ReMarkorStatsData data = new ReMarkorStatsData();
+        data.add("d", "f", ReMarkorStatsData.TYPED, 5);
+        final ReMarkorStatsData copy = new ReMarkorStatsData();
+        copy.add("d", "f", ReMarkorStatsData.TYPED, 3);
+        copy.add("d", "g", ReMarkorStatsData.TYPED, 2);
+        data.restore(copy, false);
+        data.restore(copy, false);
+        assertEquals(5, get(data, "f", ReMarkorStatsData.TYPED));
+        assertEquals(2, get(data, "g", ReMarkorStatsData.TYPED));
+        data.restore(copy, true);
+        assertEquals(3, get(data, "f", ReMarkorStatsData.TYPED));
+    }
+
+    @Test
     public void historyFollowsRenames() {
         final ReMarkorStatsData data = new ReMarkorStatsData();
         data.add("d", "/n/a/x.md", ReMarkorStatsData.TYPED, 2);

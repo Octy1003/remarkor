@@ -37,7 +37,7 @@ public class ReMarkorStatsTracker implements Runnable, TextWatcher {
     private boolean _enabled;
     private long _lastTick;
     private int _ticks;
-    private String _before; // Set only while the user is changing something
+    private String _before; // Set only during a change which counts
 
     public ReMarkorStatsTracker(final HighlightingEditor editor, final Screen screen) {
         _editor = editor;
@@ -85,15 +85,16 @@ public class ReMarkorStatsTracker implements Runnable, TextWatcher {
 
     @Override
     public void beforeTextChanged(final CharSequence s, final int start, final int count, final int after) {
-        // Loading, undo, toolbar buttons and the like are not the user writing
-        _before = _enabled && _editor.isUserChanging() && _settings.isStatisticsEnabled() ? s.subSequence(start, start + count).toString() : null;
+        // Loading, undo and the list formatting are not writing
+        _before = _enabled && !_editor.isNotCounted() && _settings.isStatisticsEnabled() ? s.subSequence(start, start + count).toString() : null;
     }
 
     @Override
     public void onTextChanged(final CharSequence s, final int start, final int before, final int count) {
         if (_before != null) {
             ReMarkorStats.userDidSomething();
-            _stats.addChange(_screen.path(), _before, s.subSequence(start, start + count), _editor.isUserPasting());
+            // Not from the keyboard or "Paste": a toolbar button or one of its dialogs
+            _stats.addChange(_screen.path(), _before, s.subSequence(start, start + count), !_editor.isUserChanging(), _editor.isUserPasting());
             _before = null;
         }
     }

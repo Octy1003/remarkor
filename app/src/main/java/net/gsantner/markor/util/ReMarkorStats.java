@@ -70,8 +70,13 @@ public final class ReMarkorStats {
         }
     }
 
-    public synchronized void addChange(final String path, final CharSequence before, final CharSequence after, final boolean pasted) {
-        _data.change(today(), path, before, after, pasted);
+    public synchronized void addChange(final String path, final CharSequence before, final CharSequence after,
+                                       final boolean tool, final boolean pasted) {
+        if (tool) {
+            _data.toolChange(today(), path, before, after);
+        } else {
+            _data.change(today(), path, before, after, pasted);
+        }
         _changed = true;
     }
 
@@ -105,6 +110,37 @@ public final class ReMarkorStats {
         SAVER.execute(this::write);
     }
 
+    /** A copy in a file of the user's choice */
+    public boolean saveCopy(final File file) {
+        try {
+            final String json;
+            synchronized (this) {
+                json = toJson(_data);
+            }
+            writeFile(file, json);
+            return true;
+        } catch (IOException | JSONException e) {
+            Log.w(ReMarkorStats.class.getName(), e);
+            return false;
+        }
+    }
+
+    /** The statistics in a saved copy, or null if the file is something else */
+    public static ReMarkorStatsData readCopy(final File file) {
+        try {
+            return fromJson(readFile(file));
+        } catch (IOException | JSONException e) {
+            Log.w(ReMarkorStats.class.getName(), e);
+            return null;
+        }
+    }
+
+    public synchronized void restore(final ReMarkorStatsData copy, final boolean replace) {
+        _data.restore(copy, replace);
+        _changed = true;
+        save();
+    }
+
     private void write() {
         final String json;
         synchronized (this) {
@@ -113,21 +149,7 @@ public final class ReMarkorStats {
             }
             _changed = false;
             try {
-                final JSONObject days = new JSONObject();
-                for (final Map.Entry<String, Map<String, long[]>> day : _data.days.entrySet()) {
-                    final JSONObject files = new JSONObject();
-                    for (final Map.Entry<String, long[]> file : day.getValue().entrySet()) {
-                        final JSONObject numbers = new JSONObject();
-                        for (int i = 0; i < ReMarkorStatsData.NAMES.length; i++) {
-                            if (file.getValue()[i] != 0) {
-                                numbers.put(ReMarkorStatsData.NAMES[i], file.getValue()[i]);
-                            }
-                        }
-                        files.put(file.getKey(), numbers);
-                    }
-                    days.put(day.getKey(), files);
-                }
-                json = new JSONObject().put("days", days).toString();
+                json = toJson(_data);
             } catch (JSONException e) {
                 Log.w(ReMarkorStats.class.getName(), e);
                 return;
@@ -135,9 +157,8 @@ public final class ReMarkorStats {
         }
         // Written beside it first, so a crash half way cannot damage the history
         final File part = new File(_file.getPath() + ".part");
-        try (FileOutputStream out = new FileOutputStream(part)) {
-            out.write(json.getBytes(StandardCharsets.UTF_8));
-            out.getFD().sync();
+        try {
+            writeFile(part, json);
         } catch (IOException e) {
             Log.w(ReMarkorStats.class.getName(), e);
             return;
@@ -151,8 +172,64 @@ public final class ReMarkorStats {
         if (!_file.isFile()) {
             return;
         }
-        try (FileInputStream in = new FileInputStream(_file)) {
-            final byte[] bytes = new byte[(int) _file.length()];
+        try {
+            _data.restore(fromJson(readFile(_file)), true);
+        } catch (IOException | JSONException e) {
+            Log.w(ReMarkorStats.class.getName(), e);
+            // Kept aside instead of being written over
+            _file.renameTo(new File(_file.getPath() + ".unreadable"));
+        }
+    }
+
+    private static String toJson(final ReMarkorStatsData data) throws JSONException {
+        final JSONObject days = new JSONObject();
+        for (final Map.Entry<String, Map<String, long[]>> day : data.days.entrySet()) {
+            final JSONObject files = new JSONObject();
+            for (final Map.Entry<String, long[]> file : day.getValue().entrySet()) {
+                final JSONObject numbers = new JSONObject();
+                for (int i = 0; i < ReMarkorStatsData.NAMES.length; i++) {
+                    if (file.getValue()[i] != 0) {
+                        numbers.put(ReMarkorStatsData.NAMES[i], file.getValue()[i]);
+                    }
+                }
+                files.put(file.getKey(), numbers);
+            }
+            days.put(day.getKey(), files);
+        }
+        return new JSONObject().put("days", days).toString();
+    }
+
+    private static ReMarkorStatsData fromJson(final String json) throws JSONException {
+        final ReMarkorStatsData data = new ReMarkorStatsData();
+        final JSONObject days = new JSONObject(json).getJSONObject("days");
+        for (final Iterator<String> d = days.keys(); d.hasNext(); ) {
+            final String day = d.next();
+            final JSONObject files = days.getJSONObject(day);
+            for (final Iterator<String> f = files.keys(); f.hasNext(); ) {
+                final String path = f.next();
+                final JSONObject numbers = files.getJSONObject(path);
+                for (int i = 0; i < ReMarkorStatsData.NAMES.length; i++) {
+                    data.add(day, path, i, numbers.optLong(ReMarkorStatsData.NAMES[i]));
+                }
+            }
+        }
+        return data;
+    }
+
+    private static void writeFile(final File file, final String text) throws IOException {
+        try (FileOutputStream out = new FileOutputStream(file)) {
+            out.write(text.getBytes(StandardCharsets.UTF_8));
+            out.getFD().sync();
+        }
+    }
+
+    private static String readFile(final File file) throws IOException {
+        // Also guards against picking some huge file by mistake
+        if (file.length() > 20_000_000) {
+            throw new IOException("Too large");
+        }
+        try (FileInputStream in = new FileInputStream(file)) {
+            final byte[] bytes = new byte[(int) file.length()];
             int read = 0;
             while (read < bytes.length) {
                 final int n = in.read(bytes, read, bytes.length - read);
@@ -161,22 +238,7 @@ public final class ReMarkorStats {
                 }
                 read += n;
             }
-            final JSONObject days = new JSONObject(new String(bytes, 0, read, StandardCharsets.UTF_8)).getJSONObject("days");
-            for (final Iterator<String> d = days.keys(); d.hasNext(); ) {
-                final String day = d.next();
-                final JSONObject files = days.getJSONObject(day);
-                for (final Iterator<String> f = files.keys(); f.hasNext(); ) {
-                    final String path = f.next();
-                    final JSONObject numbers = files.getJSONObject(path);
-                    for (int i = 0; i < ReMarkorStatsData.NAMES.length; i++) {
-                        _data.add(day, path, i, numbers.optLong(ReMarkorStatsData.NAMES[i]));
-                    }
-                }
-            }
-        } catch (IOException | JSONException e) {
-            Log.w(ReMarkorStats.class.getName(), e);
-            // Kept aside instead of being written over
-            _file.renameTo(new File(_file.getPath() + ".unreadable"));
+            return new String(bytes, 0, read, StandardCharsets.UTF_8);
         }
     }
 }

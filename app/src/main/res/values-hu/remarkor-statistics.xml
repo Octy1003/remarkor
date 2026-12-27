@@ -20,4 +20,14 @@
         <item>10 perc</item>
         <item>15 perc</item>
     </string-array>
+    <string name="remarkor_statistics_backup">Másolat mentése</string>
+    <string name="remarkor_statistics_backup_summary">Saját fájl, nem része a beállítások mentésének</string>
+    <string name="remarkor_statistics_restore">Visszaállítás másolatból</string>
+    <string name="remarkor_statistics_restore_message">Csere: csak a másolat tartalma marad.\nEgyesítés: mindkettő megmarad; azonos napnál és fájlnál a nagyobb szám számít.</string>
+    <string name="remarkor_statistics_replace">Csere</string>
+    <string name="remarkor_statistics_combine">Egyesítés</string>
+    <string name="remarkor_statistics_saved">Mentve: %1$s</string>
+    <string name="remarkor_statistics_not_saved">A másolatot nem sikerült menteni</string>
+    <string name="remarkor_statistics_restored">Statisztika visszaállítva</string>
+    <string name="remarkor_statistics_wrong_file">Ez nem statisztikamásolat</string>
 </resources>

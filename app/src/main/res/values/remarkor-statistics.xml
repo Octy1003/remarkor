@@ -34,4 +34,16 @@
     <string name="pref_key__remarkor_statistics_idle_edit" translatable="false">pref_key__remarkor_statistics_idle_edit</string>
     <string name="pref_key__remarkor_statistics_idle_view" translatable="false">pref_key__remarkor_statistics_idle_view</string>
     <string name="pref_key__remarkor_statistics_delete" translatable="false">pref_key__remarkor_statistics_delete</string>
+    <string name="remarkor_statistics_backup">Save a copy</string>
+    <string name="remarkor_statistics_backup_summary">A file of its own, not part of the settings backup</string>
+    <string name="remarkor_statistics_restore">Restore from a copy</string>
+    <string name="remarkor_statistics_restore_message">Replace: only what is in the copy remains.\nCombine: keep both; for the same day and file the higher number counts.</string>
+    <string name="remarkor_statistics_replace">Replace</string>
+    <string name="remarkor_statistics_combine">Combine</string>
+    <string name="remarkor_statistics_saved">Saved as %1$s</string>
+    <string name="remarkor_statistics_not_saved">Could not save the copy</string>
+    <string name="remarkor_statistics_restored">Statistics restored</string>
+    <string name="remarkor_statistics_wrong_file">This is not a statistics copy</string>
+    <string name="pref_key__remarkor_statistics_backup" translatable="false">pref_key__remarkor_statistics_backup</string>
+    <string name="pref_key__remarkor_statistics_restore" translatable="false">pref_key__remarkor_statistics_restore</string>
 </resources>

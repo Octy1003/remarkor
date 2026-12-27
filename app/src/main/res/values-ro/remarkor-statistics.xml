@@ -20,4 +20,14 @@
         <item>10 minute</item>
         <item>15 minute</item>
     </string-array>
+    <string name="remarkor_statistics_backup">Salvează o copie</string>
+    <string name="remarkor_statistics_backup_summary">Un fișier separat, nu face parte din copia setărilor</string>
+    <string name="remarkor_statistics_restore">Restaurează dintr-o copie</string>
+    <string name="remarkor_statistics_restore_message">Înlocuiește: rămâne doar ce este în copie.\nCombină: se păstrează ambele; pentru aceeași zi și același fișier contează numărul mai mare.</string>
+    <string name="remarkor_statistics_replace">Înlocuiește</string>
+    <string name="remarkor_statistics_combine">Combină</string>
+    <string name="remarkor_statistics_saved">Salvat ca %1$s</string>
+    <string name="remarkor_statistics_not_saved">Copia nu a putut fi salvată</string>
+    <string name="remarkor_statistics_restored">Statistici restaurate</string>
+    <string name="remarkor_statistics_wrong_file">Aceasta nu este o copie a statisticilor</string>
 </resources>
