@@ -54,7 +54,7 @@ public class ReMarkorStatsActivity extends MarkorBaseActivity {
 
     private AppSettings _settings;
     private ReMarkorStatsData _data;
-    private List<String> _allFiles;
+    private List<String> _shades; // Files with an automatic color
     private int _textColor;
 
     private LinearLayout _page;
@@ -106,7 +106,6 @@ public class ReMarkorStatsActivity extends MarkorBaseActivity {
 
     private void render() {
         _data = ReMarkorStats.get(this).snapshot();
-        _allFiles = ReMarkorStatsChart.allFiles(_data);
         final int diagram = _settings.getStatisticsDiagram();
         final boolean byCategory = (diagram & 1) != 0;
         final boolean typed = (diagram & 2) != 0;
@@ -122,6 +121,7 @@ public class ReMarkorStatsActivity extends MarkorBaseActivity {
             days.add(new SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).format(calendar.getTime()));
             values.add(ReMarkorStatsChart.bar(_data, days.get(i), byCategory, typed, minimum));
         }
+        _shades = ReMarkorStatsChart.shadeOrder(_data, days, minimum);
         if (!byCategory) {
             ReMarkorStatsChart.groupSmall(values, ReMarkorStatsChart.MAX_FILES);
         }
@@ -130,10 +130,11 @@ public class ReMarkorStatsActivity extends MarkorBaseActivity {
         addWeekRow(dates);
 
         // What the colors stand for
-        final Set<String> keys = new LinkedHashSet<>();
+        final Set<String> used = new LinkedHashSet<>();
         for (final Map<String, Long> bar : values) {
-            keys.addAll(bar.keySet());
+            used.addAll(bar.keySet());
         }
+        final List<String> keys = ReMarkorStatsChart.order(_data, byCategory, used);
         final LinearLayout legend = new LinearLayout(this);
         for (final String key : keys) {
             final View square = new View(this);
@@ -150,7 +151,7 @@ public class ReMarkorStatsActivity extends MarkorBaseActivity {
         legendScroll.addView(legend);
         _page.addView(legendScroll);
 
-        showDiagram(dates, values, typed);
+        showDiagram(dates, values, keys, typed);
         _page.addView(_diagram, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(260)));
 
         final int[] diagramNames = {R.string.remarkor_statistics_diagram_time_file, R.string.remarkor_statistics_diagram_time_category,
@@ -214,7 +215,8 @@ public class ReMarkorStatsActivity extends MarkorBaseActivity {
         return button;
     }
 
-    private void showDiagram(final List<Date> dates, final List<Map<String, Long>> values, final boolean typed) {
+    private void showDiagram(final List<Date> dates, final List<Map<String, Long>> values,
+                             final List<String> keys, final boolean typed) {
         final boolean byCategory = (_settings.getStatisticsDiagram() & 1) != 0;
         final List<ReMarkorStatsDiagram.Bar> bars = new ArrayList<>();
         final SimpleDateFormat label = new SimpleDateFormat("EEE d", Locale.getDefault());
@@ -223,9 +225,12 @@ public class ReMarkorStatsActivity extends MarkorBaseActivity {
             final ReMarkorStatsDiagram.Bar bar = new ReMarkorStatsDiagram.Bar();
             bar.label = label.format(dates.get(i));
             long total = 0;
-            for (final Map.Entry<String, Long> part : values.get(i).entrySet()) {
-                bar.parts.add(new long[]{part.getValue(), color(part.getKey(), byCategory)});
-                total += part.getValue();
+            for (final String key : keys) {
+                final Long value = values.get(i).get(key);
+                if (value != null) {
+                    bar.parts.add(new long[]{value, color(key, byCategory)});
+                    total += value;
+                }
             }
             highest = Math.max(highest, total);
             bars.add(bar);
@@ -263,7 +268,7 @@ public class ReMarkorStatsActivity extends MarkorBaseActivity {
         if (ReMarkorStatsChart.OTHER.equals(key)) {
             return getString(R.string.remarkor_statistics_other);
         }
-        if (byCategory) {
+        if (byCategory && !_data.colorOf.containsKey(key)) {
             return key.isEmpty() ? getString(R.string.remarkor_statistics_category_none) : key;
         }
         return new File(key).getName();
@@ -273,11 +278,11 @@ public class ReMarkorStatsActivity extends MarkorBaseActivity {
         if (ReMarkorStatsChart.OTHER.equals(key)) {
             return 0xFF707070;
         }
-        if (byCategory) {
+        if (byCategory && !_data.colorOf.containsKey(key)) {
             return key.isEmpty() ? 0xFFA0A0A0 : categoryColor(key);
         }
         final int chosen = ReMarkorStatsChart.chosenColor(_data, key);
-        return chosen != 0 ? chosen : autoColor(_allFiles.indexOf(key));
+        return chosen != 0 ? chosen : autoColor(_shades.indexOf(key));
     }
 
     // The color of a file's icon in the list, matching the diagram

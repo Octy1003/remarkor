@@ -54,7 +54,21 @@ public class ReMarkorStatsChartTest {
         assertEquals(4 * 60_000, ReMarkorStatsChart.axisTop(1, true));
         assertEquals(200, ReMarkorStatsChart.axisTop(101, false));
         assertEquals(1000, ReMarkorStatsChart.axisTop(401, false));
-        assertTrue(ReMarkorStatsChart.autoColor(0xFF64F0E2, 0, true) != ReMarkorStatsChart.autoColor(0xFF64F0E2, 1, true));
+        final java.util.Set<Integer> shades = new java.util.HashSet<>();
+        for (int i = 0; i < 18; i++) {
+            shades.add(ReMarkorStatsChart.autoColor(0xFF64F0E2, i, true));
+        }
+        assertEquals(18, shades.size());
+    }
+
+    @Test
+    public void ownColorKeepsItsOwnPart() {
+        final ReMarkorStatsData data = sample();
+        data.colorOf.put("/a", 0xFF00FF00);
+        final Map<String, Long> bar = ReMarkorStatsChart.bar(data, "d", true, false, 60_000);
+        assertEquals(Long.valueOf(90_000), bar.get("/a"));
+        assertEquals(Arrays.asList("/a", ReMarkorStatsChart.NO_CATEGORY), ReMarkorStatsChart.order(data, true, bar.keySet()));
+        assertEquals(Arrays.asList("/b"), ReMarkorStatsChart.shadeOrder(data, Arrays.asList("d"), 60_000));
     }
 
     @Test

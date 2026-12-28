@@ -8,8 +8,8 @@ import android.widget.Toast;
 
 import androidx.preference.Preference;
 
+import net.gsantner.markor.ApplicationObject;
 import net.gsantner.markor.R;
-import net.gsantner.markor.model.AppSettings;
 import net.gsantner.markor.util.ReMarkorCrashReporter;
 import net.gsantner.opoc.format.GsSimpleMarkdownParser;
 
@@ -102,8 +102,9 @@ public class ReMarkorInfoFragment extends MoreInfoFragment {
     public synchronized void doUpdatePreferences() {
         super.doUpdatePreferences();
         final Preference statistics = findPreference(R.string.pref_key__remarkor_statistics);
-        if (statistics != null && getContext() != null) {
-            statistics.setVisible(AppSettings.get(getContext()).isStatisticsEnabled());
+        if (statistics != null) {
+            // Not AppSettings.get(context): while the screen is rebuilt, the activity has none yet
+            statistics.setVisible(ApplicationObject.settings().isStatisticsEnabled());
         }
         if (getContext() != null && findPreference(R.string.pref_key__remarkor_base_info) != null) {
             updateSummary(R.string.pref_key__remarkor_base_info, String.format("Version: v%s (%s)\nCommit: %s\nCommit date: %s",

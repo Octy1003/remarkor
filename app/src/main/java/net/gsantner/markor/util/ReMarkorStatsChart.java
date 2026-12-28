@@ -39,7 +39,10 @@ public final class ReMarkorStatsChart {
         return files;
     }
 
-    /** One bar: file path or category -> milliseconds or typed characters */
+    /**
+     * One bar: file path or category -> milliseconds or typed characters. By category, a file
+     * with a color of its own keeps its own part
+     */
     public static Map<String, Long> bar(final ReMarkorStatsData data, final String day, final boolean byCategory,
                                         final boolean typed, final long minimumMs) {
         final Map<String, Long> bar = new LinkedHashMap<>();
@@ -50,12 +53,39 @@ public final class ReMarkorStatsChart {
                 continue;
             }
             String key = path;
-            if (byCategory) {
+            if (byCategory && !data.colorOf.containsKey(path)) {
                 key = data.categoryOf.containsKey(path) ? data.categoryOf.get(path) : NO_CATEGORY;
             }
             bar.put(key, value + (bar.containsKey(key) ? bar.get(key) : 0));
         }
         return bar;
+    }
+
+    /**
+     * The order of the parts, the same in every bar. By category: each category followed by its
+     * files with an own color, those without a category last
+     */
+    public static List<String> order(final ReMarkorStatsData data, final boolean byCategory, final Set<String> keys) {
+        final List<String> ordered = new ArrayList<>();
+        final List<String> files = allFiles(data);
+        if (byCategory) {
+            final List<String> categories = new ArrayList<>(data.categories.keySet());
+            categories.add(NO_CATEGORY);
+            for (final String category : categories) {
+                ordered.add(category);
+                for (final String path : files) {
+                    final String of = data.categoryOf.containsKey(path) ? data.categoryOf.get(path) : NO_CATEGORY;
+                    if (data.colorOf.containsKey(path) && of.equals(category)) {
+                        ordered.add(path);
+                    }
+                }
+            }
+        } else {
+            ordered.addAll(files);
+            ordered.add(OTHER);
+        }
+        ordered.retainAll(keys);
+        return ordered;
     }
 
     /** If there are many files, all but the biggest of the shown bars become "Other" */
@@ -132,15 +162,37 @@ public final class ReMarkorStatsChart {
     }
 
     /**
-     * Automatic colors: starting at the theme's color and going around the color wheel, in the
-     * widest possible steps, so that neighbors differ. Brightness follows the theme
+     * The files of the shown days which have no color chosen, in the order they first appeared.
+     * Their place in this list gives their shade, so no two on screen are the same
+     */
+    public static List<String> shadeOrder(final ReMarkorStatsData data, final List<String> days, final long minimumMs) {
+        final Set<String> shown = new LinkedHashSet<>();
+        for (final String day : days) {
+            shown.addAll(files(data, day, minimumMs));
+        }
+        final List<String> order = allFiles(data);
+        order.retainAll(shown);
+        for (final java.util.Iterator<String> i = order.iterator(); i.hasNext(); ) {
+            if (chosenColor(data, i.next()) != 0) {
+                i.remove();
+            }
+        }
+        return order;
+    }
+
+    /**
+     * Automatic colors are shades of the theme's color: the hue moves by 15 degrees at most,
+     * and the brightness changes from one to the next
      */
     public static int autoColor(final int accent, final int index, final boolean darkTheme) {
         final float[] hsl = toHsl(accent);
-        final float hue = (hsl[0] + index * 137.5f) % 360;
-        final float saturation = Math.max(0.35f, Math.min(0.8f, hsl[1]));
-        // After one round of the wheel, a little darker or lighter
-        final float lightness = (darkTheme ? 0.65f : 0.45f) + (index / 8 % 3 - 1) * 0.1f * (index < 8 ? 0 : 1);
+        final float[] hues = {0, 15, -15};
+        final float[] shades = darkTheme ? new float[]{0.68f, 0.48f, 0.84f} : new float[]{0.42f, 0.62f, 0.26f};
+        final float hue = (hsl[0] + hues[(index / 3) % 3] + 360) % 360;
+        // A grey theme color stays grey
+        final float saturation = hsl[1] < 0.1f ? hsl[1] : Math.max(0.35f, Math.min(0.8f, hsl[1]));
+        // From the tenth on, between the shades used before
+        final float lightness = shades[index % 3] - (index / 9 % 2) * 0.08f;
         return fromHsl(hue, saturation, lightness);
     }
 

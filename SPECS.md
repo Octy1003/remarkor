@@ -553,8 +553,8 @@ These look odd but were decided on purpose, so a tester should not report them a
 
 - **STA-11** The diagram has seven days ending today, with arrows to earlier weeks. Tapping a day lists its files below.
 - **STA-12** It shows time or typed characters, by file or by category, chosen in the “Diagram” row. By file, if there are more than six, the smaller ones are “Other”.
-- **STA-13** A file can have one category and an own color. Categories can be added, renamed, colored and deleted. A file’s own color goes before its category’s.
-- **STA-14** Without a chosen color, colors start at the accent color and go around the color wheel. A file or category keeps its color from week to week.
+- **STA-13** A file can have one category and an own color. Categories can be added, renamed, colored and deleted. A file’s own color goes before its category’s, also by category, where such a file is a part of its own next to its category.
+- **STA-14** Without a chosen color, files and categories get shades of the accent color: the hue moves by 15° at most, the brightness changes. Files get theirs in the order they first appeared among the shown days.
 - **STA-15** Files open for less than the minimum (1 minute, can be changed) on a day are hidden from the list and the diagram. Their numbers are kept.
 - **STA-16** A file row shows edit and view time, the change in characters and the typed characters. Tapping it offers category, color and details (typed, pasted, removed).
 - **STA-17** Categories and colors are part of the statistics copy, follow renamed and moved files and stay when statistics are deleted.
