@@ -390,6 +390,38 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
         setInt(R.string.pref_key__remarkor_statistics_diagram, diagram);
     }
 
+    public int getStatisticsBars() { // ReMarkor
+        return getInt(R.string.pref_key__remarkor_statistics_bars, 0);
+    }
+
+    public void setStatisticsBars(final int value) { // ReMarkor
+        setInt(R.string.pref_key__remarkor_statistics_bars, value);
+    }
+
+    public int getStatisticsAverage() { // ReMarkor
+        return getInt(R.string.pref_key__remarkor_statistics_average, 0);
+    }
+
+    public void setStatisticsAverage(final int value) { // ReMarkor
+        setInt(R.string.pref_key__remarkor_statistics_average, value);
+    }
+
+    public String getStatisticsFrom() { // ReMarkor
+        return getString(R.string.pref_key__remarkor_statistics_from, "");
+    }
+
+    public void setStatisticsFrom(final String value) { // ReMarkor
+        setString(R.string.pref_key__remarkor_statistics_from, value);
+    }
+
+    public String getStatisticsTo() { // ReMarkor
+        return getString(R.string.pref_key__remarkor_statistics_to, "");
+    }
+
+    public void setStatisticsTo(final String value) { // ReMarkor
+        setString(R.string.pref_key__remarkor_statistics_to, value);
+    }
+
     public boolean isTrashEnabled() { // ReMarkor
         return getBool(R.string.pref_key__remarkor_trash, true);
     }

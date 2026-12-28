@@ -4,7 +4,9 @@ package net.gsantner.markor.frontend;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.DashPathEffect;
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.view.MotionEvent;
 import android.view.View;
 
@@ -34,6 +36,9 @@ public class ReMarkorStatsDiagram extends View {
     private String _dayTitle = "";
     private long _top = 1;
     private int _selected;
+    private long _average;
+    private String _averageLabel = "";
+    private final Path _line = new Path();
 
     public ReMarkorStatsDiagram(final Context context, final int textColor, final GsCallback.a1<Integer> onTap) {
         super(context);
@@ -45,13 +50,16 @@ public class ReMarkorStatsDiagram extends View {
 
     /** @param axisLabels for the bottom of the axis up to the top, five of them */
     public void show(final List<Bar> bars, final long top, final String[] axisLabels,
-                     final String valueTitle, final String dayTitle, final int selected) {
+                     final String valueTitle, final String dayTitle, final int selected,
+                     final long average, final String averageLabel) {
         _bars = bars;
         _top = top;
         _axisLabels = axisLabels;
         _valueTitle = valueTitle;
         _dayTitle = dayTitle;
         _selected = selected;
+        _average = average;
+        _averageLabel = averageLabel;
         invalidate();
     }
 
@@ -109,6 +117,24 @@ public class ReMarkorStatsDiagram extends View {
             _paint.setFakeBoldText(i == _selected);
             canvas.drawText(_bars.get(i).label, middle, bottom + 15 * _sp, _paint);
             _paint.setFakeBoldText(false);
+        }
+
+        if (_average > 0) {
+            final float y = bottom - (bottom - top) * Math.min(_average, _top) / _top;
+            _paint.setColor(_textColor);
+            _paint.setStyle(Paint.Style.STROKE);
+            _paint.setStrokeWidth(1.5f * _dp);
+            _paint.setPathEffect(new DashPathEffect(new float[]{6 * _dp, 4 * _dp}, 0));
+            _line.reset();
+            _line.moveTo(left, y);
+            _line.lineTo(getWidth(), y);
+            canvas.drawPath(_line, _paint);
+            _paint.setPathEffect(null);
+            _paint.setStyle(Paint.Style.FILL);
+            // Its value above the diagram, where no bar can hide it
+            _paint.setTextAlign(Paint.Align.RIGHT);
+            canvas.drawText(_averageLabel, getWidth(), 13 * _sp, _paint);
+            _paint.setTextAlign(Paint.Align.CENTER);
         }
 
         _paint.setColor(_textColor);

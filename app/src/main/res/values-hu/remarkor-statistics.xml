@@ -48,7 +48,6 @@
     <string name="remarkor_statistics_color">Szín</string>
     <string name="remarkor_statistics_color_auto">Automatikus</string>
     <string name="remarkor_statistics_color_pick">Szín választása…</string>
-    <string name="remarkor_statistics_details">Részletek</string>
     <string name="remarkor_statistics_other">Egyéb</string>
     <string name="remarkor_statistics_files">Fájlok</string>
     <string name="remarkor_statistics_characters">%1$s karakter, +%2$d gépelt</string>
@@ -62,4 +61,19 @@
         <item>5 perc</item>
         <item>10 perc</item>
     </string-array>
+    <string name="remarkor_statistics_scope">Időtáv</string>
+    <string name="remarkor_statistics_per_day">Naponta</string>
+    <string name="remarkor_statistics_per_week">Hetente</string>
+    <string name="remarkor_statistics_totals">Összesítve</string>
+    <string name="remarkor_statistics_all_history">Teljes előzmény</string>
+    <string name="remarkor_statistics_custom">Egyéni időszak</string>
+    <string name="remarkor_statistics_from">Ettől: %1$s</string>
+    <string name="remarkor_statistics_to">Eddig: %1$s</string>
+    <string name="remarkor_statistics_week">Hét</string>
+    <string name="remarkor_statistics_average">Átlagvonal</string>
+    <string name="remarkor_statistics_average_off">Ki</string>
+    <string name="remarkor_statistics_average_shown">Látható időszak</string>
+    <string name="remarkor_statistics_average_month">Ez a hónap</string>
+    <string name="remarkor_statistics_average_all">Minden idők</string>
+    <string name="remarkor_statistics_average_value">Átlag: %1$s</string>
 </resources>

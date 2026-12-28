@@ -48,7 +48,6 @@
     <string name="remarkor_statistics_color">Culoare</string>
     <string name="remarkor_statistics_color_auto">Automată</string>
     <string name="remarkor_statistics_color_pick">Alege o culoare…</string>
-    <string name="remarkor_statistics_details">Detalii</string>
     <string name="remarkor_statistics_other">Altele</string>
     <string name="remarkor_statistics_files">Fișiere</string>
     <string name="remarkor_statistics_characters">%1$s caractere, +%2$d tastate</string>
@@ -62,4 +61,19 @@
         <item>5 minute</item>
         <item>10 minute</item>
     </string-array>
+    <string name="remarkor_statistics_scope">Perioadă</string>
+    <string name="remarkor_statistics_per_day">Pe zi</string>
+    <string name="remarkor_statistics_per_week">Pe săptămână</string>
+    <string name="remarkor_statistics_totals">Total</string>
+    <string name="remarkor_statistics_all_history">Tot istoricul</string>
+    <string name="remarkor_statistics_custom">Interval personalizat</string>
+    <string name="remarkor_statistics_from">De la: %1$s</string>
+    <string name="remarkor_statistics_to">Până la: %1$s</string>
+    <string name="remarkor_statistics_week">Săptămână</string>
+    <string name="remarkor_statistics_average">Linie medie</string>
+    <string name="remarkor_statistics_average_off">Dezactivată</string>
+    <string name="remarkor_statistics_average_shown">Perioada afișată</string>
+    <string name="remarkor_statistics_average_month">Luna aceasta</string>
+    <string name="remarkor_statistics_average_all">Tot timpul</string>
+    <string name="remarkor_statistics_average_value">Medie: %1$s</string>
 </resources>

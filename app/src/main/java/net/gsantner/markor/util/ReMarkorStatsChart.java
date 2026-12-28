@@ -2,10 +2,14 @@
 package net.gsantner.markor.util;
 
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Collections;
+import java.util.Date;
+import java.util.GregorianCalendar;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -115,6 +119,100 @@ public final class ReMarkorStatsChart {
         }
     }
 
+    // Days are "yyyy-MM-dd", which also sorts by date
+
+    private static Calendar calendar(final String day) {
+        final Calendar calendar = new GregorianCalendar(Locale.ROOT);
+        calendar.clear();
+        // Noon, so that changing the clocks cannot move it to another day
+        calendar.set(Integer.parseInt(day.substring(0, 4)), Integer.parseInt(day.substring(5, 7)) - 1,
+                Integer.parseInt(day.substring(8, 10)), 12, 0);
+        return calendar;
+    }
+
+    public static Date date(final String day) {
+        return calendar(day).getTime();
+    }
+
+    public static String day(final Calendar calendar) {
+        return String.format(Locale.ROOT, "%04d-%02d-%02d", calendar.get(Calendar.YEAR),
+                calendar.get(Calendar.MONTH) + 1, calendar.get(Calendar.DAY_OF_MONTH));
+    }
+
+    public static String shift(final String day, final int days) {
+        final Calendar calendar = calendar(day);
+        calendar.add(Calendar.DAY_OF_MONTH, days);
+        return day(calendar);
+    }
+
+    public static String monday(final String day) {
+        return shift(day, -((calendar(day).get(Calendar.DAY_OF_WEEK) + 5) % 7));
+    }
+
+    /** Both ends included */
+    public static List<String> between(final String from, final String to) {
+        final List<String> days = new ArrayList<>();
+        for (String day = from; day.compareTo(to) <= 0; day = shift(day, 1)) {
+            days.add(day);
+        }
+        return days;
+    }
+
+    /** One bar for several days */
+    public static Map<String, Long> sum(final ReMarkorStatsData data, final List<String> days, final boolean byCategory,
+                                        final boolean typed, final long minimumMs) {
+        final Map<String, Long> sum = new LinkedHashMap<>();
+        for (final String day : days) {
+            for (final Map.Entry<String, Long> part : bar(data, day, byCategory, typed, minimumMs).entrySet()) {
+                sum.put(part.getKey(), part.getValue() + (sum.containsKey(part.getKey()) ? sum.get(part.getKey()) : 0));
+            }
+        }
+        return sum;
+    }
+
+    /** All numbers of each file over several days, longest first. The minimum counts for each day */
+    public static Map<String, long[]> numbers(final ReMarkorStatsData data, final List<String> days, final long minimumMs) {
+        final Map<String, long[]> sum = new LinkedHashMap<>();
+        for (final String day : days) {
+            for (final String path : files(data, day, minimumMs)) {
+                long[] total = sum.get(path);
+                if (total == null) {
+                    sum.put(path, total = new long[ReMarkorStatsData.NAMES.length]);
+                }
+                final long[] numbers = data.days.get(day).get(path);
+                for (int i = 0; i < total.length; i++) {
+                    total[i] += numbers[i];
+                }
+            }
+        }
+        final List<String> paths = new ArrayList<>(sum.keySet());
+        Collections.sort(paths, (a, b) -> Long.compare(time(sum.get(b)), time(sum.get(a))));
+        final Map<String, long[]> sorted = new LinkedHashMap<>();
+        for (final String path : paths) {
+            sorted.put(path, sum.get(path));
+        }
+        return sorted;
+    }
+
+    /**
+     * The average of a day, or of a week. Only days on which something was open long enough
+     * count, so days off do not pull it down
+     */
+    public static long average(final ReMarkorStatsData data, final List<String> days, final boolean byWeek,
+                               final boolean typed, final long minimumMs) {
+        final Set<String> used = new LinkedHashSet<>();
+        long total = 0;
+        for (final String day : days) {
+            if (!files(data, day, minimumMs).isEmpty()) {
+                used.add(byWeek ? monday(day) : day);
+                for (final long value : bar(data, day, false, typed, minimumMs).values()) {
+                    total += value;
+                }
+            }
+        }
+        return used.isEmpty() ? 0 : total / used.size();
+    }
+
     /**
      * The top of the value axis: a round number, so that four steps below it are round too
      *
@@ -128,7 +226,11 @@ public final class ReMarkorStatsChart {
                     return top * minute;
                 }
             }
-            return 1440 * minute;
+            long top = 1440;
+            while (highest > top * minute) {
+                top *= 2;
+            }
+            return top * minute;
         }
         long scale = 100;
         while (true) {
@@ -181,18 +283,21 @@ public final class ReMarkorStatsChart {
     }
 
     /**
-     * Automatic colors are shades of the theme's color: the hue moves by 15 degrees at most,
-     * and the brightness changes from one to the next
+     * Automatic colors are around the theme's color: the hue moves by 40 degrees at most, while
+     * brightness and saturation change from one to the next
      */
     public static int autoColor(final int accent, final int index, final boolean darkTheme) {
         final float[] hsl = toHsl(accent);
-        final float[] hues = {0, 15, -15};
-        final float[] shades = darkTheme ? new float[]{0.68f, 0.48f, 0.84f} : new float[]{0.42f, 0.62f, 0.26f};
-        final float hue = (hsl[0] + hues[(index / 3) % 3] + 360) % 360;
+        final float[] hues = {0, 40, -40, -40, 40, 0};
+        final float[] saturations = {0.75f, 0.60f, 0.45f, 0.80f, 0.35f, 0.35f};
+        final float[] shades = darkTheme ? new float[]{0.66f, 0.38f, 0.87f, 0.50f, 0.63f, 0.29f}
+                : new float[]{0.40f, 0.26f, 0.64f, 0.33f, 0.52f, 0.20f};
+        final int i = index % hues.length;
+        final float hue = (hsl[0] + hues[i] + 360) % 360;
         // A grey theme color stays grey
-        final float saturation = hsl[1] < 0.1f ? hsl[1] : Math.max(0.35f, Math.min(0.8f, hsl[1]));
-        // From the tenth on, between the shades used before
-        final float lightness = shades[index % 3] - (index / 9 % 2) * 0.08f;
+        final float saturation = hsl[1] < 0.1f ? hsl[1] : saturations[i];
+        // After all six, between the shades used before
+        final float lightness = shades[i] + (index / hues.length % 3) * (darkTheme ? -0.07f : 0.07f);
         return fromHsl(hue, saturation, lightness);
     }
 

@@ -64,7 +64,6 @@
     <string name="remarkor_statistics_color">Color</string>
     <string name="remarkor_statistics_color_auto">Automatic</string>
     <string name="remarkor_statistics_color_pick">Pick a color…</string>
-    <string name="remarkor_statistics_details">Details</string>
     <string name="remarkor_statistics_other">Other</string>
     <string name="remarkor_statistics_files">Files</string>
     <string name="remarkor_statistics_characters">%1$s characters, +%2$d typed</string>
@@ -88,4 +87,23 @@
     </string-array>
     <string name="pref_key__remarkor_statistics_minimum" translatable="false">pref_key__remarkor_statistics_minimum</string>
     <string name="pref_key__remarkor_statistics_diagram" translatable="false">pref_key__remarkor_statistics_diagram</string>
+    <string name="remarkor_statistics_scope">Time scope</string>
+    <string name="remarkor_statistics_per_day">Per day</string>
+    <string name="remarkor_statistics_per_week">Per week</string>
+    <string name="remarkor_statistics_totals">Totals</string>
+    <string name="remarkor_statistics_all_history">All history</string>
+    <string name="remarkor_statistics_custom">Custom range</string>
+    <string name="remarkor_statistics_from">From: %1$s</string>
+    <string name="remarkor_statistics_to">To: %1$s</string>
+    <string name="remarkor_statistics_week">Week</string>
+    <string name="remarkor_statistics_average">Average line</string>
+    <string name="remarkor_statistics_average_off">Off</string>
+    <string name="remarkor_statistics_average_shown">Shown period</string>
+    <string name="remarkor_statistics_average_month">This month</string>
+    <string name="remarkor_statistics_average_all">All time</string>
+    <string name="remarkor_statistics_average_value">Average: %1$s</string>
+    <string name="pref_key__remarkor_statistics_bars" translatable="false">pref_key__remarkor_statistics_bars</string>
+    <string name="pref_key__remarkor_statistics_average" translatable="false">pref_key__remarkor_statistics_average</string>
+    <string name="pref_key__remarkor_statistics_from" translatable="false">pref_key__remarkor_statistics_from</string>
+    <string name="pref_key__remarkor_statistics_to" translatable="false">pref_key__remarkor_statistics_to</string>
 </resources>

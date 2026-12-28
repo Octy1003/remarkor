@@ -72,6 +72,27 @@ public class ReMarkorStatsChartTest {
     }
 
     @Test
+    public void countsDaysAndWeeks() {
+        assertEquals("2026-12-28", ReMarkorStatsChart.monday("2027-01-03"));
+        assertEquals("2027-01-01", ReMarkorStatsChart.shift("2026-12-31", 1));
+        assertEquals(4, ReMarkorStatsChart.between("2026-03-28", "2026-03-31").size());
+        assertEquals(0, ReMarkorStatsChart.between("2026-03-28", "2026-03-27").size());
+    }
+
+    @Test
+    public void sumsAndAveragesUsedDaysOnly() {
+        final ReMarkorStatsData data = new ReMarkorStatsData();
+        data.add("2026-12-21", "/a", ReMarkorStatsData.EDIT_MS, 100_000);
+        data.add("2026-12-23", "/a", ReMarkorStatsData.EDIT_MS, 200_000);
+        data.add("2026-12-23", "/b", ReMarkorStatsData.EDIT_MS, 400_000);
+        final List<String> week = ReMarkorStatsChart.between("2026-12-21", "2026-12-27");
+        assertEquals(350_000, ReMarkorStatsChart.average(data, week, false, false, 60_000));
+        assertEquals(700_000, ReMarkorStatsChart.average(data, week, true, false, 60_000));
+        assertEquals(Long.valueOf(300_000), ReMarkorStatsChart.sum(data, week, false, false, 60_000).get("/a"));
+        assertEquals("/b", ReMarkorStatsChart.numbers(data, week, 60_000).keySet().iterator().next());
+    }
+
+    @Test
     public void categoriesFollowChanges() {
         final ReMarkorStatsData data = sample();
         data.renameCategory("Work", "Job");
