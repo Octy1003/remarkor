@@ -76,4 +76,6 @@
     <string name="remarkor_statistics_average_month">Ez a hónap</string>
     <string name="remarkor_statistics_average_all">Minden idők</string>
     <string name="remarkor_statistics_average_value">Átlag: %1$s</string>
+    <string name="remarkor_statistics_shows">Megjelenítés</string>
+    <string name="remarkor_statistics_bars">Oszlopok</string>
 </resources>

@@ -552,14 +552,15 @@ These look odd but were decided on purpose, so a tester should not report them a
 - **STA-8** “Statistics” below “About ReMarkor” on the Others page opens the diagram (STA-11 to STA-17).
 
 - **STA-11** The diagram has seven bars, a day or a week (Monday to Sunday) each, with arrows to earlier ones. Tapping a bar lists its files below. “Totals” instead shows one lying bar per file or category.
-- **STA-12** It shows time or typed characters, by file or by category, chosen in the “Diagram” row. By file, if there are more than six, the smaller ones are “Other” (not in totals).
+- **STA-12** It shows time or typed characters, by file or by category, By file, if there are more than six, the smaller ones are “Other” (not in totals).
 - **STA-13** A file can have one category and an own color. Categories can be added, renamed, colored and deleted. A file’s own color goes before its category’s, also by category, where such a file is a part of its own next to its category.
 - **STA-14** Without a chosen color, files and categories get colors around the accent color: the hue moves by 40° at most, brightness and saturation change. Files get theirs in the order they first appeared among the shown days.
 - **STA-15** Files open for less than the minimum (1 minute, can be changed) on a day are hidden from the list and the diagram. Their numbers are kept.
 - **STA-16** A file row shows edit and view time, the change in characters and the typed characters. Tapping it shows typed, pasted and removed characters and the path, with category and color below.
 - **STA-17** Categories and colors are part of the statistics copy, follow renamed and moved files and stay when statistics are deleted.
-- **STA-18** “Time scope” chooses the bars (per day, per week, totals) and the days: all history, or a custom range.
+- **STA-18** The “Diagram” row opens one dialog for what is shown, the bars (per day, per week, totals), the days (all history or a custom range) and the average line.
 - **STA-19** The average line is off, or the average of the shown period, this month or all time, per day or per week. Only days with a file open for the minimum count. Not in the totals view.
+- **STA-20** A file’s category is written after its name, in the list and the totals. Above the files, the same numbers are added up per category, if any listed file has one. Tapping a category edits it.
 
 ## 26. Missing files
 

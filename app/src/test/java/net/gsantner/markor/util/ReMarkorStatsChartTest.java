@@ -93,6 +93,16 @@ public class ReMarkorStatsChartTest {
     }
 
     @Test
+    public void addsUpPerCategory() {
+        final ReMarkorStatsData data = sample();
+        final Map<String, long[]> sums = ReMarkorStatsChart.perCategory(data,
+                ReMarkorStatsChart.numbers(data, Arrays.asList("d"), 0));
+        assertEquals(125_000, sums.get(ReMarkorStatsChart.NO_CATEGORY)[ReMarkorStatsData.EDIT_MS]
+                + sums.get(ReMarkorStatsChart.NO_CATEGORY)[ReMarkorStatsData.VIEW_MS]);
+        assertEquals(10, sums.get("Work")[ReMarkorStatsData.TYPED]);
+    }
+
+    @Test
     public void categoriesFollowChanges() {
         final ReMarkorStatsData data = sample();
         data.renameCategory("Work", "Job");

@@ -10,15 +10,16 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.HorizontalScrollView;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.RadioButton;
-import android.widget.RadioGroup;
 import android.widget.ScrollView;
+import android.widget.Spinner;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AlertDialog;
@@ -240,7 +241,7 @@ public class ReMarkorStatsActivity extends MarkorBaseActivity {
             final long value = totals.get(key);
             final LinearLayout names = new LinearLayout(this);
             names.setPadding(0, dp(8), 0, dp(2));
-            names.addView(text(name(key, byCategory), 14, false), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+            names.addView(text(byCategory && !_data.colorOf.containsKey(key) ? name(key, true) : fileName(key), 14, false), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
             names.addView(text(typed ? String.valueOf(value) : duration(value), 14, true));
             _page.addView(names);
 
@@ -298,50 +299,77 @@ public class ReMarkorStatsActivity extends MarkorBaseActivity {
         _page.addView(scroll);
     }
 
-    private void addOptionRows() {
-        final int[] diagramNames = {R.string.remarkor_statistics_diagram_time_file, R.string.remarkor_statistics_diagram_time_category,
-                R.string.remarkor_statistics_diagram_typed_file, R.string.remarkor_statistics_diagram_typed_category};
-        final int[] barNames = {R.string.remarkor_statistics_per_day, R.string.remarkor_statistics_per_week,
-                R.string.remarkor_statistics_totals};
-        final int[] averageNames = {R.string.remarkor_statistics_average_off, R.string.remarkor_statistics_average_shown,
-                R.string.remarkor_statistics_average_month, R.string.remarkor_statistics_average_all};
+    private static final int[] DIAGRAM_NAMES = {R.string.remarkor_statistics_diagram_time_file,
+            R.string.remarkor_statistics_diagram_time_category, R.string.remarkor_statistics_diagram_typed_file,
+            R.string.remarkor_statistics_diagram_typed_category};
+    private static final int[] BAR_NAMES = {R.string.remarkor_statistics_per_day, R.string.remarkor_statistics_per_week,
+            R.string.remarkor_statistics_totals};
+    private static final int[] RANGE_NAMES = {R.string.remarkor_statistics_all_history, R.string.remarkor_statistics_custom};
+    private static final int[] AVERAGE_NAMES = {R.string.remarkor_statistics_average_off,
+            R.string.remarkor_statistics_average_shown, R.string.remarkor_statistics_average_month,
+            R.string.remarkor_statistics_average_all};
 
+    private boolean isAllHistory() {
+        return _settings.getStatisticsFrom().isEmpty() && _settings.getStatisticsTo().isEmpty();
+    }
+
+    private void addOptionRows() {
+        final String summary = getString(DIAGRAM_NAMES[_settings.getStatisticsDiagram() & 3]) + " \u00B7 "
+                + getString(BAR_NAMES[_settings.getStatisticsBars()]) + " \u00B7 "
+                + getString(RANGE_NAMES[isAllHistory() ? 0 : 1]);
         addRow(R.drawable.ic_remarkor_statistics_black_24dp, _textColor, getString(R.string.remarkor_statistics_diagram),
-                getString(diagramNames[_settings.getStatisticsDiagram() & 3]), () -> choose(R.string.remarkor_statistics_diagram,
-                        diagramNames, _settings.getStatisticsDiagram() & 3, _settings::setStatisticsDiagram));
-        final boolean all = _settings.getStatisticsFrom().isEmpty() && _settings.getStatisticsTo().isEmpty();
-        addRow(R.drawable.ic_baseline_keyboard_arrow_down_24, _textColor, getString(R.string.remarkor_statistics_scope),
-                getString(barNames[_settings.getStatisticsBars()]) + " \u00B7 "
-                        + getString(all ? R.string.remarkor_statistics_all_history : R.string.remarkor_statistics_custom),
-                () -> chooseScope(barNames));
-        if (_settings.getStatisticsBars() != BARS_TOTALS) {
-            addRow(R.drawable.ic_baseline_keyboard_arrow_down_24, _textColor, getString(R.string.remarkor_statistics_average),
-                    getString(averageNames[_settings.getStatisticsAverage()]), () -> choose(R.string.remarkor_statistics_average,
-                            averageNames, _settings.getStatisticsAverage(), _settings::setStatisticsAverage));
-        }
-        addRow(R.drawable.ic_baseline_keyboard_arrow_down_24, _textColor, getString(R.string.remarkor_statistics_categories),
+                summary, this::chooseDiagram);
+        addRow(R.drawable.ic_new_label_black_24dp, _textColor, getString(R.string.remarkor_statistics_categories),
                 getString(R.string.remarkor_statistics_categories_summary), this::editCategories);
     }
 
-    private void addFiles(final String title, final List<String> days, final long minimum) {
-        final TextView header = text(getString(R.string.remarkor_statistics_files) + " \u00B7 " + title, 16, true);
+    private void addHeader(final int name, final String title) {
+        final TextView header = text(getString(name) + " \u00B7 " + title, 16, true);
         header.setPadding(0, dp(16), 0, dp(4));
         _page.addView(header);
+    }
 
+    // Time and characters, as written under a file or category
+    private String summary(final long[] n) {
+        final long change = n[ReMarkorStatsData.TYPED] + n[ReMarkorStatsData.PASTED]
+                - n[ReMarkorStatsData.REMOVED] - n[ReMarkorStatsData.REMOVED_BULK];
+        return getString(R.string.remarkor_statistics_times,
+                duration(n[ReMarkorStatsData.EDIT_MS]), duration(n[ReMarkorStatsData.VIEW_MS])) + "\n"
+                + getString(R.string.remarkor_statistics_characters, (change > 0 ? "+" : "") + change, n[ReMarkorStatsData.TYPED]);
+    }
+
+    private String fileName(final String path) {
+        final String category = _data.categoryOf.get(path);
+        final String name = new File(path).getName();
+        return category == null ? name : name + " (" + category + ")";
+    }
+
+    private void addCategories(final String title, final Map<String, long[]> files) {
+        final Map<String, long[]> categories = ReMarkorStatsChart.perCategory(_data, files);
+        // Nothing to add up while none of these files has a category
+        if (categories.isEmpty() || (categories.size() == 1 && categories.containsKey(ReMarkorStatsChart.NO_CATEGORY))) {
+            return;
+        }
+        addHeader(R.string.remarkor_statistics_categories, title);
+        for (final Map.Entry<String, long[]> category : categories.entrySet()) {
+            final String key = category.getKey();
+            addRow(R.drawable.ic_new_label_black_24dp, color(key, true), name(key, true), summary(category.getValue()),
+                    key.isEmpty() ? this::editCategories : () -> editCategory(key));
+        }
+    }
+
+    private void addFiles(final String title, final List<String> days, final long minimum) {
         final Map<String, long[]> files = ReMarkorStatsChart.numbers(_data, days, minimum);
+        addCategories(title, files);
+        addHeader(R.string.remarkor_statistics_files, title);
         if (files.isEmpty()) {
             _page.addView(text(getString(R.string.remarkor_statistics_empty), 14, false));
         }
         for (final Map.Entry<String, long[]> file : files.entrySet()) {
             final String path = file.getKey();
             final long[] n = file.getValue();
-            final long change = n[ReMarkorStatsData.TYPED] + n[ReMarkorStatsData.PASTED]
-                    - n[ReMarkorStatsData.REMOVED] - n[ReMarkorStatsData.REMOVED_BULK];
-            final String details = getString(R.string.remarkor_statistics_times,
-                    duration(n[ReMarkorStatsData.EDIT_MS]), duration(n[ReMarkorStatsData.VIEW_MS])) + "\n"
-                    + getString(R.string.remarkor_statistics_characters, (change > 0 ? "+" : "") + change, n[ReMarkorStatsData.TYPED]);
             addRow(R.drawable.ic_insert_drive_file_black_24dp, fileColor(path, isByCategory()),
-                    new File(path).getName(), details, () -> askFile(path, n));
+                    fileName(path), summary(n), () -> askFile(path, n));
         }
     }
 
@@ -481,81 +509,96 @@ public class ReMarkorStatsActivity extends MarkorBaseActivity {
         render();
     }
 
-    private void choose(final int title, final int[] names, final int current, final GsCallback.a1<Integer> save) {
-        final CharSequence[] options = new CharSequence[names.length];
-        for (int i = 0; i < names.length; i++) {
-            options[i] = getString(names[i]);
-        }
-        dialog().setTitle(title)
-                .setSingleChoiceItems(options, current, (d, which) -> {
-                    save.callback(which);
-                    d.dismiss();
-                    render();
-                })
-                .show();
-    }
-
-    // What a bar stands for, and which days are looked at
-    private void chooseScope(final int[] barNames) {
+    // Everything about the diagram: what it shows, the bars, the days and the average line
+    private void chooseDiagram() {
         final AlertDialog.Builder builder = dialog();
-        final LinearLayout view = new LinearLayout(builder.getContext());
+        final Context context = builder.getContext();
+        final LinearLayout view = new LinearLayout(context);
         view.setOrientation(LinearLayout.VERTICAL);
-        view.setPadding(dp(20), dp(8), dp(20), 0);
+        view.setPadding(dp(20), dp(4), dp(20), 0);
 
-        final RadioGroup bars = new RadioGroup(builder.getContext());
-        for (int i = 0; i < barNames.length; i++) {
-            bars.addView(radio(builder.getContext(), i + 1, barNames[i]));
-        }
-        bars.check(_settings.getStatisticsBars() + 1);
-        view.addView(bars);
-
-        final View divider = new View(builder.getContext());
-        divider.setBackgroundColor(0x40808080);
-        view.addView(divider, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1)));
-
-        final boolean all = _settings.getStatisticsFrom().isEmpty() && _settings.getStatisticsTo().isEmpty();
-        final RadioGroup range = new RadioGroup(builder.getContext());
-        range.addView(radio(builder.getContext(), 1, R.string.remarkor_statistics_all_history));
-        range.addView(radio(builder.getContext(), 2, R.string.remarkor_statistics_custom));
-        range.check(all ? 1 : 2);
-        view.addView(range);
+        final Spinner diagram = spinner(view, R.string.remarkor_statistics_shows, DIAGRAM_NAMES, _settings.getStatisticsDiagram() & 3);
+        final Spinner bars = spinner(view, R.string.remarkor_statistics_bars, BAR_NAMES, _settings.getStatisticsBars());
+        final Spinner range = spinner(view, R.string.remarkor_statistics_scope, RANGE_NAMES, isAllHistory() ? 0 : 1);
 
         final String[] days = {rangeFrom(), rangeTo()};
-        final Button from = dateButton(builder.getContext(), R.string.remarkor_statistics_from, days, 0);
-        final Button to = dateButton(builder.getContext(), R.string.remarkor_statistics_to, days, 1);
+        final Button from = dateButton(context, R.string.remarkor_statistics_from, days, 0);
+        final Button to = dateButton(context, R.string.remarkor_statistics_to, days, 1);
         view.addView(from);
         view.addView(to);
-        from.setVisibility(all ? View.GONE : View.VISIBLE);
-        to.setVisibility(all ? View.GONE : View.VISIBLE);
-        range.setOnCheckedChangeListener((group, id) -> {
-            from.setVisibility(id == 2 ? View.VISIBLE : View.GONE);
-            to.setVisibility(id == 2 ? View.VISIBLE : View.GONE);
+        onSelected(range, position -> {
+            from.setVisibility(position == 1 ? View.VISIBLE : View.GONE);
+            to.setVisibility(position == 1 ? View.VISIBLE : View.GONE);
         });
 
-        final ScrollView scroll = new ScrollView(builder.getContext());
+        // Totals have no average line
+        final LinearLayout averageGroup = new LinearLayout(context);
+        averageGroup.setOrientation(LinearLayout.VERTICAL);
+        final Spinner average = spinner(averageGroup, R.string.remarkor_statistics_average, AVERAGE_NAMES, _settings.getStatisticsAverage());
+        view.addView(averageGroup);
+        onSelected(bars, position -> averageGroup.setVisibility(position == BARS_TOTALS ? View.GONE : View.VISIBLE));
+
+        final ScrollView scroll = new ScrollView(context);
         scroll.addView(view);
-        builder.setTitle(R.string.remarkor_statistics_scope)
+        builder.setTitle(R.string.remarkor_statistics_diagram)
                 .setView(scroll)
                 .setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton(android.R.string.ok, (d, w) -> {
-                    final boolean custom = range.getCheckedRadioButtonId() == 2;
+                    final boolean custom = range.getSelectedItemPosition() == 1;
                     final boolean turned = days[0].compareTo(days[1]) > 0;
-                    _settings.setStatisticsFrom(custom ? days[turned ? 1 : 0] : "");
-                    _settings.setStatisticsTo(custom ? days[turned ? 0 : 1] : "");
-                    _settings.setStatisticsBars(bars.getCheckedRadioButtonId() - 1);
-                    _pageBack = 0;
-                    _selected = BARS - 1;
+                    final String newFrom = custom ? days[turned ? 1 : 0] : "";
+                    final String newTo = custom ? days[turned ? 0 : 1] : "";
+                    // Back to the newest bars if other days are looked at
+                    if (bars.getSelectedItemPosition() != _settings.getStatisticsBars()
+                            || !newFrom.equals(_settings.getStatisticsFrom()) || !newTo.equals(_settings.getStatisticsTo())) {
+                        _pageBack = 0;
+                        _selected = BARS - 1;
+                    }
+                    _settings.setStatisticsDiagram(diagram.getSelectedItemPosition());
+                    _settings.setStatisticsBars(bars.getSelectedItemPosition());
+                    _settings.setStatisticsFrom(newFrom);
+                    _settings.setStatisticsTo(newTo);
+                    _settings.setStatisticsAverage(average.getSelectedItemPosition());
                     render();
                 })
                 .show();
     }
 
-    private RadioButton radio(final Context context, final int id, final int name) {
-        final RadioButton button = new RadioButton(context);
-        button.setId(id);
-        button.setText(name);
-        button.setMinHeight(dp(44));
-        return button;
+    // A title with its choices under it
+    private Spinner spinner(final LinearLayout parent, final int title, final int[] names, final int current) {
+        final Context context = parent.getContext();
+        final TextView label = new TextView(context);
+        label.setText(title);
+        label.setTextSize(13);
+        label.setAlpha(0.7f);
+        label.setPadding(0, dp(12), 0, 0);
+        parent.addView(label);
+
+        final List<String> options = new ArrayList<>();
+        for (final int name : names) {
+            options.add(getString(name));
+        }
+        final ArrayAdapter<String> adapter = new ArrayAdapter<>(context, android.R.layout.simple_spinner_item, options);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        final Spinner spinner = new Spinner(context);
+        spinner.setAdapter(adapter);
+        spinner.setSelection(current);
+        spinner.setMinimumHeight(dp(44));
+        parent.addView(spinner, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        return spinner;
+    }
+
+    private static void onSelected(final Spinner spinner, final GsCallback.a1<Integer> callback) {
+        spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                callback.callback(position);
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+            }
+        });
     }
 
     private Button dateButton(final Context context, final int name, final String[] days, final int which) {

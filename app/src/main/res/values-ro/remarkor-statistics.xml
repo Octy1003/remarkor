@@ -76,4 +76,6 @@
     <string name="remarkor_statistics_average_month">Luna aceasta</string>
     <string name="remarkor_statistics_average_all">Tot timpul</string>
     <string name="remarkor_statistics_average_value">Medie: %1$s</string>
+    <string name="remarkor_statistics_shows">Afișează</string>
+    <string name="remarkor_statistics_bars">Bare</string>
 </resources>

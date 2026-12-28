@@ -106,4 +106,6 @@
     <string name="pref_key__remarkor_statistics_average" translatable="false">pref_key__remarkor_statistics_average</string>
     <string name="pref_key__remarkor_statistics_from" translatable="false">pref_key__remarkor_statistics_from</string>
     <string name="pref_key__remarkor_statistics_to" translatable="false">pref_key__remarkor_statistics_to</string>
+    <string name="remarkor_statistics_shows">Shows</string>
+    <string name="remarkor_statistics_bars">Bars</string>
 </resources>

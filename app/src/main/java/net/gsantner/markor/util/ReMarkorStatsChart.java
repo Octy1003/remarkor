@@ -194,6 +194,28 @@ public final class ReMarkorStatsChart {
         return sorted;
     }
 
+    /** The files' numbers added up per category, longest first. Files without one under NO_CATEGORY */
+    public static Map<String, long[]> perCategory(final ReMarkorStatsData data, final Map<String, long[]> files) {
+        final Map<String, long[]> sum = new LinkedHashMap<>();
+        for (final Map.Entry<String, long[]> file : files.entrySet()) {
+            final String category = data.categoryOf.containsKey(file.getKey()) ? data.categoryOf.get(file.getKey()) : NO_CATEGORY;
+            long[] total = sum.get(category);
+            if (total == null) {
+                sum.put(category, total = new long[ReMarkorStatsData.NAMES.length]);
+            }
+            for (int i = 0; i < total.length; i++) {
+                total[i] += file.getValue()[i];
+            }
+        }
+        final List<String> categories = new ArrayList<>(sum.keySet());
+        Collections.sort(categories, (a, b) -> Long.compare(time(sum.get(b)), time(sum.get(a))));
+        final Map<String, long[]> sorted = new LinkedHashMap<>();
+        for (final String category : categories) {
+            sorted.put(category, sum.get(category));
+        }
+        return sorted;
+    }
+
     /**
      * The average of a day, or of a week. Only days on which something was open long enough
      * count, so days off do not pull it down
