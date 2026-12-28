@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor: missing files -->
+<resources>
+    <string name="remarkor_missing_files">Hiányzó fájlok</string>
+    <string name="remarkor_missing_files_summary">A ReMarkoron kívül áthelyezett vagy átnevezett fájlok</string>
+    <string name="remarkor_missing_files_none">Nincs hiányzó fájl.</string>
+    <string name="remarkor_missing_files_is_it">Most itt van: %1$s</string>
+    <string name="remarkor_missing_files_choose">Fájl kiválasztása…</string>
+    <string name="remarkor_missing_files_ignore">Ne kérdezze többet</string>
+    <string name="remarkor_missing_files_done">Áthelyezve</string>
+    <string name="remarkor_missing_files_others">Úgy tűnik, ugyanabból a mappából ezek is átkerültek. A róluk megjegyzett adatok is kövessék őket?</string>
+    <string name="remarkor_missing_files_choose_folder">Mappa kiválasztása…</string>
+</resources>

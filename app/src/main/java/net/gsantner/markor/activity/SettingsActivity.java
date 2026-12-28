@@ -253,6 +253,15 @@ public class SettingsActivity extends MarkorBaseActivity {
                 });
             }
 
+            // ReMarkor: files which are not where they were
+            final Preference missingFiles = findPreference(R.string.pref_key__remarkor_missing_files);
+            if (missingFiles != null) {
+                missingFiles.setOnPreferenceClickListener(preference -> {
+                    startActivity(new Intent(getActivity(), ReMarkorMissingActivity.class));
+                    return true;
+                });
+            }
+
             // ReMarkor: the statistics have a backup file of their own
             final Preference backupStatistics = findPreference(R.string.pref_key__remarkor_statistics_backup);
             if (backupStatistics != null) {

@@ -67,6 +67,14 @@ public final class ReMarkorTrash {
             }
         }
         save(context, paths);
+        // Deleted on purpose, so not "missing"
+        final List<File> gone = new ArrayList<>();
+        for (final File file : files) {
+            if (!file.exists()) {
+                gone.add(file);
+            }
+        }
+        ReMarkorRemembered.ignore(context, gone);
     }
 
     /** Back under the old name, or a numbered one if that is taken. @return how many failed */

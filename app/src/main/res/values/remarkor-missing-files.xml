@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor: missing files -->
+<resources>
+    <string name="remarkor_missing_files">Missing files</string>
+    <string name="remarkor_missing_files_summary">Files moved or renamed outside ReMarkor</string>
+    <string name="remarkor_missing_files_none">No files are missing.</string>
+    <string name="remarkor_missing_files_is_it">It is now %1$s</string>
+    <string name="remarkor_missing_files_choose">Choose the file…</string>
+    <string name="remarkor_missing_files_ignore">Don\'t ask again</string>
+    <string name="remarkor_missing_files_done">Moved</string>
+    <string name="remarkor_missing_files_others">These from the same folder seem to have moved too. Move what is remembered about them as well?</string>
+    <string name="pref_key__remarkor_missing_files" translatable="false">pref_key__remarkor_missing_files</string>
+    <string name="pref_key__remarkor_missing_ignored" translatable="false">pref_key__remarkor_missing_ignored</string>
+    <string name="remarkor_missing_files_choose_folder">Choose the folder…</string>
+</resources>

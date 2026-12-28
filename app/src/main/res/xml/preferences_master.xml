@@ -442,6 +442,14 @@
                 android:title="@string/remarkor_statistics_delete" />
         </PreferenceScreen>
 
+        <!-- ReMarkor: files moved or renamed outside the app -->
+        <Preference
+            android:icon="@drawable/ic_search_black_24dp"
+            android:key="@string/pref_key__remarkor_missing_files"
+            android:persistent="false"
+            android:summary="@string/remarkor_missing_files_summary"
+            android:title="@string/remarkor_missing_files" />
+
 
         <!-- ReMarkor: small options, each one a switch -->
         <PreferenceCategory android:title="@string/small_qol_options">

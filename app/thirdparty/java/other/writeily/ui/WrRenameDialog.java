@@ -27,7 +27,7 @@ import androidx.fragment.app.DialogFragment;
 
 import net.gsantner.markor.R;
 import net.gsantner.markor.util.MarkorContextUtils;
-import net.gsantner.markor.util.ReMarkorStats; // ReMarkor
+import net.gsantner.markor.util.ReMarkorRemembered; // ReMarkor
 import net.gsantner.opoc.util.GsContextUtils;
 import net.gsantner.opoc.util.GsFileUtils;
 import net.gsantner.opoc.wrapper.GsCallback;
@@ -93,8 +93,8 @@ public class WrRenameDialog extends DialogFragment {
                 }
             }
 
-            if (renamed && filenameChanged && file.getParentFile() != null) { // ReMarkor: statistics follow the file
-                ReMarkorStats.get(root.getContext()).moved(file, new File(file.getParentFile(), newFileName));
+            if (renamed && filenameChanged && file.getParentFile() != null) { // ReMarkor: what is remembered follows the file
+                ReMarkorRemembered.moved(root.getContext(), file, new File(file.getParentFile(), newFileName));
             }
 
             if (renamed || !filenameChanged) {

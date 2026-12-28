@@ -33,6 +33,7 @@ import net.gsantner.markor.activity.MarkorBaseActivity;
 import net.gsantner.markor.format.FormatRegistry;
 import net.gsantner.markor.util.MarkorContextUtils;
 import net.gsantner.markor.util.ReMarkorColors;
+import net.gsantner.markor.util.ReMarkorPaths;
 import net.gsantner.markor.util.ShortcutUtils;
 import net.gsantner.opoc.format.GsTextUtils;
 import net.gsantner.opoc.frontend.filebrowser.GsFileBrowserListAdapter;
@@ -272,6 +273,93 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
         setString(PREF_PREFIX_BACKGROUND + path, id);
     }
 
+    // ReMarkor: move everything which is saved under the path of a file (or of files in a folder)
+    public void moveRememberedSettings(final String from, final String to) {
+        final String[] prefixes = {PREF_PREFIX_EDIT_POS_CHAR, PREF_PREFIX_EDIT_SCROLL_Y, PREF_PREFIX_EDIT_HEIGHT,
+                PREF_PREFIX_WRAP_STATE, PREF_PREFIX_BACKGROUND, PREF_PREFIX_HIGHLIGHT_STATE, PREF_PREFIX_PREVIEW_STATE,
+                PREF_PREFIX_INDENT_SIZE, PREF_PREFIX_FONT_SIZE, PREF_PREFIX_FILE_FORMAT, PREF_PREFIX_AUTO_FORMAT,
+                PREF_PREFIX_VIEW_SCROLL_Y, PREF_PREFIX_VIEW_HEIGHT, PREF_PREFIX_TODO_DONE_NAME, PREF_PREFIX_LINE_NUM_STATE,
+                PREF_PREFIX_VIEW_FONT_SIZE, PREF_PREFIX_FOLDER_SORT_ORDER};
+        final SharedPreferences.Editor editor = getDefaultPreferencesEditor();
+        for (final Map.Entry<String, ?> entry : getDefaultPreferences().getAll().entrySet()) {
+            for (final String prefix : prefixes) {
+                final String key = entry.getKey();
+                if (!key.startsWith(prefix)) {
+                    continue;
+                }
+                final String target = ReMarkorPaths.moved(key.substring(prefix.length()), from, to);
+                if (target == null) {
+                    continue;
+                }
+                final Object value = entry.getValue();
+                if (value instanceof String) {
+                    editor.putString(prefix + target, (String) value);
+                } else if (value instanceof Integer) {
+                    editor.putInt(prefix + target, (Integer) value);
+                } else if (value instanceof Boolean) {
+                    editor.putBoolean(prefix + target, (Boolean) value);
+                } else {
+                    continue;
+                }
+                editor.remove(key);
+            }
+        }
+        // "Show in recents" has the path in front
+        final String recents = "_list_in_recents";
+        for (final Map.Entry<String, ?> entry : getDefaultPreferences().getAll().entrySet()) {
+            final String key = entry.getKey();
+            if (key.endsWith(recents) && entry.getValue() instanceof Boolean) {
+                final String target = ReMarkorPaths.moved(key.substring(0, key.length() - recents.length()), from, to);
+                if (target != null) {
+                    editor.putBoolean(target + recents, (Boolean) entry.getValue());
+                    editor.remove(key);
+                }
+            }
+        }
+        editor.apply();
+
+        // The list as saved: the usual getter leaves out files which are not there
+        final ArrayList<String> favourites = getStringList(R.string.pref_key__favourite_files);
+        boolean changed = false;
+        for (int i = 0; i < favourites.size(); i++) {
+            final String target = ReMarkorPaths.moved(favourites.get(i), from, to);
+            if (target != null) {
+                favourites.set(i, target);
+                changed = true;
+            }
+        }
+        if (changed) {
+            setStringList(R.string.pref_key__favourite_files, favourites);
+        }
+    }
+
+    // ReMarkor: files the user chose something for. Where the cursor was is not reason enough to list a file
+    public Set<String> getPathsWithOwnSettings() {
+        final Set<String> paths = new LinkedHashSet<>(getStringList(R.string.pref_key__favourite_files));
+        for (final String key : getDefaultPreferences().getAll().keySet()) {
+            for (final String prefix : new String[]{PREF_PREFIX_BACKGROUND, PREF_PREFIX_FONT_SIZE, PREF_PREFIX_VIEW_FONT_SIZE}) {
+                if (key.startsWith(prefix) && !getString(key, "-").isEmpty()) {
+                    paths.add(key.substring(prefix.length()));
+                }
+            }
+        }
+        return paths;
+    }
+
+    public List<String> getIgnoredMissingPaths() { // ReMarkor: one per line
+        final List<String> paths = new ArrayList<>();
+        for (final String path : getString(R.string.pref_key__remarkor_missing_ignored, "").split("\n")) {
+            if (!path.isEmpty()) {
+                paths.add(path);
+            }
+        }
+        return paths;
+    }
+
+    public void setIgnoredMissingPaths(final Collection<String> paths) { // ReMarkor
+        setString(R.string.pref_key__remarkor_missing_ignored, TextUtils.join("\n", paths));
+    }
+
     public boolean isStatisticsEnabled() { // ReMarkor
         return getBool(R.string.pref_key__remarkor_statistics_enabled, true);
     }
@@ -509,6 +597,11 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
     }
 
     public void addRecentFile(final File file) {
+        // ReMarkor: a file in use is asked about again if it goes missing later
+        final List<String> ignored = getIgnoredMissingPaths();
+        if (ignored.remove(GsFileUtils.getPath(file))) {
+            setIgnoredMissingPaths(ignored);
+        }
         if (!listFileInRecents(file)) {
             return;
         }
@@ -532,6 +625,12 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
         for (final File f : files) {
             if (GsFileUtils.exists(f)) {
                 set.add(GsFileUtils.getPath(f));
+            }
+        }
+        // ReMarkor: keep those which are missing, they may only have been moved (see Missing files)
+        for (final String path : getStringList(R.string.pref_key__favourite_files)) {
+            if (!new File(path).exists()) {
+                set.add(path);
             }
         }
 

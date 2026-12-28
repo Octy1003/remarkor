@@ -99,6 +99,15 @@ public final class ReMarkorStats {
         return copy;
     }
 
+    /** Every file with any numbers */
+    public synchronized java.util.Set<String> paths() {
+        final java.util.Set<String> paths = new java.util.LinkedHashSet<>();
+        for (final Map<String, long[]> files : _data.days.values()) {
+            paths.addAll(files.keySet());
+        }
+        return paths;
+    }
+
     public synchronized void deleteAll() {
         _data.days.clear();
         _changed = true;

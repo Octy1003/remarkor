@@ -548,5 +548,14 @@ These look odd but were decided on purpose, so a tester should not report them a
 - **STA-4** Time stops after nothing happened for the limit: 1 minute while editing, 5 in View mode, both can be changed. The quiet time up to the limit counts.
 - **STA-5** Counted: the keyboard, a real keyboard, paste, cut, and toolbar tools with their dialogs. Not counted: loading a file, undo and redo, list formatting done by itself, and sorting in To-Do.\n- **STA-9** A tool counts only by how much longer (“pasted”) or shorter (“removed”) it makes the text, so moving, indenting or changing case adds nothing.\n- **STA-10** “Save a copy” and “Restore from a copy” use a file of their own, not the settings backup. Restoring asks: replace, or combine (the higher number per day and file wins).
 - **STA-6** Added text is “pasted” if it came from Paste or is 30 characters or more at once, else “typed”. Removed text is “in bulk” from 30 characters. In a replaced word only the part that differs counts.
-- **STA-7** History follows files and folders renamed or moved in ReMarkor. Trashed files keep their old path. Changes made by other apps are not followed.
+- **STA-7** History follows files and folders renamed or moved in ReMarkor. Trashed files keep their old path. For changes made by other apps see Missing files.
 - **STA-8** “Statistics” below “About ReMarkor” on the Others page lists today’s numbers per file, longest first.
+
+## 26. Missing files
+
+- **MIS-1** Settings > ReMarkor > Missing files (after Statistics) lists files which are no longer at their path and have statistics, a favorite mark, or their own wallpaper or font size.
+- **MIS-2** Not listed: files in the Trash, files deleted in ReMarkor, and those answered with “Don’t ask again”. Nothing remembered is deleted by this. A file which exists again, or is opened again, can be listed again. Changing favorites does not drop missing ones.
+- **MIS-3** Tapping one offers files of the same name in the notebook (up to 5), choosing any file (or a folder, if the name has no extension), or “Don’t ask again”.
+- **MIS-4** The chosen file takes over statistics, favorite mark and the settings of the old one (cursor position, wallpaper, format, font sizes and the like).
+- **MIS-5** If other missing files of the same folder are in the new folder under their names, it asks whether to move them too.
+- **MIS-6** Renaming or moving in ReMarkor does the same by itself.

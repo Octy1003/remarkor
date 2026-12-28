@@ -124,13 +124,13 @@ public final class ReMarkorStatsData {
         for (final Map<String, long[]> files : days.values()) {
             final List<String> moved = new ArrayList<>();
             for (final String path : files.keySet()) {
-                if (path.equals(from) || path.startsWith(from + "/")) {
+                if (ReMarkorPaths.isWithin(path, from)) {
                     moved.add(path);
                 }
             }
             for (final String path : moved) {
                 final long[] numbers = files.remove(path);
-                final String target = to + path.substring(from.length());
+                final String target = ReMarkorPaths.moved(path, from, to);
                 final long[] there = files.get(target);
                 if (there == null) {
                     files.put(target, numbers);

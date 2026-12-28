@@ -16,7 +16,7 @@ import androidx.documentfile.provider.DocumentFile;
 
 import net.gsantner.markor.frontend.MarkorDialogFactory;
 import net.gsantner.markor.util.MarkorContextUtils;
-import net.gsantner.markor.util.ReMarkorStats; // ReMarkor
+import net.gsantner.markor.util.ReMarkorRemembered; // ReMarkor
 import net.gsantner.opoc.util.GsFileUtils;
 
 import java.io.File;
@@ -66,7 +66,7 @@ public class WrMarkorSingleton {
             }
             final boolean moved = renameSuccess || (copyFile(file, dest) && deleteFile(file, context));
             if (moved && context != null) {
-                ReMarkorStats.get(context).moved(file, dest); // ReMarkor: statistics follow the file
+                ReMarkorRemembered.moved(context, file, dest); // ReMarkor: what is remembered follows the file
             }
             return moved;
         }

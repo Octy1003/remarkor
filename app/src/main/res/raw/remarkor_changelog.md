@@ -5,6 +5,7 @@
 • Trash: deleted files and folders can be restored (can be switched off)<br/>
 • Background pictures behind the editor and optionally in View mode, optionally also behind the header and toolbar, with a choice per file (off by default)<br/>
 • Statistics: time and typing per file, kept only on your phone, with its own backup file (can be switched off)<br/>
+• Missing files: point ReMarkor to files renamed or moved by another app<br/>
 • Search in only the selected files and folders<br/>
 • A secondary syntax color for the light theme<br/>
 <br/>

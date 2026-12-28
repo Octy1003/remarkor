@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor: missing files -->
+<resources>
+    <string name="remarkor_missing_files">Fișiere lipsă</string>
+    <string name="remarkor_missing_files_summary">Fișiere mutate sau redenumite în afara ReMarkor</string>
+    <string name="remarkor_missing_files_none">Nu lipsește niciun fișier.</string>
+    <string name="remarkor_missing_files_is_it">Acum este %1$s</string>
+    <string name="remarkor_missing_files_choose">Alege fișierul…</string>
+    <string name="remarkor_missing_files_ignore">Nu mai întreba</string>
+    <string name="remarkor_missing_files_done">Mutat</string>
+    <string name="remarkor_missing_files_others">Se pare că și acestea din același dosar au fost mutate. Muți și ce se reține despre ele?</string>
+    <string name="remarkor_missing_files_choose_folder">Alege dosarul…</string>
+</resources>
