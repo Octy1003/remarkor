@@ -30,6 +30,7 @@ public final class ReMarkorRemembered {
             return;
         }
         ReMarkorStats.get(context).moved(from, to);
+        moveBackgroundImages(AppSettings.get(context), oldPath, newPath);
         final AppSettings settings = AppSettings.get(context);
         settings.moveRememberedSettings(oldPath, newPath);
 
@@ -45,6 +46,26 @@ public final class ReMarkorRemembered {
         changed |= movePaths(ignored, oldPath, newPath);
         if (changed) {
             settings.setIgnoredMissingPaths(ignored);
+        }
+    }
+
+    private static void moveBackgroundImages(final AppSettings settings, final String from, final String to) {
+        final List<ReMarkorBackgrounds.Set> sets = ReMarkorBackgrounds.load(settings);
+        boolean changed = false;
+        for (final ReMarkorBackgrounds.Set set : sets) {
+            for (int i = 0; i < set.images.length; i++) {
+                if (set.images[i].isEmpty()) {
+                    continue;
+                }
+                final String target = ReMarkorPaths.moved(GsFileUtils.getPath(new File(set.images[i])), from, to);
+                if (target != null) {
+                    set.images[i] = target;
+                    changed = true;
+                }
+            }
+        }
+        if (changed) {
+            ReMarkorBackgrounds.save(settings, sets);
         }
     }
 
@@ -101,6 +122,13 @@ public final class ReMarkorRemembered {
     private static Set<String> known(final Context context) {
         final Set<String> known = new LinkedHashSet<>(ReMarkorStats.get(context).paths());
         known.addAll(AppSettings.get(context).getPathsWithOwnSettings());
+        for (final ReMarkorBackgrounds.Set set : ReMarkorBackgrounds.load(AppSettings.get(context))) {
+            for (final String image : set.images) {
+                if (!image.isEmpty()) {
+                    known.add(GsFileUtils.getPath(new File(image)));
+                }
+            }
+        }
         return known;
     }
 

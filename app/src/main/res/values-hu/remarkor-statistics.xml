@@ -8,8 +8,6 @@
     <string name="remarkor_statistics_idle_view">Szünet tétlenségnél Nézet módban</string>
     <string name="remarkor_statistics_delete">Statisztika törlése</string>
     <string name="remarkor_statistics_delete_message">Az összes eddig számolt adat törlődik. Ez nem vonható vissza.</string>
-    <string name="remarkor_statistics_empty">Ma még nincs adat.</string>
-    <string name="remarkor_statistics_today">Ma</string>
     <string name="remarkor_statistics_times">Szerkesztés %1$s · Nézet %2$s</string>
     <string name="remarkor_statistics_counts">Gépelt %1$d · Beillesztett %2$d · Törölt %3$d · Egyben törölt %4$d</string>
     <string-array name="remarkor_statistics_idle_names">
@@ -30,4 +28,38 @@
     <string name="remarkor_statistics_not_saved">A másolatot nem sikerült menteni</string>
     <string name="remarkor_statistics_restored">Statisztika visszaállítva</string>
     <string name="remarkor_statistics_wrong_file">Ez nem statisztikamásolat</string>
+    <string name="remarkor_statistics_empty">Ezen a napon nincs adat.</string>
+    <string name="remarkor_statistics_minimum">Legrövidebb idő, amitől a fájl látszik</string>
+    <string name="remarkor_statistics_time">Idő</string>
+    <string name="remarkor_statistics_typed">Gépelt karakterek</string>
+    <string name="remarkor_statistics_day">Nap</string>
+    <string name="remarkor_statistics_diagram">Diagram</string>
+    <string name="remarkor_statistics_diagram_time_file">Idő fájlonként</string>
+    <string name="remarkor_statistics_diagram_time_category">Idő kategóriánként</string>
+    <string name="remarkor_statistics_diagram_typed_file">Gépelt karakterek fájlonként</string>
+    <string name="remarkor_statistics_diagram_typed_category">Gépelt karakterek kategóriánként</string>
+    <string name="remarkor_statistics_categories">Kategóriák</string>
+    <string name="remarkor_statistics_categories_summary">Hozzáadás, átnevezés, színezés, törlés</string>
+    <string name="remarkor_statistics_category_new">Új kategória…</string>
+    <string name="remarkor_statistics_category_none">Nincs kategória</string>
+    <string name="remarkor_statistics_category">Kategória</string>
+    <string name="remarkor_statistics_rename">Átnevezés</string>
+    <string name="remarkor_statistics_delete_category">Kategória törlése</string>
+    <string name="remarkor_statistics_color">Szín</string>
+    <string name="remarkor_statistics_color_auto">Automatikus</string>
+    <string name="remarkor_statistics_color_pick">Szín választása…</string>
+    <string name="remarkor_statistics_details">Részletek</string>
+    <string name="remarkor_statistics_other">Egyéb</string>
+    <string name="remarkor_statistics_files">Fájlok</string>
+    <string name="remarkor_statistics_characters">%1$s karakter, +%2$d gépelt</string>
+    <string name="remarkor_statistics_previous">Korábbi</string>
+    <string name="remarkor_statistics_next">Későbbi</string>
+    <string-array name="remarkor_statistics_minimum_names">
+        <item>Mind látszik</item>
+        <item>30 másodperc</item>
+        <item>1 perc</item>
+        <item>2 perc</item>
+        <item>5 perc</item>
+        <item>10 perc</item>
+    </string-array>
 </resources>

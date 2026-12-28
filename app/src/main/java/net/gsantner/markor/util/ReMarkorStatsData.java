@@ -25,6 +25,47 @@ public final class ReMarkorStatsData {
 
     /** day (yyyy-MM-dd) -> file path -> numbers */
     public final Map<String, Map<String, long[]>> days = new LinkedHashMap<>();
+    /** category name -> color, 0 for automatic */
+    public final Map<String, Integer> categories = new LinkedHashMap<>();
+    /** file path -> category name */
+    public final Map<String, String> categoryOf = new LinkedHashMap<>();
+    /** file path -> own color */
+    public final Map<String, Integer> colorOf = new LinkedHashMap<>();
+
+    /** Rename a category, its files stay in it. Renaming to an existing one joins them */
+    public void renameCategory(final String from, final String to) {
+        if (from.equals(to) || to.isEmpty() || !categories.containsKey(from)) {
+            return;
+        }
+        final Integer color = categories.remove(from);
+        if (!categories.containsKey(to)) {
+            categories.put(to, color);
+        }
+        for (final Map.Entry<String, String> file : categoryOf.entrySet()) {
+            if (file.getValue().equals(from)) {
+                file.setValue(to);
+            }
+        }
+    }
+
+    public void deleteCategory(final String name) {
+        categories.remove(name);
+        categoryOf.values().removeAll(java.util.Collections.singleton(name));
+    }
+
+    private static <T> boolean moveKeys(final Map<String, T> map, final String from, final String to) {
+        final Map<String, T> moved = new LinkedHashMap<>();
+        for (final java.util.Iterator<Map.Entry<String, T>> i = map.entrySet().iterator(); i.hasNext(); ) {
+            final Map.Entry<String, T> entry = i.next();
+            final String target = ReMarkorPaths.moved(entry.getKey(), from, to);
+            if (target != null) {
+                moved.put(target, entry.getValue());
+                i.remove();
+            }
+        }
+        map.putAll(moved);
+        return !moved.isEmpty();
+    }
 
     public void add(final String day, final String path, final int kind, final long amount) {
         if (amount > 0) {
@@ -107,7 +148,14 @@ public final class ReMarkorStatsData {
     public void restore(final ReMarkorStatsData copy, final boolean replace) {
         if (replace) {
             days.clear();
+            categories.clear();
+            categoryOf.clear();
+            colorOf.clear();
         }
+        // When combining, what was chosen here wins
+        putMissing(categories, copy.categories);
+        putMissing(categoryOf, copy.categoryOf);
+        putMissing(colorOf, copy.colorOf);
         for (final Map.Entry<String, Map<String, long[]>> day : copy.days.entrySet()) {
             for (final Map.Entry<String, long[]> file : day.getValue().entrySet()) {
                 final long[] here = numbers(day.getKey(), file.getKey());
@@ -118,9 +166,18 @@ public final class ReMarkorStatsData {
         }
     }
 
+    private static <T> void putMissing(final Map<String, T> here, final Map<String, T> copy) {
+        for (final Map.Entry<String, T> entry : copy.entrySet()) {
+            if (!here.containsKey(entry.getKey())) {
+                here.put(entry.getKey(), entry.getValue());
+            }
+        }
+    }
+
     /** A file or folder was renamed or moved: its history goes with it */
     public boolean move(final String from, final String to) {
-        boolean changed = false;
+        boolean changed = moveKeys(categoryOf, from, to);
+        changed |= moveKeys(colorOf, from, to);
         for (final Map<String, long[]> files : days.values()) {
             final List<String> moved = new ArrayList<>();
             for (final String path : files.keySet()) {

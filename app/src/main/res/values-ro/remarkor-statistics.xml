@@ -8,8 +8,6 @@
     <string name="remarkor_statistics_idle_view">Pauză la inactivitate în modul Vizualizare</string>
     <string name="remarkor_statistics_delete">Șterge statisticile</string>
     <string name="remarkor_statistics_delete_message">Tot istoricul numărat se șterge. Acțiunea nu poate fi anulată.</string>
-    <string name="remarkor_statistics_empty">Încă nimic numărat azi.</string>
-    <string name="remarkor_statistics_today">Azi</string>
     <string name="remarkor_statistics_times">Editare %1$s · Vizualizare %2$s</string>
     <string name="remarkor_statistics_counts">Tastate %1$d · Lipite %2$d · Șterse %3$d · Șterse în bloc %4$d</string>
     <string-array name="remarkor_statistics_idle_names">
@@ -30,4 +28,38 @@
     <string name="remarkor_statistics_not_saved">Copia nu a putut fi salvată</string>
     <string name="remarkor_statistics_restored">Statistici restaurate</string>
     <string name="remarkor_statistics_wrong_file">Aceasta nu este o copie a statisticilor</string>
+    <string name="remarkor_statistics_empty">Nimic numărat în acea zi.</string>
+    <string name="remarkor_statistics_minimum">Timpul minim pentru afișarea unui fișier</string>
+    <string name="remarkor_statistics_time">Timp</string>
+    <string name="remarkor_statistics_typed">Caractere tastate</string>
+    <string name="remarkor_statistics_day">Zi</string>
+    <string name="remarkor_statistics_diagram">Diagramă</string>
+    <string name="remarkor_statistics_diagram_time_file">Timp pe fișier</string>
+    <string name="remarkor_statistics_diagram_time_category">Timp pe categorie</string>
+    <string name="remarkor_statistics_diagram_typed_file">Caractere tastate pe fișier</string>
+    <string name="remarkor_statistics_diagram_typed_category">Caractere tastate pe categorie</string>
+    <string name="remarkor_statistics_categories">Categorii</string>
+    <string name="remarkor_statistics_categories_summary">Adaugă, redenumește, colorează și șterge</string>
+    <string name="remarkor_statistics_category_new">Categorie nouă…</string>
+    <string name="remarkor_statistics_category_none">Fără categorie</string>
+    <string name="remarkor_statistics_category">Categorie</string>
+    <string name="remarkor_statistics_rename">Redenumește</string>
+    <string name="remarkor_statistics_delete_category">Șterge categoria</string>
+    <string name="remarkor_statistics_color">Culoare</string>
+    <string name="remarkor_statistics_color_auto">Automată</string>
+    <string name="remarkor_statistics_color_pick">Alege o culoare…</string>
+    <string name="remarkor_statistics_details">Detalii</string>
+    <string name="remarkor_statistics_other">Altele</string>
+    <string name="remarkor_statistics_files">Fișiere</string>
+    <string name="remarkor_statistics_characters">%1$s caractere, +%2$d tastate</string>
+    <string name="remarkor_statistics_previous">Mai devreme</string>
+    <string name="remarkor_statistics_next">Mai târziu</string>
+    <string-array name="remarkor_statistics_minimum_names">
+        <item>Afișează tot</item>
+        <item>30 de secunde</item>
+        <item>1 minut</item>
+        <item>2 minute</item>
+        <item>5 minute</item>
+        <item>10 minute</item>
+    </string-array>
 </resources>

@@ -425,6 +425,15 @@
                 android:summary="%1$s"
                 android:title="@string/remarkor_statistics_idle_view" />
 
+            <ListPreference
+                android:defaultValue="60"
+                android:dialogTitle="@string/remarkor_statistics_minimum"
+                android:entries="@array/remarkor_statistics_minimum_names"
+                android:entryValues="@array/remarkor_statistics_minimum_values"
+                android:key="@string/pref_key__remarkor_statistics_minimum"
+                android:summary="%1$s"
+                android:title="@string/remarkor_statistics_minimum" />
+
             <Preference
                 android:key="@string/pref_key__remarkor_statistics_backup"
                 android:persistent="false"

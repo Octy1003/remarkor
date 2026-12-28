@@ -549,13 +549,22 @@ These look odd but were decided on purpose, so a tester should not report them a
 - **STA-5** Counted: the keyboard, a real keyboard, paste, cut, and toolbar tools with their dialogs. Not counted: loading a file, undo and redo, list formatting done by itself, and sorting in To-Do.\n- **STA-9** A tool counts only by how much longer (“pasted”) or shorter (“removed”) it makes the text, so moving, indenting or changing case adds nothing.\n- **STA-10** “Save a copy” and “Restore from a copy” use a file of their own, not the settings backup. Restoring asks: replace, or combine (the higher number per day and file wins).
 - **STA-6** Added text is “pasted” if it came from Paste or is 30 characters or more at once, else “typed”. Removed text is “in bulk” from 30 characters. In a replaced word only the part that differs counts.
 - **STA-7** History follows files and folders renamed or moved in ReMarkor. Trashed files keep their old path. For changes made by other apps see Missing files.
-- **STA-8** “Statistics” below “About ReMarkor” on the Others page lists today’s numbers per file, longest first.
+- **STA-8** “Statistics” below “About ReMarkor” on the Others page opens the diagram (STA-11 to STA-17).
+
+- **STA-11** The diagram has seven days ending today, with arrows to earlier weeks. Tapping a day lists its files below.
+- **STA-12** It shows time or typed characters, by file or by category, chosen in the “Diagram” row. By file, if there are more than six, the smaller ones are “Other”.
+- **STA-13** A file can have one category and an own color. Categories can be added, renamed, colored and deleted. A file’s own color goes before its category’s.
+- **STA-14** Without a chosen color, colors start at the accent color and go around the color wheel. A file or category keeps its color from week to week.
+- **STA-15** Files open for less than the minimum (1 minute, can be changed) on a day are hidden from the list and the diagram. Their numbers are kept.
+- **STA-16** A file row shows edit and view time, the change in characters and the typed characters. Tapping it offers category, color and details (typed, pasted, removed).
+- **STA-17** Categories and colors are part of the statistics copy, follow renamed and moved files and stay when statistics are deleted.
 
 ## 26. Missing files
 
-- **MIS-1** Settings > ReMarkor > Missing files (after Statistics) lists files which are no longer at their path and have statistics, a favorite mark, or their own wallpaper or font size.
+- **MIS-1** Settings > ReMarkor > Missing files (after Statistics) lists files which are no longer at their path and have statistics, a favorite mark, or their own wallpaper or font size, and pictures used in wallpaper sets.
 - **MIS-2** Not listed: files in the Trash, files deleted in ReMarkor, and those answered with “Don’t ask again”. Nothing remembered is deleted by this. A file which exists again, or is opened again, can be listed again. Changing favorites does not drop missing ones.
 - **MIS-3** Tapping one offers files of the same name in the notebook (up to 5), choosing any file (or a folder, if the name has no extension), or “Don’t ask again”.
 - **MIS-4** The chosen file takes over statistics, favorite mark and the settings of the old one (cursor position, wallpaper, format, font sizes and the like).
 - **MIS-5** If other missing files of the same folder are in the new folder under their names, it asks whether to move them too.
 - **MIS-6** Renaming or moving in ReMarkor does the same by itself.
+- **MIS-7** A moved wallpaper picture is updated in every set which uses it.

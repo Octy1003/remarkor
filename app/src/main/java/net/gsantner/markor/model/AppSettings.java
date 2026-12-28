@@ -374,6 +374,22 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
         }
     }
 
+    public int getStatisticsMinimumSeconds() { // ReMarkor: files open for less on a day are not shown
+        try {
+            return Integer.parseInt(getString(R.string.pref_key__remarkor_statistics_minimum, "60"));
+        } catch (NumberFormatException e) {
+            return 60;
+        }
+    }
+
+    public int getStatisticsDiagram() { // ReMarkor: bit 0: by category, bit 1: typed characters
+        return getInt(R.string.pref_key__remarkor_statistics_diagram, 0);
+    }
+
+    public void setStatisticsDiagram(final int diagram) { // ReMarkor
+        setInt(R.string.pref_key__remarkor_statistics_diagram, diagram);
+    }
+
     public boolean isTrashEnabled() { // ReMarkor
         return getBool(R.string.pref_key__remarkor_trash, true);
     }

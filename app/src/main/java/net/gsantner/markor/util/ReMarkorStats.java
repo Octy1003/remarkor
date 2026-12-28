@@ -6,7 +6,9 @@ import android.os.SystemClock;
 import android.util.Log;
 
 import net.gsantner.opoc.util.GsFileUtils;
+import net.gsantner.opoc.wrapper.GsCallback;
 
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -87,25 +89,29 @@ public final class ReMarkorStats {
         }
     }
 
-    /** A copy of today's numbers: file path -> numbers */
-    public synchronized Map<String, long[]> todaysNumbers() {
-        final Map<String, long[]> copy = new java.util.LinkedHashMap<>();
-        final Map<String, long[]> files = _data.days.get(today());
-        if (files != null) {
-            for (final Map.Entry<String, long[]> file : files.entrySet()) {
-                copy.put(file.getKey(), file.getValue().clone());
-            }
-        }
-        return copy;
-    }
-
-    /** Every file with any numbers */
+    /** Every file with any numbers, a category or a color */
     public synchronized java.util.Set<String> paths() {
         final java.util.Set<String> paths = new java.util.LinkedHashSet<>();
         for (final Map<String, long[]> files : _data.days.values()) {
             paths.addAll(files.keySet());
         }
+        paths.addAll(_data.categoryOf.keySet());
+        paths.addAll(_data.colorOf.keySet());
         return paths;
+    }
+
+    /** A copy of everything, to show it without holding up the counting */
+    public synchronized ReMarkorStatsData snapshot() {
+        final ReMarkorStatsData copy = new ReMarkorStatsData();
+        copy.restore(_data, true);
+        return copy;
+    }
+
+    /** Categories or colors: change them in here */
+    public synchronized void edit(final GsCallback.a1<ReMarkorStatsData> change) {
+        change.callback(_data);
+        _changed = true;
+        save();
     }
 
     public synchronized void deleteAll() {
@@ -205,12 +211,39 @@ public final class ReMarkorStats {
             }
             days.put(day.getKey(), files);
         }
-        return new JSONObject().put("days", days).toString();
+        final JSONObject categories = new JSONObject();
+        final JSONArray order = new JSONArray(); // JSON objects do not keep their order
+        for (final Map.Entry<String, Integer> category : data.categories.entrySet()) {
+            categories.put(category.getKey(), category.getValue().intValue());
+            order.put(category.getKey());
+        }
+        return new JSONObject().put("days", days)
+                .put("categories", categories)
+                .put("category_order", order)
+                .put("category_of", new JSONObject(data.categoryOf))
+                .put("color_of", new JSONObject(data.colorOf))
+                .toString();
     }
 
     private static ReMarkorStatsData fromJson(final String json) throws JSONException {
         final ReMarkorStatsData data = new ReMarkorStatsData();
-        final JSONObject days = new JSONObject(json).getJSONObject("days");
+        final JSONObject root = new JSONObject(json);
+        final JSONObject days = root.getJSONObject("days");
+        final JSONObject categories = root.optJSONObject("categories");
+        final JSONArray order = root.optJSONArray("category_order");
+        for (int i = 0; categories != null && order != null && i < order.length(); i++) {
+            data.categories.put(order.getString(i), categories.optInt(order.getString(i)));
+        }
+        final JSONObject categoryOf = root.optJSONObject("category_of");
+        for (final Iterator<String> f = categoryOf == null ? null : categoryOf.keys(); f != null && f.hasNext(); ) {
+            final String path = f.next();
+            data.categoryOf.put(path, categoryOf.getString(path));
+        }
+        final JSONObject colorOf = root.optJSONObject("color_of");
+        for (final Iterator<String> f = colorOf == null ? null : colorOf.keys(); f != null && f.hasNext(); ) {
+            final String path = f.next();
+            data.colorOf.put(path, colorOf.getInt(path));
+        }
         for (final Iterator<String> d = days.keys(); d.hasNext(); ) {
             final String day = d.next();
             final JSONObject files = days.getJSONObject(day);

@@ -8,8 +8,6 @@
     <string name="remarkor_statistics_idle_view">Pause when idle in View mode</string>
     <string name="remarkor_statistics_delete">Delete statistics</string>
     <string name="remarkor_statistics_delete_message">All counted history is deleted. This cannot be undone.</string>
-    <string name="remarkor_statistics_empty">Nothing counted today yet.</string>
-    <string name="remarkor_statistics_today">Today</string>
     <string name="remarkor_statistics_times">Edit %1$s · View %2$s</string>
     <string name="remarkor_statistics_counts">Typed %1$d · Pasted %2$d · Removed %3$d · Removed in bulk %4$d</string>
     <string-array name="remarkor_statistics_idle_names">
@@ -46,4 +44,48 @@
     <string name="remarkor_statistics_wrong_file">This is not a statistics copy</string>
     <string name="pref_key__remarkor_statistics_backup" translatable="false">pref_key__remarkor_statistics_backup</string>
     <string name="pref_key__remarkor_statistics_restore" translatable="false">pref_key__remarkor_statistics_restore</string>
+    <string name="remarkor_statistics_empty">Nothing counted that day.</string>
+    <string name="remarkor_statistics_minimum">Shortest time a file is shown</string>
+    <string name="remarkor_statistics_time">Time</string>
+    <string name="remarkor_statistics_typed">Typed characters</string>
+    <string name="remarkor_statistics_day">Day</string>
+    <string name="remarkor_statistics_diagram">Diagram</string>
+    <string name="remarkor_statistics_diagram_time_file">Time by file</string>
+    <string name="remarkor_statistics_diagram_time_category">Time by category</string>
+    <string name="remarkor_statistics_diagram_typed_file">Typed characters by file</string>
+    <string name="remarkor_statistics_diagram_typed_category">Typed characters by category</string>
+    <string name="remarkor_statistics_categories">Categories</string>
+    <string name="remarkor_statistics_categories_summary">Add, rename, color and delete</string>
+    <string name="remarkor_statistics_category_new">New category…</string>
+    <string name="remarkor_statistics_category_none">No category</string>
+    <string name="remarkor_statistics_category">Category</string>
+    <string name="remarkor_statistics_rename">Rename</string>
+    <string name="remarkor_statistics_delete_category">Delete category</string>
+    <string name="remarkor_statistics_color">Color</string>
+    <string name="remarkor_statistics_color_auto">Automatic</string>
+    <string name="remarkor_statistics_color_pick">Pick a color…</string>
+    <string name="remarkor_statistics_details">Details</string>
+    <string name="remarkor_statistics_other">Other</string>
+    <string name="remarkor_statistics_files">Files</string>
+    <string name="remarkor_statistics_characters">%1$s characters, +%2$d typed</string>
+    <string name="remarkor_statistics_previous">Earlier</string>
+    <string name="remarkor_statistics_next">Later</string>
+    <string-array name="remarkor_statistics_minimum_names">
+        <item>Show all</item>
+        <item>30 seconds</item>
+        <item>1 minute</item>
+        <item>2 minutes</item>
+        <item>5 minutes</item>
+        <item>10 minutes</item>
+    </string-array>
+    <string-array name="remarkor_statistics_minimum_values" translatable="false">
+        <item>0</item>
+        <item>30</item>
+        <item>60</item>
+        <item>120</item>
+        <item>300</item>
+        <item>600</item>
+    </string-array>
+    <string name="pref_key__remarkor_statistics_minimum" translatable="false">pref_key__remarkor_statistics_minimum</string>
+    <string name="pref_key__remarkor_statistics_diagram" translatable="false">pref_key__remarkor_statistics_diagram</string>
 </resources>
