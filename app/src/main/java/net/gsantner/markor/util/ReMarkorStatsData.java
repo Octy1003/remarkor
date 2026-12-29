@@ -2,8 +2,11 @@
 package net.gsantner.markor.util;
 
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.GregorianCalendar;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -31,6 +34,24 @@ public final class ReMarkorStatsData {
     public final Map<String, String> categoryOf = new LinkedHashMap<>();
     /** file path -> own color */
     public final Map<String, Integer> colorOf = new LinkedHashMap<>();
+
+    /** A real date written as yyyy-MM-dd, in this century */
+    public static boolean isDay(final String day) {
+        if (!day.matches("20[0-9]{2}-[0-9]{2}-[0-9]{2}")) {
+            return false;
+        }
+        final Calendar calendar = new GregorianCalendar(Locale.ROOT);
+        calendar.clear();
+        calendar.setLenient(false); // No 30 February
+        calendar.set(Integer.parseInt(day.substring(0, 4)), Integer.parseInt(day.substring(5, 7)) - 1,
+                Integer.parseInt(day.substring(8)), 12, 0);
+        try {
+            calendar.getTimeInMillis();
+            return true;
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
+    }
 
     /** Rename a category, its files stay in it. Renaming to an existing one joins them */
     public void renameCategory(final String from, final String to) {

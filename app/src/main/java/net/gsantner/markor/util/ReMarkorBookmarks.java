@@ -110,6 +110,23 @@ public final class ReMarkorBookmarks {
         _settings.setStringList(LIST, paths);
     }
 
+    /** A file or folder was renamed or moved: bookmarks of it, and of what is inside, go with it */
+    public void moved(final String from, final String to) {
+        final List<String> paths = new ArrayList<>();
+        boolean changed = false;
+        for (final String path : _settings.getStringList(LIST)) {
+            final String target = ReMarkorPaths.moved(path, from, to);
+            changed |= target != null;
+            final String now = target != null ? target : path;
+            if (!paths.contains(now)) {
+                paths.add(now);
+            }
+        }
+        if (changed) {
+            _settings.setStringList(LIST, paths);
+        }
+    }
+
     /** Saves the bookmarks in the given order, after they were reordered. */
     public void setOrder(final List<File> files) {
         final List<String> paths = new ArrayList<>();

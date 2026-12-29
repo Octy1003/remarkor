@@ -143,7 +143,13 @@ public final class ReMarkorStats {
     /** The statistics in a saved copy, or null if the file is something else */
     public static ReMarkorStatsData readCopy(final File file) {
         try {
-            return fromJson(readFile(file));
+            final ReMarkorStatsData data = fromJson(readFile(file));
+            for (final String day : data.days.keySet()) {
+                if (!ReMarkorStatsData.isDay(day)) {
+                    return null; // Changed by hand or damaged, the statistics screen could not show it
+                }
+            }
+            return data;
         } catch (IOException | JSONException e) {
             Log.w(ReMarkorStats.class.getName(), e);
             return null;

@@ -86,8 +86,12 @@ public class WrMarkorSingleton {
                 }
                 return false;
             } else {
-                GsFileUtils.copyFile(file, dest);
-                return true;
+                // ReMarkor: say whether it worked, a move deletes the original only then
+                final boolean copied = GsFileUtils.copyFile(file, dest);
+                if (!copied) {
+                    dest.delete(); // Half a file. Nothing was here before
+                }
+                return copied;
             }
         }
         return false;

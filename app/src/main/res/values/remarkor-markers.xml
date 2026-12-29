@@ -35,4 +35,5 @@
     <string name="remarkor_marker_format_add">Add your own</string>
     <string name="pref_key__remarkor_marker_format_chosen" translatable="false">pref_key__remarkor_marker_format_chosen</string>
     <string name="pref_key__remarkor_marker_formats_own" translatable="false">pref_key__remarkor_marker_formats_own</string>
+    <string name="remarkor_marker_text_changed">The text has changed, so Marker actions was closed</string>
 </resources>

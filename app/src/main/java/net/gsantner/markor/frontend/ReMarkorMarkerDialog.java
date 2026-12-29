@@ -7,6 +7,8 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.os.Build;
 import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
 import android.util.DisplayMetrics;
 import android.view.Gravity;
 import android.view.View;
@@ -34,6 +36,7 @@ import net.gsantner.markor.util.ReMarkorMarkers;
 import net.gsantner.opoc.frontend.filebrowser.GsFileBrowserOptions;
 import net.gsantner.opoc.util.GsContextUtils;
 import net.gsantner.opoc.util.GsFileUtils;
+import net.gsantner.opoc.wrapper.GsTextWatcherAdapter;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -181,6 +184,7 @@ public final class ReMarkorMarkerDialog {
         }
         showButtons(dialog, buttons, picked);
         dialog.show();
+        closeIfTextChanges(dialog);
         if (dialog.getWindow() != null) {
             dialog.getWindow().setLayout(width, WindowManager.LayoutParams.WRAP_CONTENT);
         }
@@ -219,15 +223,17 @@ public final class ReMarkorMarkerDialog {
         if (isEmpty(range)) {
             return;
         }
-        new AlertDialog.Builder(_activity, DIALOG_STYLE)
+        final AlertDialog dialog = new AlertDialog.Builder(_activity, DIALOG_STYLE)
                 .setTitle(R.string.confirm_delete)
                 .setMessage(_activity.getString(R.string.remarkor_marker_delete_count, range[1] - range[0]))
                 .setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton(R.string.delete, (d, w) -> {
+                    d.dismiss(); // First, or deleting would count as the text changing under it
                     _editor.withAutoFormatDisabled(() -> _editor.getText().delete(range[0], range[1]));
                     backToEditor(range[0], range[0]);
                 })
                 .show();
+        closeIfTextChanges(dialog);
     }
 
     private void copy(final int[] range) {
@@ -304,6 +310,7 @@ public final class ReMarkorMarkerDialog {
     }
 
     private void pasteFromFile(final ReMarkorMarkers.Point point) {
+        final String before = _editor.getText().toString(); // The point belongs to this text
         MarkorFileBrowserFactory.showFileDialog(new GsFileBrowserOptions.SelectionListenerAdapter() {
                     @Override
                     public void onFsViewerSelected(String request, File file, final Integer lineNumber) {
@@ -313,6 +320,10 @@ public final class ReMarkorMarkerDialog {
                             return;
                         }
                         final Editable text = _editor.getText();
+                        if (!TextUtils.equals(before, text.toString())) {
+                            toast(R.string.remarkor_marker_text_changed);
+                            return;
+                        }
                         final int at = Math.min(text.length(), ReMarkorMarkers.pastePosition(text, point));
                         final String insert = ReMarkorMarkers.onOwnLines(text, at, content);
                         _editor.withAutoFormatDisabled(() -> text.insert(at, insert));
@@ -329,6 +340,20 @@ public final class ReMarkorMarkerDialog {
     }
 
     // ------------------------------------------------------------------ Helpers
+
+    // The dialog works with places in the text. If the file is reloaded with other content
+    // meanwhile, they are wrong, so it closes
+    private void closeIfTextChanges(final AlertDialog dialog) {
+        final TextWatcher watcher = GsTextWatcherAdapter.after(s -> {
+            if (dialog.isShowing()) {
+                dialog.dismiss();
+                toast(R.string.remarkor_marker_text_changed);
+            }
+        });
+        _editor.addTextChangedListener(watcher);
+        // Runs a moment after closing, so not while the editor is telling its listeners
+        dialog.setOnDismissListener(d -> _editor.removeTextChangedListener(watcher));
+    }
 
     private boolean isEmpty(final int[] range) {
         if (range[1] > range[0]) {

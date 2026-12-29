@@ -15,8 +15,8 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * What the app remembers about files by their path: statistics, favorites and settings of one
- * file. Keeps it with a file that moves, and knows which files have gone missing.
+ * What the app remembers about files by their path: statistics, favorites, bookmarks and settings
+ * of one file. Keeps it with a file that moves, and knows which files have gone missing.
  */
 public final class ReMarkorRemembered {
     private ReMarkorRemembered() {
@@ -33,6 +33,7 @@ public final class ReMarkorRemembered {
         moveBackgroundImages(AppSettings.get(context), oldPath, newPath);
         final AppSettings settings = AppSettings.get(context);
         settings.moveRememberedSettings(oldPath, newPath);
+        ReMarkorBookmarks.of(settings).moved(oldPath, newPath);
 
         // What is in the Trash, or not to be asked about, inside a moved folder
         final List<String> trashed = settings.getTrashedPaths();

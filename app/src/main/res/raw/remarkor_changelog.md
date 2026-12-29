@@ -12,6 +12,10 @@
 <b>QoL improvements</b><br/>
 • Folders open without the rows sliding into place<br/>
 • Toolbar preset names are no longer written like titles<br/>
+• Bookmarks follow files and folders renamed or moved in ReMarkor<br/>
+<br/>
+<b>Fixes</b><br/>
+• Moving a file no longer deletes the original when copying it failed (also happens in Markor)<br/>
 <br/>
 <big><b>R1.0</b></big><br/>
 <br/>

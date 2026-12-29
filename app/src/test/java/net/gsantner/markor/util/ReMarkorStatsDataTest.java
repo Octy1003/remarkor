@@ -87,4 +87,14 @@ public class ReMarkorStatsDataTest {
         assertEquals(0, ReMarkorStatsData.activeTime(70_000, 69_000, 9000, 60_000));
         assertEquals(2000, ReMarkorStatsData.activeTime(50_000, 10_000, 49_000, 60_000));
     }
+
+    @Test
+    public void onlyRealDaysAreDays() {
+        assertTrue(ReMarkorStatsData.isDay("2026-12-29"));
+        assertTrue(ReMarkorStatsData.isDay("2028-02-29"));
+        assertFalse(ReMarkorStatsData.isDay("2026-02-29"));
+        assertFalse(ReMarkorStatsData.isDay("2026-13-01"));
+        assertFalse(ReMarkorStatsData.isDay("2026-1-5"));
+        assertFalse(ReMarkorStatsData.isDay(""));
+    }
 }

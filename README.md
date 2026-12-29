@@ -33,7 +33,7 @@ Everything added here lives in its own **ReMarkor** settings menu. The original 
 ### New Features
 - **Setup screens:** import your settings and choose your notes folder before any files are created.
 - **ReMarkor tour:** a scrolling tour of the new features with screenshots. It is offered at the end of the setup and can be opened any time from About ReMarkor.
-- **Color selector:** use the Material You, or choose your own accent, secondary and syntax colors. You can pick pre-made palettes or save your own. (Custom colors across the app need Android 11 or newer.)
+- **Color selector:** use the Material You, or choose your own accent, secondary and syntax colors (with a second syntax color for the light theme). You can pick pre-made palettes or save your own. (Custom colors across the app need Android 11 or newer.)
 - **Syntax highlighting in View mode:** optional setting, on by default.
 - **Additional visibility:** adds a background to certain UI elements, can be turned off.
 - **Bottom bar animation:** the circle behind the selected icon can slide, fade in, open or just appear. The default is a pill, and a switch turns it into a circle.
@@ -41,9 +41,14 @@ Everything added here lives in its own **ReMarkor** settings menu. The original 
 - **Custom file widget:** shows any text file you pick, and every widget remembers its own. The file name is optional, and to-do lists get separated rows. It reads only the start of a file, up to a changeable line limit or a character limit, so a huge file cannot break it.
 - **Zen mode:** hides the header in any editor. Press back to bring it back. Ultra Zen hides the system bars and fills the whole screen with the editor. The menu option can be turned off.
 - **Quick access:** a bookmark button above the + button opens your bookmarked files and folders (drag to reorder, hold to remove) and your recently opened files. Bookmark from a file or folder's menu, or from the editor menu. If a bookmarked or recent file was moved or renamed, the app helps you find it again. Holding the button opens the file you opened last. A switch hides the whole thing and keeps your bookmarks.
-- **Improved search:** search only in files under a certain size or that have a given extension or regex in their name. A progress bar is shown at the bottom of the screen during search.
+- **Improved search:** search only in the selected files and folders, in files under a certain size, or in files that have a given extension or regex in their name. A progress bar is shown at the bottom of the screen during search.
 - **Toolbar presets:** save several editor toolbar layouts and pick one from the editor's Toolbar menu, with a choice to turn the toolbar off or keep each file type's own. Four presets come ready to use (Default, Formatting and links, Editing and shortcuts, Power user). Presets keep the order of the tools too, can be reordered and switched off in the list of presets, and can take their order from your file types' toolbar settings. Presets can be used for some file types and not others, or remembered per file type. A main switch turns the whole thing off and restores the original toolbar behavior. The settings of each file type are never changed.
 - **Read-only windows:** open a new read-only window next to a read-write window to copy parts of the file to another place, or to preview changes easily. Switch between the syntax and the View mode in the read-only window. Different header markers can be chosen for the windows to differentiate them: icon only on the read-only window, icons on both, `rw` and `r-`.
+- **Markers:** mark places in a long text, then copy, save, search, select or delete what is between two of them, or paste a file after one. Markdown headers work the same way, and the marker format can be changed.
+- **Trash:** deleted files and folders can be restored or deleted for good. It can be switched off.
+- **Backgrounds:** your own pictures behind the editor, optionally in View mode and behind the bars, with a choice per file. Off by default.
+- **Statistics:** a diagram of time or typing per file or category. It stays on your phone, has its own backup file and can be switched off.
+- **Missing files:** point ReMarkor to files that another app renamed or moved.
 - **Copy folder path:** a folder's menu (or the open folder's) copies its path, ready to use in a terminal. It can be switched off in the settings.
 - **Easter eggs:** there *could* be some...
 - **Fully offline:** a switch that stops the preview from loading anything from the internet. (This option is for edge case use. If you want to prevent the app from using the internet you should change the apps permission in the Android settings!)
@@ -54,6 +59,8 @@ Everything added here lives in its own **ReMarkor** settings menu. The original 
   - Popup menus (three-dot, long-press and sort menus) are dark gray in dark mode, even with AMOLED black on.
   - The toolbar and the bars use the chosen colors, and text and icons on them stay readable.
   - Long-pressing a link in View mode opens a small dialog.
+  - Folders open without the rows sliding into place.
+  - Bookmarks, favorites and file settings follow files renamed or moved in ReMarkor.
   - Back ends a file selection.
 - **Default config:** The project aims to give Markor a modern look and additional useful features. This is complemented by a default config of the original Markor settings.
 - **AMOLED black:** a switch separate from the Markor theme selector, so the app can follow the system theme and have its dark theme AMOLED black.

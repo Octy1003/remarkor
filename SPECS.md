@@ -243,6 +243,7 @@ Quick access is a list of bookmarked files and folders plus recently opened file
 - **QA-10** A bookmarked file or folder that was deleted or moved is dimmed and says “Not found”. Tapping it does not crash, also when the phone is rotated during the search.
 - **QA-11** A renamed bookmarked file says “Not found, tap to find it”. Tapping lists similar files (best match first, searchable). Picking one swaps the bookmark in place, same position. Holding the row still removes it.
 - **QA-12** A recent file that no longer exists is not listed at all: the recents only keep files that still exist, so renamed or moved files simply disappear from it. The “tap to find it” help is for bookmarks only. A missing bookmarked folder lists similar folders the same way as QA-11.
+- **QA-13** Renaming or moving in ReMarkor keeps the bookmark, also for what is inside a renamed folder. “Not found” is for changes made by other apps.
 
 ## 9. File browser
 
@@ -255,6 +256,7 @@ The file browser is Markor’s, with a few ReMarkor additions.
 - **FB-5** “Copy folder path” off in Settings > ReMarkor > Features hides the entry.
 - **FB-6** The file menu has bookmark entries (see Quick access) and, when turned on, the theme button entry.
 - **FB-7** Opening a folder (also going back, and in the file and folder pickers) shows the rows in their places right away, also with names that take two lines or more. Nothing slides. Rows may still move when something changes inside the open folder (delete, sort).
+- **FB-8** When a move has to copy (for example to another storage) and the copy fails, the original stays and no half-copied file is left behind. With “Overwrite”, the file that was to be replaced is already deleted by then.
 
 ## 10. Editor
 
@@ -502,6 +504,7 @@ These look odd but were decided on purpose, so a tester should not report them a
 - **KI-5** On Android 16 (LineageOS, Trebuchet) the recents screen sometimes shows empty headers and blank previews, for other apps’ cards too. Clicking a card fixes it. No cause was found in ReMarkor’s code. If it keeps happening, removing the task label update on pause is the first experiment.
 - **KI-6** Changing a color or theme in a nested settings screen briefly shows the parent screen.
 - **KI-7** Windows in split screen are rearranged by Android, so the exact result can differ between devices.
+- **KI-8** A file restored from the Trash under a numbered name (because its old name is in use again) starts without its statistics, favorite mark, bookmark and file settings. Those stay with the old name.
 
 ## 22. Markers
 
@@ -517,6 +520,7 @@ These look odd but were decided on purpose, so a tester should not report them a
 - **PIN-10** Settings has a “Markers” page: the marker format, and switches to list H1, H2 and H3 headers (all on at first). One format is in use at a time: `@@@{name}@@@` (default) or an own one. Own ones are saved and can be deleted. A format needs `{name}` once with something on both sides, otherwise it is refused.
 - **PIN-11** Headers are listed only in Markdown files, `#` style only, not from code blocks or the block between `---` lines at the top. A header can be picked even if its title repeats.
 - **PIN-12** A header picked first belongs to the text (its title is copied or deleted with it). A header picked second stays untouched. “Paste from file” inserts below the header’s line.
+- **PIN-13** If the text changes while “Marker actions” or its delete question is open (for example the file was changed by another app), it closes and says so. “Paste from file” then inserts nothing.
 
 ## 23. Trash
 
@@ -546,13 +550,15 @@ These look odd but were decided on purpose, so a tester should not report them a
 - **STA-2** Only file paths and numbers are saved, per day and file, in a private file of the app. No text. “Delete statistics” asks first and removes all of it.
 - **STA-3** Edit and view time are counted separately, only for the window in use (the one with focus), including QuickNote, To-Do and read-only windows (read-only counts as view).
 - **STA-4** Time stops after nothing happened for the limit: 1 minute while editing, 5 in View mode, both can be changed. The quiet time up to the limit counts.
-- **STA-5** Counted: the keyboard, a real keyboard, paste, cut, and toolbar tools with their dialogs. Not counted: loading a file, undo and redo, list formatting done by itself, and sorting in To-Do.\n- **STA-9** A tool counts only by how much longer (“pasted”) or shorter (“removed”) it makes the text, so moving, indenting or changing case adds nothing.\n- **STA-10** “Save a copy” and “Restore from a copy” use a file of their own, not the settings backup. Restoring asks: replace, or combine (the higher number per day and file wins).
+- **STA-5** Counted: the keyboard, a real keyboard, paste, cut, and toolbar tools with their dialogs. Not counted: loading a file, undo and redo, list formatting done by itself, and sorting in To-Do.
 - **STA-6** Added text is “pasted” if it came from Paste or is 30 characters or more at once, else “typed”. Removed text is “in bulk” from 30 characters. In a replaced word only the part that differs counts.
 - **STA-7** History follows files and folders renamed or moved in ReMarkor. Trashed files keep their old path. For changes made by other apps see Missing files.
 - **STA-8** “Statistics” below “About ReMarkor” on the Others page opens the diagram (STA-11 to STA-17).
+- **STA-9** A tool counts only by how much longer (“pasted”) or shorter (“removed”) it makes the text, so moving, indenting or changing case adds nothing.
+- **STA-10** “Save a copy” and “Restore from a copy” use a file of their own, not the settings backup. Restoring asks: replace, or combine (the higher number per day and file wins). A copy with a date which is not a real one is refused.
 
 - **STA-11** The diagram has seven bars, a day or a week (Monday to Sunday) each, with arrows to earlier ones. Tapping a bar lists its files below. “Totals” instead shows one lying bar per file or category.
-- **STA-12** It shows time or typed characters, by file or by category, By file, if there are more than six, the smaller ones are “Other” (not in totals).
+- **STA-12** It shows time or typed characters, by file or by category. By file, if there are more than six, the smaller ones are “Other” (not in totals).
 - **STA-13** A file can have one category and an own color. Categories can be added, renamed, colored and deleted. A file’s own color goes before its category’s, also by category, where such a file is a part of its own next to its category.
 - **STA-14** Without a chosen color, files and categories get colors around the accent color: the hue moves by 40° at most, brightness and saturation change. Files get theirs in the order they first appeared among the shown days.
 - **STA-15** Files open for less than the minimum (1 minute, can be changed) on a day are hidden from the list and the diagram. Their numbers are kept.
@@ -564,10 +570,10 @@ These look odd but were decided on purpose, so a tester should not report them a
 
 ## 26. Missing files
 
-- **MIS-1** Settings > ReMarkor > Missing files (after Statistics) lists files which are no longer at their path and have statistics, a favorite mark, or their own wallpaper or font size, and pictures used in wallpaper sets.
+- **MIS-1** Settings > ReMarkor > Missing files (after Statistics) lists files which are no longer at their path and have statistics, a favorite mark, or their own background or font size, and pictures used in background sets.
 - **MIS-2** Not listed: files in the Trash, files deleted in ReMarkor, and those answered with “Don’t ask again”. Nothing remembered is deleted by this. A file which exists again, or is opened again, can be listed again. Changing favorites does not drop missing ones.
 - **MIS-3** Tapping one offers files of the same name in the notebook (up to 5), choosing any file (or a folder, if the name has no extension), or “Don’t ask again”.
-- **MIS-4** The chosen file takes over statistics, favorite mark and the settings of the old one (cursor position, wallpaper, format, font sizes and the like).
+- **MIS-4** The chosen file takes over statistics, favorite mark, bookmark and the settings of the old one (cursor position, background, format, font sizes and the like).
 - **MIS-5** If other missing files of the same folder are in the new folder under their names, it asks whether to move them too.
 - **MIS-6** Renaming or moving in ReMarkor does the same by itself.
-- **MIS-7** A moved wallpaper picture is updated in every set which uses it.
+- **MIS-7** A moved background picture is updated in every set which uses it.
