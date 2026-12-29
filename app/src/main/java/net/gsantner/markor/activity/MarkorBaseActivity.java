@@ -1,5 +1,6 @@
 package net.gsantner.markor.activity;
 
+import android.annotation.SuppressLint;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.view.View;
@@ -51,6 +52,27 @@ public abstract class MarkorBaseActivity extends GsActivityBase<AppSettings, Mar
             recreate();
         }
         applyActivityBarBackgroundColors();
+    }
+
+    // ReMarkor: F11 switches zen mode, Esc leaves it. Here, before the editor sees the key
+    @Override
+    @SuppressLint("RestrictedApi")
+    public boolean dispatchKeyEvent(final KeyEvent event) {
+        if (this instanceof ZenModeHost && event.getAction() == KeyEvent.ACTION_DOWN && event.hasNoModifiers()) {
+            final ZenModeHost zen = (ZenModeHost) this;
+            final int key = event.getKeyCode();
+            if (zen.isZenMode() && (key == KeyEvent.KEYCODE_ESCAPE || key == KeyEvent.KEYCODE_F11)) {
+                if (event.getRepeatCount() == 0) {
+                    zen.setZenMode(false);
+                }
+                return true;
+            }
+            if (key == KeyEvent.KEYCODE_F11 && event.getRepeatCount() == 0 && zen.canZenMode()) {
+                zen.setZenMode(true);
+                return true;
+            }
+        }
+        return super.dispatchKeyEvent(event);
     }
 
     protected boolean onReceiveKeyPress(GsFragmentBase fragment, int keyCode, KeyEvent event) {

@@ -66,7 +66,10 @@ These are changed most heavily, or hold build settings. Look at them first after
 | **Link long press in view mode** opens a small dialog | `DocumentEditAndViewFragment` |
 | **Back ends the file selection** | `GsFileBrowserFragment` |
 | **Search in the selected items** | `GsFileBrowserFragment`, `MarkorDialogFactory`, `FileSearchEngine`, `remarkor-features.xml` (+ hu, ro) |
-| **Failed copy keeps the original** when moving (a fix to upstream behavior; keep it after a sync) | `WrMarkorSingleton.copyFile` |
+| **Failed move or copy** keeps the original and says so; “Overwrite” goes to the Trash (fixes to upstream behavior; keep after a sync) | `WrMarkorSingleton` |
+| **Backwards selection** no longer crashes cut and duplicate (fix to upstream behavior; keep after a sync) | `ActionButtonBase`, `AsciidocActionButtons` |
+| **F11 and Esc** for Zen mode | `MarkorBaseActivity`, `ZenModeHost`, `MainActivity`, `DocumentActivity` |
+| **APK file names** | `.github/workflows` (both) |
 | **No sliding rows when opening a folder** | `GsFileBrowserListAdapter` |
 | **Backgrounds** (editor, own settings page) | `ReMarkorBackgrounds`, `ReMarkorBackgroundRules`, `ReMarkorBackgroundView`, `ReMarkorBackgroundBars`, `ReMarkorBackgroundDialogs`, `remarkor-backgrounds.xml` (+ hu, ro); small edits in `DocumentEditAndViewFragment`, `document__edit__menu.xml`, `AppSettings`, `SettingsActivity`, `preferences_master.xml`, `TextConverterBase` |
 | **Statistics** (Others page, own settings page) | `ReMarkorStats`, `ReMarkorStatsData`, `ReMarkorStatsTracker`, `ReMarkorStatsActivity`, `ReMarkorStatsBackup`, `ReMarkorStatsChart`, `ReMarkorStatsDiagram`, `remarkor-statistics.xml` (+ hu, ro); small edits in `HighlightingEditor`, `DocumentEditAndViewFragment`, `MarkorBaseActivity`, `ReMarkorInfoFragment`, `remarkor_more.xml`, `AppSettings`, `SettingsActivity`, `preferences_master.xml`, `AndroidManifest.xml`, `WrRenameDialog`, `WrMarkorSingleton` |

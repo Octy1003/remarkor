@@ -317,6 +317,16 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
     }
 
     @Override
+    public boolean isZenMode() { // ReMarkor
+        return _isZenMode;
+    }
+
+    @Override
+    public boolean canZenMode() { // ReMarkor
+        return _appSettings.isZenModeOptionShown() && getCurrentVisibleFragment() instanceof DocumentEditAndViewFragment;
+    }
+
+    @Override
     public void setZenMode(final boolean enabled) { // ReMarkor
         if (enabled && !_isZenMode) {
             Toast.makeText(this, R.string.zen_mode_hint, Toast.LENGTH_SHORT).show();

@@ -256,7 +256,8 @@ The file browser is Markor’s, with a few ReMarkor additions.
 - **FB-5** “Copy folder path” off in Settings > ReMarkor > Features hides the entry.
 - **FB-6** The file menu has bookmark entries (see Quick access) and, when turned on, the theme button entry.
 - **FB-7** Opening a folder (also going back, and in the file and folder pickers) shows the rows in their places right away, also with names that take two lines or more. Nothing slides. Rows may still move when something changes inside the open folder (delete, sort).
-- **FB-8** When a move has to copy (for example to another storage) and the copy fails, the original stays and no half-copied file is left behind. With “Overwrite”, the file that was to be replaced is already deleted by then.
+- **FB-8** When a move or copy fails, a short message says so. The original stays and no half-copied file is left behind.
+- **FB-9** “Overwrite” when moving or copying sends the replaced file to the Trash, and brings it back if the move or copy fails. With the Trash off it is deleted. A folder cannot be replaced by a file from inside it.
 
 ## 10. Editor
 
@@ -268,6 +269,7 @@ The editor is Markor’s, recolored, with Zen mode and a few menu additions.
 - **ED-2** Search in a note highlights matches, and the search panel matches the editor background.
 - **ED-3** In light mode the search icon, close icon and typed text are dark.
 - **ED-4** The editor menu has a Toolbar entry (see Toolbar presets), a Bookmark entry (see Quick access), the theme button entry when turned on, and Tools > Open read-only window (see Windows).
+- **ED-5** Cut and Duplicate work the same when the text was selected backwards.
 
 **Zen modes**
 
@@ -276,6 +278,7 @@ The editor is Markor’s, recolored, with Zen mode and a few menu additions.
 - **ZEN-3** Zen mode stays on after rotating the phone.
 - **ZEN-4** Zen mode on the main screen ends when the tab is switched.
 - **ZEN-5** Ultra Zen hides both system bars, also after closing a dialog. It leaves no empty strip at the top, and the keyboard does not cover the text. Leaving it brings the normal layout back.
+- **ZEN-6** With a physical keyboard, F11 starts the chosen zen mode in an editor and ends it. Esc ends it too, before doing anything else. With the option off, F11 does nothing.
 
 **To-do.txt**
 

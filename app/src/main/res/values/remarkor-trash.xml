@@ -22,4 +22,6 @@
     <string name="pref_key__remarkor_trash_search_internal" translatable="false">pref_key__remarkor_trash_search_internal</string>
     <string name="pref_key__remarkor_trash_search_sd" translatable="false">pref_key__remarkor_trash_search_sd</string>
     <string name="pref_key__remarkor_trash_screen" translatable="false">pref_key__remarkor_trash_screen</string>
+    <string name="remarkor_move_failed">Could not move %1$s</string>
+    <string name="remarkor_copy_failed">Could not copy %1$s</string>
 </resources>

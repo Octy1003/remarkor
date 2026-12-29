@@ -11,12 +11,17 @@ package other.writeily.model;
 
 import android.app.Activity;
 import android.content.Context;
+import android.widget.Toast;
 
 import androidx.documentfile.provider.DocumentFile;
 
+import net.gsantner.markor.R; // ReMarkor
 import net.gsantner.markor.frontend.MarkorDialogFactory;
+import net.gsantner.markor.model.AppSettings; // ReMarkor
 import net.gsantner.markor.util.MarkorContextUtils;
 import net.gsantner.markor.util.ReMarkorRemembered; // ReMarkor
+import net.gsantner.markor.util.ReMarkorTrash; // ReMarkor
+import net.gsantner.markor.util.ReMarkorTrashNames; // ReMarkor
 import net.gsantner.opoc.util.GsFileUtils;
 
 import java.io.File;
@@ -64,7 +69,15 @@ public class WrMarkorSingleton {
             } catch (Exception e) {
                 renameSuccess = false;
             }
-            final boolean moved = renameSuccess || (copyFile(file, dest) && deleteFile(file, context));
+            // ReMarkor: what a failed copy leaves behind is removed. Nothing was at dest before
+            boolean moved = renameSuccess;
+            if (!moved) {
+                if (copyFile(file, dest)) {
+                    moved = deleteFile(file, context);
+                } else if (dest.exists()) {
+                    deleteFile(dest, context);
+                }
+            }
             if (moved && context != null) {
                 ReMarkorRemembered.moved(context, file, dest); // ReMarkor: what is remembered follows the file
             }
@@ -87,11 +100,7 @@ public class WrMarkorSingleton {
                 return false;
             } else {
                 // ReMarkor: say whether it worked, a move deletes the original only then
-                final boolean copied = GsFileUtils.copyFile(file, dest);
-                if (!copied) {
-                    dest.delete(); // Half a file. Nothing was here before
-                }
-                return copied;
+                return GsFileUtils.copyFile(file, dest);
             }
         }
         return false;
@@ -148,9 +157,7 @@ public class WrMarkorSingleton {
                 if (resolution == ConflictResolution.KEEP_BOTH || (!isMove && file.equals(dest))) {
                     moveOrCopy(activity, file, GsFileUtils.findNonConflictingDest(destDir, file.getName()), isMove);
                 } else if (resolution == ConflictResolution.OVERWRITE) {
-                    if (deleteFile(dest, activity)) {
-                        moveOrCopy(activity, file, dest, isMove);
-                    }
+                    overwrite(activity, file, dest, isMove); // ReMarkor
                 } else if (resolution == ConflictResolution.ASK) {
                     // Put the file back in
                     files.push(file);
@@ -174,12 +181,44 @@ public class WrMarkorSingleton {
         }
     }
 
-    private void moveOrCopy(final Context context, final File src, final File dest, final boolean isMove) {
-        if (isMove) {
-            moveFile(src, dest, context);
+    // ReMarkor: with the Trash on, the replaced file goes there, and comes back if the new one fails
+    private void overwrite(final Context context, final File src, final File dest, final boolean isMove) {
+        if (GsFileUtils.isChild(dest, src)) {
+            sayFailed(context, src, isMove); // Replacing the folder the file is in would take the file with it
+        } else if (AppSettings.get(context).isTrashEnabled() && !ReMarkorTrashNames.isInTrash(dest)) {
+            final File old = ReMarkorTrash.setAside(context, dest);
+            if (old == null) {
+                sayFailed(context, src, isMove);
+            } else if (!moveOrCopy(context, src, dest, isMove) && !dest.exists()) {
+                ReMarkorTrash.restore(context, Collections.singletonList(old));
+            }
+        } else if (deleteFile(dest, context)) {
+            moveOrCopy(context, src, dest, isMove);
         } else {
-            copyFile(src, dest);
+            sayFailed(context, src, isMove);
         }
+    }
+
+    private boolean moveOrCopy(final Context context, final File src, final File dest, final boolean isMove) {
+        final boolean done;
+        if (isMove) {
+            done = moveFile(src, dest, context);
+        } else {
+            final boolean free = !dest.exists();
+            done = copyFile(src, dest);
+            if (!done && free && dest.exists()) {
+                deleteFile(dest, context); // ReMarkor: half a copy
+            }
+        }
+        if (!done) {
+            sayFailed(context, src, isMove);
+        }
+        return done;
+    }
+
+    private static void sayFailed(final Context context, final File file, final boolean isMove) { // ReMarkor
+        Toast.makeText(context, context.getString(isMove ? R.string.remarkor_move_failed : R.string.remarkor_copy_failed,
+                file.getName()), Toast.LENGTH_LONG).show();
     }
 
     public boolean isDirectoryEmpty(ArrayList<File> files) {

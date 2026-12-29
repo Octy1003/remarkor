@@ -53,6 +53,18 @@ public final class ReMarkorTrash {
         return failed;
     }
 
+    /** For "Overwrite": moves the file in the way to the Trash. @return where it is now, null if that failed */
+    public static synchronized File setAside(final Context context, final File file) {
+        final File target = ReMarkorTrashNames.trashTarget(file);
+        if (!rename(context, file, target)) {
+            return null;
+        }
+        final Set<String> paths = load(context);
+        paths.add(target.getAbsolutePath());
+        save(context, paths);
+        return target;
+    }
+
     public static synchronized void deleteForGood(final Context context, final Collection<File> files) {
         WrMarkorSingleton.getInstance().deleteSelectedItems(files, context);
         final Set<String> paths = load(context);

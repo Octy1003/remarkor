@@ -548,6 +548,16 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
     }
 
     @Override
+    public boolean isZenMode() { // ReMarkor
+        return _zenTab >= 0;
+    }
+
+    @Override
+    public boolean canZenMode() { // ReMarkor
+        return _appSettings.isZenModeOptionShown() && getPosFragment(getCurrentPos()) instanceof DocumentEditAndViewFragment;
+    }
+
+    @Override
     public void setZenMode(final boolean enabled) { // ReMarkor
         if (enabled) {
             Toast.makeText(this, R.string.zen_mode_hint, Toast.LENGTH_SHORT).show();

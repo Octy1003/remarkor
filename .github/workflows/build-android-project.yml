@@ -70,6 +70,23 @@ jobs:
         REMARKOR_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
       run: make clean all
 
+    # ReMarkor: readable APK names
+    - name: "Build: Name the APKs"
+      run: |
+        VERSION=$(grep -m1 'versionName "' app/build.gradle | sed -E 's/.*versionName "([^"]*)" \+ "([^"]*)".*/\1\2/')
+        STAMP=$(TZ=Europe/Budapest date +%y%m%d-%H%M)
+        for APK in dist/*.apk; do
+          [ -f "$APK" ] || continue
+          case "$APK" in
+            *flavorAtest*) NAME="ReMarkor-test-$VERSION-$STAMP" ;;
+            *) NAME="ReMarkor-$VERSION" ;;
+          esac
+          case "$APK" in
+            *-debug*) NAME="$NAME-debug" ;;
+          esac
+          mv -n "$APK" "dist/$NAME.apk"
+        done
+
     - name: "Build: List dist files"
       if: always()
       run: find dist -type f -maxdepth 2

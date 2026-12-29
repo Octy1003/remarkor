@@ -17,4 +17,6 @@
     <string name="remarkor_trash_searching">Se caută…</string>
     <string name="remarkor_trash_found">Adăugate în lista coșului: %1$d</string>
     <string name="remarkor_trash_no_sd">Nu s-a găsit niciun card SD</string>
+    <string name="remarkor_move_failed">Nu s-a putut muta %1$s</string>
+    <string name="remarkor_copy_failed">Nu s-a putut copia %1$s</string>
 </resources>

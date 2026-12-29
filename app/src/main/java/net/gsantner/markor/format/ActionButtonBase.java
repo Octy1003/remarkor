@@ -751,11 +751,12 @@ public abstract class ActionButtonBase {
      * Cut current line or selected text
      */
     public void cut() {
-        int selectionStart = _hlEditor.getSelectionStart();
+        final int[] sel = TextViewUtils.getSelection(_hlEditor); // ReMarkor: may be selected backwards
+        int selectionStart = sel[0];
         if (selectionStart < 0) {
             return;
         }
-        int selectionEnd = _hlEditor.getSelectionEnd();
+        int selectionEnd = sel[1];
         CharSequence text = _hlEditor.getText();
         if (text == null) {
             return;
@@ -791,7 +792,8 @@ public abstract class ActionButtonBase {
      * @param up duplicate the line or selected text up if true else down
      */
     public void duplicate(boolean up) {
-        int selectionStart = _hlEditor.getSelectionStart();
+        final int[] sel = TextViewUtils.getSelection(_hlEditor); // ReMarkor: may be selected backwards
+        int selectionStart = sel[0];
         if (selectionStart < 0) {
             return;
         }
@@ -800,7 +802,7 @@ public abstract class ActionButtonBase {
             return;
         }
 
-        int selectionEnd = _hlEditor.getSelectionEnd();
+        int selectionEnd = sel[1];
         if (selectionStart == selectionEnd) {
             int lineStart = TextViewUtils.getLineStart(text, selectionStart);
             int lineEnd = TextViewUtils.getLineEnd(text, selectionStart);

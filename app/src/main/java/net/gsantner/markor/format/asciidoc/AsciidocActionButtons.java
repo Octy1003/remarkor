@@ -323,8 +323,9 @@ public class AsciidocActionButtons extends ActionButtonBase {
         if (_hlEditor.hasSelection()) {
             //Condition for non empty Selection
             String text = _hlEditor.getText().toString();
-            int selectionStart = _hlEditor.getSelectionStart();
-            int selectionEnd = _hlEditor.getSelectionEnd();
+            final int[] sel = net.gsantner.markor.frontend.textview.TextViewUtils.getSelection(_hlEditor); // ReMarkor: may be selected backwards
+            int selectionStart = sel[0];
+            int selectionEnd = sel[1];
             int selectionLength = selectionEnd - selectionStart;
             // // NOTE: this does not seem to exist
             // String selectedText =  _hlEditor.getSelectedText();
@@ -369,7 +370,7 @@ public class AsciidocActionButtons extends ActionButtonBase {
                     //add surrounding
                     // insert _prefix + _action before and _action + _suffix after selection
                     _hlEditor.getText().insert(selectionStart, _prefix + _action);
-                    _hlEditor.getText().insert(_hlEditor.getSelectionEnd(), _action + _suffix);
+                    _hlEditor.getText().insert(selectionEnd + _prefix.length() + _action.length(), _action + _suffix);
                     //keep selection, which has been moved now to the right
                     _hlEditor.setSelection(selectionStart + _action.length() + _prefix.length(),
                             selectionEnd + _action.length() + _prefix.length());
@@ -379,7 +380,7 @@ public class AsciidocActionButtons extends ActionButtonBase {
                 //add surrounding
                 // insert _prefix + _action before and _action after selection
                 _hlEditor.getText().insert(selectionStart, _prefix + _action);
-                _hlEditor.getText().insert(_hlEditor.getSelectionEnd(), _action + _suffix);
+                _hlEditor.getText().insert(selectionEnd + _prefix.length() + _action.length(), _action + _suffix);
                 //keep selection, which has been moved now to the right
                 _hlEditor.setSelection(selectionStart + _action.length() + _prefix.length(),
                         selectionEnd + _action.length() + _prefix.length());

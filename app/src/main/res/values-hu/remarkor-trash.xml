@@ -17,4 +17,6 @@
     <string name="remarkor_trash_searching">Keresés…</string>
     <string name="remarkor_trash_found">A Kuka listájához adva: %1$d</string>
     <string name="remarkor_trash_no_sd">Nem található SD-kártya</string>
+    <string name="remarkor_move_failed">Nem sikerült áthelyezni: %1$s</string>
+    <string name="remarkor_copy_failed">Nem sikerült másolni: %1$s</string>
 </resources>
