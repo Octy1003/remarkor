@@ -32,6 +32,7 @@ import androidx.core.content.ContextCompat;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.preference.Preference;
+import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceScreen;
 
@@ -51,6 +52,7 @@ import net.gsantner.markor.util.ReMarkorColors;
 import net.gsantner.markor.util.ReMarkorStats;
 import net.gsantner.markor.frontend.ReMarkorStatsBackup;
 import net.gsantner.markor.util.ReMarkorIcons;
+import net.gsantner.markor.util.ReMarkorShortcuts;
 import net.gsantner.markor.util.ReMarkorUnlockPreference;
 import net.gsantner.markor.widget.FileWidgetProvider;
 import net.gsantner.markor.widget.TodoWidgetProvider;
@@ -173,6 +175,10 @@ public class SettingsActivity extends MarkorBaseActivity {
 
         @Override
         public void doUpdatePreferences() {
+            // ReMarkor: the list of shortcuts
+            fillShortcuts(R.string.pref_key__remarkor_shortcut_own_pref, ReMarkorShortcuts.OWN);
+            fillShortcuts(R.string.pref_key__remarkor_shortcut_markor_pref, ReMarkorShortcuts.MARKOR);
+
             // ReMarkor: until one is picked, the syntax color shown is the automatic one. No XML default,
             // as the color preference would store it right away.
             final Preference syntaxColor = findPreference(R.string.pref_key__syntax_color);
@@ -314,6 +320,23 @@ public class SettingsActivity extends MarkorBaseActivity {
             }
 
             refreshEditorColorPreferences();
+        }
+
+        // ReMarkor
+        private void fillShortcuts(final int categoryKey, final Object[][] shortcuts) {
+            final Preference found = findPreference(categoryKey);
+            if (!(found instanceof PreferenceCategory) || ((PreferenceCategory) found).getPreferenceCount() > 0) {
+                return;
+            }
+            for (final Object[] shortcut : shortcuts) {
+                final Preference line = new Preference(found.getContext());
+                line.setTitle((Integer) shortcut[0]);
+                line.setSummary((String) shortcut[1]);
+                line.setPersistent(false);
+                line.setSelectable(false);
+                line.setIconSpaceReserved(false);
+                ((PreferenceCategory) found).addPreference(line);
+            }
         }
 
         @SuppressLint("ApplySharedPref")

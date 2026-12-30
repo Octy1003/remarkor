@@ -1,6 +1,7 @@
 package net.gsantner.markor.activity;
 
 import android.annotation.SuppressLint;
+import android.content.pm.ActivityInfo;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.view.View;
@@ -14,6 +15,7 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.core.graphics.drawable.DrawableCompat;
 
 import net.gsantner.markor.util.ReMarkorStats; // ReMarkor
+import net.gsantner.markor.util.ReMarkorShortcuts; // ReMarkor
 import net.gsantner.markor.R;
 import net.gsantner.markor.model.AppSettings;
 import net.gsantner.markor.util.MarkorContextUtils;
@@ -24,6 +26,7 @@ import net.gsantner.opoc.frontend.base.GsFragmentBase;
 
 public abstract class MarkorBaseActivity extends GsActivityBase<AppSettings, MarkorContextUtils> {
     private int _themeChanges; // ReMarkor
+    private boolean _rotatedByShortcut; // ReMarkor
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -72,7 +75,48 @@ public abstract class MarkorBaseActivity extends GsActivityBase<AppSettings, Mar
                 return true;
             }
         }
+        if (event.getAction() == KeyEvent.ACTION_DOWN && runShortcut(event)) {
+            return true;
+        }
         return super.dispatchKeyEvent(event);
+    }
+
+    // ReMarkor: the added shortcuts with Ctrl
+    private boolean runShortcut(final KeyEvent event) {
+        final ReMarkorShortcuts.Action shortcut = ReMarkorShortcuts.of(event);
+        if (shortcut == ReMarkorShortcuts.Action.NONE) {
+            return false;
+        }
+        // Holding the keys down only goes on changing the text size
+        if (event.getRepeatCount() > 0 && shortcut != ReMarkorShortcuts.Action.TEXT_BIGGER
+                && shortcut != ReMarkorShortcuts.Action.TEXT_SMALLER) {
+            return true;
+        }
+        final DocumentEditAndViewFragment editor = this instanceof ZenModeHost ? ((ZenModeHost) this).shownEditor() : null;
+        if (shortcut == ReMarkorShortcuts.Action.THEME) { // Works on every screen
+            if (editor != null) {
+                editor.saveDocument(false);
+            }
+            net.gsantner.markor.util.ReMarkorThemeButton.next(this);
+            return true;
+        }
+        if (editor == null) {
+            return false;
+        }
+        if (shortcut == ReMarkorShortcuts.Action.ROTATE) { // The same as the toolbar tool
+            _cu.nextScreenRotationSetting(this);
+            _rotatedByShortcut = true;
+            return true;
+        }
+        return editor.runShortcut(shortcut);
+    }
+
+    // ReMarkor: for the main screen, where leaving a file does not close the activity
+    protected void endShortcutRotation() {
+        if (_rotatedByShortcut) {
+            _rotatedByShortcut = false;
+            setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
+        }
     }
 
     protected boolean onReceiveKeyPress(GsFragmentBase fragment, int keyCode, KeyEvent event) {

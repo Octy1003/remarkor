@@ -553,6 +553,12 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
     }
 
     @Override
+    public DocumentEditAndViewFragment shownEditor() { // ReMarkor
+        final Object fragment = getPosFragment(getCurrentPos());
+        return fragment instanceof DocumentEditAndViewFragment ? (DocumentEditAndViewFragment) fragment : null;
+    }
+
+    @Override
     public boolean canZenMode() { // ReMarkor
         return _appSettings.isZenModeOptionShown() && getPosFragment(getCurrentPos()) instanceof DocumentEditAndViewFragment;
     }
@@ -576,6 +582,8 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
     }
 
     public void onViewPagerPageSelected(final int pos) {
+        endShortcutRotation(); // ReMarkor
+
         // Leaving the tab ends zen mode
         if (_zenTab >= 0 && _zenTab != pos) { // ReMarkor
             setZenMode(false);

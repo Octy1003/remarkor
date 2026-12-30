@@ -322,6 +322,12 @@ public class DocumentActivity extends MarkorBaseActivity implements ZenModeHost 
     }
 
     @Override
+    public DocumentEditAndViewFragment shownEditor() { // ReMarkor
+        final Object fragment = getCurrentVisibleFragment();
+        return fragment instanceof DocumentEditAndViewFragment ? (DocumentEditAndViewFragment) fragment : null;
+    }
+
+    @Override
     public boolean canZenMode() { // ReMarkor
         return _appSettings.isZenModeOptionShown() && getCurrentVisibleFragment() instanceof DocumentEditAndViewFragment;
     }

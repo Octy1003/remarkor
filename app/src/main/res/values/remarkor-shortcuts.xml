@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor -->
+<resources>
+    <string name="remarkor_shortcut_goto">Go to line</string>
+    <string name="remarkor_shortcut_select_line">Select the line</string>
+    <string name="remarkor_shortcut_select_lines">Select lines</string>
+    <string name="remarkor_shortcut_line_up">Move the line up</string>
+    <string name="remarkor_shortcut_line_down">Move the line down</string>
+    <string name="remarkor_shortcut_screen">Shortcuts</string>
+    <string name="remarkor_shortcut_screen_summary">For a physical keyboard</string>
+    <string name="remarkor_shortcut_choices">Choices</string>
+    <string name="remarkor_shortcut_toolbar_key">Ctrl + Shift + T: toolbar</string>
+    <string name="remarkor_shortcut_background_key">Ctrl + Shift + B: background</string>
+    <string name="remarkor_shortcut_show_hide">Show or hide</string>
+    <string name="remarkor_shortcut_cycle_toolbar">Go through the presets and hidden</string>
+    <string name="remarkor_shortcut_cycle_background">Go through the sets and none</string>
+    <string name="remarkor_shortcut_off">Off</string>
+    <string name="remarkor_shortcut_toolbar_unavailable">Hiding the toolbar needs toolbar presets switched on</string>
+    <string name="remarkor_shortcut_own">ReMarkor shortcuts</string>
+    <string name="remarkor_shortcut_markor">Markor shortcuts</string>
+    <string name="remarkor_shortcut_text_bigger">Bigger text</string>
+    <string name="remarkor_shortcut_text_smaller">Smaller text</string>
+    <string name="remarkor_shortcut_text_default">Default text size</string>
+    <string name="remarkor_shortcut_edit_view">Switch between Edit and View</string>
+    <string name="remarkor_shortcut_theme">Change theme</string>
+    <string name="remarkor_shortcut_zen">Zen mode</string>
+    <string name="remarkor_shortcut_leave_zen">Leave Zen mode</string>
+    <string name="remarkor_shortcut_save">Save</string>
+    <string name="remarkor_shortcut_undo">Undo</string>
+    <string name="remarkor_shortcut_redo">Redo</string>
+    <string name="remarkor_shortcut_menu">Open the menu</string>
+    <string name="remarkor_shortcut_title">Headings (same as tapping the title)</string>
+    <string name="remarkor_shortcut_focus">Focus the text</string>
+    <string name="remarkor_shortcut_print">Print or PDF</string>
+    <string name="remarkor_shortcut_reload">Reload the file</string>
+    <string name="remarkor_shortcut_cut">Cut</string>
+    <string name="remarkor_shortcut_duplicate">Duplicate</string>
+    <string name="remarkor_shortcut_duplicate_up">Duplicate upwards</string>
+    <string name="remarkor_shortcut_select_word">Select the word</string>
+    <string name="remarkor_shortcut_delete_line_end">Delete to the end of the line</string>
+    <string name="remarkor_shortcut_delete_line">Delete the line</string>
+    <string name="remarkor_shortcut_change_case">Change upper and lower case</string>
+    <string name="remarkor_shortcut_new_line_below">New line below</string>
+    <string name="remarkor_shortcut_indent">Indent, outdent</string>
+    <string name="remarkor_shortcut_leave">Close the search or leave</string>
+    <string name="remarkor_shortcut_markdown">Markdown formatting</string>
+    <string name="pref_key__remarkor_shortcut_screen_pref" translatable="false">pref_key__remarkor_shortcut_screen_pref</string>
+    <string name="pref_key__remarkor_shortcut_toolbar_pref" translatable="false">pref_key__remarkor_shortcut_toolbar_pref</string>
+    <string name="pref_key__remarkor_shortcut_background_pref" translatable="false">pref_key__remarkor_shortcut_background_pref</string>
+    <string name="pref_key__remarkor_shortcut_own_pref" translatable="false">pref_key__remarkor_shortcut_own_pref</string>
+    <string name="pref_key__remarkor_shortcut_markor_pref" translatable="false">pref_key__remarkor_shortcut_markor_pref</string>
+    <string-array name="remarkor_shortcut_toolbar_names">
+        <item>@string/remarkor_shortcut_show_hide</item>
+        <item>@string/remarkor_shortcut_cycle_toolbar</item>
+        <item>@string/remarkor_shortcut_off</item>
+    </string-array>
+    <string-array name="remarkor_shortcut_background_names">
+        <item>@string/remarkor_shortcut_show_hide</item>
+        <item>@string/remarkor_shortcut_cycle_background</item>
+        <item>@string/remarkor_shortcut_off</item>
+    </string-array>
+    <string-array name="remarkor_shortcut_choice_values" translatable="false">
+        <item>show_hide</item>
+        <item>cycle</item>
+        <item>off</item>
+    </string-array>
+</resources>

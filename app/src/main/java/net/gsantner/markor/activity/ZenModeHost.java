@@ -10,4 +10,7 @@ public interface ZenModeHost {
 
     /** Whether an editor is on screen and the zen mode option is not off */
     boolean canZenMode();
+
+    /** The editor on screen, or null. For the keyboard shortcuts */
+    DocumentEditAndViewFragment shownEditor();
 }

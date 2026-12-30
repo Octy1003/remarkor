@@ -66,6 +66,7 @@ import net.gsantner.markor.frontend.textview.TextViewUtils;
 import net.gsantner.markor.model.AppSettings;
 import net.gsantner.markor.model.Document;
 import net.gsantner.markor.util.ReMarkorBackgrounds; // ReMarkor
+import net.gsantner.markor.util.ReMarkorShortcuts; // ReMarkor
 import net.gsantner.markor.util.MarkorContextUtils;
 import net.gsantner.markor.util.ReMarkorBookmarks; // ReMarkor
 import net.gsantner.markor.util.ReMarkorMenus; // ReMarkor
@@ -83,6 +84,9 @@ import net.gsantner.opoc.wrapper.GsCallback;
 import net.gsantner.opoc.wrapper.GsTextWatcherAdapter;
 
 import java.io.File;
+import java.util.Map;
+import java.util.List;
+import java.util.HashMap;
 import java.util.Collections;
 
 @SuppressWarnings({"UnusedReturnValue"})
@@ -190,6 +194,8 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
     private MenuItem _saveMenuItem, _undoMenuItem, _redoMenuItem;
     private boolean _isPreviewVisible;
     private boolean _readOnly; // ReMarkor
+    // ReMarkor: what the shortcut hid, so that it can bring the same back. Until the app is closed
+    private static final Map<String, String> _hiddenBackgrounds = new HashMap<>();
     private boolean _rawMode; // ReMarkor: read-only window showing the raw text (not the rendered page)
     private boolean _nextConvertToPrintMode = false;
 
@@ -702,6 +708,126 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         }
     }
 
+    // ReMarkor: the added keyboard shortcuts which act on the open file. @return false if it did nothing
+    boolean runShortcut(final ReMarkorShortcuts.Action shortcut) {
+        final Activity activity = getActivity();
+        if (activity == null || getView() == null || _hlEditor == null || _document == null || _format == null) {
+            return false;
+        }
+        final boolean isText = !_document.isBinaryFileNoTextLoading();
+        switch (shortcut) {
+            case TEXT_BIGGER:
+                return changeFontSize(1);
+            case TEXT_SMALLER:
+                return changeFontSize(-1);
+            case TEXT_DEFAULT:
+                _appSettings.resetDocumentFontSize(_document.path, _isPreviewVisible);
+                showFontSize(_isPreviewVisible ? _appSettings.getDocumentViewFontSize(_document.path)
+                        : _appSettings.getDocumentFontSize(_document.path));
+                return true;
+            case EDIT_VIEW:
+                if (!isText) {
+                    return false;
+                }
+                togglePreview();
+                return true;
+            case TOOLBAR:
+                return isText && toolbarShortcut(activity);
+            case BACKGROUND:
+                return isText && backgroundShortcut(activity);
+            default:
+                return false;
+        }
+    }
+
+    private boolean changeFontSize(final int step) {
+        final int current = _isPreviewVisible ? _appSettings.getDocumentViewFontSize(_document.path)
+                : _appSettings.getDocumentFontSize(_document.path);
+        // The same limits as the font size list
+        final int size = Math.max(5, Math.min(36, current + step));
+        if (_isPreviewVisible) {
+            _appSettings.setDocumentViewFontSize(_document.path, size);
+        } else {
+            _appSettings.setDocumentFontSize(_document.path, size);
+        }
+        showFontSize(size);
+        return true;
+    }
+
+    private void showFontSize(final int size) {
+        if (!_isPreviewVisible) {
+            _hlEditor.setTextSize(TypedValue.COMPLEX_UNIT_SP, (float) size);
+        } else if (_webView != null) {
+            _webView.getSettings().setTextZoom((int) (size * VIEW_FONT_SCALE));
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT && _lineNumbersView.isLineNumbersEnabled()) {
+                _webView.evaluateJavascript("refreshLineNumbers();", null);
+            }
+        }
+    }
+
+    private boolean toolbarShortcut(final Activity activity) {
+        final String choice = _appSettings.getToolbarShortcut();
+        if (ReMarkorShortcuts.OFF.equals(choice)) {
+            return false;
+        }
+        final net.gsantner.markor.util.ReMarkorToolbarPresets presets = net.gsantner.markor.util.ReMarkorToolbarPresets.get(activity);
+        if (!presets.isEnabled()) { // Then the toolbar is never hidden
+            Toast.makeText(activity, R.string.remarkor_shortcut_toolbar_unavailable, Toast.LENGTH_SHORT).show();
+            return true;
+        }
+        final String formatKey = _format.getActions().getReMarkorFormatKey();
+        if (ReMarkorShortcuts.CYCLE.equals(choice) && presets.isAvailableFor(formatKey)) {
+            final String name = net.gsantner.markor.util.ReMarkorToolbarPresets.next(activity, formatKey);
+            Toast.makeText(activity, name, Toast.LENGTH_SHORT).show();
+            _format.getActions().recreateActionButtons(_textActionsBar, _isPreviewVisible ? ActionButtonBase.ActionItem.DisplayMode.VIEW : ActionButtonBase.ActionItem.DisplayMode.EDIT);
+        } else {
+            _appSettings.setToolbarHidden(!_appSettings.isToolbarHidden());
+        }
+        setActionBarVisibility();
+        activity.invalidateOptionsMenu();
+        return true;
+    }
+
+    private boolean backgroundShortcut(final Activity activity) {
+        final String choice = _appSettings.getBackgroundShortcut();
+        // Where the menu has no Background entry, the shortcut does nothing either
+        if (ReMarkorShortcuts.OFF.equals(choice) || _readOnly || !_appSettings.isBackgroundsEnabled()
+                || (_isPreviewVisible && !_appSettings.isBackgroundInViewMode())) {
+            return false;
+        }
+        final List<ReMarkorBackgrounds.Set> sets = ReMarkorBackgrounds.load(_appSettings);
+        if (sets.isEmpty()) {
+            Toast.makeText(activity, R.string.remarkor_background_make_first, Toast.LENGTH_LONG).show();
+            return true;
+        }
+        final String path = _document.path;
+        final ReMarkorBackgrounds.Set shown = ReMarkorBackgrounds.forFile(_appSettings, path);
+        if (ReMarkorShortcuts.CYCLE.equals(choice)) {
+            // None, then each set in order
+            int next = 0;
+            for (int i = 0; shown != null && i < sets.size(); i++) {
+                if (sets.get(i).id.equals(shown.id)) {
+                    next = i + 1;
+                }
+            }
+            final boolean none = next >= sets.size();
+            _appSettings.setDocumentBackground(path, none ? ReMarkorBackgrounds.NONE : sets.get(next).id);
+            Toast.makeText(activity, none ? getString(R.string.remarkor_background_none) : sets.get(next).name, Toast.LENGTH_SHORT).show();
+        } else if (shown != null) {
+            _hiddenBackgrounds.put(path, _appSettings.getDocumentBackground(path));
+            _appSettings.setDocumentBackground(path, ReMarkorBackgrounds.NONE);
+        } else {
+            // What was hidden, else the default, else the first set
+            final String before = _hiddenBackgrounds.get(path);
+            _appSettings.setDocumentBackground(path, before != null ? before : ReMarkorBackgrounds.DEFAULT);
+            if (ReMarkorBackgrounds.forFile(_appSettings, path) == null) {
+                _appSettings.setDocumentBackground(path, sets.get(0).id);
+            }
+        }
+        applyBackground();
+        return true;
+    }
+
     public void print() {
         MenuItem menuItem = getFragmentMenu().findItem(R.id.action_share_pdf);
         if (menuItem != null) {
@@ -823,7 +949,12 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
                     setViewModeVisibility(true);
                     Toast.makeText(activity, R.string.please_wait, Toast.LENGTH_LONG).show();
                     if (_webView != null) {
+                        final WebView webView = _webView; // ReMarkor
                         _webView.postDelayed(() -> {
+                            // ReMarkor: the file can have been closed in the meantime, printing that crashed
+                            if (_webView != webView || getActivity() == null) {
+                                return;
+                            }
                             if (itemId == R.id.action_share_pdf) {
                                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
                                     _cu.printOrCreatePdfFromWebview(_webView, _document, getTextString().contains("beamer\n"));

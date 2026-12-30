@@ -14,12 +14,14 @@
 • Toolbar preset names are no longer written like titles<br/>
 • Bookmarks follow files and folders renamed or moved in ReMarkor<br/>
 • F11 starts and ends Zen mode on a physical keyboard, Esc ends it<br/>
+• More keyboard shortcuts: text size, toolbar, background, Edit/View, rotation and theme, with a list of all shortcuts in the settings<br/>
 • "Overwrite" sends the replaced file to the Trash<br/>
 • A message when moving or copying fails<br/>
 <br/>
 <b>Fixes</b><br/>
 • Moving a file no longer deletes the original when copying it failed (also happens in Markor)<br/>
 • No more crash when cutting or duplicating text selected backwards (also happens in Markor)<br/>
+• No more crash when a file is closed while its PDF is still being prepared<br/>
 • "Search in selection" keeps to the selected text when you type another search (also happens in Markor)<br/>
 <br/>
 <big><b>R1.0</b></big><br/>

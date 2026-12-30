@@ -157,6 +157,11 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
         return size < 2 ? getFontSize() : size;
     }
 
+    // ReMarkor: back to following the size in the settings
+    public void resetDocumentFontSize(final String path, final boolean viewMode) {
+        getDefaultPreferencesEditor().remove((viewMode ? PREF_PREFIX_VIEW_FONT_SIZE : PREF_PREFIX_FONT_SIZE) + path).apply();
+    }
+
     public void setDocumentViewFontSize(final String path, int size) {
         if (fexists(path)) {
             setInt(PREF_PREFIX_VIEW_FONT_SIZE + path, size);
@@ -1044,6 +1049,14 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
     }
 
     // ReMarkor: the editor toolbar can be hidden from the editor menu
+    public String getToolbarShortcut() { // ReMarkor
+        return getString(R.string.pref_key__remarkor_shortcut_toolbar_pref, "show_hide");
+    }
+
+    public String getBackgroundShortcut() { // ReMarkor
+        return getString(R.string.pref_key__remarkor_shortcut_background_pref, "show_hide");
+    }
+
     public boolean isToolbarHidden() {
         return getBool(R.string.pref_key__toolbar_hidden, false);
     }

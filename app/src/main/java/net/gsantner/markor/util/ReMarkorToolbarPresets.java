@@ -221,6 +221,30 @@ public final class ReMarkorToolbarPresets {
                 .show();
     }
 
+    /** For the shortcut: hidden, own toolbar, each preset, hidden again. @return what it is now */
+    public static String next(final Context context, final String formatKey) {
+        final AppSettings settings = AppSettings.get(context);
+        final ReMarkorToolbarPresets presets = get(context);
+        if (presets.all().isEmpty()) {
+            ReMarkorDefaultPresets.addMissing(context, presets);
+        }
+        final List<ToolbarPreset> all = presets.allOn();
+        final String selected = presets.selectedId(formatKey);
+        int current = settings.isToolbarHidden() ? 0 : 1;
+        for (int i = 0; i < all.size() && current == 1; i++) {
+            if (all.get(i).id.equals(selected)) {
+                current = i + 2;
+            }
+        }
+        final int next = (current + 1) % (all.size() + 2);
+        settings.setToolbarHidden(next == 0);
+        if (next > 0) {
+            presets.select(formatKey, next == 1 ? "" : all.get(next - 2).id);
+        }
+        return next == 0 ? context.getString(R.string.toolbar_off)
+                : next == 1 ? context.getString(R.string.toolbar_preset_off) : all.get(next - 2).name;
+    }
+
     /**
      * What makes a tool the same tool in every file type: its icon and its name. The action key is no help,
      * Bold has one in Markdown, another in Org-mode and so on. Names (not numbers) are used, they stay the same between versions.

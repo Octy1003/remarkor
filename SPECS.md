@@ -281,6 +281,15 @@ The editor is Markor’s, recolored, with Zen mode and a few menu additions.
 - **ZEN-5** Ultra Zen hides both system bars, also after closing a dialog. It leaves no empty strip at the top, and the keyboard does not cover the text. Leaving it brings the normal layout back.
 - **ZEN-6** With a physical keyboard, F11 starts the chosen zen mode in an editor and ends it. Esc ends it too, before doing anything else. With the option off, F11 does nothing.
 
+**Keyboard shortcuts**
+
+- **KB-1** Ctrl + and Ctrl − change the text size of the open file by one step, in Edit and in View mode, within the limits of the font size list. Ctrl + 0 makes the file follow the size in the settings again.
+- **KB-2** Ctrl + Shift + T shows and hides the toolbar, or (by choice) goes through hidden, the file type’s own toolbar and the presets, naming each. With toolbar presets switched off it only says that they are needed.
+- **KB-3** Ctrl + Shift + B shows and hides the file’s background, or (by choice) goes through none and each set. It does nothing where the menu has no Background entry.
+- **KB-4** Ctrl + Shift + E switches between Edit and View mode. Ctrl + Shift + O does what the Rotate tool does; on the main screen it ends when the tab is switched.
+- **KB-5** Ctrl + Shift + D does what the theme button does, on every screen, also when the button is not shown in the menus.
+- **KB-6** Settings > ReMarkor > Shortcuts lists all shortcuts, ReMarkor’s and Markor’s apart. Toolbar and Background can be “show or hide”, “go through” or “off”.
+
 **To-do.txt**
 
 - **TD-1** A new line has no date by default (“Don’t add today’s date automatically” is on). With that switch off, a new line gets today’s date.

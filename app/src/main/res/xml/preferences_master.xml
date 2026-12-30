@@ -451,6 +451,42 @@
                 android:title="@string/remarkor_statistics_delete" />
         </PreferenceScreen>
 
+        <!-- ReMarkor: keyboard shortcuts. The two lists below are filled in by SettingsActivity -->
+        <PreferenceScreen
+            android:icon="@drawable/ic_keyboard_black_24dp"
+            android:key="@string/pref_key__remarkor_shortcut_screen_pref"
+            android:summary="@string/remarkor_shortcut_screen_summary"
+            android:title="@string/remarkor_shortcut_screen">
+
+            <PreferenceCategory android:title="@string/remarkor_shortcut_choices">
+                <ListPreference
+                    android:defaultValue="show_hide"
+                    android:dialogTitle="@string/remarkor_shortcut_toolbar_key"
+                    android:entries="@array/remarkor_shortcut_toolbar_names"
+                    android:entryValues="@array/remarkor_shortcut_choice_values"
+                    android:key="@string/pref_key__remarkor_shortcut_toolbar_pref"
+                    android:summary="%1$s"
+                    android:title="@string/remarkor_shortcut_toolbar_key" />
+
+                <ListPreference
+                    android:defaultValue="show_hide"
+                    android:dialogTitle="@string/remarkor_shortcut_background_key"
+                    android:entries="@array/remarkor_shortcut_background_names"
+                    android:entryValues="@array/remarkor_shortcut_choice_values"
+                    android:key="@string/pref_key__remarkor_shortcut_background_pref"
+                    android:summary="%1$s"
+                    android:title="@string/remarkor_shortcut_background_key" />
+            </PreferenceCategory>
+
+            <PreferenceCategory
+                android:key="@string/pref_key__remarkor_shortcut_own_pref"
+                android:title="@string/remarkor_shortcut_own" />
+
+            <PreferenceCategory
+                android:key="@string/pref_key__remarkor_shortcut_markor_pref"
+                android:title="@string/remarkor_shortcut_markor" />
+        </PreferenceScreen>
+
         <!-- ReMarkor: files moved or renamed outside the app -->
         <Preference
             android:icon="@drawable/ic_search_black_24dp"

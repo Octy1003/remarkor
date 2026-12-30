@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for ReMarkor -->
+<resources>
+    <string name="remarkor_shortcut_goto">Ugrás sorra</string>
+    <string name="remarkor_shortcut_select_line">Sor kijelölése</string>
+    <string name="remarkor_shortcut_select_lines">Sorok kijelölése</string>
+    <string name="remarkor_shortcut_line_up">Sor mozgatása felfelé</string>
+    <string name="remarkor_shortcut_line_down">Sor mozgatása lefelé</string>
+    <string name="remarkor_shortcut_screen">Billentyűparancsok</string>
+    <string name="remarkor_shortcut_screen_summary">Fizikai billentyűzethez</string>
+    <string name="remarkor_shortcut_choices">Beállítások</string>
+    <string name="remarkor_shortcut_toolbar_key">Ctrl + Shift + T: eszköztár</string>
+    <string name="remarkor_shortcut_background_key">Ctrl + Shift + B: háttér</string>
+    <string name="remarkor_shortcut_show_hide">Megjelenítés vagy elrejtés</string>
+    <string name="remarkor_shortcut_cycle_toolbar">Váltás a készletek és az elrejtés között</string>
+    <string name="remarkor_shortcut_cycle_background">Váltás a készletek és a háttér nélküli nézet között</string>
+    <string name="remarkor_shortcut_off">Kikapcsolva</string>
+    <string name="remarkor_shortcut_toolbar_unavailable">Az eszköztár elrejtéséhez be kell kapcsolni az eszköztárkészleteket</string>
+    <string name="remarkor_shortcut_own">ReMarkor-parancsok</string>
+    <string name="remarkor_shortcut_markor">Markor-parancsok</string>
+    <string name="remarkor_shortcut_text_bigger">Nagyobb szöveg</string>
+    <string name="remarkor_shortcut_text_smaller">Kisebb szöveg</string>
+    <string name="remarkor_shortcut_text_default">Alapértelmezett szövegméret</string>
+    <string name="remarkor_shortcut_edit_view">Váltás szerkesztés és nézet között</string>
+    <string name="remarkor_shortcut_theme">Téma váltása</string>
+    <string name="remarkor_shortcut_zen">Zen mód</string>
+    <string name="remarkor_shortcut_leave_zen">Kilépés a Zen módból</string>
+    <string name="remarkor_shortcut_save">Mentés</string>
+    <string name="remarkor_shortcut_undo">Visszavonás</string>
+    <string name="remarkor_shortcut_redo">Újra</string>
+    <string name="remarkor_shortcut_menu">Menü megnyitása</string>
+    <string name="remarkor_shortcut_title">Címsorok (mint a címre koppintás)</string>
+    <string name="remarkor_shortcut_focus">Fókusz a szövegre</string>
+    <string name="remarkor_shortcut_print">Nyomtatás vagy PDF</string>
+    <string name="remarkor_shortcut_reload">Fájl újratöltése</string>
+    <string name="remarkor_shortcut_cut">Kivágás</string>
+    <string name="remarkor_shortcut_duplicate">Duplikálás</string>
+    <string name="remarkor_shortcut_duplicate_up">Duplikálás felfelé</string>
+    <string name="remarkor_shortcut_select_word">Szó kijelölése</string>
+    <string name="remarkor_shortcut_delete_line_end">Törlés a sor végéig</string>
+    <string name="remarkor_shortcut_delete_line">Sor törlése</string>
+    <string name="remarkor_shortcut_change_case">Kis- és nagybetűk váltása</string>
+    <string name="remarkor_shortcut_new_line_below">Új sor alatta</string>
+    <string name="remarkor_shortcut_indent">Behúzás növelése, csökkentése</string>
+    <string name="remarkor_shortcut_leave">Keresés bezárása vagy kilépés</string>
+    <string name="remarkor_shortcut_markdown">Markdown-formázás</string>
+</resources>
