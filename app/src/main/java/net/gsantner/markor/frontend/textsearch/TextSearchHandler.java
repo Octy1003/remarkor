@@ -1,6 +1,7 @@
 package net.gsantner.markor.frontend.textsearch;
 
 import android.text.Editable;
+import android.text.Spanned;
 import android.widget.EditText;
 
 import androidx.core.graphics.ColorUtils;
@@ -31,6 +32,8 @@ public class TextSearchHandler {
     // selectionStart/End follow the active match; keep the original search scope separately.
     private int searchRegionStart;
     private int searchRegionEnd;
+    // ReMarkor: what was selected, to search in. A span, so that it stays right when the text changes
+    private final Object searchScope = new Object();
 
     private SearchResultChangedListener resultChangedListener;
 
@@ -98,12 +101,14 @@ public class TextSearchHandler {
         searchRegionStart = 0;
         searchRegionEnd = editable.length();
         if (isFindInSelection()) {
-            if (isSearchSelectionActive()) {
-                searchRegionStart = selectionStart;
-                searchRegionEnd = selectionEnd;
-                CharSequence subCharSequence = editable.subSequence(selectionStart, selectionEnd);
+            final int scopeStart = editable.getSpanStart(searchScope); // ReMarkor: not the active match
+            final int scopeEnd = editable.getSpanEnd(searchScope);
+            if (scopeStart >= 0 && scopeEnd > scopeStart) {
+                searchRegionStart = scopeStart;
+                searchRegionEnd = scopeEnd;
+                CharSequence subCharSequence = editable.subSequence(scopeStart, scopeEnd);
                 matcher = pattern.matcher(subCharSequence);
-                loadMatches(matcher, selectionStart);
+                loadMatches(matcher, scopeStart);
             }
         } else {
             matcher = pattern.matcher(editable);
@@ -481,7 +486,12 @@ public class TextSearchHandler {
     }
 
     public void clearSearchSelection(HighlightingEditor editText, boolean force) {
-        if (editText != null && (force || isSearchSelectionActive())) {
+        final Editable text = editText != null ? editText.getText() : null; // ReMarkor
+        final boolean hadScope = text != null && text.getSpanStart(searchScope) >= 0;
+        if (hadScope) {
+            text.removeSpan(searchScope);
+        }
+        if (editText != null && (force || hadScope || isSearchSelectionActive())) {
             editText.clearSearchSelection();
             selectionStart = 0;
             selectionEnd = 0;
@@ -500,6 +510,8 @@ public class TextSearchHandler {
         selectionEnd = selection[1];
 
         if (isSearchSelectionActive() && editable != null) {
+            // ReMarkor: also kept when not searching in it yet, a history entry can ask for that
+            editable.setSpan(searchScope, selectionStart, selectionEnd, Spanned.SPAN_INCLUSIVE_INCLUSIVE);
             if (isFindInSelection()) {
                 editText.addSearchSelection(selectionStart, selectionEnd, getSearchSelectionColor(editText));
             } else if (searchEditText != null) {

@@ -20,6 +20,7 @@
 <b>Fixes</b><br/>
 • Moving a file no longer deletes the original when copying it failed (also happens in Markor)<br/>
 • No more crash when cutting or duplicating text selected backwards (also happens in Markor)<br/>
+• "Search in selection" keeps to the selected text when you type another search (also happens in Markor)<br/>
 <br/>
 <big><b>R1.0</b></big><br/>
 <br/>

@@ -270,6 +270,7 @@ The editor is Markor’s, recolored, with Zen mode and a few menu additions.
 - **ED-3** In light mode the search icon, close icon and typed text are dark.
 - **ED-4** The editor menu has a Toolbar entry (see Toolbar presets), a Bookmark entry (see Quick access), the theme button entry when turned on, and Tools > Open read-only window (see Windows).
 - **ED-5** Cut and Duplicate work the same when the text was selected backwards.
+- **ED-6** “Search in selection” keeps searching the text that was selected, also after jumping through matches, typing another search or replacing.
 
 **Zen modes**
 

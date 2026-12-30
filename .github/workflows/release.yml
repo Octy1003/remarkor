@@ -83,6 +83,6 @@ jobs:
     - name: "Artifacts: Release files"
       uses: actions/upload-artifact@v4
       with:
-        name: "release"
+        name: "ReMarkor-${{ env.VERSION }}-release"
         path: out
         retention-days: 30

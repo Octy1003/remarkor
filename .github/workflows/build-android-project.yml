@@ -86,6 +86,7 @@ jobs:
           esac
           mv -n "$APK" "dist/$NAME.apk"
         done
+        echo "ZIP_NAME=ReMarkor-$VERSION-$STAMP" >> "$GITHUB_ENV"
 
     - name: "Build: List dist files"
       if: always()
@@ -95,13 +96,13 @@ jobs:
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: "all"
+        name: "${{ env.ZIP_NAME || 'ReMarkor' }}-all"
         path: dist
         retention-days: 5
 
     - name: "Artifacts: Android APK"
       uses: actions/upload-artifact@v4
       with:
-        name: "android-apk"
+        name: "${{ env.ZIP_NAME || 'ReMarkor' }}-apk"
         path: |
           dist/*.apk
