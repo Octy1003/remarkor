@@ -1050,11 +1050,11 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
 
     // ReMarkor: the editor toolbar can be hidden from the editor menu
     public String getToolbarShortcut() { // ReMarkor
-        return getString(R.string.pref_key__remarkor_shortcut_toolbar_pref, "show_hide");
+        return getString(R.string.pref_key__remarkor_shortcut_toolbar_pref, "cycle");
     }
 
     public String getBackgroundShortcut() { // ReMarkor
-        return getString(R.string.pref_key__remarkor_shortcut_background_pref, "show_hide");
+        return getString(R.string.pref_key__remarkor_shortcut_background_pref, "cycle");
     }
 
     public boolean isToolbarHidden() {

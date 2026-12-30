@@ -435,12 +435,14 @@
                 android:title="@string/remarkor_statistics_minimum" />
 
             <Preference
+                android:icon="@drawable/ic_save_black_24dp"
                 android:key="@string/pref_key__remarkor_statistics_backup"
                 android:persistent="false"
                 android:summary="@string/remarkor_statistics_backup_summary"
                 android:title="@string/remarkor_statistics_backup" />
 
             <Preference
+                android:icon="@drawable/ic_restore_black_24dp"
                 android:key="@string/pref_key__remarkor_statistics_restore"
                 android:persistent="false"
                 android:title="@string/remarkor_statistics_restore" />
@@ -460,7 +462,7 @@
 
             <PreferenceCategory android:title="@string/remarkor_shortcut_choices">
                 <ListPreference
-                    android:defaultValue="show_hide"
+                    android:defaultValue="cycle"
                     android:dialogTitle="@string/remarkor_shortcut_toolbar_key"
                     android:entries="@array/remarkor_shortcut_toolbar_names"
                     android:entryValues="@array/remarkor_shortcut_choice_values"
@@ -469,7 +471,7 @@
                     android:title="@string/remarkor_shortcut_toolbar_key" />
 
                 <ListPreference
-                    android:defaultValue="show_hide"
+                    android:defaultValue="cycle"
                     android:dialogTitle="@string/remarkor_shortcut_background_key"
                     android:entries="@array/remarkor_shortcut_background_names"
                     android:entryValues="@array/remarkor_shortcut_choice_values"

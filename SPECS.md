@@ -77,7 +77,8 @@ The chosen colors reach the whole app, and no screen keeps Markor’s red/orange
 | --- | --- | --- | --- | --- | --- |
 | Pastel green | c1f7c1 | 263126 | none (uses accent) | none (uses accent) | always, first in the release build |
 | Grayscale | e0e0e0 | 474747 | none (uses accent) | none (uses accent) | always |
-| Vivid blue | 09a0e0 | 133f57 | 286de0 | 286de0 | always, after Grayscale |
+| One Bit | ffffff | 000000 | none (uses accent) | none (uses accent) | always, after Grayscale. In light mode, where the colors trade places, search matches are gray |
+| Vivid blue | 09a0e0 | 133f57 | 286de0 | 286de0 | always, after One Bit |
 | Cherry | e00060 | 421a1a | 249938 | 249938 | always, after Vivid blue |
 | Markor | f04b4b | 1f1f36 | ef6d01 | ef6d01 | always, last of the built-in ones |
 | Blueprint | 64f0e2 | 2c4a5c | 06ac7c | 06ac7c | first in the test build, after unlocking in the release build |
@@ -284,11 +285,11 @@ The editor is Markor’s, recolored, with Zen mode and a few menu additions.
 **Keyboard shortcuts**
 
 - **KB-1** Ctrl + and Ctrl − change the text size of the open file by one step, in Edit and in View mode, within the limits of the font size list. Ctrl + 0 makes the file follow the size in the settings again.
-- **KB-2** Ctrl + Shift + T shows and hides the toolbar, or (by choice) goes through hidden, the file type’s own toolbar and the presets, naming each. With toolbar presets switched off it only says that they are needed.
-- **KB-3** Ctrl + Shift + B shows and hides the file’s background, or (by choice) goes through none and each set. It does nothing where the menu has no Background entry.
+- **KB-2** Ctrl + Shift + T goes through hidden, the file type’s own toolbar and the presets, naming each, or (by choice) only shows and hides the toolbar. With toolbar presets switched off it only says that they are needed.
+- **KB-3** Ctrl + Shift + B goes through none and each set for the file, or (by choice) only shows and hides its background. It does nothing where the menu has no Background entry.
 - **KB-4** Ctrl + Shift + E switches between Edit and View mode. Ctrl + Shift + O does what the Rotate tool does; on the main screen it ends when the tab is switched.
 - **KB-5** Ctrl + Shift + D does what the theme button does, on every screen, also when the button is not shown in the menus.
-- **KB-6** Settings > ReMarkor > Shortcuts lists all shortcuts, ReMarkor’s and Markor’s apart. Toolbar and Background can be “show or hide”, “go through” or “off”.
+- **KB-6** Settings > ReMarkor > Shortcuts lists all shortcuts, ReMarkor’s and Markor’s apart. Toolbar and Background can be “go through” (the default), “show or hide” or “off”.
 
 **To-do.txt**
 

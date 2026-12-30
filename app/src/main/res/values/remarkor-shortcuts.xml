@@ -50,18 +50,18 @@
     <string name="pref_key__remarkor_shortcut_own_pref" translatable="false">pref_key__remarkor_shortcut_own_pref</string>
     <string name="pref_key__remarkor_shortcut_markor_pref" translatable="false">pref_key__remarkor_shortcut_markor_pref</string>
     <string-array name="remarkor_shortcut_toolbar_names">
-        <item>@string/remarkor_shortcut_show_hide</item>
         <item>@string/remarkor_shortcut_cycle_toolbar</item>
+        <item>@string/remarkor_shortcut_show_hide</item>
         <item>@string/remarkor_shortcut_off</item>
     </string-array>
     <string-array name="remarkor_shortcut_background_names">
-        <item>@string/remarkor_shortcut_show_hide</item>
         <item>@string/remarkor_shortcut_cycle_background</item>
+        <item>@string/remarkor_shortcut_show_hide</item>
         <item>@string/remarkor_shortcut_off</item>
     </string-array>
     <string-array name="remarkor_shortcut_choice_values" translatable="false">
-        <item>show_hide</item>
         <item>cycle</item>
+        <item>show_hide</item>
         <item>off</item>
     </string-array>
 </resources>

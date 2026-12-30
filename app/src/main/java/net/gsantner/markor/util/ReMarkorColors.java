@@ -92,6 +92,7 @@ public final class ReMarkorColors {
     private static final Preset GREEN = new Preset("green", R.string.color_preset_pastel_green, GREEN_ACCENT, GREEN_SECONDARY, 0, 0);
     private static final Preset BLUEPRINT = new Preset("blueprint", R.string.app_icon_blueprint, BLUEPRINT_ACCENT, BLUEPRINT_SECONDARY, BLUEPRINT_SYNTAX, BLUEPRINT_SYNTAX);
     private static final Preset GRAYSCALE = new Preset("grayscale", R.string.color_preset_grayscale, 0xFFE0E0E0, 0xFF474747, 0, 0);
+    private static final Preset ONE_BIT = new Preset("one_bit", R.string.color_preset_one_bit, 0xFFFFFFFF, 0xFF000000, 0, 0);
     private static final Preset VIVID_BLUE = new Preset("vivid_blue", R.string.color_preset_vivid_blue, 0xFF09A0E0, 0xFF133F57, 0xFF286DE0, 0xFF286DE0);
     private static final Preset CHERRY = new Preset("cherry", R.string.color_preset_cherry, 0xFFE00060, 0xFF421A1A, 0xFF249938, 0xFF249938);
     /** Secret palette, listed once the hidden looks are unlocked. */
@@ -111,6 +112,7 @@ public final class ReMarkorColors {
             presets.add(GREEN);
         }
         presets.add(GRAYSCALE);
+        presets.add(ONE_BIT);
         presets.add(VIVID_BLUE);
         presets.add(CHERRY);
         presets.add(MARKOR);
@@ -343,7 +345,11 @@ public final class ReMarkorColors {
         if (dark) {
             return new int[]{ColorUtils.setAlphaComponent(color, 0x40), ColorUtils.setAlphaComponent(color, 0x80)};
         }
-        return new int[]{color, ColorUtils.blendARGB(color, Color.BLACK, 0.2f)};
+        // A highlight which is nearly the color of the page would not be seen (white in One Bit)
+        final int background = 0xFF000000 | settings.getEditorBackgroundColor();
+        final int shown = ColorUtils.calculateContrast(color, background) < 1.1
+                ? ColorUtils.blendARGB(background, Color.BLACK, 0.2f) : color;
+        return new int[]{shown, ColorUtils.blendARGB(shown, Color.BLACK, 0.2f)};
     }
 
     /** A quieter version of the highlight color, for list markers and quotes. */

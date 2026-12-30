@@ -8,6 +8,7 @@
 • Missing files: point ReMarkor to files renamed or moved by another app<br/>
 • Search in only the selected files and folders<br/>
 • A secondary syntax color for the light theme<br/>
+• A black and white color palette, One Bit<br/>
 <br/>
 <b>QoL improvements</b><br/>
 • Folders open without the rows sliding into place<br/>
