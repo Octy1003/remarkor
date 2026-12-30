@@ -100,7 +100,8 @@ public class WrMarkorSingleton {
                 return false;
             } else {
                 // ReMarkor: say whether it worked, a move deletes the original only then
-                return GsFileUtils.copyFile(file, dest);
+                // For an empty file it can say no only because the date could not be set
+                return GsFileUtils.copyFile(file, dest) || (file.length() == 0 && dest.isFile());
             }
         }
         return false;
