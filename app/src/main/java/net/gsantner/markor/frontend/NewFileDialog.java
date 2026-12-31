@@ -322,8 +322,12 @@ public class NewFileDialog extends DialogFragment {
                 appSettings.saveTitleFormat(titleFormat, MAX_TITLE_FORMATS);
             }
 
+            final boolean isNew = !file.exists(); // ReMarkor
             if (!file.exists() || file.length() <= GsContextUtils.TEXT_FILE_OVERWRITE_MIN_TEXT_LENGTH) {
                 document.saveContent(activity, content.first, cu, true);
+                if (isNew && file.exists()) {
+                    net.gsantner.markor.util.ReMarkorAchievements.fileCreated(activity, file); // ReMarkor
+                }
 
                 // We only make these changes if the file did not already exist
                 appSettings.setDocumentFormat(document.path, fmt.format);

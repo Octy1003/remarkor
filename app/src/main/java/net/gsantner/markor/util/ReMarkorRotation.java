@@ -6,7 +6,7 @@ import android.content.pm.ActivityInfo;
 
 import net.gsantner.markor.R;
 
-/** The steps of the Rotate tool: landscape, portrait, rotates with the phone, follows the phone's setting */
+/** The steps of the Rotate tool: landscape, portrait, follows the phone's setting */
 public final class ReMarkorRotation {
     private ReMarkorRotation() {
     }
@@ -18,10 +18,6 @@ public final class ReMarkorRotation {
                 activity.setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
                 break;
             case ActivityInfo.SCREEN_ORIENTATION_PORTRAIT:
-                ReMarkorToast.later(activity, activity.getString(R.string.remarkor_rotation_sensor));
-                activity.setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR);
-                break;
-            case ActivityInfo.SCREEN_ORIENTATION_SENSOR:
                 ReMarkorToast.later(activity, activity.getString(R.string.remarkor_rotation_default));
                 activity.setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
                 break;

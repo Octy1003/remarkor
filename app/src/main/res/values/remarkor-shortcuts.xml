@@ -64,6 +64,5 @@
         <item>show_hide</item>
         <item>off</item>
     </string-array>
-    <string name="remarkor_rotation_sensor">Rotates with the phone</string>
     <string name="remarkor_rotation_default">Follows the phone’s rotation setting</string>
 </resources>

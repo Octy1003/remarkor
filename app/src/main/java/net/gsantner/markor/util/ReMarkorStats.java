@@ -114,8 +114,28 @@ public final class ReMarkorStats {
         save();
     }
 
+    public synchronized long typedCharacters() {
+        long typed = 0;
+        for (final Map<String, long[]> files : _data.days.values()) {
+            for (final long[] numbers : files.values()) {
+                typed += numbers[ReMarkorStatsData.TYPED];
+            }
+        }
+        return typed;
+    }
+
+    /** Kept with the day it happened first */
+    public synchronized void unlock(final String achievement) {
+        if (!_data.achievements.containsKey(achievement)) {
+            _data.achievements.put(achievement, today());
+            _changed = true;
+            save();
+        }
+    }
+
     public synchronized void deleteAll() {
         _data.days.clear();
+        _data.achievements.clear(); // So that they can be tried again
         _changed = true;
         save();
     }
@@ -228,6 +248,7 @@ public final class ReMarkorStats {
                 .put("category_order", order)
                 .put("category_of", new JSONObject(data.categoryOf))
                 .put("color_of", new JSONObject(data.colorOf))
+                .put("achievements", new JSONObject(data.achievements))
                 .toString();
     }
 
@@ -249,6 +270,14 @@ public final class ReMarkorStats {
         for (final Iterator<String> f = colorOf == null ? null : colorOf.keys(); f != null && f.hasNext(); ) {
             final String path = f.next();
             data.colorOf.put(path, colorOf.getInt(path));
+        }
+        final JSONObject achievements = root.optJSONObject("achievements");
+        for (final Iterator<String> a = achievements == null ? null : achievements.keys(); a != null && a.hasNext(); ) {
+            final String id = a.next();
+            final String day = achievements.getString(id);
+            if (ReMarkorStatsData.isDay(day)) {
+                data.achievements.put(id, day);
+            }
         }
         for (final Iterator<String> d = days.keys(); d.hasNext(); ) {
             final String day = d.next();

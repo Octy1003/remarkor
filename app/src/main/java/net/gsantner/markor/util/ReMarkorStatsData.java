@@ -35,6 +35,9 @@ public final class ReMarkorStatsData {
     /** file path -> own color */
     public final Map<String, Integer> colorOf = new LinkedHashMap<>();
 
+    /** achievement id -> the day (yyyy-MM-dd) it was unlocked */
+    public final Map<String, String> achievements = new LinkedHashMap<>();
+
     /** A real date written as yyyy-MM-dd, in this century */
     public static boolean isDay(final String day) {
         if (!day.matches("20[0-9]{2}-[0-9]{2}-[0-9]{2}")) {
@@ -172,11 +175,13 @@ public final class ReMarkorStatsData {
             categories.clear();
             categoryOf.clear();
             colorOf.clear();
+            achievements.clear();
         }
         // When combining, what was chosen here wins
         putMissing(categories, copy.categories);
         putMissing(categoryOf, copy.categoryOf);
         putMissing(colorOf, copy.colorOf);
+        putMissing(achievements, copy.achievements);
         for (final Map.Entry<String, Map<String, long[]>> day : copy.days.entrySet()) {
             for (final Map.Entry<String, long[]> file : day.getValue().entrySet()) {
                 final long[] here = numbers(day.getKey(), file.getKey());

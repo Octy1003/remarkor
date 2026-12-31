@@ -80,4 +80,13 @@
     <string name="remarkor_statistics_bars">Oszlopok</string>
     <string name="remarkor_statistics_about">Mi ez?</string>
     <string name="remarkor_statistics_about_text">A saját feljegyzésed arról, hogyan használod a fájljaidat: meddig volt előtted egy-egy fájl, és hány karakter lett begépelve, beillesztve vagy törölve. Csak fájlnevek és számok mentődnek, az soha, amit írsz, és sehova nem küldődnek el. Nem telemetria, nem billentyűnaplózó.</string>
+    <string name="remarkor_achievements">Kitüntetések</string>
+    <string name="remarkor_achievements_summary">Amit eddig összegyűjtöttél</string>
+    <string name="remarkor_achievements_none">Még nincs kitüntetésed. Használd az appot, hogy felfedezd őket!</string>
+    <string name="remarkor_achievements_more">Van még mit gyűjteni!</string>
+    <string name="remarkor_achievements_all">Gratulálunk, minden kitüntetést összegyűjtöttél!</string>
+    <string name="remarkor_achievement_test_typing">Kitüntetés-teszt futtatása</string>
+    <string name="remarkor_achievement_test_typing_how">Gépelj 50 karaktert</string>
+    <string name="remarkor_achievement_test_file">Készíts tesztfájlt</string>
+    <string name="remarkor_achievement_test_file_how">Hozz létre egy fájlt, amelynek nevében szerepel a „test”</string>
 </resources>

@@ -290,7 +290,7 @@ The editor is Markor’s, recolored, with Zen mode and a few menu additions.
 - **KB-4** Ctrl + Shift + E switches between Edit and View mode. Ctrl + Shift + O does what the Rotate tool does; on the main screen it ends when the tab is switched.
 - **KB-5** Ctrl + Shift + D does what the theme button does, on every screen, also when the button is not shown in the menus.
 - **KB-6** Settings > ReMarkor > Shortcuts lists all shortcuts, ReMarkor’s and Markor’s apart. Toolbar and Background can be “go through” (the default), “show or hide” or “off”.
-- **KB-7** While stepping through toolbars or backgrounds, the name is shown a second after the last press. The Rotate tool says nothing for landscape and portrait, and after a second names the other two steps: rotating with the phone, or following the phone’s setting.
+- **KB-7** While stepping through toolbars or backgrounds, the name is shown a second after the last press. The Rotate tool goes landscape, portrait, following the phone’s setting; it says nothing for the first two, and names the last after a second.
 
 **To-do.txt**
 
@@ -585,6 +585,7 @@ These look odd but were decided on purpose, so a tester should not report them a
 - **STA-19** The average line is off, or the average of the shown period, this month or all time, per day or per week. Only days with a file open for the minimum count. Not in the totals view.
 - **STA-20** A file’s category is written after its name, in the list and the totals. Above the files, the same numbers are added up per category, if any listed file has one. Tapping a category edits it.
 - **STA-21** The name is “My statistics”. At the top of its settings page it says what is counted: file names and numbers only, never the text, nothing sent anywhere.
+- **STA-22** Achievements (so far two to try it with, test app only): a row below Categories opens a list of the unlocked ones with emoji, name, how and day. Below it: none yet, more to collect, or all collected. Locked ones are not shown. 50 typed characters, checked when the page opens; a new file with “test” in its name from the new file dialog. Kept with the statistics, also in saved copies; “Delete statistics” locks them again.
 
 ## 26. Missing files
 

@@ -110,4 +110,13 @@
     <string name="remarkor_statistics_bars">Bars</string>
     <string name="remarkor_statistics_about">What is this?</string>
     <string name="remarkor_statistics_about_text">Your own record of how you use your files: how long each was in front of you, and how many characters were typed, pasted or removed. Only file names and numbers are saved, never what you write, and they are not sent anywhere. Not telemetry, not a keylogger.</string>
+    <string name="remarkor_achievements">Achievements</string>
+    <string name="remarkor_achievements_summary">What you have collected</string>
+    <string name="remarkor_achievements_none">No achievements yet. Use the app to discover them!</string>
+    <string name="remarkor_achievements_more">There’s more to collect!</string>
+    <string name="remarkor_achievements_all">Congratulations, you collected all achievements!</string>
+    <string name="remarkor_achievement_test_typing">Run an achievement test</string>
+    <string name="remarkor_achievement_test_typing_how">Type 50 characters</string>
+    <string name="remarkor_achievement_test_file">Make a Test File</string>
+    <string name="remarkor_achievement_test_file_how">Make a file with “test” in its name</string>
 </resources>

@@ -80,4 +80,13 @@
     <string name="remarkor_statistics_bars">Bare</string>
     <string name="remarkor_statistics_about">Ce este aceasta?</string>
     <string name="remarkor_statistics_about_text">Propria ta evidență despre cum îți folosești fișierele: cât timp a stat fiecare în fața ta și câte caractere au fost tastate, lipite sau șterse. Se salvează doar nume de fișiere și numere, niciodată ce scrii, și nu se trimit nicăieri. Nu este telemetrie și nici keylogger.</string>
+    <string name="remarkor_achievements">Realizări</string>
+    <string name="remarkor_achievements_summary">Ce ai adunat</string>
+    <string name="remarkor_achievements_none">Încă nu ai realizări. Folosește aplicația ca să le descoperi!</string>
+    <string name="remarkor_achievements_more">Mai sunt de adunat!</string>
+    <string name="remarkor_achievements_all">Felicitări, ai adunat toate realizările!</string>
+    <string name="remarkor_achievement_test_typing">Rulează un test de realizări</string>
+    <string name="remarkor_achievement_test_typing_how">Tastează 50 de caractere</string>
+    <string name="remarkor_achievement_test_file">Creează un fișier de test</string>
+    <string name="remarkor_achievement_test_file_how">Creează un fișier cu „test” în nume</string>
 </resources>
