@@ -30,4 +30,8 @@
     <string name="remarkor_marker_show_h3">H3 címsorok listázása (###)</string>
     <string name="remarkor_marker_format_add">Saját hozzáadása</string>
     <string name="remarkor_marker_text_changed">A szöveg megváltozott, ezért a jelölőműveletek bezárultak</string>
+    <string name="remarkor_marker_jump">Ugrás a jelölőre</string>
+    <string name="remarkor_marker_jump_there">Ugrás oda</string>
+    <string name="remarkor_marker_cursor_row">Kurzor (%1$d. sor)</string>
+    <string name="remarkor_marker_show_cursor">Kurzor helyének mutatása a listában</string>
 </resources>

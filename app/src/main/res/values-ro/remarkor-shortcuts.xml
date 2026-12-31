@@ -44,4 +44,6 @@
     <string name="remarkor_shortcut_indent">Indentare, dezindentare</string>
     <string name="remarkor_shortcut_leave">Închidere căutare sau ieșire</string>
     <string name="remarkor_shortcut_markdown">Formatare Markdown</string>
+    <string name="remarkor_rotation_sensor">Se rotește odată cu telefonul</string>
+    <string name="remarkor_rotation_default">Urmează setarea de rotire a telefonului</string>
 </resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Added for ReMarkor: statistics -->
 <resources>
-    <string name="remarkor_statistics">Statistici</string>
+    <string name="remarkor_statistics">Statisticile mele</string>
     <string name="remarkor_statistics_switch">Numără statisticile</string>
     <string name="remarkor_statistics_summary">Timp și tastare pe fiecare fișier. Doar nume de fișiere și numere, păstrate pe acest dispozitiv</string>
     <string name="remarkor_statistics_idle_edit">Pauză la inactivitate în timpul editării</string>
@@ -78,4 +78,6 @@
     <string name="remarkor_statistics_average_value">Medie: %1$s</string>
     <string name="remarkor_statistics_shows">Afișează</string>
     <string name="remarkor_statistics_bars">Bare</string>
+    <string name="remarkor_statistics_about">Ce este aceasta?</string>
+    <string name="remarkor_statistics_about_text">Propria ta evidență despre cum îți folosești fișierele: cât timp a stat fiecare în fața ta și câte caractere au fost tastate, lipite sau șterse. Se salvează doar nume de fișiere și numere, niciodată ce scrii, și nu se trimit nicăieri. Nu este telemetrie și nici keylogger.</string>
 </resources>

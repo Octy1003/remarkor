@@ -962,7 +962,7 @@ public abstract class ActionButtonBase {
                 return true;
             }
             case R.string.abid_common_rotate_screen: {
-                _cu.nextScreenRotationSetting(_activity);
+                net.gsantner.markor.util.ReMarkorRotation.next(_activity); // ReMarkor
                 return true;
             }
             case R.string.abid_common_change_case: {

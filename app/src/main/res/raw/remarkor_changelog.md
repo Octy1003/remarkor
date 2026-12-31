@@ -4,11 +4,12 @@
 • Markers: mark places in a long text, then copy, save, search, select or delete what is between two of them, or paste a file after one (Tools menu). Markdown headers can be used the same way, and the marker format can be changed<br/>
 • Trash: deleted files and folders can be restored (can be switched off)<br/>
 • Background pictures behind the editor and optionally in View mode, optionally also behind the header and toolbar, with a choice per file (off by default)<br/>
-• Statistics: a diagram of time or typing per file or category, kept only on your phone, with its own backup file (can be switched off)<br/>
+• My statistics: a diagram of time or typing per file or category, with its own backup file (can be switched off). Only file names and numbers are saved, on your phone: not telemetry, not a keylogger<br/>
 • Missing files: point ReMarkor to files renamed or moved by another app<br/>
 • Search in only the selected files and folders<br/>
 • A secondary syntax color for the light theme<br/>
 • A black and white color palette, One Bit<br/>
+• Markers: jump to a marker from the list, and see where the cursor is in it<br/>
 <br/>
 <b>QoL improvements</b><br/>
 • Folders open without the rows sliding into place<br/>

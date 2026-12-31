@@ -104,7 +104,7 @@ public abstract class MarkorBaseActivity extends GsActivityBase<AppSettings, Mar
             return false;
         }
         if (shortcut == ReMarkorShortcuts.Action.ROTATE) { // The same as the toolbar tool
-            _cu.nextScreenRotationSetting(this);
+            net.gsantner.markor.util.ReMarkorRotation.next(this);
             _rotatedByShortcut = true;
             return true;
         }

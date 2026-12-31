@@ -1057,6 +1057,10 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
         return getString(R.string.pref_key__remarkor_shortcut_background_pref, "cycle");
     }
 
+    public boolean isMarkerCursorShown() { // ReMarkor
+        return getBool(R.string.pref_key__remarkor_marker_cursor, true);
+    }
+
     public boolean isToolbarHidden() {
         return getBool(R.string.pref_key__toolbar_hidden, false);
     }

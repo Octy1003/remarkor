@@ -778,7 +778,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
         final String formatKey = _format.getActions().getReMarkorFormatKey();
         if (ReMarkorShortcuts.CYCLE.equals(choice) && presets.isAvailableFor(formatKey)) {
             final String name = net.gsantner.markor.util.ReMarkorToolbarPresets.next(activity, formatKey);
-            Toast.makeText(activity, name, Toast.LENGTH_SHORT).show();
+            net.gsantner.markor.util.ReMarkorToast.later(activity, name);
             _format.getActions().recreateActionButtons(_textActionsBar, _isPreviewVisible ? ActionButtonBase.ActionItem.DisplayMode.VIEW : ActionButtonBase.ActionItem.DisplayMode.EDIT);
         } else {
             _appSettings.setToolbarHidden(!_appSettings.isToolbarHidden());
@@ -812,7 +812,7 @@ public class DocumentEditAndViewFragment extends MarkorBaseFragment implements F
             }
             final boolean none = next >= sets.size();
             _appSettings.setDocumentBackground(path, none ? ReMarkorBackgrounds.NONE : sets.get(next).id);
-            Toast.makeText(activity, none ? getString(R.string.remarkor_background_none) : sets.get(next).name, Toast.LENGTH_SHORT).show();
+            net.gsantner.markor.util.ReMarkorToast.later(activity, none ? getString(R.string.remarkor_background_none) : sets.get(next).name);
         } else if (shown != null) {
             _hiddenBackgrounds.put(path, _appSettings.getDocumentBackground(path));
             _appSettings.setDocumentBackground(path, ReMarkorBackgrounds.NONE);

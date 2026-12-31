@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Added for ReMarkor: statistics -->
 <resources>
-    <string name="remarkor_statistics">Statistics</string>
+    <string name="remarkor_statistics">My statistics</string>
     <string name="remarkor_statistics_switch">Count statistics</string>
     <string name="remarkor_statistics_summary">Time and typing per file. Only file names and numbers, kept on this device</string>
     <string name="remarkor_statistics_idle_edit">Pause when idle while editing</string>
@@ -108,4 +108,6 @@
     <string name="pref_key__remarkor_statistics_to" translatable="false">pref_key__remarkor_statistics_to</string>
     <string name="remarkor_statistics_shows">Shows</string>
     <string name="remarkor_statistics_bars">Bars</string>
+    <string name="remarkor_statistics_about">What is this?</string>
+    <string name="remarkor_statistics_about_text">Your own record of how you use your files: how long each was in front of you, and how many characters were typed, pasted or removed. Only file names and numbers are saved, never what you write, and they are not sent anywhere. Not telemetry, not a keylogger.</string>
 </resources>

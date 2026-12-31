@@ -191,6 +191,11 @@
                 android:defaultValue="true"
                 android:key="@string/pref_key__remarkor_marker_h3"
                 android:title="@string/remarkor_marker_show_h3" />
+
+            <CheckBoxPreference
+                android:defaultValue="true"
+                android:key="@string/pref_key__remarkor_marker_cursor"
+                android:title="@string/remarkor_marker_show_cursor" />
         </PreferenceScreen>
 
         <!-- ReMarkor: background pictures behind the editor -->
@@ -399,6 +404,12 @@
             android:key="@string/pref_key__remarkor_statistics_screen"
             android:title="@string/remarkor_statistics">
 
+            <Preference
+                android:persistent="false"
+                android:selectable="false"
+                android:summary="@string/remarkor_statistics_about_text"
+                android:title="@string/remarkor_statistics_about" />
+
             <CheckBoxPreference
                 android:defaultValue="true"
                 android:key="@string/pref_key__remarkor_statistics_enabled"
@@ -448,6 +459,7 @@
                 android:title="@string/remarkor_statistics_restore" />
 
             <Preference
+                android:icon="@drawable/ic_delete_black_24dp"
                 android:key="@string/pref_key__remarkor_statistics_delete"
                 android:persistent="false"
                 android:title="@string/remarkor_statistics_delete" />

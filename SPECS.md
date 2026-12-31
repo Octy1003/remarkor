@@ -290,6 +290,7 @@ The editor is Markor’s, recolored, with Zen mode and a few menu additions.
 - **KB-4** Ctrl + Shift + E switches between Edit and View mode. Ctrl + Shift + O does what the Rotate tool does; on the main screen it ends when the tab is switched.
 - **KB-5** Ctrl + Shift + D does what the theme button does, on every screen, also when the button is not shown in the menus.
 - **KB-6** Settings > ReMarkor > Shortcuts lists all shortcuts, ReMarkor’s and Markor’s apart. Toolbar and Background can be “go through” (the default), “show or hide” or “off”.
+- **KB-7** While stepping through toolbars or backgrounds, the name is shown a second after the last press. The Rotate tool says nothing for landscape and portrait, and after a second names the other two steps: rotating with the phone, or following the phone’s setting.
 
 **To-do.txt**
 
@@ -535,6 +536,8 @@ These look odd but were decided on purpose, so a tester should not report them a
 - **PIN-11** Headers are listed only in Markdown files, `#` style only, not from code blocks or the block between `---` lines at the top. A header can be picked even if its title repeats.
 - **PIN-12** A header picked first belongs to the text (its title is copied or deleted with it). A header picked second stays untouched. “Paste from file” inserts below the header’s line.
 - **PIN-13** If the text changes while “Marker actions” or its delete question is open (for example the file was changed by another app), it closes and says so. “Paste from file” then inserts nothing.
+- **PIN-14** With one point ticked, “Jump to marker” (“Jump there” for a header or an end of the document) puts the list away and goes there.
+- **PIN-15** The list has a row where the cursor is, which can be ticked like a marker (to paste there, or as one end of a range). It can be switched off in the marker settings.
 
 ## 23. Trash
 
@@ -581,6 +584,7 @@ These look odd but were decided on purpose, so a tester should not report them a
 - **STA-18** The “Diagram” row opens one dialog for what is shown, the bars (per day, per week, totals), the days (all history or a custom range) and the average line.
 - **STA-19** The average line is off, or the average of the shown period, this month or all time, per day or per week. Only days with a file open for the minimum count. Not in the totals view.
 - **STA-20** A file’s category is written after its name, in the list and the totals. Above the files, the same numbers are added up per category, if any listed file has one. Tapping a category edits it.
+- **STA-21** The name is “My statistics”. At the top of its settings page it says what is counted: file names and numbers only, never the text, nothing sent anywhere.
 
 ## 26. Missing files
 

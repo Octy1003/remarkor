@@ -47,7 +47,7 @@ Everything added here lives in its own **ReMarkor** settings menu. The original 
 - **Markers:** mark places in a long text, then copy, save, search, select or delete what is between two of them, or paste a file after one. Markdown headers work the same way, and the marker format can be changed.
 - **Trash:** deleted files and folders can be restored or deleted for good. It can be switched off.
 - **Backgrounds:** your own pictures behind the editor, optionally in View mode and behind the bars, with a choice per file. Off by default.
-- **Statistics:** a diagram of time or typing per file or category. It stays on your phone, has its own backup file and can be switched off.
+- **My statistics:** a diagram of time or typing per file or category. Only file names and numbers are saved, never what you write, and they stay on your phone: not telemetry, not a keylogger. It has its own backup file and can be switched off.
 - **Missing files:** point ReMarkor to files that another app renamed or moved.
 - **Copy folder path:** a folder's menu (or the open folder's) copies its path, ready to use in a terminal. It can be switched off in the settings.
 - **Easter eggs:** there *could* be some...

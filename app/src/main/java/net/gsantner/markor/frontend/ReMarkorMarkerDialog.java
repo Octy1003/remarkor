@@ -59,6 +59,7 @@ public final class ReMarkorMarkerDialog {
     private final String _format;
     private final boolean _markdown;
     private boolean _threeRows;
+    private ReMarkorMarkers.Point _cursor; // The row for where the cursor is, null when switched off
 
     public ReMarkorMarkerDialog(final Activity activity, final FragmentManager fragments, final HighlightingEditor editor,
                                 final File file, final boolean markdown, final Runnable searchInSelection) {
@@ -108,7 +109,19 @@ public final class ReMarkorMarkerDialog {
         if (_markdown) {
             points.addAll(ReMarkorMarkers.headers(text, AppSettings.get(_activity).getMarkerHeaderLevels()));
         }
-        Collections.sort(points, (a, b) -> Integer.compare(a.start, b.start));
+        _cursor = null;
+        if (AppSettings.get(_activity).isMarkerCursorShown()) {
+            int at = Math.max(0, TextViewUtils.getSelection(_editor.getText())[0]);
+            for (final ReMarkorMarkers.Point marker : markers) {
+                if (at > marker.start && at < marker.end) { // Inside a marker: before it
+                    at = marker.start;
+                }
+            }
+            _cursor = new ReMarkorMarkers.Point(null, at, at);
+            points.add(_cursor);
+        }
+        // The cursor goes before what starts at the same place
+        Collections.sort(points, (a, b) -> a.start != b.start ? Integer.compare(a.start, b.start) : a == _cursor ? -1 : b == _cursor ? 1 : 0);
         points.add(0, new ReMarkorMarkers.Point(null, 0, 0));
         points.add(new ReMarkorMarkers.Point(null, text.length(), text.length()));
 
@@ -159,7 +172,9 @@ public final class ReMarkorMarkerDialog {
                 continue;
             }
             final CheckBox box = new CheckBox(_activity);
-            if (point.level > 0) {
+            if (point == _cursor) {
+                box.setText(_activity.getString(R.string.remarkor_marker_cursor_row, line));
+            } else if (point.level > 0) {
                 box.setText(_activity.getString(R.string.remarkor_marker_header_row, point.level, point.name, line));
             } else if (point.isMarker()) {
                 box.setText(_activity.getString(R.string.remarkor_marker_row, point.name, line));
@@ -198,11 +213,17 @@ public final class ReMarkorMarkerDialog {
             buttons.addView(hint);
         } else if (picked.size() == 1) {
             final ReMarkorMarkers.Point point = picked.get(0);
+            if (point != _cursor) {
+                button(dialog, row(buttons), point.isMarker() ? R.string.remarkor_marker_jump : R.string.remarkor_marker_jump_there,
+                        () -> backToEditor(point.start, point.end));
+            }
             button(dialog, row(buttons), R.string.remarkor_marker_paste_from_file, () -> pasteFromFile(point));
         } else {
             // Start and end of the document can sit at the same place as a header or marker
             final ReMarkorMarkers.Point a = picked.get(0), b = picked.get(1);
-            final boolean ordered = a.start != b.start ? a.start < b.start : (a.name == null ? a.start == 0 : b.name == null && b.start != 0);
+            final boolean ordered = a.start != b.start ? a.start < b.start
+                    : a == _cursor || b == _cursor ? a == _cursor
+                    : (a.name == null ? a.start == 0 : b.name == null && b.start != 0);
             final ReMarkorMarkers.Point first = ordered ? a : b;
             final ReMarkorMarkers.Point second = ordered ? b : a;
             final int[] range = ReMarkorMarkers.between(_editor.getText(), first, second);

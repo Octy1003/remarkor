@@ -44,4 +44,6 @@
     <string name="remarkor_shortcut_indent">Behúzás növelése, csökkentése</string>
     <string name="remarkor_shortcut_leave">Keresés bezárása vagy kilépés</string>
     <string name="remarkor_shortcut_markdown">Markdown-formázás</string>
+    <string name="remarkor_rotation_sensor">Forog a telefonnal</string>
+    <string name="remarkor_rotation_default">A telefon forgatási beállítását követi</string>
 </resources>

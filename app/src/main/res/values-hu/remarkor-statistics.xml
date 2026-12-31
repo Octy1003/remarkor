@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Added for ReMarkor: statistics -->
 <resources>
-    <string name="remarkor_statistics">Statisztika</string>
+    <string name="remarkor_statistics">Statisztikáim</string>
     <string name="remarkor_statistics_switch">Statisztika gyűjtése</string>
     <string name="remarkor_statistics_summary">Idő és gépelés fájlonként. Csak fájlnevek és számok, ezen az eszközön</string>
     <string name="remarkor_statistics_idle_edit">Szünet tétlenségnél szerkesztés közben</string>
@@ -78,4 +78,6 @@
     <string name="remarkor_statistics_average_value">Átlag: %1$s</string>
     <string name="remarkor_statistics_shows">Megjelenítés</string>
     <string name="remarkor_statistics_bars">Oszlopok</string>
+    <string name="remarkor_statistics_about">Mi ez?</string>
+    <string name="remarkor_statistics_about_text">A saját feljegyzésed arról, hogyan használod a fájljaidat: meddig volt előtted egy-egy fájl, és hány karakter lett begépelve, beillesztve vagy törölve. Csak fájlnevek és számok mentődnek, az soha, amit írsz, és sehova nem küldődnek el. Nem telemetria, nem billentyűnaplózó.</string>
 </resources>
