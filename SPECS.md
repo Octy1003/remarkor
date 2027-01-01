@@ -585,7 +585,8 @@ These look odd but were decided on purpose, so a tester should not report them a
 - **STA-19** The average line is off, or the average of the shown period, this month or all time, per day or per week. Only days with a file open for the minimum count. Not in the totals view.
 - **STA-20** A file’s category is written after its name, in the list and the totals. Above the files, the same numbers are added up per category, if any listed file has one. Tapping a category edits it.
 - **STA-21** The name is “My statistics”. At the top of its settings page it says what is counted: file names and numbers only, never the text, nothing sent anywhere.
-- **STA-22** Achievements (so far two to try it with, test app only): a row below Categories opens a list of the unlocked ones with emoji, name, how and day. Below it: none yet, more to collect, or all collected. Locked ones are not shown. 50 typed characters, checked when the page opens; a new file with “test” in its name from the new file dialog. Kept with the statistics, also in saved copies; “Delete statistics” locks them again.
+- **STA-22** A row below Categories, “Achievements”, opens a list of the unlocked ones with emoji, name, how and the day it was noticed. Below it: none yet, more to collect, or all collected. Locked ones are not shown. All builds: 🐙 Cutesy (the hidden icons are unlocked). Test app only, to try things with: 50 typed characters, and a new file with “test” in its name from the new file dialog. Kept with the statistics, also in saved copies. “Delete statistics” locks only the test ones again.
+- **STA-23** Opening My statistics after something new was unlocked shows it in a dialog by itself, once, with a way to the full list.
 
 ## 26. Missing files
 

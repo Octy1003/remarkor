@@ -111,6 +111,52 @@ public class ReMarkorStatsActivity extends MarkorBaseActivity {
     protected void onResume() {
         super.onResume();
         render();
+        announceAchievements();
+    }
+
+    private void announceAchievements() {
+        final List<ReMarkorAchievements.Achievement> fresh = ReMarkorAchievements.takeNew(this);
+        if (fresh.isEmpty()) {
+            return;
+        }
+        final Map<String, String> unlocked = ReMarkorStats.get(this).snapshot().achievements;
+        final LinearLayout list = achievementList();
+        for (final ReMarkorAchievements.Achievement achievement : fresh) {
+            addAchievement(list, achievement, unlocked.get(achievement.id));
+        }
+        dialog().setTitle(R.string.remarkor_achievement_new)
+                .setView(scrolling(list))
+                .setNeutralButton(R.string.remarkor_achievements, (d, w) -> showAchievements())
+                .setPositiveButton(android.R.string.ok, null)
+                .show();
+    }
+
+    private LinearLayout achievementList() {
+        final LinearLayout list = new LinearLayout(this);
+        list.setOrientation(LinearLayout.VERTICAL);
+        list.setPadding(dp(24), dp(8), dp(24), 0);
+        return list;
+    }
+
+    private ScrollView scrolling(final View content) {
+        final ScrollView scroll = new ScrollView(this);
+        scroll.addView(content);
+        return scroll;
+    }
+
+    // Colors of the dialog, not of the page
+    private void addAchievement(final LinearLayout list, final ReMarkorAchievements.Achievement achievement, final String day) {
+        final TextView title = new TextView(list.getContext());
+        title.setText(achievement.emoji + "  " + getString(achievement.title));
+        title.setTextSize(16);
+        title.setPadding(0, dp(8), 0, 0);
+        list.addView(title);
+        final TextView how = new TextView(list.getContext());
+        how.setText(getString(achievement.how) + " \u00B7 "
+                + new SimpleDateFormat("d MMM yyyy", Locale.getDefault()).format(ReMarkorStatsChart.date(day)));
+        how.setTextSize(13);
+        how.setAlpha(0.7f);
+        list.addView(how);
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -323,48 +369,30 @@ public class ReMarkorStatsActivity extends MarkorBaseActivity {
                 summary, this::chooseDiagram);
         addRow(R.drawable.ic_new_label_black_24dp, _textColor, getString(R.string.remarkor_statistics_categories),
                 getString(R.string.remarkor_statistics_categories_summary), this::editCategories);
-        if (!ReMarkorAchievements.all().isEmpty()) {
-            addRow(R.drawable.ic_star_black_24dp, _textColor, getString(R.string.remarkor_achievements),
-                    getString(R.string.remarkor_achievements_summary), this::showAchievements);
-        }
+        addRow(R.drawable.ic_star_black_24dp, _textColor, getString(R.string.remarkor_achievements),
+                getString(R.string.remarkor_achievements_summary), this::showAchievements);
     }
 
     // Only the unlocked ones are named, the others are for discovering
     private void showAchievements() {
         final List<ReMarkorAchievements.Achievement> all = ReMarkorAchievements.all();
         final Map<String, String> unlocked = ReMarkorStats.get(this).snapshot().achievements;
-        final SimpleDateFormat date = new SimpleDateFormat("d MMM yyyy", Locale.getDefault());
-        final LinearLayout list = new LinearLayout(this);
-        list.setOrientation(LinearLayout.VERTICAL);
-        list.setPadding(dp(24), dp(8), dp(24), 0);
+        final LinearLayout list = achievementList();
         int count = 0;
         for (final ReMarkorAchievements.Achievement achievement : all) {
             final String day = unlocked.get(achievement.id);
-            if (day == null) {
-                continue;
+            if (day != null) {
+                count++;
+                addAchievement(list, achievement, day);
             }
-            count++;
-            // Colors of the dialog, not of the page
-            final TextView title = new TextView(list.getContext());
-            title.setText(achievement.emoji + "  " + getString(achievement.title));
-            title.setTextSize(16);
-            title.setPadding(0, dp(8), 0, 0);
-            list.addView(title);
-            final TextView how = new TextView(list.getContext());
-            how.setText(getString(achievement.how) + " \u00B7 " + date.format(ReMarkorStatsChart.date(day)));
-            how.setTextSize(13);
-            how.setAlpha(0.7f);
-            list.addView(how);
         }
         final TextView message = new TextView(list.getContext());
         message.setText(count == 0 ? R.string.remarkor_achievements_none
                 : count == all.size() ? R.string.remarkor_achievements_all : R.string.remarkor_achievements_more);
         message.setPadding(0, dp(16), 0, 0);
         list.addView(message);
-        final ScrollView scroll = new ScrollView(this);
-        scroll.addView(list);
         dialog().setTitle(R.string.remarkor_achievements)
-                .setView(scroll)
+                .setView(scrolling(list))
                 .setPositiveButton(android.R.string.ok, null)
                 .show();
     }

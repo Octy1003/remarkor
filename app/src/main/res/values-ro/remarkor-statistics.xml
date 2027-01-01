@@ -89,4 +89,6 @@
     <string name="remarkor_achievement_test_typing_how">Tastează 50 de caractere</string>
     <string name="remarkor_achievement_test_file">Creează un fișier de test</string>
     <string name="remarkor_achievement_test_file_how">Creează un fișier cu „test” în nume</string>
+    <string name="remarkor_achievement_new">Realizare deblocată!</string>
+    <string name="remarkor_achievement_cutesy_how">Deblochează pictogramele ascunse</string>
 </resources>

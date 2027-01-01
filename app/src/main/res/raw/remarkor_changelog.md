@@ -10,6 +10,7 @@
 • A secondary syntax color for the light theme<br/>
 • A black and white color palette, One Bit<br/>
 • Markers: jump to a marker from the list, and see where the cursor is in it<br/>
+• A few achievements to discover, on the My statistics screen<br/>
 <br/>
 <b>QoL improvements</b><br/>
 • Folders open without the rows sliding into place<br/>

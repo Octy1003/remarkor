@@ -119,4 +119,6 @@
     <string name="remarkor_achievement_test_typing_how">Type 50 characters</string>
     <string name="remarkor_achievement_test_file">Make a Test File</string>
     <string name="remarkor_achievement_test_file_how">Make a file with “test” in its name</string>
+    <string name="remarkor_achievement_new">Achievement unlocked!</string>
+    <string name="remarkor_achievement_cutesy_how">Unlock the hidden icons</string>
 </resources>

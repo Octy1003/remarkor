@@ -89,4 +89,6 @@
     <string name="remarkor_achievement_test_typing_how">Gépelj 50 karaktert</string>
     <string name="remarkor_achievement_test_file">Készíts tesztfájlt</string>
     <string name="remarkor_achievement_test_file_how">Hozz létre egy fájlt, amelynek nevében szerepel a „test”</string>
+    <string name="remarkor_achievement_new">Új kitüntetés!</string>
+    <string name="remarkor_achievement_cutesy_how">Oldd fel a rejtett ikonokat</string>
 </resources>

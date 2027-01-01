@@ -135,7 +135,12 @@ public final class ReMarkorStats {
 
     public synchronized void deleteAll() {
         _data.days.clear();
-        _data.achievements.clear(); // So that they can be tried again
+        // Earned ones stay. Those for trying things out can be tried again
+        for (final Iterator<String> i = _data.achievements.keySet().iterator(); i.hasNext(); ) {
+            if (i.next().startsWith("test_")) {
+                i.remove();
+            }
+        }
         _changed = true;
         save();
     }
