@@ -41,7 +41,7 @@ These are changed most heavily, or hold build settings. Look at them first after
 | `app/build.gradle` | App ID `io.github.octy1003.remarkor`, signing for test builds and for the release build (same permanent key) |
 | `app/src/main/AndroidManifest.xml` | One launcher entry per app icon, new activities and widget |
 | `activity/SettingsActivity.java` | Color presets, app icon dialog, widget button, screen restore |
-| `activity/MainActivity.java` | Onboarding start, bottom bar circle, Zen mode. Its manifest entry has `configChanges` (orientation, screen size and layout, keyboard), so rotating the phone does not remake the screen and open dialogs (file search and its results, Quick access) stay. Other changes, such as the theme or the language, still remake it |
+| `activity/MainActivity.java` | Onboarding start, bottom bar circle, Zen mode. Its manifest entry has `configChanges` (orientation, screen size and layout, keyboard), so rotating the phone does not remake the screen and open dialogs (file search and its results, Quick access) stay. Other changes, such as the theme or the language, still remake it. `layout/main__activity.xml` gives the tab pages a minimum height of 1dp: squeezed to nothing by the keyboard in landscape, the file list lost its header icons (an upstream weakness, which a rotation repairs only when the screen is remade) |
 | `model/AppSettings.java` | New defaults and new settings |
 | `opoc/frontend/base/GsPreferenceFragmentBase.java` | Remembering the open settings screen |
 | `res/xml/preferences_master.xml` | New settings entries |

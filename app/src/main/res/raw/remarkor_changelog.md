@@ -22,6 +22,7 @@
 • A message when moving or copying fails<br/>
 <br/>
 <b>Fixes</b><br/>
+• The header icons no longer disappear after typing with the keyboard open in landscape (also happens in Markor)<br/>
 • Moving a file no longer deletes the original when copying it failed (also happens in Markor)<br/>
 • No more crash when cutting or duplicating text selected backwards (also happens in Markor)<br/>
 • No more crash when a file is closed while its PDF is still being prepared<br/>

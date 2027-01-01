@@ -208,6 +208,7 @@ The main screen keeps Markor’s tabs, and rotating the phone does not remake it
 - **MAIN-2** Rotating the phone keeps everything: each tab (Files, To-Do, More) in landscape and back, the file list, the Quick access button, the keyboard and the bottom bar all look right. MainActivity handles orientation, screen size, layout and keyboard changes itself, so open dialogs stay (file search, its results, Quick access).
 - **MAIN-3** Other changes (theme, language, colors) still remake the screen as before.
 - **MAIN-4** No rating popup appears, however often the app is opened, and there is no rating entry.
+- **MAIN-5** In landscape, open the file search, tap its text box so the keyboard opens, then close both: the header icons are still there and tapping the title still works (also with the bottom bar titles on, and after rotating to landscape).
 
 **New file dialog**
 
